@@ -51,8 +51,21 @@ def probe(path):
             "fps": round(fps, 3), "audio": a}
 
 
+def project_path(project):
+    """Edit jobs live in jobs/<job>/ (synced to GitHub by tools/wip.sh); projects/<job>/ only for local-only tests."""
+    j = os.path.join(ROOT, "jobs", project)
+    return j if os.path.isdir(j) or not os.path.isdir(os.path.join(ROOT, "projects", project)) else os.path.join(ROOT, "projects", project)
+
+
+def wip_autosave(why):
+    """Push the job to its edit/<job> branch right after a step, so another account can continue (no-op off a job branch)."""
+    w = os.path.join(ROOT, "tools", "wip.sh")
+    if os.path.exists(w):
+        subprocess.run(["bash", w, "save", why], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
 def pdir(project):
-    p = os.path.join(ROOT, "projects", project)
+    p = project_path(project)
     if not os.path.isdir(p):
         raise SystemExit(f"no project '{project}' (make it with: edos new {project})")
     return p
@@ -159,7 +172,9 @@ def cmd_doctor(a):
 
 
 def cmd_new(a):
-    p = os.path.join(ROOT, "projects", a.project)
+    if not os.path.isdir(os.path.join(ROOT, "jobs", a.project)):
+        print(f"note: start the job first so it syncs to GitHub:  tools/wip.sh start {a.project} \"<request>\" \"<style>\"")
+    p = os.path.join(ROOT, "jobs", a.project)
     for sub in ("raw", "work", "work/proxy", "work/notes", "renders", "exports", "assets"):
         os.makedirs(os.path.join(p, sub), exist_ok=True)
     print(p)
@@ -606,6 +621,8 @@ def main():
     x = sp.add_parser("status"); x.add_argument("project"); x.set_defaults(fn=cmd_status)
     x = sp.add_parser("render"); x.add_argument("project"); x.add_argument("--check"); x.add_argument("--range"); x.add_argument("--final", action="store_true"); x.set_defaults(fn=cmd_render)
     a = ap.parse_args(); a.fn(a)
+    if a.cmd in ("new", "ingest", "roughcut", "level", "seg", "resolve", "render") and getattr(a, "project", None):
+        wip_autosave(f"edos {a.cmd} " + " ".join(sys.argv[3:])[:80])
 
 
 if __name__ == "__main__":

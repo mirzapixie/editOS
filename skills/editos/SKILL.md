@@ -8,6 +8,12 @@ description: The editOS editing engine router. Use for any video edit, reel, pal
 Paths are relative to the editOS repo root (as a plugin: `${CLAUDE_PLUGIN_ROOT}`).
 Talk to Sarath in Malayalam with English technical words, short, result first.
 
+## 0. Pending edits first
+
+Read the pending board (`tools/wip.sh pending`, or `PENDING.md`). If the ask continues one of those edits, run
+`tools/wip.sh resume <job>` and carry on from `STATE.md` "Next step". For a new edit, `tools/wip.sh start` before any
+work, and `tools/wip.sh pause "<where>"` when stopping unfinished. Full rules: `CLAUDE.md` "Every edit is live on GitHub".
+
 ## 1. Pick the mode
 
 | The ask | Mode | Start with |
@@ -50,4 +56,4 @@ Production state lives in `director/PRODUCT_CHECKLIST.md`; only Sarath ticks a r
 5. Never hand-draw the editOS logo: use `brand/editos_cta/`.
 6. Preview before QA, check clips for single sections; render the whole edit only when Sarath says "render".
    Export 1080×1920 30 fps H.264 unless 4K is asked. No banned BGM ("Late Night Build") or SFX fs830856.
-7. Every job is saved to GitHub as it goes: `tools/wip.sh` (see `CLAUDE.md`).
+7. Every job is live on GitHub: `tools/wip.sh` start / save / pause / resume, shown in `PENDING.md` (see `CLAUDE.md`).

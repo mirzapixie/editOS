@@ -2,6 +2,8 @@
 
 Every editing skill, style and palette from the "editing director" project in one engine. Private.
 
+**Pending edits: [PENDING.md](PENDING.md)** (every unfinished edit, live, with the command to continue it).
+
 Three modes, one router (`skills/editos/SKILL.md`):
 
 | Mode | When | What runs |
@@ -31,6 +33,8 @@ the folder (it reads `CLAUDE.md`), or install it as a plugin so the skills load 
 | Path | What it is |
 |---|---|
 | `CLAUDE.md` | Engine rules for Claude sessions. |
+| `PENDING.md` | Live board of unfinished edits. |
+| `.claude/settings.json` | Hooks: pending list at session start, auto-save after every turn and at session end. |
 | `skills/editos/` | Router: mode → style → standing rules. **Start here.** |
 | `skills/editos-pipeline/` | The 5-step raw-footage pipeline (`bin/edos`, Preview Studio). |
 | `skills/breakdown/` | Reference → 10 sections → measured rebuild → gate, with scripts (sheets, camera LUTs, elements, colours, textures, SFX, compare, Flow cut-outs, matte). |
@@ -46,15 +50,24 @@ the folder (it reads `CLAUDE.md`), or install it as a plugin so the skills load 
 | `styles/documentary/` | Documentary, 10 presets + Flow prompts. |
 | `references/` | Finished decodes and builds kept as worked examples (editOS canvas, reel 2 talking head, retro finance, storytelling cut-out, top 10 story palettes). |
 | `brand/` | editOS CTA layers (never hand-draw the logo), themes, `rulebook.default.json`. |
-| `tools/` | `edos.py` (pipeline), `wip.sh` (jobs on GitHub), decode/camera/brand Python tools. |
+| `tools/` | `edos.py` (pipeline), `wip.sh` (jobs live on GitHub), decode/camera/brand Python tools. |
 | `studio/` | Preview Studio (local browser review with notes). |
 | `bin/edos` | Pipeline command line. |
 
-## Jobs
+## Jobs: live on GitHub, continue from any account
 
-Every edit is saved to GitHub while it is made: `tools/wip.sh start <job> "<request>" "<style>"`, then `save` after
-each step, `resume <job>` from any account. Job media lives on the `edit/<job>` branch and is squash-merged; `main`
-holds only the engine.
+| Step | Command | What happens |
+|---|---|---|
+| Start | `tools/wip.sh start <job> "<request>" "<style>"` | branch `edit/<job>`, `jobs/<job>/STATE.md`, draft PR, row in `PENDING.md` |
+| Work | (automatic) | Claude's Stop hook auto-saves after every turn; every `edos` step saves itself; `tools/wip.sh save "<step>"` for named checkpoints |
+| Pause | `tools/wip.sh pause "<where it stopped>"` | status **paused** at the top of `PENDING.md` |
+| Continue | `tools/wip.sh resume <job>` | from any account with access to this repo: checks out the branch, rejoins big files, prints `STATE.md` |
+| Accept | `tools/wip.sh accept <file>` | that file is never deleted |
+| Finish | `tools/wip.sh finish` | leaves the board; squash-merge the PR |
+
+To continue on another Claude account: connect GitHub (https://claude.ai/connect-github) with access to
+`mirzapixie/editOS`, add the repo to a project, open a thread and say "continue <job>". The pending list is
+printed when the session starts.
 
 ## Not in this repo
 

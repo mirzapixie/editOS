@@ -13,9 +13,27 @@ palette or recreate here, or says "editOS", read `skills/editos/SKILL.md` first 
 - A new style or palette goes in `styles/<style>/` with its start file, and gets a row in
   `skills/editos/SKILL.md` and `director/PRODUCT_CHECKLIST.md`.
 
-## Jobs live on GitHub
+## Every edit is live on GitHub (Sarath, 2026-12-11)
 
-Edits made with this engine are saved as they go with `tools/wip.sh` (`start`, `save` after every step, `resume`
-from another account, `accept`, `finish`, `drop` only after asking). Job media goes in `jobs/<job>/` on the job's
-`edit/<job>` branch and its draft PR, never on `main`: `main` holds only the engine. Accepted work is never deleted.
-`projects/` (edos pipeline workspace), `.venv`, `.models` and `bin/ffmpeg` stay local and are git-ignored.
+Every edit is connected to this repo in real time, so a paused edit can be continued from any other Claude account.
+
+1. **Session start**: the SessionStart hook prints the pending board (`PENDING.md`). If Sarath says "continue",
+   "resume" or names a job: `tools/wip.sh resume <job>`, read `jobs/<job>/STATE.md`, carry on from "Next step".
+   Never start a second job for an edit that is already on the board.
+2. **New edit**: before any work, `tools/wip.sh start <job> "<request in his words>" "<style / palette>"`. This makes
+   branch `edit/<job>`, `jobs/<job>/STATE.md`, a draft PR, and a row in `PENDING.md`. Every file the edit uses
+   (footage, audio, references, Flow assets, builds, renders) goes in `jobs/<job>/`. The edos pipeline already
+   works in `jobs/<job>/` (`bin/edos new <job>` after `start`).
+3. **Saving is automatic**: the Stop hook runs `tools/wip.sh autosave` after every Claude turn, and every `edos` step
+   saves itself. Still run `tools/wip.sh save "<what happened>"` after each real step and keep `STATE.md` current
+   (request, inputs, decisions, done, one clear **Next step**) so someone with no chat history can continue.
+4. **Pause**: when Sarath stops, leaves, or the session is ending with the edit unfinished:
+   `tools/wip.sh pause "<where it stopped>"`. The job shows as **paused** at the top of `PENDING.md`.
+5. **Accepted work is never deleted**: on "perfect / accepted / ok, push it": `tools/wip.sh accept <file>`.
+   Versions are `<name>_v<N>.<ext>`; each save keeps only the newest unless accepted.
+6. **Done**: `tools/wip.sh finish` (leaves the board), squash-merge the PR, delete the branch.
+   **Failed job**: ask first, then `tools/wip.sh drop <job>` (refused if it has accepted files).
+
+Job media lives only on `edit/<job>` branches; `main` holds the engine and `PENDING.md`. Files over 95 MB are split
+and rejoined on `resume`. `.venv`, `.models` and `bin/ffmpeg` stay local. The continuing account needs GitHub access
+to `mirzapixie/editOS` in its Claude settings, and the repo added to its project.

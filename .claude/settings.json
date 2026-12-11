@@ -1,0 +1,13 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "cd \"$CLAUDE_PROJECT_DIR\" && echo 'editOS pending edits (continue one with: tools/wip.sh resume <job>):' && bash tools/wip.sh pending 2>/dev/null | grep '^| `' || echo '(no pending edits, or GitHub not reachable)'" } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "cd \"$CLAUDE_PROJECT_DIR\" && (nohup bash tools/wip.sh autosave >/dev/null 2>&1 &) ; exit 0" } ] }
+    ],
+    "SessionEnd": [
+      { "hooks": [ { "type": "command", "command": "cd \"$CLAUDE_PROJECT_DIR\" && bash tools/wip.sh autosave >/dev/null 2>&1; exit 0" } ] }
+    ]
+  }
+}

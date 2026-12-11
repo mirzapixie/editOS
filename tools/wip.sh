@@ -8,6 +8,13 @@
 #   tools/wip.sh finish                                                          mark done, save, PR ready for review (merge it as a squash)
 #   tools/wip.sh drop <job>                                                      failed job: close its PR and delete edit/<job> (ask first)
 #   tools/wip.sh accept <file>                                                   the person accepted this file: it is never deleted
+#   tools/wip.sh pause "<why / where it stopped>"                                stop for now: status paused, saved, shown in PENDING.md
+#   tools/wip.sh autosave                                                        save only if something changed (the Claude hooks run it)
+#   tools/wip.sh pending                                                         print the PENDING.md board from GitHub
+#
+# PENDING.md on main is the live board of every unfinished edit (in progress or paused): job, status, style, next
+# step, last save, branch, PR and the resume command. start / save / pause / finish / drop keep it current through the
+# GitHub API, so it changes without touching the engine files and any account sees it on the repo's front page.
 #
 # Only the newest version is kept: on every save, files named <name>_v<N>.<ext> (also -v<N>, _v<N>_1080p ...) lose every
 # older <N> of the same name. A finished job is squash-merged, so old versions never reach main and vanish with the branch.
@@ -50,6 +57,52 @@ for d, _, fs in os.walk(sys.argv[1]):
             if base in keep or 'accepted' in f.lower() or p in on_main: print('  kept (accepted)', p); continue
             if n < top: os.remove(os.path.join(d, f)); print('  removed older version', os.path.join(d, f))
 PY
+}
+board() {   # board <job> <status|remove>: update this job's row in PENDING.md on main (GitHub contents API)
+  command -v gh >/dev/null 2>&1 || { echo "  (gh not found: PENDING.md not updated)"; return 0; }
+  local job=$1 st=$2 f="jobs/$1/STATE.md" style="" nx="" pr=""
+  if [ "$st" != remove ] && [ -f "$f" ]; then
+    style=$(awk '/^## Style/{f=1;next}/^## /{f=0}f&&NF' "$f" | head -1)
+    nx=$(awk '/^## Next step/{f=1;next}/^## /{f=0}f&&NF' "$f" | head -1 | sed 's/^- *//')
+  fi
+  pr=$(gh api "repos/$REPO/pulls?head=${REPO%%/*}:edit/$job&state=all" --jq '.[0].html_url // ""' 2>/dev/null || true)
+  for i in 1 2 3 4; do
+    python3 - "$REPO" "$job" "$st" "$style" "$nx" "$pr" "$(gh api user --jq .login 2>/dev/null || echo ?)" <<'PY2' && return 0
+import base64, json, subprocess, sys, datetime
+repo, job, st, style, nx, pr, who = sys.argv[1:8]
+def api(*a, inp=None):
+    r = subprocess.run(['gh', 'api', *a], input=inp, capture_output=True, text=True)
+    return r.returncode, r.stdout, r.stderr
+code, out, _ = api(f'repos/{repo}/contents/PENDING.md?ref=main')
+sha, rows = None, {}
+if code == 0:
+    d = json.loads(out); sha = d['sha']
+    for l in base64.b64decode(d['content']).decode().splitlines():
+        if l.startswith('| `') and '|' in l[3:]:
+            rows[l.split('`')[1]] = l
+cell = lambda t: (t or '-').replace('|', '/').replace('\n', ' ')[:120]
+if st == 'remove': rows.pop(job, None)
+else:
+    now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
+    prl = f'[PR]({pr})' if pr else '-'
+    rows[job] = f"| `{job}` | **{st}** | {cell(style)} | {cell(nx)} | {now} by {who} | `edit/{job}` {prl} | `tools/wip.sh resume {job}` |"
+order = sorted(rows.values(), key=lambda l: (0 if '**paused**' in l else 1, l))
+body = ['# Pending edits', '',
+        'Every edit that is not finished yet, live from `tools/wip.sh`. To continue one from any Claude account: connect',
+        'GitHub with access to this repo, add the repo to the project, then say "continue <job>" (Claude runs the resume command).', '',
+        '| Job | Status | Style / palette | Next step | Last save | Branch | Continue |', '|---|---|---|---|---|---|---|', *order]
+if not order: body.append('| - | no pending edits | | | | | |')
+msg = f'Pending board: {job} {st}'
+args = [f'repos/{repo}/contents/PENDING.md', '-X', 'PUT', '-f', f'message={msg}', '-f', 'branch=main',
+        '-f', 'content=' + base64.b64encode(('\n'.join(body) + '\n').encode()).decode()]
+if sha: args += ['-f', f'sha={sha}']
+code, out, err = api(*args)
+if code != 0: print(err.strip()[-300:], file=sys.stderr); sys.exit(1)
+print(f'  PENDING.md: {job} {st}')
+PY2
+    sleep $((i * 2))
+  done
+  echo "  (PENDING.md update failed; the job itself is saved on edit/$job)"
 }
 join_big() {
   find "jobs/$1" -name '*.part-aa' -print0 | while IFS= read -r -d '' a; do f=${a%.part-aa}; [ -e "$f" ] || cat "$f".part-* > "$f"; done
@@ -97,6 +150,7 @@ EOF
   git add "jobs/$job"; git commit -q -m "Start edit job $job"; push
   gh api "repos/$REPO/pulls" -f title="Edit: $job" -f head="edit/$job" -f base=main -F draft=true \
      -f body="Work-in-progress video edit. State, inputs and next step: \`jobs/$job/STATE.md\`. Continue from any account with \`tools/wip.sh resume $job\`." --jq .html_url || true
+  board "$job" "in progress"
   ;;
 save)
   job=$(job_of_branch); [ -n "$job" ] || { echo "not on an edit/<job> branch"; exit 1; }
@@ -105,6 +159,20 @@ save)
   prune_versions "$job"; split_big "$job"
   git add -A "jobs/$job"; git commit -q -m "$job: $msg" || true; push
   echo "saved edit/$job: $msg"
+  [ "${WIP_NO_BOARD:-}" = 1 ] || board "$job" "$(sed -n 's/^Status: //p' "jobs/$job/STATE.md" | head -1)"
+  ;;
+pause)
+  job=$(job_of_branch); [ -n "$job" ] || { echo "not on an edit/<job> branch"; exit 1; }
+  sed -i.bak 's/^Status: .*/Status: paused/' "jobs/$job/STATE.md" && rm -f "jobs/$job/STATE.md.bak"
+  "$SELF" save "paused: ${1:-stopped for now}"
+  ;;
+autosave)
+  job=$(job_of_branch 2>/dev/null || true); [ -n "$job" ] && [ -d "jobs/$job" ] || exit 0
+  [ -n "$(git status --porcelain -- "jobs/$job")" ] || exit 0
+  "$SELF" save "auto-save"
+  ;;
+pending)
+  gh api "repos/$REPO/contents/PENDING.md?ref=main" -H 'Accept: application/vnd.github.raw' 2>/dev/null || cat PENDING.md 2>/dev/null || echo "no PENDING.md yet"
   ;;
 list)
   git fetch -q origin '+refs/heads/edit/*:refs/remotes/origin/edit/*' --depth=1 2>/dev/null || true
@@ -117,11 +185,17 @@ list)
 resume)
   job=$1; git fetch -q origin "edit/$job" --depth=50
   git checkout -q -B "edit/$job" "origin/edit/$job"; git branch -q --set-upstream-to="origin/edit/$job"
-  join_big "$job"; cat "jobs/$job/STATE.md"
+  join_big "$job"
+  if grep -q '^Status: paused' "jobs/$job/STATE.md"; then
+    sed -i.bak 's/^Status: .*/Status: in progress/' "jobs/$job/STATE.md" && rm -f "jobs/$job/STATE.md.bak"
+    "$SELF" save "resumed by $(gh api user --jq .login 2>/dev/null || echo ?)" >/dev/null
+  fi
+  cat "jobs/$job/STATE.md"
   ;;
 finish)
   job=$(job_of_branch); [ -n "$job" ] || { echo "not on an edit/<job> branch"; exit 1; }
-  sed -i 's/^Status: .*/Status: done/' "jobs/$job/STATE.md"; "$SELF" save "finished"
+  sed -i.bak 's/^Status: .*/Status: done/' "jobs/$job/STATE.md" && rm -f "jobs/$job/STATE.md.bak"; WIP_NO_BOARD=1 "$SELF" save "finished"
+  board "$job" remove
   n=$(gh api "repos/$REPO/pulls?head=mirzapixie:edit/$job&state=open" --jq '.[0].number' 2>/dev/null || true)
   [ -n "$n" ] && gh api -X POST "repos/$REPO/pulls/$n/ccr/ready_for_review" >/dev/null 2>&1 || true
   ;;
@@ -140,6 +214,7 @@ drop)
   git checkout -q main 2>/dev/null || git checkout -q -B main origin/main
   git branch -q -D "edit/$job" 2>/dev/null || true
   git push -q origin --delete "edit/$job" && echo "deleted edit/$job"
+  board "$job" remove
   ;;
-*) sed -n '2,22p' "$SELF" ;;
+*) sed -n '2,28p' "$SELF" ;;
 esac

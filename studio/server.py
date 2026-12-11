@@ -16,7 +16,7 @@ import edos  # noqa: E402
 
 ap = argparse.ArgumentParser(); ap.add_argument("project"); ap.add_argument("--port", type=int, default=8765)
 ap.add_argument("--no-open", action="store_true"); A = ap.parse_args()
-PROJ = os.path.join(ROOT, "projects", A.project)
+PROJ = edos.project_path(A.project)
 NOTES = os.path.join(PROJ, "work", "notes.json")
 
 
