@@ -1,5 +1,7 @@
 # Style pack: Cut-out motion graphics (editOS)
 
+> **Logo rule (Sarath, 2026-12-11):** never use the editOS logo or the CTA layers. The end card shows the word "editOS" written in this style instead. This wins over anything below.
+
 **Sarath, 2026-12-05:** storytelling film v1 + cut-out retro editOS v3 are ONE style. Every section of both films is a
 reusable **beat**. A new idea picks beats in a new, seeded order, so no two videos look alike, while every beat keeps
 the exact moves, rig, overlays and texture that made the source film work. (The editOS canvas one-shot is its own

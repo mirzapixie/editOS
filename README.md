@@ -49,7 +49,7 @@ the folder (it reads `CLAUDE.md`), or install it as a plugin so the skills load 
 | `styles/story-palettes/` | Story palettes A, B, C (reference recreates). |
 | `styles/documentary/` | Documentary, 10 presets + Flow prompts. |
 | `references/` | Finished decodes and builds kept as worked examples (editOS canvas, reel 2 talking head, retro finance, storytelling cut-out, top 10 story palettes). |
-| `brand/` | editOS CTA layers (never hand-draw the logo), themes, `rulebook.default.json`. |
+| `brand/` | Themes, `rulebook.default.json`. The old editOS CTA logo layers are retired: end cards write "editOS" in the edit's style. |
 | `tools/` | `edos.py` (pipeline), `wip.sh` (jobs live on GitHub), decode/camera/brand Python tools. |
 | `studio/` | Preview Studio (local browser review with notes). |
 | `bin/edos` | Pipeline command line. |

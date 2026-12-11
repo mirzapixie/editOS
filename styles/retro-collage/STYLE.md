@@ -1,5 +1,7 @@
 # Style pack: retro-collage (editOS) — from "The patient editor" v3
 
+> **Logo rule (Sarath, 2026-12-11):** never use the editOS logo or the CTA layers. The end card shows the word "editOS" written in this style instead. This wins over anything below.
+
 Give it an idea, get the v3 film back with your words: same 10 beats, same wow moments, same moves and frame counts,
 same texture. Only the VO, the on-screen words and (optionally) the props change.
 

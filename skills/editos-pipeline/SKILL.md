@@ -77,8 +77,8 @@ Only after the rulebook is approved and raw footage is in.
 1. Wait for his word ("add graphics", "next step"…). Then build from `brand_sheet.md`:
    - kinetic captions: rulebook `captions` (font, size, colour, words per group, animation)
    - B-roll / graphics: `overlays[]` entries `{id,type:image|video|callout|text,file,t0,t1,x,y,w}` in timeline time.
-     Every B-roll shows what the words say. Complex motion (3D type, UI motion, camera moves) is built with the
-     HyperFrames/Remotion skills as a clip (`assets/*.mov|.webm|.mp4`) and placed as a `video` overlay.
+     Every B-roll shows what the words say. Complex motion (3D type, UI motion, camera moves, keyframed animation) is built in
+     Effects Craft; simple graphics with HyperFrames/Remotion; either way as a clip (`assets/*.mov|.webm|.mp4`) and placed as a `video` overlay.
    - SFX: `sfx[]` `{id,t,file,gain_db}`; make sounds with `earshot sfx render <id> -o assets/x.wav` (whooshes on
      transitions, risers before reveals, hits on hero words). Never the banned BGM ("Late Night Build") or fs830856.
    - music: `music: {file, gain_db}`; ducks under the voice (sidechain), voice always reads first

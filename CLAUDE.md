@@ -10,6 +10,11 @@ palette or recreate here, or says "editOS", read `skills/editos/SKILL.md` first 
 - Keep tokens low: read `edos notes` / `edos status`, patch one segment, never re-render the whole edit to review.
 - Recreating a reference: generate all cut-outs/characters yourself via Flow; match the reference exactly in
   character rigging, camera motion (moves, speeds, easing) and textures/overlays. Mandatory every time.
+- **Hybrid render** (Sarath, 2026-12-11): complex animation, keyframing and motion graphics go through Effects Craft
+  (his Effects Craft CLI); only simple work (captions, cards, simple overlays) uses HyperFrames or Remotion. See
+  `skills/editos/SKILL.md` section 2b.
+- **Never use the editOS logo** (Sarath, 2026-12-11): end cards show the word "editOS" written in the edit's own
+  style. `brand/editos_cta/` is retired; this rule wins over any older doc that says to use it.
 - A new style or palette goes in `styles/<style>/` with its start file, and gets a row in
   `skills/editos/SKILL.md` and `director/PRODUCT_CHECKLIST.md`.
 

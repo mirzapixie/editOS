@@ -40,6 +40,17 @@ The modes combine: a raw clip can be cut with the pipeline and then dressed with
 
 Production state lives in `director/PRODUCT_CHECKLIST.md`; only Sarath ticks a row.
 
+## 2b. Render engine: hybrid (Sarath, 2026-12-11)
+
+| The work | Engine |
+|---|---|
+| **Complex**: keyframed animation, character rigs, camera moves through layered scenes, 3D/particle/glow motion graphics, anything where timing and easing perfection is the point | **Effects Craft** (Sarath's Effects Craft CLI). Find it on the machine and read its own help before the first use; if it is not installed or reachable, ask Sarath, do not fall back silently. |
+| **Simple**: captions, text cards, lower thirds, simple overlays and cuts | **HyperFrames** or **Remotion** (or the style's own HTML engine) |
+
+Decide per element, not per video: one edit can render its complex shots in Effects Craft and the simple layers in
+HyperFrames/Remotion, then put them together in the timeline (`overlays[]` clips or the style's compositor). When
+unsure whether something is complex, treat it as complex.
+
 ## 3. Effect and motion skills (use inside any style)
 
 `skills/camera-motion`, `skills/motion-principles`, `skills/retro-camera-motion`, `skills/glow-text`.
@@ -53,7 +64,9 @@ Production state lives in `director/PRODUCT_CHECKLIST.md`; only Sarath ticks a r
    (same moves, speeds, easing: measured 2-frame LUTs, never a named ease) and textures/overlays (grain, paper,
    light leaks…). Mandatory in every recreation and every palette.
 4. **10 sections** per reference, each approved, each seam checked against the reference.
-5. Never hand-draw the editOS logo: use `brand/editos_cta/`.
+5. **Never use the editOS logo** (Sarath, 2026-12-11). The end card shows the word "editOS" typed in the edit's own
+   style (that style's font, colour, texture and motion; e.g. red pixel style in a red pixel edit). The old CTA
+   layers in `brand/editos_cta/` are retired.
 6. Preview before QA, check clips for single sections; render the whole edit only when Sarath says "render".
    Export 1080×1920 30 fps H.264 unless 4K is asked. No banned BGM ("Late Night Build") or SFX fs830856.
 7. Every job is live on GitHub: `tools/wip.sh` start / save / pause / resume, shown in `PENDING.md` (see `CLAUDE.md`).

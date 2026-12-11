@@ -1,3 +1,6 @@
+> **RETIRED (Sarath, 2026-12-11): never use this logo again.** End cards show the word "editOS" written in the
+> edit's own style (its font, colour, texture, motion). Kept only as a record of earlier films.
+
 # EditOS brand CTA (house style from 2026-12-04, reveal updated 2026-12-05)
 
 Every video from this kit ends on this CTA unless the client brief says otherwise.
