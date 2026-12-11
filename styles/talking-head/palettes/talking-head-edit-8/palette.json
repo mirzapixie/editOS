@@ -1,0 +1,19 @@
+{
+ "kit": "talking-head-kit",
+ "version": "1.0",
+ "id": "talking-head-edit-8",
+ "name": "Talking head edit palette 8",
+ "tagline": "Lime glow tutorial reel: white silhouette strobe hook, wavy lime-edged B-roll panel behind the speaker, glowing lime condensed words popping letter by letter, lime boxes that wipe and type, giant italic DAY number behind him, phone cards with corner brackets, glowing split-screen tutorial, COMMENT keyword CTA.",
+ "use": "54 s glow-effect tutorial / how-to reel in the presenter's own room, SFX only (no voice-over). 9:16 (default: the Sarath avatar clip).",
+ "source": "Recreated frame for frame from Instagram reel Df9STeNBxUT (54.30 s, 1629 frames, 30 fps). Camera tables measured per frame (ORB + RANSAC, skills/breakdown), boxes/colours/textures measured on pixels. Sound: the reference's own SFX with the voice removed (demucs htdemucs two-stem). Presenter: the Sarath avatar clip, room mode.",
+ "status": "v1, for review",
+ "stage": "stage.html",
+ "format": {"width": 1080, "height": 1920, "fps": 30, "frames": 1629, "duration": 54.3, "aspect": "9:16"},
+ "renderArgs": {"final": [], "preview": []},
+ "audio": "audio.m4a",
+ "preview": "preview.mp4",
+ "poster": "poster.jpg",
+ "final": "final_renders/talking-head-edit-palette-8_sarath.mp4",
+ "sound": true,
+ "soundLabel": "SFX only (reference SFX, voice removed)"
+}

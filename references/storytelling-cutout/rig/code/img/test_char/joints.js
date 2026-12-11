@@ -1,0 +1,1 @@
+window.JOINTS={"torso": {"size": [320, 560], "joints": {"pelvis": [150, 520], "chest": [154, 330], "neck": [168, 234], "head": [186, 60]}}, "arm": {"size": [110, 470], "joints": {"shoulder": [55, 55], "elbow": [57, 215], "wrist": [58, 382], "hand": [60, 455]}}, "leg": {"size": [200, 560], "joints": {"hip": [75, 60], "knee": [76, 265], "ankle": [76, 478], "toe": [185, 528]}}};

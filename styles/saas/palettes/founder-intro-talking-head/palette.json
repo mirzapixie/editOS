@@ -1,0 +1,147 @@
+{
+ "kit": "editos-palette-kit",
+ "version": "0.1",
+ "id": "founder-intro-talking-head",
+ "name": "Founder Intro Talking Head",
+ "stage": "stage.html",
+ "format": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frames": 307,
+  "duration": 10.23,
+  "aspect": "9:16"
+ },
+ "renderArgs": {
+  "final": [],
+  "preview": []
+ },
+ "tagline": "White studio, red heavy words behind the head, photo card + pills, client cards, IDEAS hero, proof-card arc.",
+ "use": "Talking-head intro / about-me reel with a cut-out avatar, 10 s",
+ "source": "Recreate of Instagram reel DgMuLglTJuL (reel 2), decode in reel2-talking-head/ (01_DECODE, 02_ANIMATION_MAP)",
+ "status": "v1.1 2026-12-06: reference SFX added (voice removed), product files added",
+ "preview": "preview.mp4",
+ "poster": "poster.jpg",
+ "audio": "audio.m4a",
+ "look": {
+  "world": "warm-white studio cyc #E9E4E2, floor haze",
+  "fonts": [
+   "Inter 900 / 600 italic"
+  ],
+  "colours": {
+   "accent": "#DD3333",
+   "deep": "#B52928",
+   "maroon": "#850D02"
+  },
+  "motion": "reference camera measured every frame (camera.json) applied to the avatar; crash ease-outs under ribbon / halftone / laser / star transitions",
+  "sound": "Reference SFX, same timing: the reference reel's own track with its voice taken out (UVR MDX-NET Inst HQ 3 stem, tools/sfx_from_reference.py). Whooshes, pops and hits on every transition and card, plus the light music bed. Voice-free, so the avatar's own voice can go on top."
+ },
+ "sections": [
+  {
+   "id": "s1",
+   "from": 0,
+   "to": 31,
+   "name": "My name is NAME",
+   "slots": [
+    "intro",
+    "name"
+   ]
+  },
+  {
+   "id": "s2",
+   "from": 32,
+   "to": 69,
+   "name": "Title + photo card + pills",
+   "slots": [
+    "title",
+    "pill_left",
+    "pill_right",
+    "founder_photo"
+   ]
+  },
+  {
+   "id": "s3",
+   "from": 70,
+   "to": 93,
+   "name": "Adjective whip",
+   "slots": [
+    "adjective"
+   ]
+  },
+  {
+   "id": "s4",
+   "from": 94,
+   "to": 123,
+   "name": "Line + big word in front of the body",
+   "slots": [
+    "line_small",
+    "line_big"
+   ]
+  },
+  {
+   "id": "s5",
+   "from": 124,
+   "to": 181,
+   "name": "Laser, client cards 1-2",
+   "slots": [
+    "client_card_1",
+    "client_card_2"
+   ]
+  },
+  {
+   "id": "s6",
+   "from": 182,
+   "to": 203,
+   "name": "Client card 3, star flash",
+   "slots": [
+    "client_card_3"
+   ]
+  },
+  {
+   "id": "s7",
+   "from": 204,
+   "to": 223,
+   "name": "Setup words",
+   "slots": [
+    "setup"
+   ]
+  },
+  {
+   "id": "s8",
+   "from": 224,
+   "to": 239,
+   "name": "Hero word",
+   "slots": [
+    "hero"
+   ]
+  },
+  {
+   "id": "s9",
+   "from": 240,
+   "to": 267,
+   "name": "Promise line",
+   "slots": [
+    "promise"
+   ]
+  },
+  {
+   "id": "s10",
+   "from": 268,
+   "to": 306,
+   "name": "Proof cards on the arc",
+   "slots": [
+    "proof_card_1",
+    "proof_card_2",
+    "proof_card_3"
+   ]
+  }
+ ],
+ "avatar": "Run tools/prep_avatar.sh <cutout.webm> [start_s] to make avatar/f_00000.webp... (30 fps, RGBA). Default: Sarath HeyGen clip raw/sarath-claude-edit/cutout.webm from 0 s.",
+ "knownGaps": [
+  "Sarath's avatar is waist-up, the reference is full-body seated: the avatar is larger and its bottom edge hides in a floor haze; head-linked items follow the head.",
+  "Card images are placeholders cut from Sarath's own films (heard-first, editOS CTA, canvas one-shot); replace with real client / proof work.",
+  "The reference's spoken words between the on-screen words were not transcribed (no speech model offline).",
+  "Sound is the reference SFX + music bed only, no voice. To add speech, render a HeyGen clip that says the slot script (about 10 s), run prep_avatar.sh on it and mix its voice over audio.m4a (voice about -15 LUFS, SFX about 9 dB under).",
+  "The voice was removed with a stem model, so a faint trace of the reference speaker can remain under loud SFX hits."
+ ]
+}

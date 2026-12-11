@@ -1,0 +1,9 @@
+{
+ "image": "Marble_statue_typing_on_laptop_4977161c_cut.png",
+ "size": [
+  1518,
+  2415
+ ],
+ "joints": {},
+ "note": "auto-marked (MediaPipe Pose); check every point on the _marks.jpg before rigging"
+}

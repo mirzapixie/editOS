@@ -1,0 +1,1039 @@
+{
+  "id": "silent_sacrifice_toon",
+  "name": "Silent Sacrifice Toon",
+  "description": "Music-only, flat cel-shaded 2D cartoon day-in-the-life: a quiet hero's daily grind, one insert that reveals why he endures, and a bittersweet visual twist ending; no voice, no captions.",
+  "best_use_case": "Short emotional slice-of-life stories about hidden sacrifice (worker, parent, student, carer) whose payoff is a single visual reveal.",
+  "story_structure": [
+    {
+      "beat": "hook",
+      "start_s": 0.0,
+      "end_s": 1.9,
+      "share_pct": 8.0,
+      "template": "Hero stands still in a crowded [everyday place], front-on, full body, holding [two daily props]; crowd as flat grey silhouettes.",
+      "decoded_sections": [
+        1
+      ]
+    },
+    {
+      "beat": "setup",
+      "start_s": 1.9,
+      "end_s": 5.67,
+      "share_pct": 15.8,
+      "template": "Hero arrives at [place with one-word sign] (back view) -> dip to black -> someone dumps [pile of labelled work items] in front of him; worried face, push-in.",
+      "decoded_sections": [
+        2,
+        3
+      ]
+    },
+    {
+      "beat": "conflict",
+      "start_s": 5.67,
+      "end_s": 10.37,
+      "share_pct": 19.7,
+      "template": "Dip to black -> [authority figure] shouts behind a [ROLE] nameplate (over-shoulder) -> reverse: hero head bowed, push-in -> back at his place, fist clenched, silent.",
+      "decoded_sections": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "beat": "turning_point",
+      "start_s": 10.37,
+      "end_s": 13.37,
+      "share_pct": 12.6,
+      "template": "Insert of a note: IMPORTANT -> [bill 1] / [bill 2] / [duty 3] / [big cost], sharp in foreground -> rack focus to [photo of the people he does it for]; music swells on the focus pull.",
+      "decoded_sections": [
+        7
+      ]
+    },
+    {
+      "beat": "resolution",
+      "start_s": 13.37,
+      "end_s": 20.13,
+      "share_pct": 28.4,
+      "template": "Time-lapse at the same place, window day -> night, pile moves from to-do side to done side (truck) -> same commute as the hook, dim and drained -> walks to [home door with warm-lit windows] at night (back view, pull-back).",
+      "decoded_sections": [
+        8,
+        9
+      ]
+    },
+    {
+      "beat": "ending",
+      "start_s": 20.13,
+      "end_s": 23.83,
+      "share_pct": 15.5,
+      "template": "Front view outside home: hero puts on [a smiling mask / forced smile prop] over his tired face (pull-back, hold on the grin) -> cut back to the door; he faces it. No end card.",
+      "decoded_sections": [
+        10
+      ]
+    }
+  ],
+  "hook_template": {
+    "visual": "Locked, centred, front-on full-body hero in a packed [commute place], grey silhouette crowd, linear push-in +8% over 57 f; hard cut at 1.90 s to his back facing [destination] with a one-word sign; fade to black 2.73-2.97 s, black to 3.17 s.",
+    "text_or_voice": "None; only a diegetic one-word sign [PLACE]. Soft music bed (~-22 dB) from frame 1.",
+    "duration_s": 3.17
+  },
+  "narration": {
+    "mode": "none (music only, no captions; words only on props)",
+    "tone": "melancholic, quiet, empathetic; sad-sweet twist",
+    "wpm": 0,
+    "avg_sentence_words": 0,
+    "language_register": "everyday caps labels and a concrete list (bills, dates, amounts), 2-3 words per item"
+  },
+  "animation_style": {
+    "dimension": "2D",
+    "look": "flat cel-shaded cartoon, dark outlines, flat fills with one hard shadow tone, soft painted-gradient backgrounds, light depth-of-field blur in inserts",
+    "detail_level": "medium (simple characters, detailed backgrounds, crowds as flat grey silhouettes)",
+    "frame_rate": {
+      "fps": 30,
+      "unique_fps": 30
+    }
+  },
+  "protagonist": {
+    "treatment": "one everyman hero, identical costume and props in every shot; front-on for feelings, back-on for going somewhere; never speaks",
+    "notes": "emotion by small face changes: worried open mouth -> bowed head -> frown + clenched fist -> half-closed tired eyes -> forced grin; side characters are types defined by one prop or label; lip poses held 3-6 f"
+  },
+  "scene_rhythm": {
+    "avg_scene_s": 1.83,
+    "min_scene_s": 0.7,
+    "max_scene_s": 3.0,
+    "connection": "hard cuts (shot/reverse-shot, cut-in to detail, back to wide); two dips to black for time skips in the first half; a hook-mirroring shot in darker light closes the day"
+  },
+  "motion": {
+    "easing": [
+      "linear (drifts, fades, hook push)",
+      "ease-in-out (mid-shot push, time-lapse truck)",
+      "ease-out (emotional push-in, final pull-back)"
+    ],
+    "speed": "slow; max ~3.5% zoom per 10 f",
+    "overshoot_pct": 0,
+    "camera_moves": [
+      {
+        "type": "push-in (hook)",
+        "amount": "+8.1%",
+        "frames": 57,
+        "curve": "linear"
+      },
+      {
+        "type": "push-in (stress)",
+        "amount": "+21.4%",
+        "frames": 20,
+        "curve": "ease-in-out"
+      },
+      {
+        "type": "push-in + tilt-up (shame)",
+        "amount": "+17.9%, 72 px @1080",
+        "frames": 51,
+        "curve": "ease-out"
+      },
+      {
+        "type": "drift + rack focus (insert)",
+        "amount": "42 px @1080; focus pull fg->bg",
+        "frames": 90,
+        "curve": "linear; focus 10 f"
+      },
+      {
+        "type": "truck right (time-lapse)",
+        "amount": "311 px @1080",
+        "frames": 64,
+        "curve": "ease-in-out after 14 f hold"
+      },
+      {
+        "type": "pull-back (home approach)",
+        "amount": "-9.7%",
+        "frames": 60,
+        "curve": "linear"
+      },
+      {
+        "type": "pull-back (mask)",
+        "amount": "-26.6%",
+        "frames": 51,
+        "curve": "ease-out, then 29 f hold"
+      },
+      {
+        "type": "fade",
+        "amount": "to/from black",
+        "frames": 8,
+        "curve": "linear (6-8 f out, 3-6 f black, 6-8 f in)"
+      }
+    ]
+  },
+  "typography": {
+    "fonts": [
+      {
+        "role": "place sign / nameplate (diegetic)",
+        "family": "Archivo Black",
+        "weight": 400,
+        "case": "upper",
+        "size_px": 76,
+        "note": "Archivo Black ships one weight (400, already black); 900 does not exist"
+      },
+      {
+        "role": "labels on work items (diegetic)",
+        "family": "Montserrat",
+        "weight": 800,
+        "case": "upper",
+        "size_px": 25
+      },
+      {
+        "role": "reason note heading (diegetic)",
+        "family": "Oswald",
+        "weight": 700,
+        "case": "upper",
+        "size_px": 26
+      },
+      {
+        "role": "reason note list (diegetic)",
+        "family": "Oswald",
+        "weight": 400,
+        "case": "upper",
+        "size_px": 26
+      }
+    ],
+    "in_anim": "none (arrives with the shot on a hard cut)",
+    "out_anim": "rack-focus blur (10 f) or cut",
+    "highlight": "none; emphasis by insert framing and the longest hold"
+  },
+  "colors": {
+    "primary": "#706B6B",
+    "secondary": "#8EDBEC",
+    "accent": "#E39E6C",
+    "background": "#1B2D46",
+    "text": "#1E1718",
+    "arc": [
+      {
+        "beat": "hook",
+        "shift": "warm beige commute #DDB586 with grey crowd #5F5D5E"
+      },
+      {
+        "beat": "setup",
+        "shift": "cool blue-white exterior #ABE3F6 -> flat grey office #706B6B"
+      },
+      {
+        "beat": "conflict",
+        "shift": "warm red-wood boss room #AA533E (anger); #AA533E is the dominant desk/wood, the room behind the authority figure has glass windows (city skyline); the reverse shame shot sits in a glass-walled room"
+      },
+      {
+        "beat": "turning_point",
+        "shift": "cyan screen #5ED0F9 + pale yellow note #F6F3C4"
+      },
+      {
+        "beat": "resolution",
+        "shift": "window sky #8EDBEC -> #203E5B (day to night); dim brown train #8E5B36"
+      },
+      {
+        "beat": "ending",
+        "shift": "navy night #1B2D46 / #0C111B, warm home windows #E39E6C the only warmth"
+      }
+    ],
+    "crowd": "#5F5D5E",
+    "hero": {
+      "shirt": "#E8ECF0",
+      "tie": "#464E78",
+      "hair": "#302E2F",
+      "skin": "#ECB98C",
+      "trousers": "#2E2C34",
+      "bag": "#772C01"
+    },
+    "sign": {
+      "slate": "#3D4752 (approx., not measured)",
+      "text": "#E5EDF2"
+    },
+    "arc_rule": "Colour follows the story clock: warm commute -> cool/grey workplace -> warm-red authority -> cyan/pale-yellow reason (brightest beat, NOT darkest) -> drain to navy; the ending is the darkest beat and warm windows #E39E6C are its only warmth. For night-shift stories run the time-lapse night -> pre-dawn but keep the ending navy."
+  },
+  "transitions": {
+    "types": [
+      {
+        "type": "hard cut",
+        "count": 10
+      },
+      {
+        "type": "dip to black",
+        "count": 2
+      },
+      {
+        "type": "rack focus (in-shot)",
+        "count": 1
+      }
+    ],
+    "per_minute": 30.2,
+    "dips": [
+      {
+        "out_f": [
+          82,
+          89
+        ],
+        "black_f": [
+          89,
+          95
+        ],
+        "in_f": [
+          95,
+          102
+        ],
+        "note": "dip 1, 2.73-3.40 s"
+      },
+      {
+        "out_f": [
+          164,
+          170
+        ],
+        "black_f": [
+          170,
+          174
+        ],
+        "in_f": [
+          174,
+          181
+        ],
+        "note": "dip 2 around the setup->conflict boundary 5.67 s"
+      }
+    ]
+  },
+  "sound": {
+    "music": "single melancholic/emotional track with soft vocal hum/chant; no VO",
+    "bpm_range": [
+      88,
+      96
+    ],
+    "build": "quiet bed ~-22 dB 0-11.9 s; +8 dB swell at 11.97 s on the rack focus; ~-15 dB to 21 s; fade to -27.6 dB by 23.8 s; cuts off-beat before the swell, on-beat after (delta 0.00-0.10 s)",
+    "sfx": [
+      {
+        "sfx": "none detectable by onset analysis (not confirmed by ear)",
+        "hits_on": "n/a"
+      }
+    ],
+    "beat_grid": "anchor the beat grid on the swell (11.97 s = rack focus); every cut after it lands on a beat (delta <=0.10 s); before it, cuts sit off-beat"
+  },
+  "format": {
+    "ideal_length_s": [
+      20,
+      30
+    ],
+    "aspect_ratio": "9:16",
+    "resolution": [
+      1080,
+      1920
+    ]
+  },
+  "dos": [
+    "Keep the hero's costume and props identical in every shot; mirror the hook's set-up later in darker light.",
+    "Put the whole 'why' into one readable insert (concrete list with dates/amounts) held ~3 s, then rack-focus to the people it is for, on the music swell.",
+    "One held pose + one slow, un-bouncy camera move per shot; let colour temperature tell the time of day."
+  ],
+  "donts": [
+    "Don't add VO or captions; words appear only on props.",
+    "Don't use overshoot, whip pans or flashy transitions; only hard cuts, short dips to black and one rack focus.",
+    "Don't explain the twist; end on the image with no end card or moral text."
+  ],
+  "source": {
+    "rank": 3,
+    "pin_url": "https://www.pinterest.com/pin/e1_AfqPShwAfz1cTc_JHDUhBuDpaKHMQnSU9kqfhKgPu-u29roZFEGS/",
+    "decoded_from": "r03/director/01_DECODE.md",
+    "video_file": "https://v1.pinimg.com/videos/iht/720p/4f/02/2f/4f022f263238c9147aa7de826f1a82a3.mp4",
+    "post_date": "not shown",
+    "views": "not shown",
+    "reactions": "not shown",
+    "saves": "not shown",
+    "comments": "not shown"
+  },
+  "shot_list": [
+    {
+      "n": 1,
+      "beat": "hook",
+      "start_s": 0.0,
+      "end_s": 1.9,
+      "shot": "front full-body hero in commute crowd",
+      "move": "push-in +8.1% 57 f linear"
+    },
+    {
+      "n": 2,
+      "beat": "setup",
+      "start_s": 1.9,
+      "end_s": 3.17,
+      "shot": "back view facing one-word sign",
+      "move": "static",
+      "out": "dip 1"
+    },
+    {
+      "n": 3,
+      "beat": "setup",
+      "start_s": 3.17,
+      "end_s": 5.67,
+      "shot": "pile dumped at his place, worried",
+      "move": "push-in +21.4% f134-154 ease-in-out",
+      "out": "dip 2"
+    },
+    {
+      "n": 4,
+      "beat": "conflict",
+      "start_s": 5.67,
+      "end_s": 7.4,
+      "shot": "over-shoulder: authority shouts behind nameplate",
+      "move": "static, lip poses 3-6 f"
+    },
+    {
+      "n": 5,
+      "beat": "conflict",
+      "start_s": 7.4,
+      "end_s": 8.9,
+      "shot": "reverse: hero head bowed",
+      "move": "push-in +17.9% + tilt-up 72 px, 51 f ease-out"
+    },
+    {
+      "n": 6,
+      "beat": "conflict",
+      "start_s": 8.9,
+      "end_s": 10.37,
+      "shot": "back at his place, fist clenched",
+      "move": "none/slow"
+    },
+    {
+      "n": 7,
+      "beat": "turning_point",
+      "start_s": 10.37,
+      "end_s": 13.37,
+      "shot": "insert: reason note -> rack focus to the people",
+      "move": "drift 42 px 90 f linear, focus pull 10 f at 11.97 s"
+    },
+    {
+      "n": "8-11",
+      "beat": "resolution",
+      "start_s": 13.37,
+      "end_s": 20.13,
+      "shot": "time-lapse (14 f hold + truck 311 px 64 f) -> hook-mirror commute dim -> (optional cut-in) -> home door back view",
+      "move": "home approach pull-back -9.7% 60 f linear"
+    },
+    {
+      "n": "12-13",
+      "beat": "ending",
+      "start_s": 20.13,
+      "end_s": 23.83,
+      "shot": "front view: forced-smile prop on -> cut back to the door",
+      "move": "pull-back -26.6% 51 f ease-out + 29 f hold"
+    }
+  ],
+  "shot_list_note": "Times for shots 4-6 and the split of 8-13 were derived in tests/r03 from beats + camera_moves (not measured); 13 shots total, avg 1.83 s.",
+  "character_rig": {
+    "applies": true,
+    "build": "image-to-video (AI-generated short motion clips from a flat cel-shaded still), each clip ends in a frozen last frame; NOT a bone/mesh rig and NOT cut-out layers (measured: hero and background move as one plane, no per-part pivots; a 2D camera crop/scale is added on top in the edit)",
+    "build_evidence": "phase-correlation in the f415-479 truck: wall/window -202 px vs hero+desk -208 px (same plane, no parallax); 86 of 714 frames are exact duplicates of the previous frame, in 8 runs at shot ends/starts (f90-94, 156-161, 169-170, 184-210, 268-270, 305-310, 381-400, 402-414); moving segments change on every frame",
+    "parts": [
+      {
+        "part": "head",
+        "pivot": "neck (generated, no fixed pivot)",
+        "moves": "rotate/translate",
+        "range": "idle sway +-4 px x (hook), +-6 px x (tired train reprise) @720; bowed head is a held pose, not animated",
+        "notes": "measured by background-compensated Farneback flow on head box"
+      },
+      {
+        "part": "torso",
+        "pivot": "hips",
+        "moves": "translate",
+        "range": "<=1 px/frame residual = breathing/sway only",
+        "notes": "body never changes pose inside a shot except the mask gesture"
+      },
+      {
+        "part": "upper/lower arm + hand",
+        "pivot": "shoulder/elbow",
+        "moves": "rotate/translate",
+        "range": "strap hand jitter 3-5 px/f bursts (train rocking); boss fist pound 2.7 px/f p90 for 3 f (f180-183); mask arm raise 2.5 -> 8.8 px/f then eases to 0 (f604-651)",
+        "notes": "one gesture per shot, then freeze"
+      },
+      {
+        "part": "mouth",
+        "pivot": "n/a (redrawn by the generator)",
+        "moves": "swap",
+        "range": "boss shout: new mouth shape on EVERY frame f178-184 (mouth-box pixel diff 3.7-11.8 per frame), then frozen 27 f",
+        "notes": "corrects 01_DECODE: no 3-6 f lip holds; the 'hold' is a freeze of the last generated frame"
+      },
+      {
+        "part": "eyes/lids",
+        "pivot": "n/a",
+        "moves": "swap",
+        "range": "no blinks detected in any shot",
+        "notes": "expression is set per shot by the still (worried / bowed / frown / half-closed / grin)"
+      },
+      {
+        "part": "hair",
+        "pivot": "n/a",
+        "moves": "none",
+        "range": "0 px measured",
+        "notes": "no follow-through"
+      },
+      {
+        "part": "props (binder stack, mask, lunch tin, bag)",
+        "pivot": "carried by hand",
+        "moves": "translate",
+        "range": "binder stack drop f103-106 (4 f, 10->30 px/f accelerating, ease-in) then frozen; mask travels 12 px x / 31 px y @720 relative to the body, then a 25-31 px one-frame snap onto the face at f651",
+        "notes": "prop motion is part of the generated clip"
+      }
+    ],
+    "pose_method": "pose-to-pose holds: one generated motion beat (4-47 f) per shot, then the last frame is frozen until the cut",
+    "frame_rate": {
+      "unique_fps": 30,
+      "on": "ones during motion, then freeze (no twos/threes)"
+    },
+    "cycles": [
+      {
+        "name": "idle sway (standing hero)",
+        "period_frames": "~60 (est; one full left-right in the 62 f train reprise)",
+        "amplitude": "+-4 px (hook) / +-6 px (reprise) @720 = +-6 / +-9 px @1080"
+      },
+      {
+        "name": "train-rock hand bursts",
+        "period_frames": "irregular, bursts of 5-10 f every ~15-25 f",
+        "amplitude": "3-5 px/f on the strap hand"
+      },
+      {
+        "name": "blink",
+        "period_frames": "none",
+        "amplitude": "0"
+      },
+      {
+        "name": "walk",
+        "period_frames": "none (back-view 'approach' shots: hero stands, camera pulls back)",
+        "amplitude": "0"
+      },
+      {
+        "name": "talk",
+        "period_frames": "1 (new mouth each frame) for 6 f, then hold",
+        "amplitude": "full mouth shape change"
+      }
+    ],
+    "acting": {
+      "expression_changes": "0 inside a shot (one expression per shot); 1 gesture per shot max (stack drop, fist pound, fist clench pop f278-279, writing hand, mask on)",
+      "hold_frames_before_cut": "frozen runs before cuts: 6, 6, 27, 3, 6, 20 f (median 6 f = 0.2 s; max 27 f on the boss); the mask ending holds the grin 32 f with only the camera moving",
+      "overshoot_pct": 0,
+      "squash_stretch": "none (0 measured; volumes stay rigid)"
+    },
+    "secondary": [
+      "background-family smile inside the photo frame during the rack-focus insert (animates, then frozen f381-400)",
+      "day->night sky change in the window during the truck",
+      "binder pile disappears left / finished pile appears right (time-lapse swap)"
+    ],
+    "prop_attach": "props are drawn into the still and move with the generated hand; nothing is parented in an editor",
+    "rig_recipe": "1) From the Flow character sheet make one flat cel still per shot (pose + expression baked in: front worried, front bowed, desk frown, tired, back view). 2) Image-to-video each still with ONE action prompt (e.g. 'lowers the stack onto the desk', 'pounds fist once while shouting', 'lifts the smiling mask to his face'), low motion, locked camera, 2-4 s. 3) Trim to the action (4-47 f) and freeze the last frame to fill the shot (hold 3-32 f). 4) For idle shots ask only for 'subtle breathing and sway' (+-6-9 px @1080, no blinks). 5) Do not animate camera in the generator: apply all pushes/pulls/trucks afterwards as a 2D crop on the flat frame (see camera_rules). 6) Keep costume/props identical across stills so front/back read as one person."
+  },
+  "camera_rules": {
+    "default": "one 2D digital move per shot on the flat frame (scale/crop/pan of the whole image, no parallax, no 3D); slow, monotonic, 0 % overshoot; a held/frozen end before the cut",
+    "by_shot_type": [
+      {
+        "shot_type": "hook wide (front, full body, commute)",
+        "move": "push-in",
+        "amount": "+8.1 % scale (+ x wander -4 -> +5 -> +2 px @720)",
+        "frames": 57,
+        "curve_lut_2f": [
+          0.0,
+          0.03,
+          0.06,
+          0.12,
+          0.15,
+          0.18,
+          0.23,
+          0.26,
+          0.3,
+          0.34,
+          0.37,
+          0.4,
+          0.43,
+          0.46,
+          0.51,
+          0.56,
+          0.59,
+          0.62,
+          0.65,
+          0.69,
+          0.73,
+          0.76,
+          0.79,
+          0.84,
+          0.87,
+          0.91,
+          0.93,
+          0.97,
+          1.0
+        ],
+        "anchor": "hero torso centre",
+        "trigger": "first frame",
+        "motion_blur": "none",
+        "depth_layers": "1 (flat)"
+      },
+      {
+        "shot_type": "arrival back view (destination sign)",
+        "move": "push-in + slight tilt",
+        "amount": "+2.4 % scale, -3.4 px y @720",
+        "frames": 26,
+        "curve_lut_2f": [
+          0.0,
+          0.1,
+          0.2,
+          0.29,
+          0.4,
+          0.51,
+          0.61,
+          0.68,
+          0.75,
+          0.82,
+          0.87,
+          0.93,
+          0.98,
+          1.0
+        ],
+        "anchor": "hero head / sign",
+        "trigger": "cut, runs into the dip-out f82-89",
+        "motion_blur": "none",
+        "depth_layers": "1"
+      },
+      {
+        "shot_type": "action wide (someone does something to the hero)",
+        "move": "locked",
+        "amount": "0",
+        "frames": "14-33",
+        "curve_lut_2f": [
+          0,
+          0
+        ],
+        "anchor": "-",
+        "trigger": "-",
+        "motion_blur": "none",
+        "depth_layers": "1"
+      },
+      {
+        "shot_type": "stress push (worried face at desk)",
+        "move": "push-in toward face (scale + up-right offset)",
+        "amount": "+21.4 % scale, +37.7 x / -37.2 y px @720",
+        "frames": "20 (f134-154) after 18 f locked",
+        "curve_lut_2f": [
+          0.07,
+          0.1,
+          0.17,
+          0.25,
+          0.36,
+          0.5,
+          0.64,
+          0.76,
+          0.86,
+          0.93,
+          0.98,
+          1.0,
+          1.0
+        ],
+        "anchor": "hero face",
+        "trigger": "after the helper exits (character beat finished)",
+        "motion_blur": "none",
+        "depth_layers": "1"
+      },
+      {
+        "shot_type": "shame reverse (front, head bowed)",
+        "move": "push-in + tilt-up",
+        "amount": "+17.9 % scale, -48 px y @720 (-72 @1080)",
+        "frames": "59 (moving ~51)",
+        "curve_lut_2f": [
+          0.0,
+          0.07,
+          0.14,
+          0.2,
+          0.27,
+          0.34,
+          0.4,
+          0.46,
+          0.51,
+          0.57,
+          0.62,
+          0.67,
+          0.71,
+          0.76,
+          0.81,
+          0.83,
+          0.86,
+          0.87,
+          0.89,
+          0.92,
+          0.93,
+          0.95,
+          0.96,
+          0.97,
+          0.98,
+          0.99,
+          0.99,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "anchor": "bowed head",
+        "trigger": "hard cut on the shout",
+        "motion_blur": "none",
+        "depth_layers": "1"
+      },
+      {
+        "shot_type": "anger wide (desk, fist)",
+        "move": "push-in",
+        "amount": "+2.6 % scale, -4.7 px y",
+        "frames": "39 (settles by f305, frozen 6 f)",
+        "curve_lut_2f": [
+          0.0,
+          0.12,
+          0.21,
+          0.29,
+          0.46,
+          0.58,
+          0.66,
+          0.72,
+          0.77,
+          0.81,
+          0.86,
+          0.89,
+          0.92,
+          0.95,
+          0.96,
+          0.98,
+          0.99,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "anchor": "hero",
+        "trigger": "cut",
+        "motion_blur": "none",
+        "depth_layers": "1"
+      },
+      {
+        "shot_type": "reason insert (note fg, photo bg)",
+        "move": "lateral drift + rack focus",
+        "amount": "-28.1 px x @720 (-42 @1080); focus pull 10 f f357-367",
+        "frames": 90,
+        "curve_lut_2f": [
+          -0.0,
+          0.06,
+          0.12,
+          0.19,
+          0.23,
+          0.28,
+          0.33,
+          0.37,
+          0.42,
+          0.46,
+          0.5,
+          0.54,
+          0.59,
+          0.62,
+          0.65,
+          0.68,
+          0.71,
+          0.73,
+          0.77,
+          0.79,
+          0.81,
+          0.83,
+          0.84,
+          0.86,
+          0.87,
+          0.89,
+          0.9,
+          0.91,
+          0.93,
+          0.94,
+          0.95,
+          0.95,
+          0.96,
+          0.97,
+          0.98,
+          0.98,
+          0.99,
+          0.99,
+          0.99,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "anchor": "note, then photo",
+        "trigger": "rack focus lands on the music swell (11.97 s)",
+        "motion_blur": "none",
+        "depth_layers": "2 (fg note sharp / bg photo blurred, swapped by the focus pull)"
+      },
+      {
+        "shot_type": "time-lapse wide (desk)",
+        "move": "truck (content moves left = camera right)",
+        "amount": "-206.5 px x @720 (-310 @1080)",
+        "frames": "80 (14 f frozen hold, then 64 f move)",
+        "curve_lut_2f": [
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          0.0,
+          0.0,
+          0.01,
+          0.02,
+          0.03,
+          0.05,
+          0.07,
+          0.09,
+          0.12,
+          0.16,
+          0.2,
+          0.24,
+          0.28,
+          0.33,
+          0.39,
+          0.44,
+          0.5,
+          0.55,
+          0.61,
+          0.66,
+          0.71,
+          0.75,
+          0.79,
+          0.83,
+          0.86,
+          0.89,
+          0.92,
+          0.94,
+          0.96,
+          0.97,
+          0.99,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "anchor": "desk/hero",
+        "trigger": "cut on beat",
+        "motion_blur": "none",
+        "depth_layers": "1 (wall and hero move the same, -202 vs -208 px)"
+      },
+      {
+        "shot_type": "reprise wide (same set-up as hook, dim)",
+        "move": "locked",
+        "amount": "-0.26 % (noise)",
+        "frames": 63,
+        "curve_lut_2f": [
+          0,
+          0
+        ],
+        "anchor": "-",
+        "trigger": "-",
+        "motion_blur": "none",
+        "depth_layers": "1"
+      },
+      {
+        "shot_type": "home approach (back view at door)",
+        "move": "pull-back + tilt",
+        "amount": "-9.7 % scale, +24 px y @720",
+        "frames": 60,
+        "curve_lut_2f": [
+          -0.0,
+          0.04,
+          0.1,
+          0.11,
+          0.13,
+          0.16,
+          0.23,
+          0.26,
+          0.3,
+          0.34,
+          0.37,
+          0.38,
+          0.39,
+          0.4,
+          0.47,
+          0.54,
+          0.59,
+          0.64,
+          0.67,
+          0.7,
+          0.75,
+          0.79,
+          0.83,
+          0.86,
+          0.9,
+          0.93,
+          0.95,
+          0.96,
+          0.98,
+          0.99,
+          1.0
+        ],
+        "anchor": "hero head / porch lamp",
+        "trigger": "cut on beat",
+        "motion_blur": "none",
+        "depth_layers": "1"
+      },
+      {
+        "shot_type": "twist reveal (front, mask)",
+        "move": "pull-back",
+        "amount": "-26.6 % scale",
+        "frames": "80 (moves ~51, holds ~29)",
+        "curve_lut_2f": [
+          -0.0,
+          0.08,
+          0.15,
+          0.21,
+          0.27,
+          0.34,
+          0.4,
+          0.45,
+          0.49,
+          0.55,
+          0.61,
+          0.65,
+          0.69,
+          0.73,
+          0.78,
+          0.82,
+          0.85,
+          0.88,
+          0.9,
+          0.92,
+          0.94,
+          0.96,
+          0.97,
+          0.98,
+          0.99,
+          0.99,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "anchor": "face + mask",
+        "trigger": "cut on beat",
+        "motion_blur": "none",
+        "depth_layers": "1"
+      },
+      {
+        "shot_type": "final back view",
+        "move": "slow pull drift",
+        "amount": "-1.0 % scale, +6 px y",
+        "frames": 31,
+        "curve_lut_2f": [
+          -0.0,
+          0.03,
+          0.07,
+          0.11,
+          0.14,
+          0.22,
+          0.32,
+          0.44,
+          0.6,
+          0.72,
+          0.79,
+          0.8,
+          0.83,
+          0.91,
+          0.93,
+          1.0
+        ],
+        "anchor": "door",
+        "trigger": "cut",
+        "motion_blur": "none",
+        "depth_layers": "1"
+      }
+    ],
+    "transitions_camera": "speed is NOT carried across cuts: every move ends settled (LUT reaches 1.0) or frozen before the cut, and the next shot starts from rest; dips to black are linear 6-8 f; no whips",
+    "shake": "none (static shots: <0.3 % scale noise, 0 px handheld)",
+    "forbidden": [
+      "whip pan",
+      "handheld shake",
+      "zoom overshoot / bounce",
+      "rotation / dutch roll",
+      "3D orbit or multiplane parallax",
+      "motion blur",
+      "snap zooms",
+      "moves faster than ~3.5 % scale per 10 f"
+    ]
+  },
+  "textures_overlays": {
+    "layers": [
+      {
+        "name": "black outline",
+        "type": "border",
+        "order": "over",
+        "blend": "normal",
+        "opacity": 1.0,
+        "size_or_scale": "3-4 px @720 (5-6 px @1080), pure black (luma 0-2)",
+        "animated": "per frame (part of the art)",
+        "measured": "luma profile across the hero's shirt edge f240 / f0"
+      },
+      {
+        "name": "single hard cel shadow",
+        "type": "grade",
+        "order": "over",
+        "blend": "multiply (look)",
+        "opacity": "shirt 235 -> 170-180 luma (x0.75)",
+        "size_or_scale": "one shadow band per form",
+        "animated": "static",
+        "measured": "row profiles on the shirt"
+      },
+      {
+        "name": "painted background gradient",
+        "type": "grade",
+        "order": "under",
+        "blend": "normal",
+        "opacity": 1.0,
+        "size_or_scale": "office wall luma 105 top -> 135 bottom; flat 78 top band; no horizontal falloff",
+        "animated": "static",
+        "measured": "row/column profiles f140, f290, f420"
+      },
+      {
+        "name": "depth-of-field blur (inserts only)",
+        "type": "DOF blur",
+        "order": "over",
+        "blend": "normal",
+        "opacity": 1.0,
+        "size_or_scale": "rack focus: note sharpness 3400 -> 25, photo 10 -> 840 (Laplacian var) in 10 f",
+        "animated": "per frame during the pull",
+        "measured": "01_DECODE Laplacian variance"
+      },
+      {
+        "name": "fade to black",
+        "type": "grade",
+        "order": "over",
+        "blend": "normal",
+        "opacity": "0 -> 1 linear",
+        "size_or_scale": "6-8 f out / 3-6 f black / 6-8 f in",
+        "animated": "per frame",
+        "measured": "cuts.txt luma steps f83-89, f163-176"
+      }
+    ],
+    "grade": {
+      "black_point": "day shots p1 luma 18-21, night shots 1-4",
+      "white_point": "p99 luma 236-252 (no blown 255 areas)",
+      "saturation": "HSV S mean: office 32-40 (muted grey), commute 45, boss 99, night 87-123",
+      "tint": "warm interiors (B-R -10 to -25), cool day/night exteriors (B-R +18 to +34); tired train reprise = same set-up darkened ~x0.55-0.85 with a warm shift (est, framing differs)",
+      "contrast_curve": "clean, linear; no crushed blacks except at night, no lifted blacks"
+    },
+    "per_section": "no overlay layers change by beat; only the grade does: warm beige commute -> neutral grey office -> warm red boss room -> cyan/yellow insert with DOF -> day->night sky in the truck -> dim brown train -> navy night with orange windows",
+    "forbidden": [
+      "film grain / noise (flat-area high-pass std 0.00-0.10)",
+      "paper or canvas texture",
+      "vignette (flat rows constant edge to edge)",
+      "light leaks, dust, scratches",
+      "halftone, scanlines",
+      "bloom/glow",
+      "stickers, tape, doodles, borders/frames",
+      "captions or text overlays"
+    ]
+  }
+}

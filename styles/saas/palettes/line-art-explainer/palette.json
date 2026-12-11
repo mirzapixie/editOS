@@ -1,0 +1,286 @@
+{
+ "kit": "editos-palette-kit",
+ "version": "0.1",
+ "id": "line-art-explainer",
+ "name": "Line Art Explainer",
+ "tagline": "One red line draws the whole story across maroon, white and cream scenes.",
+ "use": "Voice-over style explainer, 101 s",
+ "source": "Accepted edit 4: pin 6 \"Beehive\" v1 (accepted 2026-12-06)",
+ "status": "accepted edit, ported to slots (v0.1)",
+ "stage": "stage.html",
+ "format": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 25,
+  "frames": 2524,
+  "duration": 100.96,
+  "aspect": "16:9"
+ },
+ "renderArgs": {
+  "final": [
+   false
+  ],
+  "preview": [
+   true
+  ]
+ },
+ "audio": null,
+ "preview": "preview.mp4",
+ "poster": "poster.jpg",
+ "look": {
+  "world": "Flat line art: maroon ground with red lines, white and cream scenes between rounded-tile wipes",
+  "fonts": [
+   "Inter"
+  ],
+  "colours": {
+   "accent": "#de0003",
+   "ground": "#3a0013",
+   "cream": "#e1e2d4"
+  },
+  "motion": "Four worlds, one camera each; the line leads every move; tile wipes with a red rim; glide on holds, motion blur only in the fast ranges; bloom + vignette + grain finish",
+  "sound": "None yet (the reference has voice-over and music; ours is silent)"
+ },
+ "sections": [
+  {
+   "id": "s1",
+   "name": "Badge and wordmark open",
+   "from": 0,
+   "to": 79,
+   "job": "Brand open",
+   "slots": [
+    "brand"
+   ]
+  },
+  {
+   "id": "s2",
+   "name": "Line travels, claim lands, screen outline draws",
+   "from": 80,
+   "to": 267,
+   "job": "Claim",
+   "slots": [
+    "claim"
+   ]
+  },
+  {
+   "id": "s3",
+   "name": "Hub with spokes",
+   "from": 268,
+   "to": 473,
+   "job": "How it connects",
+   "slots": [
+    "connect"
+   ]
+  },
+  {
+   "id": "s4",
+   "name": "White scene: four line icons",
+   "from": 474,
+   "to": 764,
+   "job": "The problem set",
+   "slots": [
+    "l1",
+    "l2",
+    "l3",
+    "l4"
+   ]
+  },
+  {
+   "id": "s5",
+   "name": "Badge with staircase words",
+   "from": 765,
+   "to": 887,
+   "job": "The offer",
+   "slots": [
+    "badge"
+   ]
+  },
+  {
+   "id": "s6",
+   "name": "Glass card with pill, ghost stack",
+   "from": 888,
+   "to": 1179,
+   "job": "The action",
+   "slots": [
+    "pill"
+   ]
+  },
+  {
+   "id": "s7",
+   "name": "Line types, cursor rewrites it",
+   "from": 1180,
+   "to": 1329,
+   "job": "How it works",
+   "slots": [
+    "t7a",
+    "t7b"
+   ]
+  },
+  {
+   "id": "s8",
+   "name": "People, shelf, library grid",
+   "from": 1330,
+   "to": 1755,
+   "job": "Who it helps",
+   "slots": [
+    "shelf",
+    "grid"
+   ]
+  },
+  {
+   "id": "s9",
+   "name": "Cream scene: three lines",
+   "from": 1756,
+   "to": 1984,
+   "job": "The promise",
+   "slots": [
+    "c1",
+    "c2",
+    "c3"
+   ]
+  },
+  {
+   "id": "s10",
+   "name": "Closing line, lens, logo, small print",
+   "from": 1985,
+   "to": 2523,
+   "job": "Close",
+   "slots": [
+    "every",
+    "smart",
+    "ison",
+    "tag",
+    "foot"
+   ]
+  }
+ ],
+ "slots": {
+  "note": "Every default is placeholder copy guessed during the recreate, unless the label says otherwise. \"copy\" = named text slots, \"text\" = whole lines swapped wherever the film draws them, \"colors\" = hex, \"assets\" = image files.",
+  "labels": {
+   "brand": "Brand name",
+   "claim": "Claim after the brand name (one word per beat)",
+   "connect": "Hub caption",
+   "l1": "Icon label 1",
+   "l2": "Icon label 2",
+   "l3": "Icon label 3",
+   "l4": "Icon label 4",
+   "badge": "Offer (staircase words)",
+   "pill": "Pill button label",
+   "t7a": "Typed line",
+   "t7b": "Rewritten line",
+   "shelf": "Shelf caption",
+   "grid": "Grid caption",
+   "c1": "Cream scene, line 1",
+   "c2": "Cream scene, line 2",
+   "c3": "Cream scene, line 3",
+   "every": "Closing line",
+   "smart": "Sign-off, first part",
+   "ison": "Sign-off, joining words",
+   "tag": "Tagline under the logo",
+   "foot": "Small print (2 lines)",
+   "accent": "Accent colour (turns the whole colour scheme)"
+  },
+  "defaults": {
+   "copy": {
+    "brand": "editOS",
+    "claim": [
+     "is",
+     "the",
+     "first",
+     "Claude-powered",
+     "editing",
+     "studio",
+     "for",
+     "creators"
+    ],
+    "connect": "We directly connect raw footage to finished reels",
+    "l1": "cost",
+    "l2": "complexity",
+    "l3": [
+     "traditional",
+     "editing"
+    ],
+    "l4": [
+     "reels",
+     "ready",
+     "every",
+     "week"
+    ],
+    "badge": [
+     "faster",
+     "edits",
+     "at",
+     "a",
+     "lower",
+     "cost"
+    ],
+    "pill": "Upload",
+    "t7a": "Only your best takes and strongest hooks",
+    "t7b": "are picked and cut into a story first edit",
+    "shelf": "helps creators stay consistent",
+    "grid": "and build a library of reels",
+    "c1": [
+     "When",
+     "an",
+     "edit",
+     "is",
+     "fully",
+     "approved"
+    ],
+    "c2": "captions, b-roll and sound design",
+    "c3": [
+     "which",
+     "editOS",
+     "delivers",
+     "ready",
+     "to",
+     "post"
+    ],
+    "every": [
+     "It’s",
+     "an",
+     "editing",
+     "studio",
+     "that",
+     "works",
+     "for",
+     "everyone"
+    ],
+    "smart": [
+     "The",
+     "smart",
+     "edit"
+    ],
+    "ison": "is on",
+    "tag": "a Claude-powered editing studio",
+    "foot": [
+     "Concept film for editOS. All copy is placeholder.",
+     "Motion study after a Pinterest reference."
+    ]
+   },
+   "colors": {
+    "accent": "#de0003"
+   },
+   "assets": {
+    "image_01": "../../assets/samples/sample_01.jpg",
+    "image_02": "../../assets/samples/sample_02.jpg",
+    "image_03": "../../assets/samples/sample_03.jpg",
+    "image_04": "../../assets/samples/sample_04.jpg",
+    "image_05": "../../assets/samples/sample_05.jpg",
+    "image_06": "../../assets/samples/sample_06.jpg",
+    "image_07": "../../assets/samples/sample_07.jpg",
+    "image_08": "../../assets/samples/sample_08.jpg",
+    "image_09": "../../assets/samples/sample_09.jpg",
+    "image_10": "../../assets/samples/sample_10.jpg",
+    "image_11": "../../assets/samples/sample_11.jpg"
+   },
+   "text": {}
+  }
+ },
+ "knownGaps": [
+  "Silent: it is built for a voice-over that does not exist yet.",
+  "Every section keeps the default length, so a new script has to fit the same beats.",
+  "The sample tiles are Pinterest screen captures used as placeholders: replace them with your own before publishing.",
+  "The badge is drawn in code and always shows an E; there is no logo image slot yet.",
+  "Seams 6 to 7 and 7 to 8 start about 6 frames later than the reference."
+ ]
+}

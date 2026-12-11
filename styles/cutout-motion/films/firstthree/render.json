@@ -1,0 +1,150 @@
+{
+ "title": "The first three seconds",
+ "fps": 30,
+ "end": 20.279,
+ "vo": "vo/vo.wav",
+ "theme": "paper-red",
+ "lut": "/tmp/cm/themes/paper-red.cube",
+ "seams": [
+  {
+   "t": 2.103,
+   "kind": "push",
+   "dir": null,
+   "skipOut": false
+  },
+  {
+   "t": 7.043,
+   "kind": "slide",
+   "dir": "y",
+   "skipOut": false
+  },
+  {
+   "t": 8.853,
+   "kind": "push",
+   "dir": null,
+   "skipOut": true
+  },
+  {
+   "t": 11.665,
+   "kind": "push",
+   "dir": null,
+   "skipOut": false
+  },
+  {
+   "t": 13.272,
+   "kind": "push",
+   "dir": null,
+   "skipOut": true
+  },
+  {
+   "t": 15.159,
+   "kind": "slide",
+   "dir": "x",
+   "skipOut": false
+  }
+ ],
+ "beats": [
+  {
+   "id": "r_s1",
+   "engine": "retro",
+   "page": "retro/film.html",
+   "query": "?spec=file%3A///tmp/cm/films/firstthree/spec_r_s1.js",
+   "f0": 0.0,
+   "f1": 2.103
+  },
+  {
+   "id": "r_s8",
+   "engine": "retro",
+   "page": "retro/film.html",
+   "query": "?spec=file%3A///tmp/cm/films/firstthree/spec_r_s8.js",
+   "f0": 2.103,
+   "f1": 7.043
+  },
+  {
+   "id": "st_decision",
+   "engine": "story",
+   "page": "story/s45.html",
+   "query": "?slots=%7B%22text%22%3A%20%7B%22cut%22%3A%20%22frame%22%2C%20%22Decision%22%3A%20%22Promise%22%7D%2C%20%22img%22%3A%20%7B%7D%7D",
+   "f0": 7.043,
+   "f1": 8.853,
+   "anchors": [
+    [
+     6.517,
+     7.043
+    ],
+    [
+     6.85,
+     7.549
+    ],
+    [
+     7.8,
+     8.1
+    ],
+    [
+     8.917,
+     8.853
+    ]
+   ]
+  },
+  {
+   "id": "r_s4",
+   "engine": "retro",
+   "page": "retro/film.html",
+   "query": "?spec=file%3A///tmp/cm/films/firstthree/spec_r_s4.js",
+   "f0": 8.853,
+   "f1": 11.665
+  },
+  {
+   "id": "st_walker",
+   "engine": "story",
+   "page": "story/s910.html",
+   "query": "?slots=%7B%22text%22%3A%20%7B%22Editing%22%3A%20%22Time%22%2C%20%22SKILL%22%3A%20%22CLOCK%22%7D%2C%20%22img%22%3A%20%7B%22computer%22%3A%20%22../../films/firstthree/img/stopwatch.png%22%7D%7D",
+   "f0": 11.665,
+   "f1": 13.272,
+   "anchors": [
+    [
+     7.0,
+     11.665
+    ],
+    [
+     8.4,
+     12.649
+    ],
+    [
+     9.2,
+     13.272
+    ]
+   ]
+  },
+  {
+   "id": "st_feeling",
+   "engine": "story",
+   "page": "story/s910.html",
+   "query": "?slots=%7B%22text%22%3A%20%7B%22feeling%22%3A%20%22habit%22%7D%2C%20%22img%22%3A%20%7B%22heart%22%3A%20%22../../films/firstthree/img/hourglass.png%22%7D%7D",
+   "f0": 13.272,
+   "f1": 15.159,
+   "anchors": [
+    [
+     9.3,
+     13.272
+    ],
+    [
+     9.7,
+     14.587
+    ],
+    [
+     10.667,
+     15.159
+    ]
+   ]
+  },
+  {
+   "id": "r_s10",
+   "engine": "retro",
+   "page": "retro/film.html",
+   "query": "?spec=file%3A///tmp/cm/films/firstthree/spec_r_s10.js",
+   "f0": 15.159,
+   "f1": 20.279
+  }
+ ]
+}

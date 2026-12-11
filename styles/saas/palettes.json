@@ -1,0 +1,66 @@
+{
+ "kit": "editos-palette-kit",
+ "version": "0.1",
+ "palettes": [
+  {
+   "id": "mono-punch-waitlist",
+   "name": "Mono Punch Waitlist",
+   "tagline": "Glass search bar, a click, a 3D phone, one orange word.",
+   "use": "Waitlist or sign-up teaser, 15 s",
+   "duration": 14.83,
+   "fps": 30,
+   "aspect": "16:9",
+   "sound": true,
+   "path": "palettes/mono-punch-waitlist/palette.json",
+   "slotCount": 16
+  },
+  {
+   "id": "glow-3d-launch",
+   "name": "Glow 3D Launch",
+   "tagline": "Dark glow field, problem colour turns into product colour, 3D glass badge and UI cards.",
+   "use": "Product launch film with a problem-to-product story, 41 s",
+   "duration": 41.17,
+   "fps": 30,
+   "aspect": "16:9",
+   "sound": false,
+   "path": "palettes/glow-3d-launch/palette.json",
+   "slotCount": 85
+  },
+  {
+   "id": "glass-ai-promo",
+   "name": "Glass AI Promo",
+   "tagline": "Purple neon to light glass: prompt bubble, neon counter, glass cards, logo resolve.",
+   "use": "AI product promo with a prompt-to-result story, 26 s",
+   "duration": 25.97,
+   "fps": 60,
+   "aspect": "16:9",
+   "sound": false,
+   "path": "palettes/glass-ai-promo/palette.json",
+   "slotCount": 26
+  },
+  {
+   "id": "line-art-explainer",
+   "name": "Line Art Explainer",
+   "tagline": "One red line draws the whole story across maroon, white and cream scenes.",
+   "use": "Voice-over style explainer, 101 s",
+   "duration": 100.96,
+   "fps": 25,
+   "aspect": "16:9",
+   "sound": false,
+   "path": "palettes/line-art-explainer/palette.json",
+   "slotCount": 33
+  },
+  {
+   "id": "founder-intro-talking-head",
+   "name": "Founder Intro Talking Head",
+   "tagline": "White studio, red heavy words behind the head, photo card + pills, client cards, IDEAS hero, proof-card arc.",
+   "use": "Talking-head intro / about-me reel with a cut-out avatar, 10 s",
+   "duration": 10.23,
+   "fps": 30,
+   "aspect": "9:16",
+   "sound": true,
+   "path": "palettes/founder-intro-talking-head/palette.json",
+   "slotCount": 20
+  }
+ ]
+}

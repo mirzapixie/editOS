@@ -1,0 +1,36 @@
+[
+ {
+  "topic": "Great edits are heard first: sound design",
+  "order": [
+   "s9a",
+   "s10",
+   "s5",
+   "s8",
+   "s2",
+   "s4",
+   "s1",
+   "s6",
+   "s3",
+   "cta"
+  ],
+  "theme": "gold",
+  "film": "heard-first"
+ },
+ {
+  "topic": "Great edits are heard first: sound design",
+  "order": [
+   "s4",
+   "s6",
+   "s9a",
+   "s7",
+   "s2",
+   "s5",
+   "s10",
+   "s3",
+   "s1",
+   "cta"
+  ],
+  "theme": "gold",
+  "film": "heard-first v2"
+ }
+]

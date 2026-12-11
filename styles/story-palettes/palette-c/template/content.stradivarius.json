@@ -1,0 +1,125 @@
+{
+ "topic": "Lady Blunt Stradivarius",
+ "theme": "sepia",
+ "brand": {
+  "name": "edit OS",
+  "tagline": [
+   "BIG",
+   "IDEAS."
+  ]
+ },
+ "sections": [
+  {
+   "id": 1,
+   "text": {
+    "hook": "why is|this violin|Worth"
+   },
+   "assets": {
+    "door": "assets/C/door.png",
+    "hand": "assets/C/hand.png"
+   }
+  },
+  {
+   "id": 2,
+   "text": {},
+   "assets": {
+    "char_a": "assets/C/maker_full.png",
+    "char_b": "assets/C/violin_hero.png"
+   }
+  },
+  {
+   "id": 3,
+   "text": {
+    "aside": "careful",
+    "name": "Lady Blunt"
+   },
+   "assets": {
+    "char_a": "assets/C/maker_full.png",
+    "char_b": "assets/C/violin_hero.png"
+   }
+  },
+  {
+   "id": 4,
+   "text": {
+    "plaques": [
+     "it sounds",
+     "about how",
+     "it's not just"
+    ],
+    "accent": "just"
+   },
+   "assets": {
+    "hero": "assets/C/violin_hero.png"
+   }
+  },
+  {
+   "id": 5,
+   "text": {
+    "name_card": "ANTONIO|STRADIVARI|1644|1737"
+   },
+   "assets": {
+    "char_a": "assets/C/maker_bench.png"
+   }
+  },
+  {
+   "id": 6,
+   "text": {
+    "peers": [
+     "AMATI",
+     "GUARNERI",
+     "STAINER"
+    ],
+    "name_card": "ANTONIO|STRADIVARI"
+   },
+   "assets": {
+    "char_a": "assets/C/maker_bust.png",
+    "peer1": "assets/C/peer1.png",
+    "peer2": "assets/C/peer2.png",
+    "peer3": "assets/C/peer3.png"
+   }
+  },
+  {
+   "id": 7,
+   "text": {
+    "plaque": "ONLY 650 LEFT"
+   },
+   "assets": {
+    "hero": "assets/C/violin_hero.png",
+    "work1": "assets/C/work1.png",
+    "work2": "assets/C/work2.png",
+    "work3": "assets/C/work3.png",
+    "work4": "assets/C/work4.png",
+    "work5": "assets/C/work5.png"
+   }
+  },
+  {
+   "id": 8,
+   "text": {
+    "year": "in|2011",
+    "place": "for|japan"
+   },
+   "assets": {
+    "char_b": "assets/C/violin_hero.png",
+    "glove": "assets/C/gloves.png",
+    "villain": "assets/C/auctioneer.png",
+    "wall_art": "assets/C/work2.png"
+   }
+  },
+  {
+   "id": 9,
+   "text": {
+    "title": "THE MOST|FAMOUS|VIOLIN|ON EARTH"
+   },
+   "assets": {
+    "hero": "assets/C/violin_hero.png"
+   }
+  },
+  {
+   "id": 10,
+   "text": {
+    "call": "CREATORS"
+   },
+   "assets": {}
+  }
+ ]
+}

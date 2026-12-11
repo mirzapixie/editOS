@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>editOS palette kit</title>
+<style>
+@font-face{font-family:Inter;src:url(engine/fonts/inter-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:SG;src:url(engine/fonts/space-grotesk-latin-wght-normal.woff2);font-weight:300 700}
+:root{--bg:#0b0b0c;--panel:#141416;--panel2:#1b1b1f;--line:#2a2a30;--text:#ececec;--dim:#9a9aa3;--acc:#f17c04}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.45}
+header{display:flex;align-items:baseline;gap:14px;padding:22px 28px 6px}
+header h1{font-family:SG,Inter,sans-serif;font-size:24px;margin:0;font-weight:700;letter-spacing:-.01em}header h1 b{color:var(--acc)}
+header span{color:var(--dim)}
+.intro{padding:0 28px 14px;color:var(--dim);max-width:900px}
+#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 28px 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0;transition:border-color .15s,transform .15s}
+.card:hover{transform:translateY(-2px)}.card.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.card div{padding:10px 12px 12px}.card h3{margin:0 0 2px;font-size:15px}.card p{margin:0;color:var(--dim);font-size:12.5px}
+.card .meta{margin-top:8px;font-size:11.5px;color:var(--dim);display:flex;gap:6px;flex-wrap:wrap}
+.pill{border:1px solid var(--line);border-radius:99px;padding:1px 8px;white-space:nowrap}
+main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(340px,1fr);gap:18px;padding:0 28px 28px;align-items:start}
+.stagebox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;position:sticky;top:12px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button,.btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:7px 12px;font:inherit;cursor:pointer}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:#111;font-weight:600}
+.btn:hover{border-color:#555}.btn.pri{background:var(--acc);border-color:var(--acc);color:#111;font-weight:600}
+.view{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.view video{width:100%;height:100%;display:block}
+.view iframe{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0;pointer-events:none}
+.view .msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);background:#000}
+.transport{display:flex;align-items:center;gap:10px;margin-top:10px}
+.transport input[type=range]{flex:1;accent-color:var(--acc)}
+.transport .tc{font-variant-numeric:tabular-nums;color:var(--dim);min-width:118px;text-align:right;font-size:12.5px}
+.secbar{display:flex;gap:2px;margin-top:8px;height:26px}
+.secbar button{background:var(--panel2);border:0;border-radius:4px;color:var(--dim);font:inherit;font-size:11px;cursor:pointer;overflow:hidden;white-space:nowrap;padding:0 4px;min-width:0}
+.secbar button.on{background:#3a2a16;color:var(--acc)}
+.note{color:var(--dim);font-size:12.5px;margin:10px 0 0}
+.facts{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:13px}
+.facts h4,.side h4{margin:0 0 3px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:600}
+.facts p{margin:0}.facts ul{margin:0;padding-left:16px}.facts .wide{grid-column:1/-1}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.side h2{margin:0 0 2px;font-size:17px}.side .sub{color:var(--dim);margin:0 0 10px;font-size:12.5px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+details{border-top:1px solid var(--line);padding:8px 0}details summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:8px}
+details summary::-webkit-details-marker{display:none}details summary small{color:var(--dim);font-weight:400}
+label.f{display:block;margin:9px 0 0}label.f span{display:block;color:var(--dim);font-size:12px;margin-bottom:3px}
+label.f em{font-style:normal;color:#c98a3c;font-size:11px;margin-left:6px}
+input[type=text],input[type=number],textarea{width:100%;background:#0e0e10;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit}
+textarea{resize:vertical;min-height:54px}input:focus,textarea:focus{outline:1px solid var(--acc);border-color:var(--acc)}
+.changed input[type=text],.changed textarea,.changed input[type=number]{border-color:#7a4a12}
+.colrow{display:flex;gap:8px;align-items:center}.colrow input[type=color]{width:44px;height:32px;padding:0;border:1px solid var(--line);border-radius:8px;background:none}
+.assets{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:8px}
+.asset{background:#0e0e10;border:1px solid var(--line);border-radius:8px;padding:6px;font-size:11px;color:var(--dim);cursor:pointer;text-align:center}
+.asset img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;margin-bottom:4px;background:repeating-conic-gradient(#222 0 25%,#181818 0 50%) 0 0/12px 12px;border-radius:4px}
+.asset.changed{border-color:var(--acc);color:var(--text)}.asset input{display:none}
+pre{background:#0e0e10;border:1px solid var(--line);border-radius:8px;padding:9px;overflow:auto;font-size:12px;margin:6px 0 0;white-space:pre-wrap;word-break:break-all}
+@media(max-width:1100px){main{grid-template-columns:1fr}.stagebox{position:static}#cards{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<header><h1>edit<b>OS</b> palette kit</h1><span id="ver"></span></header>
+<p class="intro">Pick a palette. Each one is an accepted edit turned into a preset: the timing, camera and look stay as approved, and the words, colours, images and logo are slots you fill in. Every default is placeholder copy.</p>
+<section id="cards"></section>
+<main>
+  <div>
+    <div class="stagebox">
+      <div class="tabs"><button id="tabA" class="on">Approved render</button><button id="tabL">Live with your edits</button></div>
+      <div class="view" id="view"><video id="vid" controls playsinline></video><iframe id="frame" hidden></iframe><div class="msg" id="msg" hidden>Loading the stage…</div></div>
+      <div id="liveui" hidden>
+        <div class="transport"><button class="btn" id="play">Play</button><input type="range" id="scrub" min="0" value="0" step="1"><span class="tc" id="tc"></span></div>
+        <div class="secbar" id="secbar"></div>
+        <p class="note">Live preview draws the real stage in your browser without motion blur, and skips frames to keep time. The final look comes from the renderer.</p>
+      </div>
+      <div class="facts" id="facts"></div>
+    </div>
+  </div>
+  <aside class="side">
+    <h2 id="pname"></h2><p class="sub" id="psub"></p>
+    <div class="actions"><button class="btn pri" id="dl">Download slots.json</button><button class="btn" id="reset">Reset to defaults</button></div>
+    <div id="form"></div>
+    <h4 style="margin-top:14px">Render it</h4>
+    <pre id="cmd"></pre>
+  </aside>
+</main>
+<script>
+const $=s=>document.querySelector(s), el=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p){if(a==='class')e.className=p[a];else if(a==='html')e.innerHTML=p[a];else if(a.startsWith('on'))e[a]=p[a];else e.setAttribute(a,p[a])}k.flat().forEach(c=>c!=null&&e.append(c));return e};
+let INDEX,PAL,ID,OV,FILES={},win=null,ready=false,frame=0,playing=false,t0=0,last=-1,mode='A',reloadT=null;
+const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const saved=id=>{try{return JSON.parse(localStorage.getItem('editos-kit-saved:'+id))||{}}catch(e){return {}}};
+function persist(){const s={copy:OV.copy,colors:OV.colors,text:OV.text};localStorage.setItem('editos-kit-saved:'+ID,JSON.stringify(s));localStorage.setItem('editos-kit:'+ID,JSON.stringify(OV))}
+function changedCount(){return ['copy','colors','text','assets'].reduce((n,k)=>n+Object.keys(OV[k]||{}).length,0)}
+
+async function boot(){INDEX=await (await fetch('palettes.json')).json();$('#ver').textContent=`v${INDEX.version} · ${INDEX.palettes.length} palettes`;
+  const c=$('#cards');INDEX.palettes.forEach(p=>c.append(el('button',{class:'card',id:'card-'+p.id,onclick:()=>select(p.id)},el('img',{src:`palettes/${p.id}/poster.jpg`,alt:''}),
+    el('div',{},el('h3',{},p.name),el('p',{},p.tagline),el('div',{class:'meta'},el('span',{class:'pill'},p.duration+' s'),el('span',{class:'pill'},p.aspect+' · '+p.fps+' fps'),el('span',{class:'pill'},p.slotCount+' slots'),el('span',{class:'pill'},p.sound?'music + SFX':'silent'))))));
+  select(new URLSearchParams(location.search).get('p')||INDEX.palettes[0].id)}
+
+async function select(id){ID=id;PAL=await (await fetch(`palettes/${id}/palette.json`)).json();document.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',c.id==='card-'+id));
+  const s=saved(id);OV={copy:s.copy||{},colors:s.colors||{},text:s.text||{},assets:{}};FILES={};frame=0;playing=false;
+  $('#pname').textContent=PAL.name;$('#psub').textContent=PAL.use+'. '+PAL.source+'.';
+  $('#vid').src=`palettes/${id}/${PAL.preview}`;$('#vid').poster=`palettes/${id}/${PAL.poster}`;
+  $('#scrub').max=PAL.format.frames-1;buildSecbar();buildFacts();buildForm();updateCmd();setMode(changedCount()?'L':'A')}
+
+function setMode(m){mode=m;$('#tabA').classList.toggle('on',m==='A');$('#tabL').classList.toggle('on',m==='L');$('#vid').hidden=m!=='A';$('#frame').hidden=m!=='L';$('#liveui').hidden=m!=='L';
+  if(m==='A'){playing=false;$('#play').textContent='Play';$('#msg').hidden=true}else{$('#vid').pause();loadLive()}}
+$('#tabA').onclick=()=>setMode('A');$('#tabL').onclick=()=>setMode('L');
+
+function fit(){const w=$('#view').clientWidth;$('#frame').style.transform=`scale(${w/1920})`}
+addEventListener('resize',fit);
+function loadLive(){ready=false;win=null;persist();$('#msg').hidden=false;$('#msg').textContent='Loading the stage…';fit();const fr=$('#frame');
+  fr.onload=async()=>{try{win=fr.contentWindow;await win.ready;ready=true;last=-1;$('#msg').hidden=true;draw(frame);if(playing)t0=performance.now()-frame/PAL.format.fps*1000}catch(e){$('#msg').textContent='The stage could not start: '+e.message}};
+  fr.src=`palettes/${ID}/${PAL.stage}?live=${ID}&t=${Date.now()}`}
+function scheduleReload(){updateCmd();persist();if(mode!=='L'){setMode('L');return}clearTimeout(reloadT);reloadT=setTimeout(loadLive,450)}
+function draw(f){if(!ready)return;frame=f;try{win.renderFrame(f,...(PAL.renderArgs.preview||[]))}catch(e){$('#msg').hidden=false;$('#msg').textContent='Draw error at frame '+f+': '+e.message}
+  $('#scrub').value=f;const fps=PAL.format.fps;$('#tc').textContent=`${(f/fps).toFixed(2)} s · f ${f} / ${PAL.format.frames-1}`;
+  document.querySelectorAll('.secbar button').forEach((b,i)=>b.classList.toggle('on',f>=PAL.sections[i].from&&f<=PAL.sections[i].to))}
+function loop(now){if(playing&&ready&&mode==='L'){let f=Math.floor((now-t0)/1000*PAL.format.fps);if(f>=PAL.format.frames){t0=now;f=0}if(f!==last){last=f;draw(f)}}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+$('#play').onclick=()=>{playing=!playing;$('#play').textContent=playing?'Pause':'Play';t0=performance.now()-frame/PAL.format.fps*1000};
+$('#scrub').oninput=e=>{playing=false;$('#play').textContent='Play';draw(+e.target.value)};
+function buildSecbar(){const b=$('#secbar');b.innerHTML='';PAL.sections.forEach(s=>b.append(el('button',{style:`flex:${s.to-s.from+1}`,title:`${s.name} (f ${s.from} to ${s.to})`,onclick:()=>{playing=false;$('#play').textContent='Play';draw(s.from+Math.round((s.to-s.from)*.6))}},s.id)))}
+function buildFacts(){const L=PAL.look,f=$('#facts');f.innerHTML='';const blk=(h,b,w)=>el('div',{class:w?'wide':''},el('h4',{},h),typeof b==='string'?el('p',{},b):b);
+  f.append(blk('World',L.world),blk('Motion',L.motion),blk('Fonts and colours',L.fonts.join(', ')+' · '+Object.entries(L.colours).map(([k,v])=>k+' '+v).join(', ')),blk('Sound',L.sound),
+    blk('Sections',el('ul',{},PAL.sections.map(s=>el('li',{},`${s.id}: ${s.name} (${(s.from/PAL.format.fps).toFixed(1)} to ${((s.to+1)/PAL.format.fps).toFixed(1)} s). ${s.job}.`))),true),
+    blk('Known gaps in this version',el('ul',{},PAL.knownGaps.map(g=>el('li',{},g))),true))}
+
+// ---------- slot form
+const D=()=>PAL.slots.defaults,LB=k=>(PAL.slots.labels||{})[k];
+function kind(v){if(typeof v==='number')return 'num';if(typeof v==='string')return 'str';if(Array.isArray(v)){if(v.every(x=>typeof x==='string'))return v.some(x=>/\s/.test(x))?'lines':'words';if(v.every(Array.isArray))return 'pairs'}return 'json'}
+function toText(v,k){return k==='words'?v.join(' '):k==='lines'?v.join('\n'):k==='pairs'?v.map(p=>p.join(' / ')).join('\n'):k==='json'?JSON.stringify(v):String(v)}
+function fromText(t,k){return k==='num'?Number(t):k==='words'?t.trim().split(/\s+/).filter(Boolean):k==='lines'?t.split('\n'):k==='pairs'?t.split('\n').filter(x=>x.trim()).map(l=>l.split(' / ')):k==='json'?JSON.parse(t):t}
+const HINT={words:'one word per beat, separated by spaces',lines:'one line per row',pairs:'one card per row, lines separated by " / "'};
+function field(group,key,def,label){const k=group==='copy'?kind(def):'str',cur=(OV[group]||{})[key],val=cur!==undefined?cur:def,txt=toText(val,k);
+  const big=k==='lines'||k==='pairs'||txt.length>44;const inp=big?el('textarea',{rows:Math.max(2,txt.split('\n').length)}):el('input',{type:k==='num'?'number':'text'});inp.value=txt;
+  const wrap=el('label',{class:'f'+(cur!==undefined?' changed':'')},el('span',{},label||key,HINT[k]?el('em',{},HINT[k]):null),inp);
+  inp.oninput=()=>{let v;try{v=fromText(inp.value,k)}catch(e){return}if(eq(v,def)||(k==='str'&&inp.value===''&&group==='text'))delete OV[group][key];else OV[group][key]=v;wrap.classList.toggle('changed',OV[group][key]!==undefined);scheduleReload()};return wrap}
+function colorField(key,def){const cur=OV.colors[key]||def,c=el('input',{type:'color',value:cur}),t=el('input',{type:'text',value:cur});
+  const set=v=>{if(!/^#[0-9a-f]{6}$/i.test(v))return;c.value=v;t.value=v;if(v.toLowerCase()===def.toLowerCase())delete OV.colors[key];else OV.colors[key]=v;scheduleReload()};c.oninput=()=>set(c.value);t.onchange=()=>set(t.value.trim());
+  return el('label',{class:'f'},el('span',{},LB(key)||key),el('div',{class:'colrow'},c,t))}
+function assetField(key,def){const img=el('img',{src:`palettes/${ID}/${def}`,alt:''}),inp=el('input',{type:'file',accept:'image/*'}),name=el('div',{},LB(key)||key.replace('_',' '));
+  const box=el('label',{class:'asset',title:'Click to replace'},img,name,inp);inp.onchange=()=>{const f=inp.files[0];if(!f)return;FILES[key]=f.name;OV.assets[key]=URL.createObjectURL(f);img.src=OV.assets[key];box.classList.add('changed');scheduleReload()};return box}
+function buildForm(){const F=$('#form');F.innerHTML='';const d=D(),used=new Set();
+  PAL.sections.forEach((s,i)=>{const fields=[];(s.slots||[]).forEach(k=>{if(k in d.copy){fields.push(field('copy',k,d.copy[k],LB(k)));used.add(k)}});
+    (s.text||[]).forEach(k=>{if(k in d.text){fields.push(field('text',k,d.text[k],'“'+k+'”'));used.add('t:'+k)}});
+    const as=(s.slots||[]).filter(k=>k in d.assets);as.forEach(k=>used.add('a:'+k));if(as.length)fields.push(el('div',{class:'assets'},as.map(k=>assetField(k,d.assets[k]))));
+    if(fields.length)F.append(el('details',i<3?{open:''}:{},el('summary',{},`${s.id} · ${s.name}`,el('small',{},`${(s.from/PAL.format.fps).toFixed(1)} s`)),fields))});
+  const rest=Object.keys(d.copy).filter(k=>!used.has(k)).map(k=>field('copy',k,d.copy[k],LB(k))).concat(Object.keys(d.text).filter(k=>!used.has('t:'+k)).map(k=>field('text',k,d.text[k],'“'+k+'”')));
+  if(rest.length)F.append(el('details',{open:''},el('summary',{},'Other text'),rest));
+  if(Object.keys(d.colors).length)F.append(el('details',{open:''},el('summary',{},'Colours'),Object.keys(d.colors).map(k=>colorField(k,d.colors[k]))));
+  const ra=Object.keys(d.assets).filter(k=>!used.has('a:'+k));
+  if(ra.length)F.append(el('details',{open:''},el('summary',{},'Images',el('small',{},'samples are placeholders')),el('div',{class:'assets'},ra.map(k=>assetField(k,d.assets[k])))))}
+function exportSlots(){const s={};for(const g of ['copy','text','colors'])if(Object.keys(OV[g]).length)s[g]=OV[g];if(Object.keys(FILES).length)s.assets={...FILES};return {palette:ID,kit:INDEX.version,slots:s}}
+function updateCmd(){const n=changedCount();$('#cmd').textContent=n?`# ${n} slot${n>1?'s':''} changed. Download slots.json${Object.keys(FILES).length?', keep your image files next to it,':''} then:\nnode engine/render.mjs ${ID} --slots slots.json --out my_film.mp4`:`node engine/render.mjs ${ID} --out ${ID}.mp4`}
+$('#dl').onclick=()=>{const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(exportSlots(),null,1)],{type:'application/json'})),download:`${ID}.slots.json`});a.click()};
+$('#reset').onclick=()=>{OV={copy:{},colors:{},text:{},assets:{}};FILES={};persist();buildForm();updateCmd();if(mode==='L')loadLive()};
+boot();
+</script></body></html>

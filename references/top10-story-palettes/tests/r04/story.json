@@ -1,0 +1,161 @@
+{
+ "topic": "What happened to milkmen?",
+ "palette": "r04 sunset-poster-history",
+ "vo": {
+  "engine": "piper en_US-ryan-high length-scale 0.85 (ElevenLabs stand-in)",
+  "words": 161,
+  "speech_s": 47.1,
+  "wpm": 205.1,
+  "sentences": 14,
+  "avg_sentence_words": 11.5
+ },
+ "sentences": [
+  {
+   "start_s": 0.0,
+   "text": "What happened to milkmen?"
+  },
+  {
+   "start_s": 1.18,
+   "text": "Once a symbol of the quiet suburban morning, where did they go?"
+  },
+  {
+   "start_s": 4.2,
+   "text": "In the 1950s, doorstep milk delivery was booming."
+  },
+  {
+   "start_s": 7.72,
+   "text": "Families needed fresh milk carried from the dairy to their front step every single day."
+  },
+  {
+   "start_s": 11.48,
+   "text": "And milkmen were the ones who did it, spending long hours on routes that started before dawn."
+  },
+  {
+   "start_s": 15.76,
+   "text": "But by the 1960s, things changed."
+  },
+  {
+   "start_s": 18.52,
+   "text": "Home refrigerators kept milk cold for days, so a daily delivery was no longer needed."
+  },
+  {
+   "start_s": 23.04,
+   "text": "Not to mention supermarkets made the doorstep bottle a thing of the past, with cheaper milk in big cartons."
+  },
+  {
+   "start_s": 28.04,
+   "text": "And cars meant families could drive to the store and stock up themselves."
+  },
+  {
+   "start_s": 31.32,
+   "text": "No milkmen needed."
+  },
+  {
+   "start_s": 32.26,
+   "text": "So, did milkmen disappear?"
+  },
+  {
+   "start_s": 33.7,
+   "text": "Well, not exactly."
+  },
+  {
+   "start_s": 35.1,
+   "text": "Today, local dairies still bring milk to the door, but with apps, online orders and refrigerated vans instead of notes in empty bottles."
+  },
+  {
+   "start_s": 42.14,
+   "text": "The doorstep era may be history, but milkmen are still here, just not the way old movies remember them."
+  }
+ ],
+ "beats": [
+  {
+   "beat": "hook",
+   "start_s": 0.0,
+   "end_s": 4.2,
+   "text": "What happened to milkmen? Once a symbol of the quiet suburban morning, where did they go?"
+  },
+  {
+   "beat": "setup",
+   "start_s": 4.2,
+   "end_s": 15.76,
+   "text": "In the 1950s, doorstep milk delivery was booming. Families needed fresh milk carried from the dairy to their front step every single day. And milkmen were the ones who did it, spending long hours on routes that started before dawn."
+  },
+  {
+   "beat": "conflict",
+   "start_s": 15.76,
+   "end_s": 32.26,
+   "text": "But by the 1960s, things changed. Home refrigerators kept milk cold for days, so a daily delivery was no longer needed. Not to mention supermarkets made the doorstep bottle a thing of the past, with cheaper milk in big cartons. And cars meant families could drive to the store and stock up themselves. No milkmen needed."
+  },
+  {
+   "beat": "turning_point",
+   "start_s": 32.26,
+   "end_s": 35.1,
+   "text": "So, did milkmen disappear? Well, not exactly."
+  },
+  {
+   "beat": "resolution",
+   "start_s": 35.1,
+   "end_s": 42.14,
+   "text": "Today, local dairies still bring milk to the door, but with apps, online orders and refrigerated vans instead of notes in empty bottles."
+  },
+  {
+   "beat": "ending",
+   "start_s": 42.14,
+   "end_s": 49.8,
+   "text": "The doorstep era may be history, but milkmen are still here, just not the way old movies remember them."
+  }
+ ],
+ "shots": [
+  0.0,
+  1.08,
+  4.1,
+  7.62,
+  11.38,
+  15.66,
+  18.3,
+  22.94,
+  27.94,
+  31.22,
+  32.16,
+  35.0,
+  42.04,
+  43.9
+ ],
+ "shot_desc": [
+  "dusk poster: crimson sky, orange sun, plum hill, milkman silhouette on crest; kicker + hero MILKMEN; push into crest",
+  "symbol prop: hanging MILK sign with bottle icon swings in (damped pendulum) on orange; caption 'Where did they go?'",
+  "giant year 1950s cream on crimson with plum extrusion, push +9%/8f; subhead 'Doorstep Delivery'",
+  "[vertical push] orange top-down map: dairy -> houses, dashed route draws on; labels; hero EVERY DAY",
+  "plum night street, milkman silhouette walks with crate, dolly-left; odometer clock 4:00 AM; hero BEFORE DAWN",
+  "navy + crimson: year 1960s in orange, push; subhead 'Things Changed'",
+  "orange: fridge door opens, light flood, push +10%/6f; hero REFRIGERATORS; kicker 'Cold for Days'",
+  "[split-panel wipe] muted crimson: supermarket shelf of cartons, lone glass bottle; hero SUPERMARKETS; tag 'Cheaper'",
+  "[crane-up reveal +8%] plum night road, crimson car with headlight cone; hero CARS",
+  "crimson verdict: empty crate; hero NO MILKMEN",
+  "pale sand twist: empty doorstep, lone bottle tips over; kicker 'Did they disappear?'; 'Not Exactly.' drops with bounce",
+  "[light-flood match] crimson field + orange sky, van drives in; hero TODAY; stacked list Apps / Online Orders / Refrigerated Vans",
+  "muted crimson table, open book pull-back -45% expo-out; hero HISTORY on page",
+  "[page flip] book closes, bottle shadow on cover; hero STILL HERE; 2.6 s hold"
+ ],
+ "turning_point_s": 32.26,
+ "hook_text_s": 0.58,
+ "duration_s": 49.8,
+ "transitions": {
+  "hard_cut": [
+   1.08,
+   4.1,
+   11.38,
+   15.66,
+   18.3,
+   31.22,
+   32.16,
+   42.04
+  ],
+  "vertical_push": 7.62,
+  "split_panel_wipe": 22.94,
+  "crane_up_reveal": 27.94,
+  "light_flood": 35.0,
+  "page_flip": 43.9
+ },
+ "symbol_prop": "glass milk bottle (sign icon in hook, lone tipped bottle in twist, bottle shadow on closed book)"
+}

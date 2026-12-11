@@ -1,0 +1,46 @@
+{
+ "paper-red": {
+  "ink": "#1c1a18",
+  "mid": "#8d877c",
+  "paper": "#f1e9da",
+  "accent": "#e2481d",
+  "keep_hues": [
+   [
+    348,
+    26
+   ]
+  ],
+  "contrast": 0.35,
+  "sat_from": 0.42
+ },
+ "night-gold": {
+  "ink": "#0d0c0b",
+  "mid": "#57524a",
+  "paper": "#e9e2d3",
+  "accent": "#e0a63a",
+  "keep_hues": [
+   [
+    348,
+    14
+   ],
+   [
+    38,
+    52
+   ]
+  ],
+  "contrast": 0.45
+ },
+ "blueprint": {
+  "ink": "#0f1e3a",
+  "mid": "#5f7194",
+  "paper": "#e8ecf2",
+  "accent": "#ff6a2a",
+  "keep_hues": [
+   [
+    348,
+    26
+   ]
+  ],
+  "contrast": 0.3
+ }
+}

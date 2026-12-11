@@ -1,0 +1,53 @@
+{
+ "topic": "What if laziness was never the problem, but burnout was? How hustle culture reframed exhaustion as a character flaw.",
+ "palette": "r02 crimson_collage_essay",
+ "vo": {"engine": "piper en_US-ryan-high", "length_scale": 1.0, "file_s": 21.58, "words": 71, "sentences": 7,
+        "wpm_whole_window": 196, "wpm_speech_excl_pauses": 212, "word_times_from": "faster-whisper base.en (sentence starts snapped to silence ends where whisper drifted)"},
+ "script": [
+  {"beat": "hook", "text": "What if laziness was never the problem, but burnout was?", "template": "What if [common fear] was never the problem, but [hidden cause] was?", "hero_words": ["LAZINESS", "BUT", "BURNOUT"]},
+  {"beat": "setup", "text": "For decades, hustle culture turned being tired into a character flaw,", "template": "For [time span], [industry/group] turned [neutral fact] into [flaw]...", "hero_words": ["HUSTLE CULTURE", "TIRED", "CHARACTER FLAW"]},
+  {"beat": "conflict", "text": "and rest into something to fight. And once you feared slowing down,", "template": "...and [thing] into something to fight. And once you feared [thing]...", "hero_words": ["REST", "FIGHT", "FEARED", "SLOWING DOWN"]},
+  {"beat": "turning_point", "text": "there was always something to sell you. Planners, supplements, productivity apps.", "template": "...there was always something to sell you. [Product 1], [product 2], [product 3].", "hero_words": ["SELL", "YOU", "PLANNERS", "SUPPLEMENTS", "APPS"]},
+  {"beat": "resolution", "text": "An app can save you an hour, but it can't make you rested.", "template": "[Solution] can [small benefit], but it can't [impossible thing].", "hero_words": ["AN HOUR", "BUT", "RESTED"]},
+  {"beat": "ending", "text": "Hustle culture didn't invent exhaustion. It just learned how to profit from your burnout.", "template": "[Group] didn't invent [thing]. It just learned how to profit from your [hidden cause].", "hero_words": ["EXHAUSTION", "PROFIT", "BURNOUT"]},
+  {"beat": "cta", "text": "(own end card, no VO) REST IS NOT A CHARACTER FLAW / FOLLOW FOR MORE", "template": "Own end card"}
+ ],
+ "beats": [
+  {"beat": "hook", "start_s": 0.0, "end_s": 2.88},
+  {"beat": "setup", "start_s": 2.88, "end_s": 6.52},
+  {"beat": "conflict", "start_s": 6.52, "end_s": 10.48},
+  {"beat": "turning_point", "start_s": 10.48, "end_s": 14.64},
+  {"beat": "resolution", "start_s": 14.64, "end_s": 17.44},
+  {"beat": "ending", "start_s": 17.44, "end_s": 21.75},
+  {"beat": "cta", "start_s": 21.75, "end_s": 27.1}
+ ],
+ "shots": [0.0, 1.21, 2.88, 4.84, 6.52, 8.46, 10.48, 12.08, 13.57, 14.64, 17.44, 19.5, 21.75, 24.4],
+ "shot_notes": {
+  "0.0": "S1 hook: halftone portrait, push-in +44% / 28 f accelerating, LAZINESS block bottom-left, orbit words, spiralling ?",
+  "1.21": "S2 ribbon wipe L->R carrying engraved head; splits half face / half skull on BUT (2.06)",
+  "2.88": "S3 hard cut, sentence 2: match-back portrait, near greyscale, red dotted surgical lines, ticking counter",
+  "4.84": "S4 hard cut on TIRED: head swaps every 4 f (pull-back x0.75/12 f, push x1.11/24 f), CHARACTER FLAW typewriter + chalk ellipse/arrow",
+  "6.52": "S5 hard cut to saturated crimson (conflict): pillow hero, REST pop, FIGHT 240 px kicker RGB glitch",
+  "8.46": "S6 hard cut + 1-frame invert flash, sentence 3: clock hero, FEARED glitch, SLOWING DOWN echo copies; crash zoom x2.27 at 10.40, hold 2 f",
+  "10.48": "S7 crash-zoom cut: price tag hero, coin burst on SELL",
+  "12.08": "S8 torn-paper wipe, sentence 4: collage slide-in planner + pill bottle",
+  "13.49": "2-frame liquid macro interstitial",
+  "13.57": "S9 phone hero, PRODUCTIVITY typewriter, APPS letter spray",
+  "14.64": "S10 hard cut + invert flash, sentence 5: colour skin-tone face, BUT in red; pull-out x0.73/12 f + x0.84/8 f into iris close",
+  "17.44": "S11 iris-out from black + build-on, sentence 6: amber lamp, face ages dark->grey hair, diagonal drift down-left",
+  "19.5": "S12 hard cut, sentence 7: push x2.19/16 f ease-out onto pink glowing heart, BURNOUT kicker, flash hit on 'burnout'",
+  "21.75": "S13 own end card",
+  "24.4": "S14 own end card 2"
+ },
+ "word_times": {"what":0.0,"laziness":0.2,"never":0.8,"problem":1.16,"but":2.06,"burnout":2.08,"was":2.46,
+  "for":2.88,"decades":2.98,"hustle":3.78,"culture":4.0,"turned":4.32,"being":4.54,"tired":4.84,"into":5.2,"a":5.66,"character":5.84,"flaw":6.12,
+  "and":6.52,"rest":6.92,"something":7.38,"to":7.78,"fight":8.04,
+  "And":8.46,"once":8.5,"you":8.68,"feared":8.92,"slowing":9.1,"down":9.4,
+  "there":10.48,"always":10.64,"something2":10.92,"sell":11.44,"you2":11.64,
+  "planners":12.08,"supplements":12.74,"productivity":13.57,"apps":13.92,
+  "an":14.64,"app":14.7,"save":15.06,"hour":15.46,"but2":16.14,"cant":16.3,"make":16.58,"rested":16.88,
+  "hustle2":17.44,"didnt":17.86,"invent":18.38,"exhaustion":18.64,
+  "it":19.5,"learned":19.68,"how":19.94,"profit":20.3,"from":20.56,"your":20.92,"burnout2":21.06},
+ "turning_point_s": 10.48,
+ "hook_text_s": 0.0
+}

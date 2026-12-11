@@ -1,0 +1,10 @@
+{
+ "source": "pin 1151866042209297871 (11.93 s, 720x1280, stream decodes at 15 fps), measured in the browser 2026-12-05, values scaled to 1080x1920",
+ "method": "suit = dark-navy pixel mask (r<60,g<70,b<110,b>r+8): centroid x, top/bottom y; ball = yellow mask bbox diameter",
+ "events": {"every_text": 2.48, "man_first_visible": 2.55, "cut_text": 2.62, "man_fully_in": 2.75, "legs_passing": 2.73, "stride_planted": 2.88, "x_settled": 3.28, "camera_pull_start": 2.88, "camera_pull_end": 3.62},
+ "cx_keys_note": "before 2.75 estimated from the left edge + 288 px (only part of him visible)",
+ "cx": [[2.45,1368],[2.533,1239],[2.60,1135],[2.75,902],[2.817,799],[2.883,701],[2.95,644],[3.017,605],[3.083,579],[3.15,562],[3.217,552],[3.283,546],[3.35,546],[3.417,549],[3.483,551],[3.55,552],[4.0,552]],
+ "ball_diameter": [[2.483,819],[2.883,813],[2.95,795],[3.017,783],[3.083,750],[3.15,729],[3.217,705],[3.283,669],[3.35,660],[3.417,636],[3.483,633],[3.55,630],[3.617,624],[3.683,621],[4.1,621]],
+ "man_height": [[2.75,1227],[3.017,1191],[3.283,1071],[3.55,978],[3.683,972]],
+ "camera_anchor_note": "ball centre y 951 -> 914 while scaling 1.32 -> 1.0 => zoom anchor ~114 px above the ball centre"
+}

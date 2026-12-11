@@ -1,0 +1,72 @@
+{
+ "title": "Sound is half the picture",
+ "seed": 11,
+ "roles": [
+  "hook",
+  "number",
+  "statement",
+  "twist",
+  "action",
+  "feeling",
+  "cta"
+ ],
+ "tail": 1.0,
+ "slots": {
+  "r_s2": {
+   "s2_number": "50%",
+   "s2_hand": "is sound"
+  },
+  "r_s8": {
+   "s8_w1": "YOUR",
+   "s8_w2": "EYES",
+   "s8_w3": "SEE",
+   "s8_when": "WHAT'S",
+   "s8_line2": "IN",
+   "s8_hot": "FRONT",
+   "s8_topic": "SOUND",
+   "s8_num": "360",
+   "s8_unit": "DEGREES"
+  },
+  "st_walker": {
+   "Editing": "Sound",
+   "a": "an",
+   "SKILL": "EFFECT"
+  },
+  "st_tvman": {
+   "frame": "footstep",
+   "Said": "Heard",
+   "Out": "Not",
+   "Loud": "Seen",
+   "para": "Sound is the quiet half of every edit. A door that closes too softly, a breath held a beat too long, rain that starts before the picture shows it. Room tone glues the cuts, foley puts weight in every step, music tells you how to feel before the actor does. Mute a scene and it falls apart; layer it right and nobody notices, they just believe it."
+  },
+  "r_s5": {
+   "s5_pre": [
+    "GOOD",
+    "EDITORS"
+   ],
+   "s5_word": "LAYER IT",
+   "s5_boardA": "ROOM TONE",
+   "s5_boardB": "FOLEY",
+   "s5_lens": [
+    "AND",
+    "MUSIC"
+   ],
+   "s5_num": "3",
+   "s5_unit": ""
+  }
+ },
+ "img": {
+  "st_walker": {
+   "computer": "img/boombox.png"
+  },
+  "st_tvman": {
+   "tvman": "img/speaker_man.png"
+  },
+  "r_s8": {
+   "stamp": "img/sound_stamp.png"
+  },
+  "r_s10": {
+   "stamp": "img/sound_stamp.png"
+  }
+ }
+}

@@ -1,0 +1,107 @@
+[
+ {
+  "t": 1.5,
+  "sound": "land",
+  "gain_db": -14,
+  "purpose": "the number lands on 3,00,000"
+ },
+ {
+  "t": 3.18,
+  "sound": "tick.crisp",
+  "gain_db": -19,
+  "purpose": "each objection struck out"
+ },
+ {
+  "t": 4.07,
+  "sound": "tick.crisp",
+  "gain_db": -19,
+  "purpose": "each objection struck out"
+ },
+ {
+  "t": 4.92,
+  "sound": "tick.crisp",
+  "gain_db": -19,
+  "purpose": "each objection struck out"
+ },
+ {
+  "t": 15.17,
+  "sound": "hit",
+  "gain_db": -13,
+  "purpose": "old way crossed out"
+ },
+ {
+  "t": 16.66,
+  "sound": "whoosh.short",
+  "gain_db": -16,
+  "purpose": "slide: old way to new way",
+  "align": "peak"
+ },
+ {
+  "t": 21.22,
+  "sound": "text",
+  "gain_db": -17,
+  "purpose": "step 1 message arrives"
+ },
+ {
+  "t": 29.59,
+  "sound": "text",
+  "gain_db": -17,
+  "purpose": "step 2 message arrives"
+ },
+ {
+  "t": 30.8,
+  "sound": "click.confirm",
+  "gain_db": -18,
+  "purpose": "Follow becomes Following"
+ },
+ {
+  "t": 38.25,
+  "sound": "text",
+  "gain_db": -17,
+  "purpose": "step 3 message arrives"
+ },
+ {
+  "t": 47.3,
+  "sound": "land",
+  "gain_db": -15,
+  "purpose": "counter reaches 400"
+ },
+ {
+  "t": 54.1,
+  "sound": "text",
+  "gain_db": -17,
+  "purpose": "step 4 message arrives"
+ },
+ {
+  "t": 58.3,
+  "sound": "click.confirm",
+  "gain_db": -18,
+  "purpose": "email captured"
+ },
+ {
+  "t": 58.8,
+  "sound": "whoosh.short",
+  "gain_db": -16,
+  "purpose": "slide: new topic (cost)",
+  "align": "peak"
+ },
+ {
+  "t": 61.45,
+  "sound": "hit",
+  "gain_db": -13,
+  "purpose": "five tiles become one"
+ },
+ {
+  "t": 61.45,
+  "file": "riser.wav",
+  "gain_db": -18,
+  "align": "peak",
+  "purpose": "lead-in to the collapse"
+ },
+ {
+  "t": 73.87,
+  "sound": "pop",
+  "gain_db": -17,
+  "purpose": "DM notification"
+ }
+]

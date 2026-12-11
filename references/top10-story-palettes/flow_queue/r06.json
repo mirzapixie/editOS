@@ -1,0 +1,223 @@
+{
+ "palette": "r06 Caricature Diorama Chronicle",
+ "topic": "Britain's 1840s Railway Mania: railway shares soared, then crashed in 1846-47; many investors lost fortunes, yet much of the track got built.",
+ "style_prefix": "Realistic textured 3D tilt-shift miniature diorama render, photoreal finish with painterly warm late-afternoon light, shallow tilt-shift depth of field (sharp band at 30-70% height), heavy dark vignette (corners ~20% of centre luminance), warm grade R>G>B with umber shadows, low lifted-black-free contrast, muted saturation (~0.4) except vivid gold and crimson accents; palette crimson #83221E, umber #4F3429, gold #EEA70F, charcoal #141313, sky grey-blue #969DA9, off-white #EEEEEE; autumn foliage framing; 9:16 vertical; no text, no logos, no real people.",
+ "assets": [
+  {
+   "id": "r06_a01",
+   "kind": "character_sheet",
+   "prompt": "Character turnaround sheet of one invented generic 1840s English everyman investor (not any real person): big-head caricature with head about one third of body height, wild unkempt brown hair, stubble, worn brown frock coat, olive waistcoat, cream shirt, brown trousers, scuffed boots; four views side by side (front, three-quarter, side, back) plus two face close-ups (wide-eyed manic open grin; downcast broken frown). Same scale in every view, neutral standing pose, arms slightly away from body, even soft studio light, no shadows on the background, no text.",
+   "size": "1920x1080",
+   "ref_ids": [],
+   "shots": [
+    "s01",
+    "s10"
+   ],
+   "rig_use": "Identity reference only; every hero pose and i2v start frame must reference this sheet.",
+   "priority": 1
+  },
+  {
+   "id": "r06_a02",
+   "kind": "plate",
+   "prompt": "Tilt-shift miniature diorama of an 1840s English hillside above a small brick market town and a newly cut railway embankment winding through fields; empty golden-grass knoll in the foreground centre left clear for a character, blurred orange-brown autumn oak leaves framing the top 20 percent, pale grey-blue sky with soft clouds, distant blue hills, warm late-afternoon painterly light, sharp band at 30-70 percent height, heavy dark vignette in the corners.",
+   "size": "1300x2310",
+   "ref_ids": [],
+   "shots": [
+    "s01",
+    "s13"
+   ],
+   "rig_use": "Hook plate and moral callback: digital push +12% then accelerate to +35% (hook), breathe +11% (callback); extra margin for the zoom.",
+   "priority": 1
+  },
+  {
+   "id": "r06_a03",
+   "kind": "pose",
+   "prompt": "The caricature investor from the reference sheet standing on the foreground knoll of the hillside plate, medium close-up from the knees up, filling about 70 percent of frame height, head about 38 percent of frame width, face centred at y 32 percent; arms flung wide, fingers splayed, eyes bulging, open manic grin, hair wild; same autumn leaves framing the top, tilt-shift town behind, warm light, heavy vignette.",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r06_a01",
+    "r06_a02"
+   ],
+   "shots": [
+    "s01"
+   ],
+   "rig_use": "Image-to-video start frame (no puppet rig): 10 f small head/hand sway, hold, then the hero leaps straight up out of the top of frame with motion blur in ~10 f leaving the empty knoll; the toy locomotive (r06_a05) is composited bursting onto the knoll at 0.75-1.0 s.",
+   "priority": 1
+  },
+  {
+   "id": "r06_a04",
+   "kind": "pose",
+   "prompt": "The same caricature investor from the reference sheet, broken: slumped shoulders, downcast eyes, closed down-turned mouth, holding up a crumpled wilted paper share certificate in one hand; standing foreground-left, waist up, in front of a miniature Victorian brick townhouse in autumn daylight (the lost-house plate), slightly desaturated, tilt-shift background, heavy vignette.",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r06_a01",
+    "r06_a13"
+   ],
+   "shots": [
+    "s10"
+   ],
+   "rig_use": "Image-to-video start frame: head drifts down-left to look at the certificate, then the forearm whips the certificate at the lens over 6 f (blur) and he exits frame left, revealing the house + SOLD tag; one action per shot.",
+   "priority": 1
+  },
+  {
+   "id": "r06_a05",
+   "kind": "cutout",
+   "prompt": "Single miniature 1840s steam locomotive, polished black boiler with bright red trim and red wheels, brass dome, tall chimney, three-quarter front view, realistic 3D toy render, warm key light from upper left, centred and isolated on a plain flat light grey #E0E0E0 background, no shadow on the background.",
+   "size": "1080x1080",
+   "ref_ids": [],
+   "shots": [
+    "s01",
+    "s07",
+    "s13",
+    "s14",
+    "s16"
+   ],
+   "rig_use": "2D layer: scale+rotate pop in 2 f (85%/-6 deg to 100%/0), slow +4% drift; used colour at hook and as the giant red final card, desaturated to grayscale for the 'NOT THE TRAINS' card, tiny under the balloon.",
+   "priority": 1
+  },
+  {
+   "id": "r06_a06",
+   "kind": "cutout",
+   "prompt": "Grayscale vintage photo-collage props, black-and-white halftone photo texture, each object separate with space between: a bulging cloth coin sack tied with cord, and a short straight section of iron railway track on wooden sleepers; even soft light, on a plain flat pure green #00FF00 background.",
+   "size": "1920x1080",
+   "ref_ids": [],
+   "shots": [
+    "s02",
+    "s15"
+   ],
+   "rig_use": "Crop into two layers; pop in on crimson card with soft drop shadow (multiply ~0.5, 8 px down), slow drift; no squash.",
+   "priority": 2
+  },
+  {
+   "id": "r06_a07",
+   "kind": "cutout",
+   "prompt": "Grayscale vintage photo-collage cut-outs, black-and-white halftone texture, three separate items spaced apart: a man's hand reaching in from the left holding nothing (open grip), a second hand reaching in from the right, and a flat ornate Victorian share certificate with decorative border and illegible engraved script (no readable words); on a plain flat pure green #00FF00 background.",
+   "size": "1920x1080",
+   "ref_ids": [],
+   "shots": [
+    "s03",
+    "s06",
+    "s10"
+   ],
+   "rig_use": "Hands slide in from frame edges in 6-8 f and swap sack <-> certificate; certificate also morphs into rising gold bars on the charcoal card.",
+   "priority": 2
+  },
+  {
+   "id": "r06_a08",
+   "kind": "texture",
+   "prompt": "Full-frame flat deep crimson #83221E paper card texture, fine mottled grain 2-12 px, darker edges toward #4D0E0E, with a faint same-colour embossed relief silhouette of an old steam locomotive in the centre, barely visible; no text, no other objects.",
+   "size": "1080x1920",
+   "ref_ids": [],
+   "shots": [
+    "s02",
+    "s03",
+    "s14",
+    "s15",
+    "s16"
+   ],
+   "rig_use": "Static card background under props; heavy multiply vignette (corner ~0.2) added in compositing; breathe camera move.",
+   "priority": 1
+  },
+  {
+   "id": "r06_a09",
+   "kind": "plate",
+   "prompt": "Tilt-shift miniature of an 1840s English station street, one-point perspective down cobblestones, brick shopfronts with striped awnings, gas lamps, autumn trees, open pale sky in the upper third left clear, warm daylight, realistic 3D diorama render, heavy vignette.",
+   "size": "1200x2130",
+   "ref_ids": [],
+   "shots": [
+    "s04"
+   ],
+   "rig_use": "Breathe camera move (-8.6% peak, hold, return); era caption composited in sky area.",
+   "priority": 2
+  },
+  {
+   "id": "r06_a10",
+   "kind": "plate",
+   "prompt": "Tilt-shift miniature of a Victorian share-broker's street stall: wooden table with stacked share certificates and a brass bell under a red-and-cream striped awning, brick gable behind, empty space in front of the table for a hanging price tag, clear sky in the upper 20 percent, warm daylight, realistic 3D diorama render.",
+   "size": "1250x2220",
+   "ref_ids": [],
+   "shots": [
+    "s05",
+    "s09"
+   ],
+   "rig_use": "Value set used twice: push +39% accelerating into the smoke wipe; callback desaturated with hold-then-push +9.5%. Tag (r06_a11) swings in on a pendulum.",
+   "priority": 1
+  },
+  {
+   "id": "r06_a11",
+   "kind": "cutout",
+   "prompt": "Two blank cream paper hanging tags with a brass eyelet and a short string loop at the top, slightly worn edges, no writing on them, realistic, side by side apart, on a plain flat pure green #00FF00 background.",
+   "size": "1080x1080",
+   "ref_ids": [],
+   "shots": [
+    "s05",
+    "s09",
+    "s10"
+   ],
+   "rig_use": "Pivot at string top: swing in from -60 deg with 1-2 overshoot swings (+-20 deg), settle in ~12 f; '£££', '£' and 'SOLD' set in Archivo Black in compositing.",
+   "priority": 2
+  },
+  {
+   "id": "r06_a12",
+   "kind": "plate",
+   "prompt": "Miniature black steam locomotive on a dark earth mound in a charcoal chalk-dust void (#141313), a narrow column of glowing gold light #EEA70F rising from behind it to the top of the frame with soft bloom, faint gold dust, moody, realistic 3D render.",
+   "size": "1080x2400",
+   "ref_ids": [],
+   "shots": [
+    "s06",
+    "s07"
+   ],
+   "rig_use": "Push +28% ease-out then push-through +148% into the beam in 10-12 f, colour-matching the flat yellow turn card; gold glow screen layer on top.",
+   "priority": 1
+  },
+  {
+   "id": "r06_a13",
+   "kind": "plate",
+   "prompt": "Tilt-shift miniature of a modest Victorian brick townhouse with a small front garden, autumn trees, overcast daylight, slightly desaturated, front door area left clear for a hanging tag, empty foreground left, realistic 3D diorama, heavy vignette.",
+   "size": "1150x2050",
+   "ref_ids": [],
+   "shots": [
+    "s10"
+   ],
+   "rig_use": "Background behind the broken hero; after his exit, push +11.6% linear-accelerating while the SOLD tag swings in.",
+   "priority": 2
+  },
+  {
+   "id": "r06_a14",
+   "kind": "plate",
+   "prompt": "Top-down near-black wooden desk (#12100E) lit by a single warm candle: old hand-drawn railway survey maps without legible text, leather ledgers, a brass magnifying glass, quill, scattered coins, deep shadows, ink-smoke dark edges eating the corners.",
+   "size": "1250x2220",
+   "ref_ids": [],
+   "shots": [
+    "s11"
+   ],
+   "rig_use": "Slow push +31% then pull back to +17%; black smoke vignette (corner 0.08) drifts over.",
+   "priority": 2
+  },
+  {
+   "id": "r06_a15",
+   "kind": "plate",
+   "prompt": "A museum exhibit: a gilded wooden frame on a dark crimson wall holding an aged 1840s-style map of Britain with a dense web of railway lines drawn in black ink, no legible place names, a soft spotlight from above, realistic.",
+   "size": "1150x2050",
+   "ref_ids": [],
+   "shots": [
+    "s12"
+   ],
+   "rig_use": "Breathe -9.2% peak, return into cut.",
+   "priority": 3
+  },
+  {
+   "id": "r06_a16",
+   "kind": "cutout",
+   "prompt": "A shiny red balloon on a thin string carrying a tiny black-and-red toy steam locomotive dangling beneath it, realistic 3D render, soft daylight, isolated on a plain flat light grey #E0E0E0 background.",
+   "size": "1080x1920",
+   "ref_ids": [],
+   "shots": [
+    "s13"
+   ],
+   "rig_use": "Composited over the hook-hill plate (r06_a02); floats up with slow ease-out drift and gentle sway while the camera breathes +11%.",
+   "priority": 2
+  }
+ ],
+ "count": 16
+}

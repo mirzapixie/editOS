@@ -1,0 +1,6 @@
+{ "palette": "talking-head-edit-6",
+  "slots": { "copy": { "line1": "Your edits", "line2": "Look Pro", "card": ["Your", "reach", "doesn't"],
+                       "green1": ["More", "videos", "mean"], "green2": "more", "green3": "hours",
+                       "tasks": [["High", "Cut the Reel"], ["Low", "Pick Music"], ["High", "Fix Captions"], ["Medium", "EXPORT 4K"], ["Medium", "Colour Grade"], ["Policy", "Add B-roll"], ["Preset", "Sync Beats"], ["Promo", "Post at 7"]],
+                       "end1": "more", "end2": "late", "end3": "nights" },
+             "colors": { "accent": "#4ad6f0" } } }

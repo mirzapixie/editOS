@@ -1,0 +1,248 @@
+{
+ "_about": "The canvas-oneshot deck. One entry per block (an approved section of the editOS canvas one-shot v4). line = the v4 VO line with cue tags; slots = on-screen words (max chars before the engine starts shrinking); role drives the shuffler's story rules. entry = the way the block's content arrives, exit = the way it leaves (free = it has no exit move, the join takes the next block's entry). A join is allowed only where exit == next entry, the next entry is 'any', the exit is free, or the next entry is 'zoom' (a crash zoom takes any whip), the same hand-off rule the reference follows.",
+ "s1": {
+  "name": "Film-reel globe + phones pop",
+  "role": "setting",
+  "open": true,
+  "look": "spinning reel globe, white slit opens, 7 phones pop up and shake, hero word wipes in under it",
+  "line": "{s1_w1}In {s1_w2}a {s1_w3}timeline {s1_w4}full of {s1_hero}noise,",
+  "slots": {
+   "s1_w1": 8,
+   "s1_w2": 6,
+   "s1_w3": 10,
+   "s1_w4": 8,
+   "s1_w5": 6,
+   "s1_hero": 8
+  },
+  "imgs": [
+   "reel",
+   "band3_ht",
+   "gig0",
+   "gig1",
+   "p21",
+   "p25",
+   "p31",
+   "p34",
+   "p38"
+  ],
+  "entry": "zoom",
+  "exit": "left"
+ },
+ "s2": {
+  "name": "Card wall pull-back + giant WIN",
+  "role": "claim",
+  "open": true,
+  "look": "wall of gold cards slides in, camera pulls back x3.5, three small words then a giant condensed hero, small words, second hero; three cards turn into photos",
+  "line": "{s2_w1}the {s2_w2}editors {s2_w3}who {s2_hero}win {s2_w4}aren't {s2_w5}the {s2_hero2}fastest.",
+  "slots": {
+   "s2_w1": 6,
+   "s2_w2": 9,
+   "s2_w3": 6,
+   "s2_hero": 5,
+   "s2_w4": 7,
+   "s2_w5": 5,
+   "s2_hero2": 9
+  },
+  "imgs": [
+   "p20",
+   "p25",
+   "p31"
+  ],
+  "entry": "left",
+  "exit": "free"
+ },
+ "s3": {
+  "name": "Photo trio + serif hero on a gold block",
+  "role": "punch",
+  "open": false,
+  "look": "three photos converge, centre one grows, big Playfair italic hero with a gold block wipe, small phrase, whip down",
+  "line": "{s3_hero}Feel {s3_w2}the cut.",
+  "slots": {
+   "s3_hero": 7,
+   "s3_w2": 10
+  },
+  "imgs": [
+   "p20",
+   "p25",
+   "p31"
+  ],
+  "entry": "any",
+  "exit": "down"
+ },
+ "s4": {
+  "name": "Dark world: ball drops on three bars, emoji pops",
+  "role": "method",
+  "open": true,
+  "look": "black world, title bar + staircase, a glowing ball lands on each bar and it turns into a word chip, four emoji pop from the ball, big serif hero",
+  "line": "{s4_title}The best editors {s4_c1}find {s4_c2}the {s4_c3}story, {s4_hero}shape {s4_w2}the rhythm,",
+  "slots": {
+   "s4_title": 18,
+   "s4_c1": 8,
+   "s4_c2": 8,
+   "s4_c3": 8,
+   "s4_hero": 7,
+   "s4_w2": 12
+  },
+  "imgs": [],
+  "entry": "down",
+  "exit": "left"
+ },
+ "s5": {
+  "name": "Every-beat card + mind map chip to chip",
+  "role": "method",
+  "open": true,
+  "look": "full-bleed B&W photo shrinks into a card, photos swap on the beat, cut to a mind-map chip, gold snakes, whip down a line to the second chip with a dashed select box",
+  "line": "{s5_hero}land every beat, and build the {s5_c1}feeling before they build the {s5_c2}timeline. {s5_w1}But {s5_w2}even",
+  "slots": {
+   "s5_hero": 12,
+   "s5_c1": 10,
+   "s5_c2": 10,
+   "s5_w1": 6,
+   "s5_w2": 6
+  },
+  "imgs": [
+   "gig0",
+   "gig1",
+   "gig2",
+   "band2"
+  ],
+  "entry": "zoom",
+  "exit": "left"
+ },
+ "s6": {
+  "name": "Hero pill + depth pills pull-back",
+  "role": "problem",
+  "open": true,
+  "look": "gold pill slides in, camera pulls back x0.4 through layers of soft pills, small word under, two near-plane words, whip up",
+  "line": "{s6_hero}great editors {s6_w1}drown {s6_w2}in the {s6_w3}busywork.",
+  "slots": {
+   "s6_hero": 16,
+   "s6_w1": 8,
+   "s6_w2": 8,
+   "s6_w3": 10
+  },
+  "imgs": [],
+  "entry": "left",
+  "exit": "up"
+ },
+ "s7": {
+  "name": "Answer? crash zoom + button turns into a cursor",
+  "role": "answer",
+  "open": true,
+  "look": "serif question word with a gold block, crash zoom, whip right, a button collapses into a square that becomes a cursor and clicks the second serif hero",
+  "line": "{s7_hero}The answer? {s7_w2}Isn't {s7_w3}more {s7_btn}hours. {s7_w4}It's {s7_w5}sharper {s7_hero2}tools.",
+  "slots": {
+   "s7_w1": 5,
+   "s7_hero": 9,
+   "s7_w2": 7,
+   "s7_w3": 7,
+   "s7_btn": 14,
+   "s7_w4": 6,
+   "s7_w5": 9,
+   "s7_hero2": 8
+  },
+  "imgs": [],
+  "entry": "up",
+  "exit": "left"
+ },
+ "s8": {
+  "name": "Collage with sideways words + card stack STAY",
+  "role": "proof",
+  "open": true,
+  "look": "photo collage pans in, two rotated condensed words slide out from behind the tiles, whip, big condensed head + photo card that cuts on the words, giant STAY rises",
+  "line": "{s8_v1}Faster {s8_v2}cuts. {s8_head}Edits {s8_w1}that {s8_w2}make {s8_w3}people {s8_w4}stop {s8_w5}and {s8_hero}stay.",
+  "slots": {
+   "s8_v1": 8,
+   "s8_v2": 8,
+   "s8_head": 9,
+   "s8_w1": 6,
+   "s8_w2": 6,
+   "s8_w3": 8,
+   "s8_w4": 6,
+   "s8_w5": 6,
+   "s8_hero": 6
+  },
+  "imgs": [
+   "p36",
+   "p21",
+   "p19",
+   "p26",
+   "f31",
+   "p20",
+   "p27",
+   "p22",
+   "p24",
+   "p25"
+  ],
+  "entry": "left",
+  "exit": "up"
+ },
+ "s9a": {
+  "name": "Search bar typing",
+  "role": "need",
+  "open": true,
+  "look": "search bar rises, crash zoom, the query types in, camera follows the caret, wraps to line 2, pulls out to the icons",
+  "line": "{s9a_q}Every editor needs a creative partner {s9a_l2}that knows exactly how they {s9a_last}work.",
+  "slots": {
+   "s9a_l1": 40,
+   "s9a_l2": 32
+  },
+  "imgs": [],
+  "entry": "up",
+  "exit": "free"
+ },
+ "s9b": {
+  "name": "Not one that / just HERO",
+  "role": "negation",
+  "open": false,
+  "pair_next": "s10",
+  "look": "two lines of words land on the beat with drift and push-in onto the gold hero word",
+  "line": "{s9b_w1}Not {s9b_w2}one {s9b_w3}that {s9b_w4}just {s9b_hero}automates,",
+  "slots": {
+   "s9b_w1": 5,
+   "s9b_w2": 6,
+   "s9b_w3": 6,
+   "s9b_w4": 6,
+   "s9b_hero": 11
+  },
+  "imgs": [],
+  "entry": "any",
+  "exit": "zoom"
+ },
+ "s10": {
+  "name": "Three cut-out verb cards crash in and go back",
+  "role": "list",
+  "open": true,
+  "look": "three collage cards (B&W cut-out with sticker edge, torn papers, condensed verb with a brush underline) crash in from the camera and recede into depth",
+  "line": "but one that {s10_v1}thinks, {s10_v2}builds, and {s10_v3}delivers.",
+  "slots": {
+   "s10_v1": 8,
+   "s10_v2": 8,
+   "s10_v3": 9
+  },
+  "imgs": [
+   "think",
+   "build",
+   "deliver"
+  ],
+  "entry": "zoom",
+  "exit": "zoom"
+ },
+ "cta": {
+  "name": "Glyph wall + EditOS CTA reveal",
+  "role": "cta",
+  "open": false,
+  "last": true,
+  "look": "glyph wall push, ink wordmark pops, giant matte logo zooms out, lights up, rays + slashes, brand colours, tagline fades up",
+  "line": "{cta_logo}Edit OS. {cta_a}Big ideas. {cta_b}Built faster.",
+  "slots": {
+   "cta_a1": 6,
+   "cta_a2": 8,
+   "cta_b1": 6,
+   "cta_b2": 9
+  },
+  "imgs": [],
+  "entry": "zoom",
+  "exit": "none"
+ }
+}

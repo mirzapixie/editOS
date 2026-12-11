@@ -1,0 +1,1282 @@
+{
+  "id": "satellite_zoom_explainer",
+  "name": "Satellite Zoom Explainer",
+  "description": "One continuous virtual-globe camera dives, pulls back and rolls over satellite imagery while flat colour overlays, glowing labels, arrows and counters land on each narrated fact.",
+  "best_use_case": "Geography / did-you-know place stories (surprising distance, border, island, time zone, route, natural phenomenon) told in about a minute with the map as the protagonist.",
+  "story_structure": [
+    {
+      "beat": "hook",
+      "start_s": 0.0,
+      "end_s": 5.23,
+      "share_pct": 9,
+      "template": "Not many people know that [PLACE A] and [PLACE B] are actually [SURPRISING RELATION], just [NUMBER + UNIT].",
+      "decoded_sections": [
+        1
+      ]
+    },
+    {
+      "beat": "setup",
+      "start_s": 5.27,
+      "end_s": 19.13,
+      "share_pct": 23,
+      "template": "And more than that, they [BIGGER CLAIM]... sometimes. Here's why. They are separated by [NAMED FEATURE]. If we look closer, we see [HIDDEN DETAIL], only [NUMBER] apart.",
+      "decoded_sections": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "beat": "conflict",
+      "start_s": 19.17,
+      "end_s": 41.13,
+      "share_pct": 37,
+      "template": "[SIDE A] belongs to [OWNER A] and is home to [SMALL PLACE] with [COUNT] [THINGS]. [SIDE B] belongs to [OWNER B] and is [CONTRAST FACT]. So [SMALL PLACE] is the [SUPERLATIVE], just [NUMBER] away.",
+      "decoded_sections": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "beat": "turning_point",
+      "start_s": 41.17,
+      "end_s": 49.63,
+      "share_pct": 14,
+      "template": "And the point is: in [SEASON / CONDITION], [CHANGE HAPPENS], making it possible to [IMPOSSIBLE ACTION].",
+      "decoded_sections": [
+        9
+      ]
+    },
+    {
+      "beat": "resolution",
+      "start_s": 49.67,
+      "end_s": 57.5,
+      "share_pct": 13,
+      "template": "Even stranger, there is a [HIDDEN LINE / RULE] between them. The difference is [NUMBER + UNIT]. If you cross from [SIDE A]...",
+      "decoded_sections": [
+        10
+      ]
+    },
+    {
+      "beat": "ending",
+      "start_s": 57.5,
+      "end_s": 60.0,
+      "share_pct": 4,
+      "template": "...you will [PAYOFF], a kind of [MEMORABLE LABEL].",
+      "decoded_sections": [
+        10
+      ]
+    }
+  ],
+  "hook_template": {
+    "visual": "Satellite globe, subject region filled with a waving texture/colour; camera pulls back x0.40 with about -43 deg roll over 3.2 s (ease-in-out); glowing line draws the long way between the two places; at 3.7-4.4 s the globe rolls to the short side and a number label blur-pops over the tiny gap.",
+    "text_or_voice": "VO from frame 0: 'Not many people know that [A] and [B] are [SURPRISING RELATION]...' with 3-5 word burned-in subtitle chunks in the lower third.",
+    "duration_s": 3.0
+  },
+  "narration": {
+    "mode": "voice-over + burned-in subtitles",
+    "tone": "curious, friendly fun-fact explainer with one light joke beat",
+    "wpm": 218,
+    "avg_sentence_words": 11.9,
+    "language_register": "plain spoken English, informal connectors ('And here is why', 'Interesting that...'), numbers as figures"
+  },
+  "animation_style": {
+    "dimension": "2.5D (zoomable satellite world + flat 2D overlays)",
+    "look": "photographic satellite base with flat / neon-glow fills, white glow strokes, one flat pastel map interlude",
+    "detail_level": "high base imagery, low-detail flat overlays and silhouette icons",
+    "frame_rate": {
+      "fps": 30,
+      "unique_fps": 30
+    }
+  },
+  "protagonist": {
+    "treatment": "places as characters, each side with a fixed colour/texture identity",
+    "notes": "Side A cool blue/cyan + its flag fill, side B coral/red + its flag fill, carried through every scene; people only as silhouette pins, a hiker icon and one small white-outlined sticker."
+  },
+  "scene_rhythm": {
+    "avg_scene_s": 2.86,
+    "min_scene_s": 0.7,
+    "max_scene_s": 5.3,
+    "connection": "zoom-through on one continuous camera (14 of 20 seams), plus 2 dark-blob wipes, 1 whip zoom, 3 cross-dissolves"
+  },
+  "motion": {
+    "easing": [
+      "log-zoom ease-in-out, front-loaded (0.01/0.13/0.47/0.81/0.96/1.00 at 0/20/40/60/80/100 %)",
+      "whip zoom ease-in (accelerating into seam)",
+      "label drop-in exponential ease-out (35 f)"
+    ],
+    "speed": "dives x38-x177 in 2.8-8.2 s; pull-outs x0.03-x0.06 in 1.7-3.2 s; holds drift +-5-15 % with slow roll",
+    "overshoot_pct": 0,
+    "camera_moves": [
+      {
+        "type": "pull-back + roll",
+        "amount": "x0.40, -43 deg",
+        "frames": "f0-95 (95 f)",
+        "curve": "ease-in-out"
+      },
+      {
+        "type": "globe roll + push",
+        "amount": "x1.21, +36 deg",
+        "frames": "f95-154 (59 f)",
+        "curve": "ease-in"
+      },
+      {
+        "type": "dive",
+        "amount": "x177, +27 deg",
+        "frames": "f300-545 (245 f)",
+        "curve": "ease-in-out, front-loaded"
+      },
+      {
+        "type": "pull-out",
+        "amount": "x0.063, -19 deg",
+        "frames": "f545-600 (55 f)",
+        "curve": "ease-in-out"
+      },
+      {
+        "type": "push",
+        "amount": "x47",
+        "frames": "f640-725 (85 f)",
+        "curve": "ease-in-out"
+      },
+      {
+        "type": "dive + roll",
+        "amount": "x26, -33 deg",
+        "frames": "f725-790 (65 f)",
+        "curve": "ease-in-out"
+      },
+      {
+        "type": "slow pull-back drift",
+        "amount": "x0.63, -20 deg",
+        "frames": "f790-915 (125 f)",
+        "curve": "ease-in-out"
+      },
+      {
+        "type": "fast pull-out",
+        "amount": "x0.028, +17 deg",
+        "frames": "f915-965 (50 f)",
+        "curve": "ease-in-out"
+      },
+      {
+        "type": "push + roll",
+        "amount": "x2.27, +46 deg",
+        "frames": "f965-1085 (120 f)",
+        "curve": "ease-in-out"
+      },
+      {
+        "type": "whip zoom",
+        "amount": "x4.0, +23 deg, motion blur",
+        "frames": "f1085-1106 (21 f)",
+        "curve": "ease-in"
+      },
+      {
+        "type": "pull-back",
+        "amount": "x0.34",
+        "frames": "f1160-1235 (75 f)",
+        "curve": "ease-out"
+      },
+      {
+        "type": "pull-out + roll",
+        "amount": "x0.058, -59 deg",
+        "frames": "f1235-1330 (95 f)",
+        "curve": "ease-in-out"
+      },
+      {
+        "type": "pull-out",
+        "amount": "x0.056",
+        "frames": "f1470-1560 (90 f)",
+        "curve": "ease-in-out"
+      },
+      {
+        "type": "dive",
+        "amount": "x38",
+        "frames": "f1595-1680 (85 f)",
+        "curve": "ease-in-out"
+      },
+      {
+        "type": "final drift",
+        "amount": "x0.55, +14 deg",
+        "frames": "f1680-1800 (120 f)",
+        "curve": "ease-in-out"
+      }
+    ],
+    "camera_moves_note": "frame numbers are from the 60 s reference; re-time each move to the new VO sentence starts and keep ~20-21 moves/min (avg 2.86 s); zoom factors are relative to the previous move's end"
+  },
+  "typography": {
+    "fonts": [
+      {
+        "role": "subtitles",
+        "family": "Roboto",
+        "weight": 500,
+        "case": "sentence",
+        "size_px": 52
+      },
+      {
+        "role": "region labels",
+        "family": "Inter",
+        "weight": 800,
+        "case": "upper",
+        "size_px": 118
+      },
+      {
+        "role": "place labels",
+        "family": "Inter",
+        "weight": 700,
+        "case": "title",
+        "size_px": 96
+      },
+      {
+        "role": "data labels (distance, clock)",
+        "family": "Inter",
+        "weight": 800,
+        "case": "mixed",
+        "size_px": 72
+      },
+      {
+        "role": "joke speech box",
+        "family": "Inter",
+        "weight": 900,
+        "case": "upper",
+        "size_px": 60
+      }
+    ],
+    "in_anim": "subtitles: 3 f fade-in after a 2 f gap; place labels typed ~0.45 char/f or blur-in per word (~8 f); region caps drop from top scale 1.45->1.0 ease-out 35 f; numbers count up",
+    "out_anim": "subtitles hard cut; labels grow + ghost fade or ride off with the camera",
+    "highlight": "none in subtitles; hero word becomes a map label/graphic",
+    "subtitle_layout": {
+      "baseline_y_px": 1565,
+      "align": "center",
+      "chunk_words": [
+        3,
+        5
+      ],
+      "chunk_s": 1.3,
+      "legibility": "no box; soft shadow only. On light scenes (flat pastel map, white ice) use a dark shadow rgba(14,31,45,0.9) blur 10 px + 3 px ink #1B2432 outline, else #D6E4EC is unreadable"
+    },
+    "label_glow": "white labels: white outer glow ~24 px; distance/number labels: cyan #60ECFE glow; arrows white glow ~16 px"
+  },
+  "colors": {
+    "primary": "#0E1F2D",
+    "secondary": "#2C7380",
+    "accent": "#FB6442",
+    "background": "#0E1F2D",
+    "text": "#FFFFFF",
+    "arc": [
+      {
+        "beat": "hook",
+        "shift": "natural satellite (ocean #03344A) + flag fills, magenta line #E250BA"
+      },
+      {
+        "beat": "setup",
+        "shift": "flat pastel map (sea #5FD4DB, coral #FD6B6B, periwinkle #7693FE) -> dark satellite with neon coral #FB6442 / cyan #60ECFE -> deep navy #0E1F2D"
+      },
+      {
+        "beat": "conflict",
+        "shift": "split tints plum #4D4656 / cobalt #254D82 -> natural imagery with flag fills, teal pins #027E96, yellow counter #EBEE24"
+      },
+      {
+        "beat": "turning_point",
+        "shift": "all-white ice #DEECF5, red dashed border #D6586E, ink icons #1B2432"
+      },
+      {
+        "beat": "resolution",
+        "shift": "teal map #2C6474 darkening to navy #0F2431 with pure white lines"
+      },
+      {
+        "beat": "ending",
+        "shift": "navy + white, one colourful sticker"
+      }
+    ],
+    "accent_2": "#60ECFE",
+    "data": "#EBEE24",
+    "text_subtitle": "#D6E4EC",
+    "side_roles": {
+      "side_a": "#60ECFE",
+      "side_b": "#FB6442"
+    },
+    "turn_luma": "brightest, not darkest: the twist goes all-white (ice #DEECF5, ink icons #1B2432); generic 'turn is darkest' checks do not apply"
+  },
+  "transitions": {
+    "types": [
+      {
+        "type": "zoom-through (continuous camera)",
+        "count": 14,
+        "frames": "n/a (camera move)"
+      },
+      {
+        "type": "dark-blob wipe + whoosh",
+        "count": 2,
+        "frames": "5 f, soft black disc sweeps L->R then R->L"
+      },
+      {
+        "type": "whip zoom with roll + motion blur",
+        "count": 1,
+        "frames": "21 f, ease-in"
+      },
+      {
+        "type": "cross-dissolve / texture morph",
+        "count": 3,
+        "frames": "10-22 f"
+      }
+    ],
+    "per_minute": 20,
+    "luma_cuts_per_min": "~3 (only the 2 blob wipes + whip register as hard luma jumps); zoom-throughs and dissolves do not, so test shot rhythm against declared camera moves, not detected cuts"
+  },
+  "sound": {
+    "music": "very quiet tonal ambient bed (~-40 dB in VO gaps, ~25 dB under VO), no clear beat",
+    "bpm_range": [
+      100,
+      120
+    ],
+    "build": "flat; energy from VO pace and camera moves",
+    "sfx": [
+      {
+        "sfx": "whoosh",
+        "hits_on": "dark-blob wipe 1, 5.2-6.0 s"
+      },
+      {
+        "sfx": "whoosh",
+        "hits_on": "dark-blob wipe 2, 9.9-10.4 s"
+      },
+      {
+        "sfx": "pops / whooshes (not measurable under VO)",
+        "hits_on": "pins, whip zoom, ice freeze, sticker"
+      }
+    ]
+  },
+  "format": {
+    "ideal_length_s": [
+      45,
+      75
+    ],
+    "aspect_ratio": "9:16",
+    "resolution": [
+      1080,
+      1920
+    ]
+  },
+  "dos": [
+    "Keep one continuous zoomable world and travel through it; let zoom-throughs be the cuts.",
+    "Give each side of the story one colour/texture identity and keep it in every scene.",
+    "Land every graphic on its VO word and turn every number into a visual (arrow + count-up)."
+  ],
+  "donts": [
+    "Don't hold a static frame longer than ~5 s; always drift, roll or zoom.",
+    "Don't add per-word highlighting or boxes to subtitles; the map carries the emphasis.",
+    "Don't use bouncy overshoot on the camera; keep smooth ease-in-out on log zoom."
+  ],
+  "source": {
+    "rank": 7,
+    "pin_url": "https://www.pinterest.com/pin/e1_AfqPShxM72YgPB8hdl7qPF0pR0FfdsQETGKqQkBfM2Sj5ZaWK34/",
+    "decoded_from": "r07/director/01_DECODE.md",
+    "video_file": "https://v1.pinimg.com/videos/iht/expMp4/35/03/d1/3503d189023e71dffb8a534bbcd5cb23_720w.mp4",
+    "post_date": "not shown",
+    "views": "not shown",
+    "reactions": "not shown",
+    "saves": "not shown",
+    "comments": "not shown"
+  },
+  "character_rig": {
+    "applies": true,
+    "what_moves": "No acting characters. The 'characters' are places (land masses) plus small flat icons: flag/texture fills on land, pins with soldier silhouettes, a speech box, one ink hiker silhouette, labels/arrows/counters, snow particles and an end sticker. The rig = overlay elements parented to the map (they ride the camera) plus one cut-out puppet (hiker).",
+    "build": "cut-out layers (flat vector icons + map-locked overlay layers); hiker = cut-out puppet with per-frame mesh/skew deformation and pose swaps; flag fills = displacement-warped texture clipped to the land mask",
+    "parts": [
+      {
+        "part": "land fill (flag/colour)",
+        "pivot": "land polygon (map space)",
+        "moves": "texture swap + displacement wave",
+        "range": "fill opacity 0->1 in ~30 f (f960-990); flag folds displace ~2-4 % of fill width (est)",
+        "notes": "clipped to the coastline, terrain stays visible through it (multiply/overlay-style), white stripe = bare terrain; starts flat/static, waves when the camera moves (f1224-1260); cross-dissolves to bare satellite in 12 f (f733-745)"
+      },
+      {
+        "part": "land drop shadow / halo",
+        "pivot": "same land polygon",
+        "moves": "parented, opacity",
+        "range": "darkens sea luma 30 -> 11 (near side) and 30 -> 2 (far side) over 80-200 px @720 (= 120-300 px @1080), offset lower-right",
+        "notes": "measured f1040; appears whenever a land piece is 'lifted' with a fill"
+      },
+      {
+        "part": "pin (teal disc + white ring + soldier silhouette)",
+        "pivot": "pin tip (bottom)",
+        "moves": "scale pop",
+        "range": "0 -> 100 % in 10 f (f1022-1032), overshoot <=2 % scale, 3 pins staggered ~3 f (est)",
+        "notes": "lands on its VO word ('military')"
+      },
+      {
+        "part": "speech box (black, white stroke, caps)",
+        "pivot": "tail tip on the pin",
+        "moves": "scale pop + slight tilt (-8 deg est)",
+        "range": "0 -> 100 % in 11 f (f1036-1047), no overshoot",
+        "notes": "exits by being carried off-frame by the whip camera, not animated out"
+      },
+      {
+        "part": "hiker silhouette (ink #1B2432)",
+        "pivot": "feet",
+        "moves": "scale-in, translate, per-frame skew/stretch, pose swap",
+        "range": "pop-in 10 f (area 60 % -> 100 %, f1398-1408); travel ~2 px/f @360 = 6 px/f @1080 up-left; width breathes +-25 % (51-95 px @360) on a 27 f stride; pose swaps at f1409, 1436, 1463 (every 27 f) each held 3 f; shrink-out 6 f (f1476-1482)",
+        "notes": "moves on ones; shape changes every frame (mask diff 0.05-0.11/f), larger jumps (0.24-0.32) at swaps"
+      },
+      {
+        "part": "labels (place, region caps, data)",
+        "pivot": "text centre / anchor point on map",
+        "moves": "translate+scale (drop-in), type-on, blur-in, grow+ghost fade out",
+        "range": "caps drop 1.45 -> 1.0 + ~130 px @1080 in 35 f ease-out; type 0.45 char/f; blur-in 8 f/word; exit grows ~1.3x (est) while fading ~15-30 f",
+        "notes": "rotated to follow the line/coast they describe"
+      },
+      {
+        "part": "double arrow + distance label",
+        "pivot": "arrow midpoint",
+        "moves": "scale grow from centre, number count",
+        "range": "grow 16 f (f480-496); exit shrinks to 0 about centre in ~12 f (f1234-1246); value counts 6 -> 1.9 -> 2.4 mi over 25 f",
+        "notes": "label rotated along the arrow"
+      },
+      {
+        "part": "counter pill (dark box, white stroke, yellow icon+digits)",
+        "pivot": "pin line end",
+        "moves": "scale-in then digit count",
+        "range": "appears over ~8 f (f859-867); counts 17 -> 82 in 32 f (f864-896)",
+        "notes": "lands on 'people'"
+      },
+      {
+        "part": "snow particles",
+        "pivot": "screen space",
+        "moves": "translate drift, fade",
+        "range": "20-60 small white dots (2-6 px @1080, est), slow drift; density grows f1250-1290",
+        "notes": "not parented to map; continue through the zoom"
+      },
+      {
+        "part": "end sticker (white-outlined cut-out)",
+        "pivot": "centre",
+        "moves": "dot -> scale pop",
+        "range": "white dot f1760, sticker 0 -> 100 % in 12 f (f1760-1772), overshoot <1 %, then rides the camera pull-out",
+        "notes": "only cartoon characters in the video; simple cut-out, no internal animation"
+      }
+    ],
+    "pose_method": "swaps (hiker: continuous per-frame deformation with 3-f pose swaps); all other elements are pose-to-pose pops with holds",
+    "frame_rate": {
+      "unique_fps": 30,
+      "on": "ones (27 of 1799 frame pairs near-identical; hiker shape changes every frame)"
+    },
+    "cycles": [
+      {
+        "name": "hiker walk/hop",
+        "period_frames": 27,
+        "amplitude": "width +-25 %, swap held 3 f, forward 6 px/f @1080"
+      },
+      {
+        "name": "flag wave",
+        "period_frames": "~30 (est, visual)",
+        "amplitude": "folds ~2-4 % of fill width (est)"
+      },
+      {
+        "name": "snow drift",
+        "period_frames": "none (continuous drift)",
+        "amplitude": "est <=2 px/f @1080"
+      }
+    ],
+    "acting": {
+      "expression_changes": "none (no faces animate)",
+      "hold_frames_before_cut": "overlays hold 10-60 f after landing; labels leave 0-6 f before a seam (f912-918)",
+      "overshoot_pct": "0-2 (pins <=2 % scale; labels/arrows/box 0)",
+      "squash_stretch": "hiker only: horizontal stretch +-25 % per stride; nothing else"
+    },
+    "secondary": [
+      "flag fill waves while the camera moves",
+      "dark drop-shadow halo follows each filled land piece",
+      "label glow breathes with scale (est)",
+      "snow particles keep drifting over the twist"
+    ],
+    "prop_attach": "Every overlay is parented to MAP space (rides the camera zoom/roll) except subtitles and snow (screen space). Pins sit on the land; speech box parented to its pin; arrow ends pinned to the two coasts; counter pinned to the town label line.",
+    "rig_recipe": "1) From the Flow sheet, cut the icon as one flat silhouette (ink #1B2432 or teal pin #027E96 with white ring); keep 2-3 alternate poses as separate cut-outs. 2) Parent it to the map layer at its geographic spot so it zooms/rolls with the camera. 3) Pop in: scale 0->1 over 8-12 f ease-out, overshoot <=2 %, on its VO word. 4) For a walker: translate 6 px/f @1080 along the route, add a 27 f stride cycle (scaleX +-25 %, small y bob), swap to the alternate pose for 3 f once per cycle, animate on ones. 5) Exit: scale to 0 in ~6 f. 6) Land 'characters': clip a flag/colour texture to the coastline, multiply over terrain, add a lower-right soft dark halo, warp with a ~30 f displacement wave while the camera moves."
+  },
+  "camera_rules": {
+    "default": "Never static: slow drift of 0.13-0.6 %/frame log-zoom (in or out) with 0.1-0.12 deg/frame roll (measured f1330-1470: +0.135 %/f, +0.11 deg/f; f1680-1790: -0.61 %/f, +0.12 deg/f). Zoom anchored on the subject at frame centre (anchor within 2 % of centre on all straight dives).",
+    "by_shot_type": [
+      {
+        "shot_type": "hook pull-back + roll",
+        "move": "pull-out with roll",
+        "amount": "x0.40, -43 deg",
+        "frames": 95,
+        "curve_lut_2f": [
+          0.0,
+          0.04,
+          0.08,
+          0.12,
+          0.17,
+          0.22,
+          0.26,
+          0.31,
+          0.35,
+          0.39,
+          0.43,
+          0.47,
+          0.5,
+          0.53,
+          0.55,
+          0.57,
+          0.59,
+          0.6,
+          0.61,
+          0.61,
+          0.62,
+          0.64,
+          0.66,
+          0.68,
+          0.71,
+          0.74,
+          0.78,
+          0.81,
+          0.84,
+          0.87,
+          0.89,
+          0.91,
+          0.92,
+          0.94,
+          0.95,
+          0.96,
+          0.97,
+          0.98,
+          0.98,
+          0.99,
+          0.99,
+          0.99,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "anchor": "subject region, pan up-left as globe reveals",
+        "trigger": "VO frame 0",
+        "motion_blur": "none",
+        "depth_layers": "globe + fills + laser line"
+      },
+      {
+        "shot_type": "globe roll to the short way",
+        "move": "roll + push (ease-in)",
+        "amount": "x1.30, +35 deg",
+        "frames": 59,
+        "curve_lut_2f": [
+          0.0,
+          -0.0,
+          -0.0,
+          -0.01,
+          -0.01,
+          -0.02,
+          -0.02,
+          -0.02,
+          -0.02,
+          -0.01,
+          0.0,
+          0.04,
+          0.1,
+          0.16,
+          0.21,
+          0.27,
+          0.32,
+          0.36,
+          0.4,
+          0.43,
+          0.45,
+          0.47,
+          0.48,
+          0.5,
+          0.53,
+          0.57,
+          0.64,
+          0.71,
+          0.81,
+          0.93,
+          1.0
+        ],
+        "anchor": "gap between the two places",
+        "trigger": "before the number word",
+        "motion_blur": "none",
+        "depth_layers": "globe"
+      },
+      {
+        "shot_type": "big dive (locate -> reveal)",
+        "move": "push-in on log zoom, slight roll",
+        "amount": "x8.4 in 60 f then x23 in 185 f (x177 total over 245 f), +33 deg",
+        "frames": 245,
+        "curve_lut_2f": [
+          0.0,
+          0.01,
+          0.03,
+          0.04,
+          0.07,
+          0.09,
+          0.12,
+          0.16,
+          0.21,
+          0.26,
+          0.32,
+          0.39,
+          0.45,
+          0.52,
+          0.58,
+          0.64,
+          0.7,
+          0.74,
+          0.78,
+          0.81,
+          0.85,
+          0.87,
+          0.9,
+          0.92,
+          0.94,
+          0.95,
+          0.96,
+          0.98,
+          0.99,
+          0.99,
+          1.0
+        ],
+        "anchor": "centre (offset <=2 %)",
+        "trigger": "'separated by' / 'look closer'",
+        "motion_blur": "none added; base goes soft at peak speed (Laplacian sharpness 490 -> 145 at 5-10 %/f)",
+        "depth_layers": "satellite base + neon fill + label riding the dive"
+      },
+      {
+        "shot_type": "fast pull-out (to show both sides)",
+        "move": "pull-out, ease-in-out",
+        "amount": "x0.028-x0.066, -20 to +19 deg",
+        "frames": "50-55",
+        "curve_lut_2f": [
+          0.0,
+          0.01,
+          0.04,
+          0.06,
+          0.1,
+          0.15,
+          0.21,
+          0.28,
+          0.36,
+          0.44,
+          0.51,
+          0.59,
+          0.66,
+          0.73,
+          0.78,
+          0.83,
+          0.87,
+          0.9,
+          0.93,
+          0.95,
+          0.97,
+          0.98,
+          0.99,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "anchor": "centre, or pan 18 % to re-centre the new pair",
+        "trigger": "'divide' / 'Big Diomede'",
+        "motion_blur": "none; low-res tile blocks swap visibly f925-931",
+        "depth_layers": "satellite tiles"
+      },
+      {
+        "shot_type": "push to fact (place)",
+        "move": "push-in",
+        "amount": "x45",
+        "frames": 85,
+        "curve_lut_2f": [
+          0.0,
+          0.02,
+          0.04,
+          0.06,
+          0.09,
+          0.12,
+          0.17,
+          0.2,
+          0.23,
+          0.26,
+          0.3,
+          0.33,
+          0.37,
+          0.41,
+          0.45,
+          0.49,
+          0.53,
+          0.57,
+          0.61,
+          0.65,
+          0.69,
+          0.72,
+          0.75,
+          0.77,
+          0.8,
+          0.82,
+          0.83,
+          0.85,
+          0.86,
+          0.88,
+          0.89,
+          0.9,
+          0.9,
+          0.91,
+          0.92,
+          0.92,
+          0.93,
+          0.93,
+          0.94,
+          0.95,
+          0.96,
+          0.98,
+          0.99,
+          1.0
+        ],
+        "anchor": "centre",
+        "trigger": "'belongs to'",
+        "motion_blur": "none",
+        "depth_layers": "satellite + flag fill + label"
+      },
+      {
+        "shot_type": "dive + roll into detail",
+        "move": "push + roll",
+        "amount": "x22, -35 deg",
+        "frames": 65,
+        "curve_lut_2f": [
+          0.0,
+          0.02,
+          0.05,
+          0.08,
+          0.11,
+          0.15,
+          0.19,
+          0.24,
+          0.29,
+          0.34,
+          0.4,
+          0.46,
+          0.51,
+          0.57,
+          0.62,
+          0.67,
+          0.71,
+          0.75,
+          0.78,
+          0.81,
+          0.84,
+          0.86,
+          0.88,
+          0.9,
+          0.92,
+          0.93,
+          0.94,
+          0.96,
+          0.97,
+          0.98,
+          0.98,
+          0.99,
+          1.0
+        ],
+        "anchor": "-18 % x (pans while zooming)",
+        "trigger": "mid-sentence continuation",
+        "motion_blur": "none",
+        "depth_layers": "flag cross-dissolving to satellite"
+      },
+      {
+        "shot_type": "slow push with roll (contrast/joke)",
+        "move": "push + roll",
+        "amount": "x2.5, +50 deg",
+        "frames": 120,
+        "curve_lut_2f": [
+          0.0,
+          0.03,
+          0.16,
+          0.37,
+          0.6,
+          0.77,
+          0.87,
+          0.91,
+          0.92,
+          0.92,
+          1.0
+        ],
+        "anchor": "centre",
+        "trigger": "'belongs to Russia'",
+        "motion_blur": "none",
+        "depth_layers": "fill + halo + pins + speech box"
+      },
+      {
+        "shot_type": "whip zoom (seam)",
+        "move": "ease-in zoom + roll + translate",
+        "amount": "x4.5, +18 deg, pan ~900 px @720 up-left",
+        "frames": 21,
+        "curve_lut_2f": [
+          0.0,
+          0.03,
+          0.07,
+          0.12,
+          0.17,
+          0.24,
+          0.33,
+          0.45,
+          0.6,
+          0.78,
+          0.94,
+          1.0
+        ],
+        "anchor": "far off-centre (62 %, 24 %) = mostly translation",
+        "trigger": "'Therefore'",
+        "motion_blur": "yes, directional: sharpness 936 -> 209 at peak (14.5 %/f)",
+        "depth_layers": "overlays carried off with the move"
+      },
+      {
+        "shot_type": "pull-back reveal",
+        "move": "pull-out, fast start then settle and second push-out",
+        "amount": "x0.34",
+        "frames": 75,
+        "curve_lut_2f": [
+          0.0,
+          0.11,
+          0.21,
+          0.29,
+          0.36,
+          0.43,
+          0.47,
+          0.51,
+          0.54,
+          0.57,
+          0.6,
+          0.62,
+          0.64,
+          0.65,
+          0.66,
+          0.67,
+          0.68,
+          0.69,
+          0.69,
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.71,
+          0.71,
+          0.72,
+          0.73,
+          0.75,
+          0.76,
+          0.78,
+          0.8,
+          0.82,
+          0.85,
+          0.87,
+          0.9,
+          0.94,
+          0.98,
+          1.0
+        ],
+        "anchor": "centre",
+        "trigger": "'separated by two miles'",
+        "motion_blur": "none",
+        "depth_layers": "arrow + label"
+      },
+      {
+        "shot_type": "pull-out + big roll into twist",
+        "move": "pull-out + roll",
+        "amount": "x0.084, -52 deg",
+        "frames": 95,
+        "curve_lut_2f": [
+          0.0,
+          0.02,
+          0.04,
+          0.07,
+          0.1,
+          0.13,
+          0.16,
+          0.2,
+          0.24,
+          0.29,
+          0.34,
+          0.39,
+          0.45,
+          0.5,
+          0.56,
+          0.62,
+          0.65,
+          0.65,
+          0.66,
+          0.68,
+          0.72,
+          0.76,
+          0.79,
+          0.82,
+          0.85,
+          0.88,
+          0.9,
+          0.92,
+          0.94,
+          0.95,
+          0.97,
+          0.98,
+          0.98,
+          0.99,
+          1.0,
+          1.0,
+          1.01,
+          1.01,
+          1.01,
+          1.01,
+          1.01,
+          1.01,
+          1.01,
+          1.01,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "anchor": "centre",
+        "trigger": "'in the winter'",
+        "motion_blur": "none",
+        "depth_layers": "snow (screen) + ice matte + flag markers"
+      },
+      {
+        "shot_type": "hold under effect",
+        "move": "drift push",
+        "amount": "x1.21, +15 deg over 140 f",
+        "frames": 140,
+        "curve_lut_2f": [
+          0.0,
+          0.13,
+          0.27,
+          0.42,
+          0.55,
+          0.66,
+          0.76,
+          0.84,
+          0.9,
+          0.96,
+          1.0
+        ],
+        "anchor": "centre",
+        "trigger": "effect plays",
+        "motion_blur": "none",
+        "depth_layers": "ice + hiker + snow"
+      },
+      {
+        "shot_type": "pull-out after dissolve",
+        "move": "pull-out",
+        "amount": "x0.053",
+        "frames": 90,
+        "curve_lut_2f": [
+          0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          0.0,
+          0.01,
+          0.03,
+          0.06,
+          0.1,
+          0.16,
+          0.23,
+          0.31,
+          0.38,
+          0.45,
+          0.52,
+          0.57,
+          0.62,
+          0.66,
+          0.7,
+          0.73,
+          0.76,
+          0.79,
+          0.81,
+          0.83,
+          0.85,
+          0.87,
+          0.89,
+          0.9,
+          0.91,
+          0.93,
+          0.94,
+          0.95,
+          0.96,
+          0.97,
+          0.97,
+          0.98,
+          0.99,
+          0.99,
+          1.0,
+          1.0
+        ],
+        "anchor": "centre",
+        "trigger": "sentence start",
+        "motion_blur": "none",
+        "depth_layers": "satellite"
+      },
+      {
+        "shot_type": "settle before dive",
+        "move": "small pull-back then push (anticipation)",
+        "amount": "-0.6 then +1.0 of x1.08",
+        "frames": 35,
+        "curve_lut_2f": [
+          0.0,
+          -0.14,
+          -0.26,
+          -0.36,
+          -0.45,
+          -0.51,
+          -0.55,
+          -0.59,
+          -0.59,
+          -0.58,
+          -0.53,
+          -0.45,
+          -0.34,
+          -0.19,
+          -0.0,
+          0.23,
+          0.5,
+          0.82,
+          1.0
+        ],
+        "anchor": "centre",
+        "trigger": "before the number",
+        "motion_blur": "none",
+        "depth_layers": "line + label"
+      },
+      {
+        "shot_type": "closer dive",
+        "move": "push-in",
+        "amount": "x37",
+        "frames": 85,
+        "curve_lut_2f": [
+          0.0,
+          0.01,
+          0.02,
+          0.03,
+          0.04,
+          0.05,
+          0.07,
+          0.08,
+          0.1,
+          0.12,
+          0.14,
+          0.17,
+          0.2,
+          0.23,
+          0.26,
+          0.3,
+          0.34,
+          0.38,
+          0.43,
+          0.47,
+          0.52,
+          0.57,
+          0.62,
+          0.67,
+          0.71,
+          0.75,
+          0.78,
+          0.82,
+          0.84,
+          0.87,
+          0.91,
+          0.94,
+          0.96,
+          0.97,
+          0.98,
+          0.99,
+          0.99,
+          0.99,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "anchor": "centre",
+        "trigger": "'difference is'",
+        "motion_blur": "none",
+        "depth_layers": "date line + labels scaling past camera"
+      },
+      {
+        "shot_type": "final drift",
+        "move": "pull-out + roll",
+        "amount": "x0.50, +14 deg",
+        "frames": 119,
+        "curve_lut_2f": [
+          0.0,
+          0.02,
+          0.08,
+          0.19,
+          0.37,
+          0.54,
+          0.68,
+          0.8,
+          0.89,
+          0.95,
+          1.0
+        ],
+        "anchor": "centre",
+        "trigger": "'cross the border'",
+        "motion_blur": "none",
+        "depth_layers": "arrow + sticker"
+      }
+    ],
+    "curve_note": "curve_lut_2f = normalized cumulative log-zoom sampled every 2 frames (moves >100 f: 11 samples at 0..100 %). Measured from per-frame similarity transforms (LK optical flow + RANSAC on 360x640). Peak zoom speed: dives 7.5-9.3 %/f, fastest pull-out 14.8 %/f, whip 14.5 %/f.",
+    "transitions_camera": "Speed is carried across seams: 14 of 20 seams are the zoom itself (no cut). Dark-blob wipes (5 f, L->R then R->L) keep the same framing on both sides. The whip accelerates (ease-in) into the seam, moving up-left, and lands into a decelerating push. Pull-outs often settle with a small reverse (anticipation, 0.4-0.6 of the move) before the next dive.",
+    "shake": "none (residual jitter 0.06-0.34 px @720 in holds)",
+    "forbidden": [
+      "handheld shake",
+      "static locked frame >5 s",
+      "overshoot/bounce on camera",
+      "hard cuts mid-sentence (use zoom-through)",
+      "dolly/parallax 3D tilt (camera stays top-down; only zoom, roll, pan)"
+    ]
+  },
+  "textures_overlays": {
+    "layers": [
+      {
+        "name": "satellite base",
+        "type": "grade",
+        "order": "under",
+        "blend": "normal",
+        "opacity": 1.0,
+        "size_or_scale": "tiled zoom levels; soft/low-res at peak zoom speed",
+        "animated": "per frame (camera)",
+        "measured": "visual + sharpness drop with zoom rate"
+      },
+      {
+        "name": "tile-loading blocks",
+        "type": "scanlines",
+        "order": "over base",
+        "blend": "normal",
+        "opacity": 1.0,
+        "size_or_scale": "rectangular tiles ~1/4-1/3 frame width, sharper tile swaps in over blurry one",
+        "animated": "per frame, 6 f (f925-931) during fastest pull-out",
+        "measured": "frames f925-931"
+      },
+      {
+        "name": "land drop-shadow halo",
+        "type": "vignette",
+        "order": "under fills, over sea",
+        "blend": "multiply",
+        "opacity": "sea luma 30 -> 11 near side, -> 2 far side",
+        "size_or_scale": "120-300 px @1080 feather, offset lower-right",
+        "animated": "parented to land",
+        "measured": "luma row through island f1040"
+      },
+      {
+        "name": "flag / colour land fill",
+        "type": "grade",
+        "order": "over base",
+        "blend": "multiply/overlay (terrain relief visible through)",
+        "opacity": "0.8-1.0 (est)",
+        "size_or_scale": "clipped to coastline",
+        "animated": "per frame wave when moving",
+        "measured": "crops f1188-1260"
+      },
+      {
+        "name": "neon fills",
+        "type": "glow",
+        "order": "over base",
+        "blend": "screen/add",
+        "opacity": 1.0,
+        "size_or_scale": "outer glow ~20-30 px @1080 (est)",
+        "animated": "fade 25 f (f400-425)",
+        "measured": "visual sheet_02/03"
+      },
+      {
+        "name": "label/line glow",
+        "type": "glow",
+        "order": "over",
+        "blend": "screen",
+        "opacity": "0.5-0.8 (est)",
+        "size_or_scale": "10-15 px radius @1080 (est); white on places/lines, cyan on numbers",
+        "animated": "static",
+        "measured": "luma profile across 'Diomede' f830 (glow falloff over ~6 px @720)"
+      },
+      {
+        "name": "split tints",
+        "type": "grade",
+        "order": "over base",
+        "blend": "multiply/normal at high opacity",
+        "opacity": "~0.85 (est)",
+        "size_or_scale": "half frames: plum #4D4656 / cobalt #254D82",
+        "animated": "snap on 5 f, fade 11 f",
+        "measured": "f575-666"
+      },
+      {
+        "name": "ice noise matte",
+        "type": "dust",
+        "order": "over base",
+        "blend": "normal (noise-threshold reveal)",
+        "opacity": 1.0,
+        "size_or_scale": "blobby noise patches, full frame by 22 f",
+        "animated": "per frame (f1278-1300)",
+        "measured": "sheet_06"
+      },
+      {
+        "name": "snow particles",
+        "type": "dust",
+        "order": "over all but subtitles",
+        "blend": "screen",
+        "opacity": "0.6-1.0 (est)",
+        "size_or_scale": "2-6 px @1080 (est)",
+        "animated": "per frame drift",
+        "measured": "visual f1250-1490"
+      },
+      {
+        "name": "dark-blob wipe",
+        "type": "vignette",
+        "order": "over",
+        "blend": "normal (soft black disc)",
+        "opacity": 1.0,
+        "size_or_scale": "full frame",
+        "animated": "5 f",
+        "measured": "cuts.txt peaks f155-159, f295-299"
+      },
+      {
+        "name": "whip motion blur",
+        "type": "DOF blur",
+        "order": "over",
+        "blend": "normal",
+        "opacity": 1.0,
+        "size_or_scale": "directional along whip, sharpness -78 %",
+        "animated": "21 f, peak at 76 %",
+        "measured": "Laplacian variance f1085-1106"
+      },
+      {
+        "name": "white sticker border",
+        "type": "sticker",
+        "order": "over",
+        "blend": "normal",
+        "opacity": 1.0,
+        "size_or_scale": "~8-10 px @1080 white stroke + soft shadow (est)",
+        "animated": "pop 12 f",
+        "measured": "white area f1760-1772"
+      }
+    ],
+    "grade": {
+      "black_point": "crushed: p0.5 luma 28 median, true 0 in navy/halo frames",
+      "white_point": "255 on labels/ice; p99.5 median 247",
+      "saturation": "high: HSV S mean 0.56 (5-95 %: 0.12 ice - 0.81 neon)",
+      "tint": "cool teal-navy (mean BGR 103/94/69); warm only in coral/flag/terrain",
+      "contrast_curve": "high-contrast S: dark sea, bright overlays; clean digital (no grain: flat navy high-pass std 0.08, temporal 0.36)"
+    },
+    "per_section": "hook: natural + flag fills, laser line; tease: flat pastel map (no satellite), rays + flare; locate: neon fills + glow; reveal: natural, white glow outlines; divide: split tints; sides: flag fills + halo + pins; restate: arrow; twist: snow + ice matte + ink icons; closer: navy BG, white glowing lines, sticker",
+    "forbidden": [
+      "film grain / noise",
+      "paper or halftone textures",
+      "vignette on the frame (ice frames: corners within +-5 % of centre)",
+      "light leaks",
+      "scanline/VHS looks",
+      "bokeh/DOF on the map",
+      "subtitle boxes"
+    ]
+  }
+}

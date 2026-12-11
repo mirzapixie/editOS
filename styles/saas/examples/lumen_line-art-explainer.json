@@ -1,0 +1,86 @@
+{
+ "palette": "line-art-explainer",
+ "note": "Made-up brand (\"Lumen\") used only to test that the slots work.",
+ "slots": {
+  "copy": {
+   "brand": "Lumen",
+   "claim": [
+    "is",
+    "the",
+    "first",
+    "AI",
+    "launch",
+    "planner",
+    "for",
+    "founders"
+   ],
+   "connect": "We directly connect rough notes to finished launches",
+   "l1": "time",
+   "l2": "guesswork",
+   "l3": [
+    "manual",
+    "planning"
+   ],
+   "l4": [
+    "a",
+    "launch",
+    "every",
+    "month"
+   ],
+   "badge": [
+    "faster",
+    "launches",
+    "with",
+    "a",
+    "smaller",
+    "team"
+   ],
+   "pill": "Start",
+   "t7a": "Only your clearest ideas and strongest proof",
+   "t7b": "are picked and shaped into a launch plan",
+   "shelf": "helps founders stay on schedule",
+   "grid": "and build a library of launches",
+   "c1": [
+    "When",
+    "a",
+    "plan",
+    "is",
+    "fully",
+    "approved"
+   ],
+   "c2": "posts, emails and landing pages",
+   "c3": [
+    "which",
+    "Lumen",
+    "delivers",
+    "ready",
+    "to",
+    "send"
+   ],
+   "every": [
+    "It’s",
+    "a",
+    "launch",
+    "planner",
+    "that",
+    "works",
+    "for",
+    "everyone"
+   ],
+   "smart": [
+    "The",
+    "smart",
+    "launch"
+   ],
+   "ison": "is on",
+   "tag": "an AI launch planner",
+   "foot": [
+    "Example slots file for the editOS palette kit.",
+    "All copy here is made up."
+   ]
+  },
+  "colors": {
+   "accent": "#2878ff"
+  }
+ }
+}

@@ -1,0 +1,227 @@
+{
+ "palette": "r05 silent_twist_short",
+ "topic": "The Inspector (wordless): a strict ticket inspector catches a poor sleeping kid without a ticket, sees worn shoes, a hospital slip and a lunch box with one roti, pays the fine himself and ends alone on the platform.",
+ "style_prefix": "Wordless 2D cartoon short frame: characters are flat cel with thick dark outlines (~8-10 px at 1080) and simple shapes; backgrounds are softly painted with lit gradients, visible paint texture, baked window/lamp glow and painted vignette falloff. High contrast with deep blacks in outlines and bodies against mid-tone plates. Palette: night blue #08173b / #070b1b, warm window light #d09b5d, interior beige-brown #725c4f, wood #613b20, key-prop orange #e79228, flat card grey #d9d7d6, dark greys #100e14-#47454b, sorrow grey #373132, warm table brown #403028, light-blue tears. Rich detail in wides, minimal in close-ups; characters in 3/4, from behind or crouched, rarely front-on. Camera locked off. No text, no logos, no brand marks, no real people.",
+ "assets": [
+  {
+   "id": "r05_a01",
+   "kind": "character_sheet",
+   "prompt": "Character sheet of ONE original train ticket inspector: dark-bodied in a black uniform coat with brass buttons, black peaked cap, plain white round face, huge round black dot eyes, thick black moustache, carrying an orange #e79228 fine book and a ticket punch. Views: 3/4 left, 3/4 right, back, side stride; expressions row: stern, triumphant 'caught you' with punch raised, suspicious squint, panic O-mouth with sweat drops, stunned, sobbing with light-blue tears. Plain flat light grey #E0E0E0 background.",
+   "size": "2880x1920",
+   "ref_ids": [],
+   "shots": [
+    "S1",
+    "S2",
+    "S4",
+    "S5",
+    "S7",
+    "S11",
+    "S12",
+    "S13"
+   ],
+   "rig_use": "Identity lock for every key still; all poses are generated on their final plate, then i2v + still-swap pose pops (1-3 f swap, hold >= 6 f).",
+   "priority": 1
+  },
+  {
+   "id": "r05_a02",
+   "kind": "character_sheet",
+   "prompt": "Character sheet of ONE small poor kid (about 8), always hooded: grey patched hoodie with the hood up, torn shoulder bag, worn canvas shoes with a hole at the toe and a flapping sole and one orange lace; views: asleep curled on a bench seen from behind, 3/4 back, hand reaching out holding a paper; the face is never clearly shown. Plain flat light grey #E0E0E0 background.",
+   "size": "2160x1920",
+   "ref_ids": [],
+   "shots": [
+    "S3",
+    "S5",
+    "S6",
+    "S8",
+    "S10",
+    "S12"
+   ],
+   "rig_use": "Identity lock for the kid; stays asleep and still in almost every shot.",
+   "priority": 1
+  },
+  {
+   "id": "r05_a03",
+   "kind": "pose",
+   "prompt": "Night train carriage stopped at a platform, wide, deep blue night #08173b with warm lit windows #d09b5d, a big sleeping crescent moon with closed eyes in the sky; the inspector from the sheet striding toward the carriage door from the left, ticket punch raised, stern face.",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r05_a01"
+   ],
+   "shots": [
+    "S1"
+   ],
+   "rig_use": "IMAGE-TO-VIDEO at 24 fps, small motion only, camera static (reject >0.6 % scale drift), pad to 30 fps by frame duplication, freeze last frame for 10-20 f holds: 'tiptoe/stride steps toward the door' at ~13 fps; locked off. Sleeping moon 'z z z' doodles added in edit.",
+   "priority": 1
+  },
+  {
+   "id": "r05_a04",
+   "kind": "pose",
+   "prompt": "Warm beige #725c4f train carriage interior with a wood floor #613b20 and ceiling lamps, an open dark-blue door on the left; the inspector from the sheet just inside the door, 3/4 view, demanding a ticket, stern. Same plate also needed in pose B: triumphant 'caught you' pose with punch raised high and a grin under the moustache.",
+   "size": "2160x1920",
+   "ref_ids": [
+    "r05_a01"
+   ],
+   "shots": [
+    "S2"
+   ],
+   "rig_use": "Two key stills on the same plate (left half pose A, right half pose B); IMAGE-TO-VIDEO at 24 fps, small motion only, camera static (reject >0.6 % scale drift), pad to 30 fps by frame duplication, freeze last frame for 10-20 f holds: 'door swings shut, ease-out'; hard pose-pop swap to pose B at 8.80 s, hold.",
+   "priority": 1
+  },
+  {
+   "id": "r05_a05",
+   "kind": "plate",
+   "prompt": "Dim grey-brown bench corner of the carriage: the kid from the sheet asleep curled up with the back turned, torn bag, patched curtain on the window, a dented tin lunch box and an empty plastic bottle on the bench; painted, low light.",
+   "size": "1485x1920",
+   "ref_ids": [
+    "r05_a02"
+   ],
+   "shots": [
+    "S3",
+    "S5"
+   ],
+   "rig_use": "POV pan: content slides left -405 px over 66 f linear with scale 0.991; reused as the eyeline target for S5.",
+   "priority": 1
+  },
+  {
+   "id": "r05_a06",
+   "kind": "pose",
+   "prompt": "Medium close-up of the inspector from the sheet, 3/4 view, opening the orange #e79228 fine book, pen ready, beige interior behind softened.",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r05_a01"
+   ],
+   "shots": [
+    "S4"
+   ],
+   "rig_use": "IMAGE-TO-VIDEO at 24 fps, small motion only, camera static (reject >0.6 % scale drift), pad to 30 fps by frame duplication, freeze last frame for 10-20 f holds: 'opens the book and clicks the pen', locked off.",
+   "priority": 2
+  },
+  {
+   "id": "r05_a07",
+   "kind": "pose",
+   "prompt": "Over-the-shoulder from behind the inspector (his cap and shoulder in the foreground), looking down at the sleeping kid's feet on the bench in the dim grey-brown corner.",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r05_a01",
+    "r05_a02"
+   ],
+   "shots": [
+    "S5"
+   ],
+   "rig_use": "Still, locked off; 1 s eyeline hold before the shoe insert.",
+   "priority": 2
+  },
+  {
+   "id": "r05_a08",
+   "kind": "plate",
+   "prompt": "Close-up insert of a child's worn canvas shoes on a wooden floor: the big toe pokes through a hole, the sole is flapping loose, one orange #e79228 lace; painted, soft low light.",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r05_a02"
+   ],
+   "shots": [
+    "S6"
+   ],
+   "rig_use": "Locked-off insert, 0.63 s; optional i2v 'sole flaps once'.",
+   "priority": 1
+  },
+  {
+   "id": "r05_a09",
+   "kind": "pose",
+   "prompt": "Panic close-up: the inspector from the sheet filling the frame on a flat light grey card #d9d7d6, panic O-mouth, huge eyes, sweat drops flying.",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r05_a01"
+   ],
+   "shots": [
+    "S7"
+   ],
+   "rig_use": "IMAGE-TO-VIDEO at 24 fps, small motion only, camera static (reject >0.6 % scale drift), pad to 30 fps by frame duplication, freeze last frame for 10-20 f holds: 'trembles, sweat drops fly' looped at ~23 fps; pose pop at 15.77 s from stunned still to panic still on the same card.",
+   "priority": 1
+  },
+  {
+   "id": "r05_a10",
+   "kind": "pose",
+   "prompt": "The kid's small hand from the sheet's hoodie sleeve reaching up into frame, offering a folded grey paper slip toward the inspector's gloved hand; dim grey-brown background.",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r05_a02"
+   ],
+   "shots": [
+    "S8"
+   ],
+   "rig_use": "IMAGE-TO-VIDEO at 24 fps, small motion only, camera static (reject >0.6 % scale drift), pad to 30 fps by frame duplication, freeze last frame for 10-20 f holds: 'hand holds the slip out, slight tremble'; locked off.",
+   "priority": 2
+  },
+  {
+   "id": "r05_a11",
+   "kind": "plate",
+   "prompt": "Insert: a grey paper hospital appointment slip on the bench with a small red cross, a calendar grid with one day circled in red, a simple ECG line, all other writing as illegible scribble marks (no readable text), and a small cartoon fly resting on the corner.",
+   "size": "1080x1920",
+   "ref_ids": [],
+   "shots": [
+    "S9"
+   ],
+   "rig_use": "Locked-off insert; fly gag cut-in can be a separate small i2v clip ('fly buzzes off') at 23 fps.",
+   "priority": 2
+  },
+  {
+   "id": "r05_a12",
+   "kind": "plate",
+   "prompt": "Dark grey night bench #191918-#47454b, near-monochrome: a dented tin lunch box beside the sleeping kid shape, lid open, inside a single round roti and nothing else.",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r05_a02"
+   ],
+   "shots": [
+    "S10",
+    "S11"
+   ],
+   "rig_use": "S10 locked off with lid opening via i2v or a separate lid layer; S11 is an axial cut-in x1.97 on the roti (a cut, not a zoom), so render sharp enough to crop.",
+   "priority": 1
+  },
+  {
+   "id": "r05_a13",
+   "kind": "pose",
+   "prompt": "Close-up of the inspector from the sheet in near-monochrome dark grey, stunned, staring down; a single light-blue tear starting in one eye.",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r05_a01"
+   ],
+   "shots": [
+    "S11"
+   ],
+   "rig_use": "Pose pop at 23.70 s from stunned to tear still; '???' spiral doodles added every 2-3 f 24.2-25.0 s; IMAGE-TO-VIDEO at 24 fps, small motion only, camera static (reject >0.6 % scale drift), pad to 30 fps by frame duplication, freeze last frame for 10-20 f holds: 'one tear rolls down' at 25.30 s.",
+   "priority": 1
+  },
+  {
+   "id": "r05_a14",
+   "kind": "plate",
+   "prompt": "Warm brown table #403028 top-down: the dented tin lunch box at the edge, a gloved hand from the right placing a few coins and a torn paper receipt with an orange #e79228 stripe (no readable text) beside it, flat sorrow-grey #373132 vignette.",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r05_a01"
+   ],
+   "shots": [
+    "S12"
+   ],
+   "rig_use": "IMAGE-TO-VIDEO at 24 fps, small motion only, camera static (reject >0.6 % scale drift), pad to 30 fps by frame duplication, freeze last frame for 10-20 f holds: 'hand sets the coins and receipt down and withdraws'; locked off; optional cutaway of the inspector sobbing on the sorrow card #373132 from the sheet.",
+   "priority": 1
+  },
+  {
+   "id": "r05_a15",
+   "kind": "pose",
+   "prompt": "Empty night railway platform, train gone, deep blue night #1a243b / #0d0e12, one lamp post with a warm pool of light, the same sleeping crescent moon as the hook; the inspector from the sheet small and alone on a bench, back slightly hunched.",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r05_a01"
+   ],
+   "shots": [
+    "S13"
+   ],
+   "rig_use": "Locked-off coda at ~1.5 unique fps (near still); 1 black frame at the end, no CTA.",
+   "priority": 1
+  }
+ ],
+ "count": 15
+}

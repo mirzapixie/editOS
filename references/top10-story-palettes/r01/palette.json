@@ -1,0 +1,1153 @@
+{
+  "id": "archive_collage_origin_story",
+  "name": "Archive Collage Origin Story",
+  "description": "Sepia paper-and-cut-out collage documentary: archival props, typewriter captions and colourised portrait cut-outs on textured desks, every shot slowly moving, told as 'nobody cared... until'.",
+  "best_use_case": "Origin story of an everyday object or idea that was ignored for years and took off because of an outside event (invention histories, product origins, how X got its name).",
+  "story_structure": [
+    {
+      "beat": "hook",
+      "start_s": 0.0,
+      "end_s": 2.53,
+      "share_pct": 6.3,
+      "template": "The [object] was invented in [year].",
+      "decoded_sections": [
+        1
+      ],
+      "role": "object + year, object in use on screen"
+    },
+    {
+      "beat": "setup",
+      "start_s": 2.53,
+      "end_s": 8.17,
+      "share_pct": 14.0,
+      "template": "Nobody cared for [N] years. [Person 1] [got/patented] it, then [dropped] it.",
+      "decoded_sections": [
+        2,
+        3
+      ],
+      "role": "first neglect: who made it and why nobody cared (refrain #1)"
+    },
+    {
+      "beat": "conflict",
+      "start_s": 8.17,
+      "end_s": 15.83,
+      "share_pct": 19.1,
+      "template": "Another [maker] improved it in [year] at [public event]. Still nobody cared.",
+      "decoded_sections": [
+        4,
+        5
+      ],
+      "role": "second attempt/exposure that still fails (refrain #2 \"Still nobody cared.\")"
+    },
+    {
+      "beat": "turning_point",
+      "start_s": 15.83,
+      "end_s": 21.53,
+      "share_pct": 14.2,
+      "template": "Then [outside event] hit. [Big buyer] needed [benefit]. [Object] went on [first real use].",
+      "decoded_sections": [
+        6,
+        7
+      ],
+      "role": "the single cause that changed things (outside event OR a trick/decision); darkest shots"
+    },
+    {
+      "beat": "resolution",
+      "start_s": 21.53,
+      "end_s": 31.33,
+      "share_pct": 24.4,
+      "template": "Suddenly, people noticed. But the moment that changed everything? A [type of company] put one on [their product] in [year]...",
+      "decoded_sections": [
+        8,
+        9
+      ],
+      "role": "light flip on \"Suddenly\"; rhetorical question; the decisive adoption"
+    },
+    {
+      "beat": "ending",
+      "start_s": 31.33,
+      "end_s": 34.87,
+      "share_pct": 8.8,
+      "template": "...and named it after [the reason]. [One-word name].",
+      "decoded_sections": [
+        10
+      ],
+      "role": "name/answer as one-word red stamp"
+    },
+    {
+      "beat": "cta",
+      "start_s": 34.87,
+      "end_s": 40.2,
+      "share_pct": 13.2,
+      "template": "[Your offer] on [your site]. [Verb] now.",
+      "decoded_sections": [
+        10
+      ],
+      "role": "offer in the same paper world"
+    }
+  ],
+  "hook_template": {
+    "visual": "Top-down vintage workbench; a hand uses the object in close-up while the camera drifts down ~40% of frame height and pushes x1.25 to a paper tag where a hand writes the year.",
+    "text_or_voice": "VO: 'The [object] was invented in [year].' Year handwritten on screen as it is spoken.",
+    "duration_s": 2.53
+  },
+  "narration": {
+    "mode": "VO + typed key phrases (no full subtitles)",
+    "tone": "calm documentary storyteller with dry punchlines",
+    "wpm": 162,
+    "avg_sentence_words": 6.5,
+    "language_register": "plain spoken English, short declaratives, one rhetorical question before the payoff, one-word closer",
+    "sentence_pause_s": 0.6,
+    "words_story": 78
+  },
+  "animation_style": {
+    "dimension": "2.5D cut-out collage",
+    "look": "textured: aged paper, wood grain, stains, torn/burnt edges, oval vignette, shallow-focus blur; photo-real props + colourised archival portrait cut-outs + one line-art element",
+    "detail_level": "high",
+    "frame_rate": {
+      "fps": 30,
+      "unique_fps": 12,
+      "pattern": "2 new frames per 5 (hold 3,2) = 12 unique fps; quantise animation time to floor(t*12)/12; transitions and fast flips at full 30 fps"
+    }
+  },
+  "protagonist": {
+    "treatment": "The object is the hero (hook and payoff); people are still colourised archival portrait cut-outs named with cut-paper word chips.",
+    "notes": "Bodies never animate; camera, props and hands do the acting."
+  },
+  "scene_rhythm": {
+    "avg_scene_s": 2.91,
+    "min_scene_s": 1.03,
+    "max_scene_s": 5.43,
+    "connection": "Cuts on the first word of each sentence (+-0.1 s), portrait shots 0.2-0.5 s before the name; shots linked by matches (same date, same person, same uniform, same paper world)."
+  },
+  "motion": {
+    "easing": [
+      "ease-in-out camera pushes",
+      "ease-out settles",
+      "drop-in from ~125% with blur, no bounce",
+      "typewriter type-on 0.8-1 char/frame, key words stretched to 0.33-0.4 char/frame"
+    ],
+    "speed": "slow constant drift on every shot, one fast accent push per section",
+    "overshoot_pct": 0,
+    "camera_moves": [
+      {
+        "type": "push + tilt down",
+        "amount": "x1.25, 780 px",
+        "frames": 70,
+        "curve": "ease-in-out"
+      },
+      {
+        "type": "push",
+        "amount": "x1.30",
+        "frames": 52,
+        "curve": "ease-out"
+      },
+      {
+        "type": "accent push with motion blur",
+        "amount": "x1.73",
+        "frames": 26,
+        "curve": "ease-in-out"
+      },
+      {
+        "type": "push + roll",
+        "amount": "x1.58, -24 deg, relax to x1.43",
+        "frames": 93,
+        "curve": "ease-in-out then ease-out back"
+      },
+      {
+        "type": "pull-back on hero drop",
+        "amount": "x0.70 then x0.82 (12% back-swing)",
+        "frames": 40,
+        "curve": "fast out, slow in"
+      },
+      {
+        "type": "pull-back on name stamp",
+        "amount": "-21%",
+        "frames": 8,
+        "curve": "ease-in"
+      }
+    ],
+    "story_shot_push": "x1.25-1.30 ease-in-out over the first 2-2.5 s, then continue a slow linear drift (~2 %/s) until the cut"
+  },
+  "typography": {
+    "fonts": [
+      {
+        "role": "captions/labels",
+        "family": "Special Elite",
+        "weight": "400",
+        "case": "lowercase",
+        "size_px": 90
+      },
+      {
+        "role": "punchline",
+        "family": "Archivo Black + Alfa Slab One",
+        "weight": "900",
+        "case": "lowercase",
+        "size_px": 135
+      },
+      {
+        "role": "year/number hero",
+        "family": "Playfair Display Italic",
+        "weight": "700",
+        "case": "numerals",
+        "size_px": 360
+      },
+      {
+        "role": "section caps",
+        "family": "Oswald",
+        "weight": "700",
+        "case": "uppercase",
+        "size_px": 130
+      },
+      {
+        "role": "badge/company",
+        "family": "Libre Baskerville",
+        "weight": "700",
+        "case": "title",
+        "size_px": 130
+      },
+      {
+        "role": "name stamp",
+        "family": "Alfa Slab One",
+        "weight": "400",
+        "case": "uppercase",
+        "size_px": 180
+      }
+    ],
+    "in_anim": "typewriter type-on, burn-in labels, particle assemble, ink-smear badge, stroke-on red circle",
+    "out_anim": "none; text leaves with the shot (cut, blur, burn)",
+    "highlight": "key word switches from black ink to brick red; key date gets a hand-drawn red circle",
+    "layout": "key phrase overlaid large directly on the scene (often mid-frame, 70-140 px), not on a separate card; the hook year is handwritten in-shot (Playfair Display Italic stand-in), revealed left-to-right as the VO speaks it",
+    "font_notes": "Archivo Black ships only weight 400 on Google Fonts (use 400, not 900)."
+  },
+  "colors": {
+    "primary": "#E2C9A8",
+    "secondary": "#725A41",
+    "accent": "#963628",
+    "background": "#303625",
+    "text": "#0F0000",
+    "arc": [
+      {
+        "beat": "hook",
+        "shift": "warm amber workbench"
+      },
+      {
+        "beat": "setup",
+        "shift": "dark olive/brown desks, low light"
+      },
+      {
+        "beat": "conflict",
+        "shift": "bright paper dossier, then sepia crowd scene"
+      },
+      {
+        "beat": "turning_point",
+        "shift": "darkest shots (luma ~32), war browns and olive"
+      },
+      {
+        "beat": "resolution",
+        "shift": "light flip to bright paper (luma ~159) on 'Suddenly', cream wall for payoff"
+      },
+      {
+        "beat": "ending",
+        "shift": "brown wood board with saturated red stamp #970A13"
+      }
+    ],
+    "arc_luma_target": {
+      "hook": 80,
+      "setup": 55,
+      "conflict": 95,
+      "turning_point": 32,
+      "resolution": 159,
+      "ending": 90
+    }
+  },
+  "transitions": {
+    "types": [
+      {
+        "type": "hard cut",
+        "count": 7,
+        "duration_frames": 0
+      },
+      {
+        "type": "defocus cut",
+        "count": 2,
+        "duration_frames": 12
+      },
+      {
+        "type": "double-exposure dissolve",
+        "count": 1,
+        "duration_frames": 24
+      },
+      {
+        "type": "burnt-paper wipe",
+        "count": 1,
+        "duration_frames": 14
+      },
+      {
+        "type": "whip pan",
+        "count": 1,
+        "duration_frames": 8
+      }
+    ],
+    "per_minute": 17.9
+  },
+  "sound": {
+    "music": "understated cinematic/vintage underscore under VO",
+    "bpm_range": [
+      105,
+      110
+    ],
+    "build": "low-end swell in the turning point (16-20 s), drop at the light flip, lift into payoff and stamp",
+    "sfx": [
+      {
+        "sfx": "zip pull",
+        "hits_on": "0.1 s"
+      },
+      {
+        "sfx": "page flips",
+        "hits_on": "2.5-4.0 s"
+      },
+      {
+        "sfx": "cut thump",
+        "hits_on": "8.2 s"
+      },
+      {
+        "sfx": "fire whoosh (burn wipe)",
+        "hits_on": "15.7 s"
+      },
+      {
+        "sfx": "prop slam",
+        "hits_on": "16.5 s"
+      },
+      {
+        "sfx": "whoosh (whip)",
+        "hits_on": "18.7 s"
+      },
+      {
+        "sfx": "paper slide",
+        "hits_on": "21.6 s, 23.5 s"
+      },
+      {
+        "sfx": "burn crackle",
+        "hits_on": "26.0 s"
+      },
+      {
+        "sfx": "object drops",
+        "hits_on": "28.9-29.5 s"
+      },
+      {
+        "sfx": "stamp hit",
+        "hits_on": "33.6-33.9 s"
+      },
+      {
+        "sfx": "book open",
+        "hits_on": "34.9 s"
+      }
+    ]
+  },
+  "format": {
+    "ideal_length_s": [
+      35,
+      45
+    ],
+    "aspect_ratio": "9:16",
+    "resolution": [
+      1080,
+      1920
+    ]
+  },
+  "dos": [
+    "Give every shot a slow camera move and one physical prop action by a hand.",
+    "Repeat the 'nobody cared' refrain, then flip dark to bright paper exactly on the turning word.",
+    "Land the name/answer as a one-word red stamp 0.2 s before the VO says it."
+  ],
+  "donts": [
+    "Don't animate people's bodies; keep portraits as still cut-outs.",
+    "Don't put full subtitles on screen; type only each line's key phrase.",
+    "Don't use clean flat colours or pure white/black; everything is aged paper, sepia ink and vignette."
+  ],
+  "source": {
+    "rank": 1,
+    "pin_url": "https://www.pinterest.com/pin/e1_AfqPShyOkOzdj41gEi0sBaGxgVWR6yWLn5iDYyGQ91ABrnc3DRGggg/",
+    "decoded_from": "r01/director/01_DECODE.md",
+    "video_file": "https://v1.pinimg.com/videos/iht/expMp4/28/e5/e1/28e5e169e33c0cf42d824d621f5e8b63_720w.mp4",
+    "post_date": "not shown",
+    "views": "not shown",
+    "reactions": "not shown",
+    "saves": "not shown",
+    "comments": "not shown"
+  },
+  "character_rig": {
+    "applies": true,
+    "what_moves": "No full-body character rig. People are still colourised archival portrait cut-outs; the acting is done by photo-real ARM+HAND cut-outs entering from the frame edge, rigid props (boots, rifle, lanterns, stamps, paper chips/ribbons) and the camera.",
+    "build": "cut-out layers (2.5D, After-Effects style): rigid photo-real PNG layers on separate depth planes; hands = arm cut-outs pivoted off-screen with 2-3 hand-pose swaps (est; may be keyed stock hand clips); portraits = single rigid layer (optional subtle 'living photo' head turn, est)",
+    "parts": [
+      {
+        "part": "portrait (head+torso, one piece)",
+        "pivot": "feet/bottom edge of cut-out",
+        "moves": "translate (parallax only)",
+        "range": "moves ~2x the background plate under the same camera (head patch -26 px vs bg -12 px over 12 f, 1080 scale); no limb, breath, blink or mouth motion (own-affine residual 2.6-5.8 luma = grain/text overlap)",
+        "notes": "waist- or full-figure, soft cut edge; f192 vs f240 shows a small head turn toward camera, est <=8 deg yaw over 1.6 s, treat as optional"
+      },
+      {
+        "part": "forearm+hand (writing)",
+        "pivot": "elbow/shoulder off-screen bottom edge",
+        "moves": "translate along the stroke path + small rotate",
+        "range": "est +-15 px x, ~+65 px y (1080) over f44-67 while 4 digits are written; ~6 f per digit",
+        "notes": "pen held rigid in hand; ink strokes revealed on twos, matched to the hand position"
+      },
+      {
+        "part": "hand (zip pull)",
+        "pivot": "wrist, arm enters from top edge",
+        "moves": "translate up the zip + pose swap (open -> pinch grip)",
+        "range": "travel ~ zip length (~1/3 frame height) in 16 f (f20-36)",
+        "notes": "zip tape colour revealed behind the hand (track matte follows hand)"
+      },
+      {
+        "part": "arm+hand (slam)",
+        "pivot": "shoulder off-screen bottom-left",
+        "moves": "rotate in + swap (blurred -> open palm flat)",
+        "range": "est 25-30 deg in 6 f (f494-500), motion blur on entry frames, then hold 14 f",
+        "notes": "lands without bounce; camera answers with a pull x0.95->x0.81 then re-push to x1.0"
+      },
+      {
+        "part": "two fists (jacket zip)",
+        "pivot": "arms off-screen right",
+        "moves": "translate (top fist rides up the zip)",
+        "range": "est ~200 px (1080) in 8 f (f596-604)",
+        "notes": "bottom fist holds still; jacket is one rigid cut-out"
+      },
+      {
+        "part": "lanterns (prop)",
+        "pivot": "top hook",
+        "moves": "translate in from top + glow pulse",
+        "range": "swing-in f600-612; glow luma pulse +-8 % (top-region luma 41-60)",
+        "notes": "glow is a screen/add layer, not paint"
+      },
+      {
+        "part": "hero object drop (boots, stamp)",
+        "pivot": "centre of object",
+        "moves": "translate down + scale 125%->100% with motion blur",
+        "range": "boots: in from top f866-886 (20 f); stamp ZIP: 8 f (f1008-1016)",
+        "notes": "no bounce, no squash; DOF racks from blurred to sharp as it lands"
+      },
+      {
+        "part": "paper chips / ribbon text",
+        "pivot": "chip centre; ribbon wraps around figure on a 3D arc",
+        "moves": "scale-up from blur (pop) / rotate around Y",
+        "range": "chips pop in ~4-6 f; ribbon swing f208-224",
+        "notes": "text types in on the chip/ribbon after it lands"
+      }
+    ],
+    "pose_method": "pose-to-pose holds with rigid translate/rotate tweens; hands use pose swaps (2-3 drawings); no in-between redraws",
+    "frame_rate": {
+      "unique_fps": 12,
+      "on": "mixed: 12 fps (cadence 3:2 = 'U.U..' in 30 fps) for all character/prop/camera motion; measured per shot 11.8-12.9 fps; full 30 fps only during fast moves (accent push f290-310 ~16 fps shot avg, book page flip 26.8 fps, hero drop f868-890)"
+    },
+    "cycles": [
+      {
+        "name": "lantern glow flicker",
+        "period_frames": 24,
+        "amplitude": "+-8 % luma in the lantern area (measured f598-645)"
+      },
+      {
+        "name": "walk / blink / breath / talk",
+        "period_frames": null,
+        "amplitude": "none - never used (measured: portraits rigid)"
+      }
+    ],
+    "acting": {
+      "expression_changes": 0,
+      "hold_frames_before_cut": "every action resolves then holds to the cut: hand slam holds 14-20 f, pen holds ~10 f after the last digit, portraits hold whole shot",
+      "overshoot_pct": 0,
+      "squash_stretch": "none"
+    },
+    "secondary": [
+      "paper ribbon follow-through as it wraps the figure (3D arc)",
+      "lantern glow pulse",
+      "zip tape colour reveal following the hand",
+      "motion blur + DOF rack on drops",
+      "paint-smoke band drifting across a hold (f452-464)"
+    ],
+    "prop_attach": "props held by hands are parented to the hand layer (pen in writing hand, zipper pull in pinch); dropped props are free layers with their own drop + blur; text chips are parented to the portrait plane so they parallax with it",
+    "rig_recipe": "1) From the Flow character sheet take ONE waist-up/full-figure portrait, colourise/age it (sepia, warm), cut out with a 2-4 px soft edge + soft contact shadow; it stays rigid. 2) Put it on its own depth plane (z between background plate and text) so it parallaxes ~2x the plate. 3) Optional est: a 'living photo' head turn <=8 deg over >=1.5 s via image-to-video, no mouth/blink. 4) For human touch generate 2-3 photo-real ARM+HAND cut-outs in period sleeves (open, grip/pinch, pen-hold); pivot each at an off-screen shoulder/elbow; animate translate/rotate on 12 fps (floor(t*12)/12), swap pose at contact, 4-6 f entry with motion blur, then hold. 5) Parent the held prop to the hand. 6) Name the person with cut-paper word chips that pop from blur on the portrait plane. 7) Never add walk, talk, blink or breathing cycles."
+  },
+  "camera_rules": {
+    "default": "Every shot starts already moving: a snap-in ease-out move (50 % of the move done by ~20 % of its duration) of x1.25-1.35 push or x0.74-0.84 pull over 22-36 f, then a slow drift until the cut (measured drift 2-11 %/s scale, typ. ~6 %/s; slowest -3 %/s on long holds). Nothing is ever locked off. Camera motion is rendered on 12 fps with the animation (whole-frame duplicates), fast accents on 30.",
+    "by_shot_type": [
+      {
+        "shot_type": "hook top-down workbench (object + date)",
+        "move": "push + tilt/drift down to the date tag",
+        "amount": "x1.00->x1.25, ty -685 px, tx +380 px (1080 scale)",
+        "frames": 73,
+        "curve_lut_2f": [
+          0.0,
+          0.14,
+          0.24,
+          0.24,
+          0.24,
+          0.31,
+          0.37,
+          0.42,
+          0.46,
+          0.46,
+          0.49,
+          0.51,
+          0.53,
+          0.54,
+          0.54,
+          0.55,
+          0.57,
+          0.59,
+          0.64,
+          0.69,
+          0.69,
+          0.74,
+          0.79,
+          0.82,
+          0.85,
+          0.85,
+          0.88,
+          0.91,
+          0.89,
+          0.9,
+          0.9,
+          0.92,
+          0.91,
+          0.94,
+          0.95,
+          1.0,
+          1.0
+        ],
+        "anchor": "object first, then the date tag",
+        "trigger": "push at cut-in; tilt starts with the hand/pen (f37)",
+        "motion_blur": "light during tilt",
+        "depth_layers": 3
+      },
+      {
+        "shot_type": "neglect / time-passing (book page flip)",
+        "move": "snap push then hold, push again on book close",
+        "amount": "x1.00->x1.35 in 27 f, settle back x1.30, then ->x1.44 f119-134",
+        "frames": 57,
+        "curve_lut_2f": [
+          0.0,
+          0.3,
+          0.53,
+          0.53,
+          0.67,
+          0.78,
+          0.86,
+          0.91,
+          0.91,
+          0.93,
+          0.96,
+          0.98,
+          0.99,
+          1.0
+        ],
+        "anchor": "book centre",
+        "trigger": "cut on 'Nobody'; re-push on the close/'70 years'",
+        "motion_blur": "none (pages flip at 30 fps)",
+        "depth_layers": 2
+      },
+      {
+        "shot_type": "portrait / person intro",
+        "move": "ease-out push in to chest, then pull back when the ribbon/phrase arrives",
+        "amount": "x1.00->x1.27 (30 f) ; x1.27->x1.04 (30 f)",
+        "frames": 70,
+        "curve_lut_2f": [
+          0.0,
+          0.2,
+          0.43,
+          0.61,
+          0.61,
+          0.74,
+          0.82,
+          0.89,
+          0.89,
+          0.95,
+          0.95,
+          0.95,
+          0.97,
+          0.99,
+          1.0,
+          1.0
+        ],
+        "curve_lut_2f_pullback": [
+          -0.0,
+          -0.0,
+          0.16,
+          0.41,
+          0.58,
+          0.58,
+          0.71,
+          0.77,
+          0.77,
+          0.81,
+          0.88,
+          0.92,
+          0.92,
+          0.93,
+          0.99,
+          1.0
+        ],
+        "anchor": "face / name chips",
+        "trigger": "push on the name, pull on 'then ignored it'",
+        "motion_blur": "none",
+        "depth_layers": "3 (bg room, portrait, chips) - portrait parallax ~2x bg"
+      },
+      {
+        "shot_type": "date / accent reveal (dossier)",
+        "move": "accent push, ease-in-out",
+        "amount": "x1.04->x1.72",
+        "frames": 48,
+        "curve_lut_2f": [
+          0.0,
+          0.02,
+          0.05,
+          0.05,
+          0.08,
+          0.12,
+          0.18,
+          0.18,
+          0.27,
+          0.42,
+          0.42,
+          0.6,
+          0.72,
+          0.79,
+          0.79,
+          0.84,
+          0.88,
+          0.92,
+          0.92,
+          0.94,
+          0.96,
+          0.96,
+          0.98,
+          1.0,
+          1.0
+        ],
+        "anchor": "the date numerals",
+        "trigger": "the spoken year (peak speed at 42 % of move, f~296)",
+        "motion_blur": "heavy: Laplacian sharpness 49 -> 6 at peak",
+        "depth_layers": 3
+      },
+      {
+        "shot_type": "public stage / crowd plate",
+        "move": "snap pull then slow ease-back push",
+        "amount": "x1.00->x0.74 (30 f), x0.74->x0.86 (66 f)",
+        "frames": 96,
+        "curve_lut_2f": [
+          -0.0,
+          0.43,
+          0.63,
+          0.63,
+          0.75,
+          0.83,
+          0.88,
+          0.88,
+          0.93,
+          0.96,
+          0.98,
+          0.98,
+          0.99,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "curve_lut_2f_easeback": [
+          0.0,
+          0.0,
+          0.01,
+          0.01,
+          0.04,
+          0.06,
+          0.09,
+          0.09,
+          0.12,
+          0.2,
+          0.2,
+          0.29,
+          0.36,
+          0.41,
+          0.41,
+          0.46,
+          0.49,
+          0.52,
+          0.52,
+          0.54,
+          0.58,
+          0.58,
+          0.74,
+          0.78,
+          0.81,
+          0.81,
+          0.84,
+          0.87,
+          0.87,
+          0.87,
+          0.88,
+          0.99,
+          0.99,
+          1.0
+        ],
+        "anchor": "figure centre",
+        "trigger": "enters on the dissolve; ease-back under the punchline",
+        "motion_blur": "none",
+        "depth_layers": 3
+      },
+      {
+        "shot_type": "turning-point desk + prop slam",
+        "move": "pull on entry, re-push on the slam",
+        "amount": "x0.95->x0.81 (21 f) ; x0.81->x1.00 (15 f, ease-in)",
+        "frames": 42,
+        "curve_lut_2f": [
+          -0.0,
+          -0.0,
+          0.27,
+          0.49,
+          0.66,
+          0.79,
+          0.88,
+          0.95,
+          0.95,
+          0.98,
+          1.0
+        ],
+        "curve_lut_2f_repush": [
+          0.0,
+          0.05,
+          0.13,
+          0.13,
+          0.25,
+          0.43,
+          0.68,
+          1.0
+        ],
+        "anchor": "stamped title",
+        "trigger": "burn wipe in; re-push lands on the slam/'hit'",
+        "motion_blur": "on arm entry",
+        "depth_layers": 3
+      },
+      {
+        "shot_type": "fast montage portrait (soldier/officer)",
+        "move": "snap push + tilt-roll (est, noisy) / whip-in then pull",
+        "amount": "x1.00->x1.31 in ~8 f, roll est -12 deg; officer: x0.98->x0.72 ease-in to the cut",
+        "frames": "22-35",
+        "curve_lut_2f": [
+          -0.0,
+          0.05,
+          0.05,
+          0.11,
+          0.16,
+          0.21,
+          0.29,
+          0.4,
+          0.4,
+          0.54,
+          0.72,
+          1.0
+        ],
+        "anchor": "figure",
+        "trigger": "cut on 'The military'; whip on 'faster'",
+        "motion_blur": "yes on whip",
+        "depth_layers": 2
+      },
+      {
+        "shot_type": "adoption close-up (dark)",
+        "move": "ease-out pull + slight roll",
+        "amount": "x1.00->x0.84, roll est -9 deg",
+        "frames": 36,
+        "curve_lut_2f": [
+          -0.0,
+          0.18,
+          0.18,
+          0.34,
+          0.46,
+          0.56,
+          0.64,
+          0.72,
+          0.72,
+          0.77,
+          0.82,
+          0.88,
+          0.91,
+          0.92,
+          0.97,
+          0.97,
+          0.98,
+          0.99,
+          1.0
+        ],
+        "anchor": "zip line",
+        "trigger": "cut on 'Zippers'",
+        "motion_blur": "none",
+        "depth_layers": 3
+      },
+      {
+        "shot_type": "light-flip newsprint ('Suddenly')",
+        "move": "long push with lateral track, then roll",
+        "amount": "x1.00->x1.62 (75 f) + tx -1300 px; roll 0 -> -26 deg (63 f) while scale relaxes to x1.48",
+        "frames": 128,
+        "curve_lut_2f": [
+          0.0,
+          0.06,
+          0.11,
+          0.11,
+          0.15,
+          0.19,
+          0.21,
+          0.24,
+          0.26,
+          0.26,
+          0.29,
+          0.31,
+          0.33,
+          0.35,
+          0.38,
+          0.42,
+          0.42,
+          0.45,
+          0.5,
+          0.56,
+          0.62,
+          0.69,
+          0.69,
+          0.75,
+          0.8,
+          0.83,
+          0.86,
+          0.89,
+          0.89,
+          0.91,
+          0.94,
+          0.95,
+          0.97,
+          0.98,
+          0.98,
+          0.99,
+          1.0,
+          1.0
+        ],
+        "curve_lut_2f_roll": [
+          -0.0,
+          0.01,
+          0.03,
+          0.05,
+          0.05,
+          0.08,
+          0.13,
+          0.2,
+          0.28,
+          0.38,
+          0.46,
+          0.46,
+          0.55,
+          0.62,
+          0.66,
+          0.7,
+          0.75,
+          0.75,
+          0.78,
+          0.81,
+          0.84,
+          0.86,
+          0.89,
+          0.89,
+          0.92,
+          0.93,
+          0.95,
+          0.96,
+          0.97,
+          0.97,
+          0.98,
+          0.99,
+          1.0
+        ],
+        "anchor": "typed word being spoken (camera follows the typing line)",
+        "trigger": "cut on 'Suddenly'; roll starts as the question card slides in",
+        "motion_blur": "light",
+        "depth_layers": 2
+      },
+      {
+        "shot_type": "payoff wall + hero drop",
+        "move": "small push while labels type, then pull-back with the drop, then back-swing",
+        "amount": "x1.00->x1.06->x1.01; drop x1.01->x0.70 (33 f); back-swing ->x0.81 (30 f)",
+        "frames": 163,
+        "curve_lut_2f": [
+          -0.0,
+          0.05,
+          0.05,
+          0.19,
+          0.42,
+          0.42,
+          0.6,
+          0.73,
+          0.82,
+          0.82,
+          0.87,
+          0.93,
+          0.96,
+          0.96,
+          0.98,
+          0.99,
+          1.0
+        ],
+        "curve_lut_2f_backswing": [
+          0.0,
+          0.0,
+          0.0,
+          0.31,
+          0.58,
+          0.73,
+          0.73,
+          0.82,
+          0.89,
+          0.89,
+          0.95,
+          0.97,
+          0.98,
+          0.98,
+          0.99,
+          1.0
+        ],
+        "anchor": "label stack -> hero object",
+        "trigger": "pull starts with the drop (f866), back-swing on the year tag (f888-900)",
+        "motion_blur": "heavy on the drop (sharpness 265 -> 12), DOF rack in",
+        "depth_layers": "3 (wall, labels, hero object)"
+      },
+      {
+        "shot_type": "name reveal stamp board",
+        "move": "pull, re-push, then fast stamp pull",
+        "amount": "x1.00->x0.81 (33 f); ->x0.93 (30 f); stamp pull x0.92->x0.73 (24 f, ease-in-out)",
+        "frames": 100,
+        "curve_lut_2f": [
+          -0.0,
+          0.2,
+          0.2,
+          0.38,
+          0.5,
+          0.61,
+          0.61,
+          0.69,
+          0.76,
+          0.83,
+          0.83,
+          0.88,
+          0.93,
+          0.96,
+          0.96,
+          1.0,
+          1.0
+        ],
+        "curve_lut_2f_stamp": [
+          -0.0,
+          0.01,
+          0.06,
+          0.15,
+          0.15,
+          0.33,
+          0.68,
+          0.84,
+          0.84,
+          0.93,
+          0.97,
+          0.97,
+          1.0
+        ],
+        "anchor": "stamp",
+        "trigger": "stamp pull starts 5 f after the stamp lands (f1013), ~0.2 s before the spoken name",
+        "motion_blur": "stamp only",
+        "depth_layers": 3
+      },
+      {
+        "shot_type": "CTA book",
+        "move": "push on page turn, hold, pull out at end",
+        "amount": "x1.05->x1.25 (30 f); hold 57 f; x1.25->x0.88 (39 f)",
+        "frames": 159,
+        "curve_lut_2f": [
+          0.0,
+          0.0,
+          0.28,
+          0.45,
+          0.45,
+          0.61,
+          0.73,
+          0.82,
+          0.82,
+          0.89,
+          0.93,
+          0.97,
+          0.97,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "curve_lut_2f_end": [
+          -0.0,
+          0.01,
+          0.03,
+          0.06,
+          0.06,
+          0.11,
+          0.17,
+          0.25,
+          0.25,
+          0.38,
+          0.55,
+          0.55,
+          0.72,
+          0.84,
+          0.91,
+          0.91,
+          0.95,
+          0.98,
+          0.99,
+          0.99,
+          1.0
+        ],
+        "anchor": "left page screenshot",
+        "trigger": "page turn / end card",
+        "motion_blur": "none",
+        "depth_layers": 2
+      }
+    ],
+    "curve_families": {
+      "snap_ease_out": "used on every shot entry (peak speed at 0-10 % of move; 50 % done by ~20 %)",
+      "ease_in_out_accent": "used once per section for the date/stamp/'suddenly' accent (peak speed at 42-56 % of move)",
+      "two_stage_pull": "pull then ease back 37-61 % of the pull (hero drop, name board) - a deliberate back-swing, not a spring"
+    },
+    "transitions_camera": "Cuts reset the camera to x1.00 and the new shot starts at full speed (snap ease-out), so speed carries over visually. Defocus cuts: last shot blurs out 6-12 f while the next racks in. Whip (f557-569): content moves LEFT (camera pans right) 91/202/126/73/50 px per unique frame (1080 scale), decelerating, still on 12 fps, sharpness drops ~70 %. Dissolve: both layers keep drifting during the 24 f double exposure.",
+    "shake": "none (no handheld jitter; residual frame-to-frame noise below ORB measurement noise)",
+    "forbidden": [
+      "locked-off static shots",
+      "handheld shake",
+      "dolly-zoom",
+      "bouncy/spring overshoot camera",
+      "fast spin > 30 deg",
+      "30 fps smooth drift (drift must step on 12 fps)"
+    ]
+  },
+  "textures_overlays": {
+    "layers": [
+      {
+        "name": "aged paper / wood / plaster plates",
+        "type": "paper",
+        "order": "under",
+        "blend": "normal",
+        "opacity": 1.0,
+        "size_or_scale": "full-frame plates with stains, burnt/torn edges baked in",
+        "animated": "static (moves only with camera)",
+        "measured": "frame diffs on a static hold (f850-853) = 0.00; no texture boil"
+      },
+      {
+        "name": "oval vignette",
+        "type": "vignette",
+        "order": "over",
+        "blend": "multiply",
+        "opacity": "edge midpoints -34 %, corners -51..-58 %",
+        "size_or_scale": "flat to r=0.6, 0.90 at r=0.8, 0.66 at r=1.0, 0.49 at r=1.2, 0.42 at r=1.4 (r=1 at frame edge midpoints)",
+        "animated": "static, re-centred per shot on the subject",
+        "measured": "radial luma profile / centre luma, 100 frames f0-1040; per-shot centre/corner e.g. newsprint 176/64, dossier 146/76, portrait 49/19"
+      },
+      {
+        "name": "shallow depth of field",
+        "type": "DOF blur",
+        "order": "over (per depth plane)",
+        "blend": "normal",
+        "opacity": 1.0,
+        "size_or_scale": "background plane blurred est 4-8 px (1080) behind portraits/labels; racks to full blur on defocus cuts in 6-12 f",
+        "animated": "keyframed racks (defocus cuts f136-148, f775-776; boot drop rack f870-886)",
+        "measured": "Laplacian variance per frame (sharp ~500-600, racked ~10-50)"
+      },
+      {
+        "name": "motion blur",
+        "type": "DOF blur",
+        "order": "over",
+        "blend": "normal",
+        "opacity": 1.0,
+        "size_or_scale": "only on accent pushes, whips, drops: sharpness 49->6 (push), 130->38 (whip), 265->12 (drop)",
+        "animated": "per frame on fast moves",
+        "measured": "Laplacian variance"
+      },
+      {
+        "name": "warm grade",
+        "type": "grade",
+        "order": "over",
+        "blend": "normal",
+        "opacity": 1.0,
+        "size_or_scale": "global",
+        "animated": "static per shot",
+        "measured": "LAB means: shadows b +8, mids b +19, highlights b +22, a +4..+7"
+      },
+      {
+        "name": "lantern / lamp glow",
+        "type": "glow",
+        "order": "over",
+        "blend": "screen/add",
+        "opacity": "pulse +-8 % luma, period ~24 f",
+        "size_or_scale": "large soft bloom around light sources",
+        "animated": "per unique frame",
+        "measured": "top-region luma f598-645 (38->60->41->51)"
+      },
+      {
+        "name": "paint smoke / particles",
+        "type": "light leak",
+        "order": "over",
+        "blend": "screen/normal",
+        "opacity": "est 60-80 %",
+        "size_or_scale": "one horizontal red/blue band; particle swarm assembles text",
+        "animated": "per frame, only in the 'still nobody cared' beat (f404-464)",
+        "measured": "visual (sheets)"
+      },
+      {
+        "name": "double exposure",
+        "type": "overlay",
+        "order": "over",
+        "blend": "screen/normal 50 %",
+        "opacity": "crossfade 24 f",
+        "size_or_scale": "full frame",
+        "animated": "transition only (f336-360)",
+        "measured": "visual (sheets)"
+      },
+      {
+        "name": "burnt-paper wipe",
+        "type": "overlay",
+        "order": "over",
+        "blend": "normal with glowing ember edge",
+        "opacity": 1.0,
+        "size_or_scale": "full frame",
+        "animated": "14 f transition (f466-480)",
+        "measured": "visual (sheets) + cut list"
+      },
+      {
+        "name": "film grain",
+        "type": "grain",
+        "order": "over",
+        "blend": "overlay",
+        "opacity": "none/negligible",
+        "size_or_scale": "fine high-pass std 0.6-1.0 luma at 720 px (sigma 1)",
+        "animated": "none measured - grain does not change between frames on a static hold",
+        "measured": "high-pass std + diff of consecutive unique frames on static plaster wall f820-853 (diff pattern = camera micro-drift, not noise)"
+      }
+    ],
+    "grade": {
+      "black_point": "luma p1 = 15 avg (4 darkest portrait shot .. 29 newsprint); never pure black",
+      "white_point": "luma p99 = 194 avg (133 dark uniform shot .. 230 pinboard); never pure white",
+      "saturation": "HSV S mean 118/255 (46 %); range 82 (paper wall) .. 156 (dark uniform)",
+      "tint": "warm amber/sepia: R-B +45 avg (+28..+66); LAB b +8 shadows / +19 mids / +22 highlights, no teal shadows",
+      "contrast_curve": "luma percentiles 1/5/25/50/75/95/99 = 9/17/45/83/161/207/217 - lifted blacks, soft rolled-off highlights, wide mid S"
+    },
+    "per_section": "Grade and vignette stay; luma arc changes per beat: hook 72, neglect 67, portrait 40 (dark brown), dossier 122, fair 104, war 78-88, uniform 38 (darkest, lantern glow added), 'Suddenly' 167 (brightest, vignette strongest relative), payoff 128, name 99, CTA 106. Smoke/particles only in 'still nobody cared'; double exposure only 2nd-inventor -> public stage; burn wipe only into the turning point; glow only in the darkest beat.",
+    "forbidden": [
+      "animated film grain / dust / scratches / flicker",
+      "scanlines, VHS, halftone",
+      "pure white or pure black",
+      "cool/teal grade",
+      "neon colours",
+      "flat vector textures without paper/wood plates",
+      "hard-edged (unfeathered) cut-outs"
+    ]
+  }
+}

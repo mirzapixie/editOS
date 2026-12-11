@@ -1,0 +1,9 @@
+{
+ "image": "Vintage_anatomical_heart_engraving_04a50_cut.png",
+ "size": [
+  1409,
+  2076
+ ],
+ "joints": {},
+ "note": "auto-marked (MediaPipe Pose); check every point on the _marks.jpg before rigging"
+}

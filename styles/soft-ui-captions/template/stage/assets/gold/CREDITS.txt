@@ -1,0 +1,5 @@
+Example photos for the three photo frames. All from unsplash.com under the Unsplash License (free to use, including commercially).
+g1.jpg  gold bars    unsplash.com/photos/shiny-gold-bars-in-stack-Y9U4XZYbSQ4
+g2.jpg  gold coins   images.unsplash.com/photo-1755369355222-8146801ccf90
+g3.jpg  necklace     images.unsplash.com/photo-1783541507490-edb026e2a961
+Replace them with your own 3:4 pictures (900 px wide is enough) and keep the file names, or change the names in su.js (G.photos).

@@ -1,0 +1,4 @@
+#!/bin/sh
+# editOS command line. Usage: edos <command> ...   (edos -h for the list)
+D="$(cd "$(dirname "$0")/.." && pwd)"
+PATH="$D/bin:$PATH" exec "$D/.venv/bin/python" "$D/tools/edos.py" "$@"

@@ -1,0 +1,338 @@
+{
+ "kit": "editos-palette-kit",
+ "version": "0.1",
+ "id": "glow-3d-launch",
+ "name": "Glow 3D Launch",
+ "tagline": "Dark glow field, problem colour turns into product colour, 3D glass badge and UI cards.",
+ "use": "Product launch film with a problem-to-product story, 41 s",
+ "source": "Accepted edit 2: pin 3 v0.5 \"3D orange\" (accepted 2026-12-06)",
+ "status": "accepted edit, ported to slots (v0.1)",
+ "stage": "stage.html",
+ "format": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "frames": 1235,
+  "duration": 41.17,
+  "aspect": "16:9"
+ },
+ "renderArgs": {
+  "final": [],
+  "preview": []
+ },
+ "audio": null,
+ "preview": "preview.mp4",
+ "poster": "poster.jpg",
+ "look": {
+  "world": "Black world with one moving light source and bokeh dust; act 1 in the problem colour, act 2 in the product colour",
+  "fonts": [
+   "Inter"
+  ],
+  "colours": {
+   "background": "#080808",
+   "problem": "#f2bd2b",
+   "product": "#ff7a1a"
+  },
+  "motion": "Radar wipe, rewind flicker, pixel glitch, scatter-assemble wordmark, three.js 3D shots (badge, UI cards, table) with Mono Punch curves and springs, rack focus through bloom",
+  "sound": "None yet (silent)"
+ },
+ "sections": [
+  {
+   "id": "s1",
+   "name": "Timeline scrub with the problem title",
+   "from": 0,
+   "to": 95,
+   "job": "Name the task",
+   "slots": [],
+   "text": [
+    "Reel",
+    "editing",
+    "9 AM",
+    "10 AM",
+    "11 AM",
+    "12 PM",
+    "1 PM",
+    "2 PM",
+    "3 PM",
+    "4 PM",
+    "5 PM",
+    "6 PM",
+    "7 PM"
+   ]
+  },
+  {
+   "id": "s2",
+   "name": "Dial sweep: cost lines wipe in",
+   "from": 96,
+   "to": 191,
+   "job": "The pain",
+   "slots": [],
+   "text": [
+    "takes",
+    "8+ hours",
+    "and costs",
+    "$500+",
+    "and introducing"
+   ]
+  },
+  {
+   "id": "s3",
+   "name": "Flash, glitch, wordmark assembles",
+   "from": 192,
+   "to": 259,
+   "job": "Introduce the brand",
+   "slots": [
+    "brand_a",
+    "brand_b"
+   ],
+   "text": [
+    "Introducing"
+   ]
+  },
+  {
+   "id": "s4",
+   "name": "3D glass badge, typed words",
+   "from": 260,
+   "to": 391,
+   "job": "Hero object",
+   "slots": [],
+   "text": [
+    "STUDIO",
+    "Edit with Claude",
+    "end-to-end"
+   ]
+  },
+  {
+   "id": "s5",
+   "name": "Rack focus to the product card",
+   "from": 392,
+   "to": 476,
+   "job": "Show the product",
+   "slots": [],
+   "text": [
+    "editOS · the Claude editing studio",
+    "Hook cut",
+    "B-roll pass",
+    "Captions",
+    "Sound design",
+    "Colour",
+    "Export",
+    "DONE",
+    "AUTO",
+    "PUBLISH"
+   ]
+  },
+  {
+   "id": "s6",
+   "name": "Feature line, sources card",
+   "from": 477,
+   "to": 566,
+   "job": "Feature 1",
+   "slots": [],
+   "text": [
+    "Drop raw clips into a clean",
+    "Sources",
+    "Status",
+    "Phone footage",
+    "Camera roll",
+    "Drive folder",
+    "Screen recordings",
+    "Auto-import new clips",
+    "CONNECTED",
+    "SYNCING"
+   ]
+  },
+  {
+   "id": "s7",
+   "name": "Word chain and letter spread",
+   "from": 567,
+   "to": 699,
+   "job": "Speed",
+   "slots": [
+    "spread_word"
+   ],
+   "text": [
+    "timeline in",
+    "CLIP_01 · 00:14",
+    "AUTO · SYNC",
+    "TRACK A1",
+    "<30 secs",
+    "auto",
+    "auto-generate a"
+   ]
+  },
+  {
+   "id": "s8",
+   "name": "Score gauges and the inline toggle",
+   "from": 700,
+   "to": 839,
+   "job": "Quality",
+   "slots": [],
+   "text": [
+    "Hook",
+    "Story beats",
+    "B-roll",
+    "Pace",
+    "Score",
+    "from your footage",
+    "Reel score",
+    "and finish your",
+    "and",
+    "your",
+    "DRAFT"
+   ]
+  },
+  {
+   "id": "s9",
+   "name": "Decode line, mark, table card",
+   "from": 840,
+   "to": 967,
+   "job": "Feature 3",
+   "slots": [],
+   "text": [
+    "reel in one click",
+    "Clip",
+    "Action",
+    "CLIP_01",
+    "CLIP_02",
+    "CLIP_03",
+    "CLIP_04",
+    "CLIP_05",
+    "CLIP_06",
+    "CLIP_07",
+    "CLIP_08",
+    "CUT ✓"
+   ]
+  },
+  {
+   "id": "s10",
+   "name": "Big type pan, closing lines, end card with button",
+   "from": 968,
+   "to": 1234,
+   "job": "Close and CTA",
+   "slots": [],
+   "text": [
+    "Get",
+    "REEL",
+    "Reel Ready",
+    "in minutes",
+    "not",
+    "not hours",
+    "without breaking the bank",
+    "See our work"
+   ]
+  }
+ ],
+ "slots": {
+  "note": "Every default is placeholder copy guessed during the recreate, unless the label says otherwise. \"copy\" = named text slots, \"text\" = whole lines swapped wherever the film draws them, \"colors\" = hex, \"assets\" = image files.",
+  "labels": {
+   "brand_a": "Wordmark, first part (white)",
+   "brand_b": "Wordmark, second part (product colour)",
+   "spread_word": "Short word that spreads on the tree (3 letters is best)",
+   "problem": "Problem colour (act 1)",
+   "product": "Product colour (act 2, 3D objects, pills)"
+  },
+  "defaults": {
+   "copy": {
+    "brand_a": "edit",
+    "brand_b": "OS",
+    "spread_word": "CUT"
+   },
+   "colors": {
+    "problem": "#f2bd2b",
+    "product": "#ff7a1a"
+   },
+   "assets": {},
+   "text": {
+    "Reel": "Reel",
+    "editing": "editing",
+    "9 AM": "9 AM",
+    "10 AM": "10 AM",
+    "11 AM": "11 AM",
+    "12 PM": "12 PM",
+    "1 PM": "1 PM",
+    "2 PM": "2 PM",
+    "3 PM": "3 PM",
+    "4 PM": "4 PM",
+    "5 PM": "5 PM",
+    "6 PM": "6 PM",
+    "7 PM": "7 PM",
+    "takes": "takes",
+    "8+ hours": "8+ hours",
+    "and costs": "and costs",
+    "$500+": "$500+",
+    "and introducing": "and introducing",
+    "Introducing": "Introducing",
+    "STUDIO": "STUDIO",
+    "Edit with Claude": "Edit with Claude",
+    "end-to-end": "end-to-end",
+    "editOS · the Claude editing studio": "editOS · the Claude editing studio",
+    "Hook cut": "Hook cut",
+    "B-roll pass": "B-roll pass",
+    "Captions": "Captions",
+    "Sound design": "Sound design",
+    "Colour": "Colour",
+    "Export": "Export",
+    "DONE": "DONE",
+    "AUTO": "AUTO",
+    "PUBLISH": "PUBLISH",
+    "Drop raw clips into a clean": "Drop raw clips into a clean",
+    "Sources": "Sources",
+    "Status": "Status",
+    "Phone footage": "Phone footage",
+    "Camera roll": "Camera roll",
+    "Drive folder": "Drive folder",
+    "Screen recordings": "Screen recordings",
+    "Auto-import new clips": "Auto-import new clips",
+    "CONNECTED": "CONNECTED",
+    "SYNCING": "SYNCING",
+    "timeline in": "timeline in",
+    "CLIP_01 · 00:14": "CLIP_01 · 00:14",
+    "AUTO · SYNC": "AUTO · SYNC",
+    "TRACK A1": "TRACK A1",
+    "<30 secs": "<30 secs",
+    "auto": "auto",
+    "auto-generate a": "auto-generate a",
+    "Hook": "Hook",
+    "Story beats": "Story beats",
+    "B-roll": "B-roll",
+    "Pace": "Pace",
+    "Score": "Score",
+    "from your footage": "from your footage",
+    "Reel score": "Reel score",
+    "and finish your": "and finish your",
+    "and": "and",
+    "your": "your",
+    "DRAFT": "DRAFT",
+    "reel in one click": "reel in one click",
+    "Clip": "Clip",
+    "Action": "Action",
+    "CLIP_01": "CLIP_01",
+    "CLIP_02": "CLIP_02",
+    "CLIP_03": "CLIP_03",
+    "CLIP_04": "CLIP_04",
+    "CLIP_05": "CLIP_05",
+    "CLIP_06": "CLIP_06",
+    "CLIP_07": "CLIP_07",
+    "CLIP_08": "CLIP_08",
+    "CUT ✓": "CUT ✓",
+    "Get": "Get",
+    "REEL": "REEL",
+    "Reel Ready": "Reel Ready",
+    "in minutes": "in minutes",
+    "not": "not",
+    "not hours": "not hours",
+    "without breaking the bank": "without breaking the bank",
+    "See our work": "See our work"
+   }
+  }
+ },
+ "knownGaps": [
+  "Silent.",
+  "The glass is a tinted gloss, not true refraction; card angles and sections 1 to 3 are timed by eye.",
+  "The UI cards are drawn mock screens: their labels are slots, but a real screenshot slot is not built yet.",
+  "The end-card mark is three drawn bars, not a logo image slot.",
+  "Typed lines scale their typing speed to the new length; very long lines can overflow the frame."
+ ],
+ "pieces": "pieces.json"
+}

@@ -1,0 +1,10 @@
+faster-whisper
+pydub
+opencv-python
+pyloudnorm
+soundfile
+numpy
+Pillow
+mediapipe
+rembg
+# optional, for local TTS in some styles: kokoro-onnx, sherpa-onnx

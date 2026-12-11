@@ -1,0 +1,110 @@
+{
+ "kit": "talking-head-kit",
+ "version": "1.0",
+ "palettes": [
+  {
+   "id": "talking-head-edit-1",
+   "name": "Talking head edit palette 1",
+   "tagline": "Violet studio talking head: giant word behind the speaker, word-timed captions, counter card, numbered cards, strike list, 3D object cutaway; main words write on with the glow text animation.",
+   "use": "Talking-head reel cut to the speaker's own words, 59 s, 9:16 (default: the Sarath avatar clip)",
+   "duration": 59.07,
+   "fps": 30,
+   "aspect": "9:16",
+   "sound": true,
+   "soundLabel": "voice + SFX",
+   "path": "palettes/talking-head-edit-1/palette.json",
+   "slotCount": 80
+  },
+  {
+   "id": "talking-head-edit-2",
+   "name": "Talking head edit palette 2",
+   "tagline": "Room mode: the presenter keeps their real background; living-colour kinetic type, depth layers in front of and behind them, neon word, comment bubbles; main words write on with the glow text animation.",
+   "use": "Hyper-edited talking-head reel in the presenter's own room: hook number, twist, depth-layered poster beat, comment bubbles, keyword CTA. 19 s, 9:16 (default: the Sarath avatar clip)",
+   "duration": 19.2,
+   "fps": 30,
+   "aspect": "9:16",
+   "sound": true,
+   "soundLabel": "voice + SFX",
+   "path": "palettes/talking-head-edit-2/palette.json",
+   "slotCount": 48
+  },
+  {
+   "id": "talking-head-edit-3",
+   "name": "Talking head edit palette 3",
+   "tagline": "Room mode: the presenter stays in their own room; a black portal hangs behind them, pixel-bitmap words one at a time, a white pixel that jumps across the frame, a typed line on black, dots that become a starburst, a white brand card.",
+   "use": "Short 6.8 s hook reel: one-word-at-a-time question, typed pain line, starburst 'focus' beat, brand card, end line with brackets. 9:16 (default: the Sarath avatar clip).",
+   "duration": 6.77,
+   "fps": 30,
+   "aspect": "9:16",
+   "sound": true,
+   "soundLabel": "reference SFX",
+   "path": "palettes/talking-head-edit-3/palette.json",
+   "slotCount": 21
+  },
+  {
+   "id": "talking-head-edit-4",
+   "name": "Talking head edit palette 4",
+   "tagline": "Room mode: the presenter stays in his own room with a glowing violet card behind him; white UI beats in between: a counting capsule, typed lines, photo cards that spring and spin in, then one word at a time over faint radar rings.",
+   "use": "9 s hook reel: big promise on a card behind the presenter, a 'what if' stat (counter + typed line + portrait card), a twist (team card), a doubt line back on the presenter, then the answer one word at a time. 9:16 (default: the Sarath avatar clip).",
+   "duration": 9.0,
+   "fps": 30,
+   "aspect": "9:16",
+   "sound": true,
+   "soundLabel": "reference SFX",
+   "path": "palettes/talking-head-edit-4/palette.json",
+   "slotCount": 18
+  },
+  {
+   "id": "talking-head-edit-5",
+   "name": "Talking head edit palette 5",
+   "tagline": "Room mode: the presenter stays in their own room; pixel-bitmap words, lime tags and brackets, a scrambling big word, a light streak into a yours-vs-theirs comparison, a rolodex question list, a lime pixel burst, a word that drops in letter by letter, a brand card.",
+   "use": "8.9 s 'congrats, but...' hook reel: praise, comparison, question with a stepping list, promise, brand card. 9:16 (default: the Sarath avatar clip).",
+   "duration": 8.87,
+   "fps": 30,
+   "aspect": "9:16",
+   "sound": true,
+   "soundLabel": "reference SFX",
+   "path": "palettes/talking-head-edit-5/palette.json",
+   "slotCount": 16
+  },
+  {
+   "id": "talking-head-edit-6",
+   "name": "Talking head edit palette 6",
+   "tagline": "Room mode: the presenter stays in his own room with a glass phone panel behind him; a light streak orbits him and whips into a glass arrow card that drops into red; a moss sphere grows out of it into a green world with pixel blocks and popping task cards; back in the room for a big end word with a thought bubble.",
+   "use": "8.1 s problem-agitate reel: claim on a phone panel, typed twist on an arrow card, cause in a green world with task cards, big end word. 9:16 (default: the Sarath avatar clip).",
+   "duration": 8.1,
+   "fps": 30,
+   "aspect": "9:16",
+   "sound": true,
+   "soundLabel": "reference SFX",
+   "path": "palettes/talking-head-edit-6/palette.json",
+   "slotCount": 15
+  },
+  {
+   "id": "talking-head-edit-7",
+   "name": "Talking head edit palette 7: Glow Glass",
+   "tagline": "Room mode with the editOS glow look: giant glowing words behind the head, frosted glass UI in front, neon counter ring, timeline ruler, glass 3D tiles, waitlist bar, comment CTA; one orange accent.",
+   "use": "Creator / product talking-head reel with numbers and a comment-keyword CTA, 21.7 s, 9:16 (default: the Sarath avatar blue-room clip)",
+   "duration": 21.67,
+   "fps": 30,
+   "aspect": "9:16",
+   "sound": true,
+   "soundLabel": "voice + SFX",
+   "path": "palettes/talking-head-edit-7/palette.json",
+   "slotCount": 28
+  },
+  {
+   "id": "talking-head-edit-8",
+   "name": "Talking head edit palette 8",
+   "tagline": "Lime glow tutorial reel: white silhouette strobe hook, wavy lime-edged B-roll panel behind the speaker, glowing condensed words that pop letter by letter, lime boxes that wipe and type, giant DAY number behind him, phone cards with corner brackets, glowing split-screen tutorial, COMMENT keyword CTA.",
+   "use": "54 s glow-effect tutorial / how-to reel in the presenter's own room, SFX only (no voice-over), 9:16 (default: the Sarath avatar clip)",
+   "duration": 54.3,
+   "fps": 30,
+   "aspect": "9:16",
+   "sound": true,
+   "soundLabel": "SFX only",
+   "path": "palettes/talking-head-edit-8/palette.json",
+   "slotCount": 38
+  }
+ ]
+}

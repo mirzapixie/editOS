@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Palette B · Cinematic History engine</title>
+<style>
+@font-face{font-family:'Anton';src:url(fonts/Anton.woff2)}
+@font-face{font-family:'Lilita';src:url(fonts/Lilita_One.woff2)}
+@font-face{font-family:'Playfair';font-style:italic;font-weight:700;src:url(fonts/Playfair_Display_ital_wght_1_700.woff2)}
+@font-face{font-family:'SpaceMono';font-weight:700;src:url(fonts/Space_Mono_wght_700.woff2)}
+@font-face{font-family:'Inter';font-weight:800;src:url(fonts/Inter_wght_600_800.woff2)}
+@font-face{font-family:'ArchivoBlack';src:url(fonts/Archivo_Black.woff2)}
+html,body{margin:0;background:#111}
+canvas{display:block;width:540px;height:960px}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+/* ==========================================================================
+   PALETTE B — "Cinematic History" (recreated from reel 2, 10 sections)
+   Frame = pure function of t. Everything topic-specific comes from JOB.
+   Times below are REFERENCE seconds (ref frame / 30). JOB.timemap maps our t → ref t
+   per section (moves 1:1, holds stretch). Default = identity (our VO = ref length).
+   ========================================================================== */
+const W = 1080, H = 1920, FPS = 30;
+const cv = document.getElementById('c'), X = cv.getContext('2d');
+
+/* ---------- THEME (measured on reference pixels, see 03_MOTION_GRAPHICS.md) ---------- */
+const THEMES = {
+  reference: {
+    white: '#FFFBFA', yellow: '#FBE545', red: '#D4191F', redHi: '#D12124', redGlow: '#EB252E',
+    ink: '#4F1813', pillBg: 'rgba(93,61,45,0.88)', pillText: '#FFFFFF',
+    paperLit: '#EFC68A', paperMid: '#DEA367', paperDark: '#89432A',
+    redBg: '#CA2022', redBgDark: '#7F1A1C', docPaper: '#DEB384', docInk: '#2B1E14',
+    dust: '#454344', dustDark: '#1E1C1D', ctaBg: '#2A2829', urlGreen: '#3DF757', monitor: '#C19867',
+    quote: '#FFF6F0', extrudeWhite: '#9AA3B5', extrudeRed: '#7A0F14', cardPaper: '#F3EFE8',
+  },
+};
+
+/* ---------- JOB (the swappable part: topic text, assets, timing, brand) ---------- */
+let JOB = window.JOB || {
+  theme: 'reference',
+  assets: { brand: '../assets/brand/logo_ref.png', crt_cut: '../assets/flow_clean/crt_cut.png',
+    s1_wide: '../assets/flow_clean/s1_wide.jpg', s1_close: '../assets/flow_clean/s1_close.jpg', s2_plate: '../assets/flow_clean/s2_plate.jpg', s3_plate: '../assets/flow_clean/s3_plate.jpg',
+    s4_card: '../assets/flow_clean/s4_card.jpg', s5_card: '../assets/flow_clean/s5_card.jpg', s6_wide: '../assets/flow_clean/s6_wide.jpg', s6_close: '../assets/flow_clean/s6_close.jpg',
+    s7_plate: '../assets/flow_clean/s3_plate.jpg', s8_plate: '../assets/flow_clean/s8_plate.jpg', s9_plate: '../assets/flow_clean/s9_plate.jpg',
+    s2_plate_clean: '../assets/flow_clean/s2_plate_clean.jpg', s2_digger_cut: '../assets/flow_clean/s2_digger_cut.png',
+    s6_wide_clean: '../assets/flow_clean/s6_wide_clean.jpg', s6_arm_cut: '../assets/flow_clean/s6_arm_cut.png' },
+  rig: { digger: { bbox: [686, 599], pivot: [880, 1215] }, arm: { bbox: [813, 1083], pivot: [835, 1150], down: 62 } },   // slot -> image url (see 04_BROLL.md)
+  crt: { size: [1536, 2752], bbox: [114, 763, 1433, 2008], screen: [239, 900, 1058, 825] },
+  // per-slot base framing (zoom, pan) so each plate sits like the reference frame
+  frame: { s3_plate: { z: 1.4, x: 0.02, y: -0.04 }, s7_plate: { z: 1.3, x: 0.02, y: -0.03 }, s6_close: { z: 1.3, x: 0.08, y: 0.04 }, s9_plate: { z: 1.3, x: 0, y: 0.06 }, s8_plate: { z: 1.1, x: 0, y: 0 }, s2_plate: { z: 1.6, x: 0, y: 0.32 }, s7_pan: { pz: 1.9, px: 0.02 } },
+  text: {
+    s2: ['OUT OF', 'HIS GRAVE'], s3: ['PUT ON', 'TRIAL.'], s4_date: '897 AD',
+    s4_name: 'FORMOSVS · I · PP · CORSICA', s5_name: 'STEPHANVS · VI · PP · ROMANVS',
+    s6_quote: ['“DRESSED IN', 'PAPAL ROBES.”'], s7_quote: ['“ANSWER ON', 'HIS BEHALF!”'],
+    s8_quote: ['“YOU ARE', 'GUILTY”'],
+    s8_doc: { kicker: 'HISTORICAL RECORD', vol: 'VOL. II', page: 'P. 184', title: ['The Trial and', 'Aftermath'],
+      lead: ['He was declared guilty, his papal', 'decisions were cancelled, and his', 'body was thrown into the Tiber River.'],
+      body: [['The trial, held under Pope Stephen VI, was intended', 'to erase Formosus\'s legacy. His decrees, appointments,', 'and ordinations were declared invalid, as if his entire', 'papacy had never existed.'],
+             ['After the verdict, his body was exhumed, dressed in', 'the papal garments, and placed on trial before the court.', 'In a shocking act of humiliation, his remains were later', 'cast into the Tiber River.'],
+             ['This event, known as the Cadaver Synod, remains one', 'of the most notorious and bizarre episodes in the history', 'of the papacy.']] },
+    s9_words: ['One', 'of', "history's", 'strangest', 'trials'], s9_head: ['WHO WAS', 'ALREADY'], s9_glow: 'DEAD',
+    s10: ['MAKE', 'HISTORY LOOK', 'CINEMATIC'], url: 'editOS',
+  },
+  // caption pill chunks for the paper sections [t0, t1, text] (ref seconds)
+  captions: [[4.50, 6.00, 'In 897, his'], [6.00, 6.50, 'name was'], [6.50, 6.93, 'Pope'], [6.93, 8.10, 'Formosus.'],
+             [8.10, 8.40, 'Months'], [8.40, 8.85, 'after his'], [8.85, 9.55, 'death, his'], [9.55, 10.40, 'successor,'],
+             [10.40, 10.62, 'Pope'], [10.62, 10.95, 'Stephen'], [10.95, 11.70, 'VI,'], [11.70, 12.00, 'ordered'],
+             [16.10, 16.25, 'corpse'], [16.25, 16.50, 'was'], [16.50, 16.90, 'placed on'], [16.90, 17.45, 'a throne'], [17.45, 17.85, 'inside a'],
+             [17.85, 18.25, 'courtroom'], [18.25, 18.92, ', where a'], [18.92, 19.45, 'deacon'], [19.45, 19.58, 'was'], [19.58, 20.10, 'forced to'],
+             [20.10, 20.38, 'answer'], [20.38, 20.90, 'questions'], [20.90, 21.18, 'on his'], [21.18, 21.90, 'behalf.']],
+  // doc highlight: per lead line [t0, t1] (ref seconds) — driven by VO words
+  docHi: [[24.80, 25.60], [25.60, 26.40], [26.40, 27.60]],
+  timemap: null,
+};
+
+/* ---------- SECTIONS (ref seconds) ---------- */
+const SEC = [
+  { id: 1, t0: 0 / 30, t1: 44 / 30 }, { id: 2, t0: 44 / 30, t1: 97 / 30 }, { id: 3, t0: 97 / 30, t1: 135 / 30 },
+  { id: 4, t0: 135 / 30, t1: 252 / 30 }, { id: 5, t0: 252 / 30, t1: 360 / 30 }, { id: 6, t0: 360 / 30, t1: 480 / 30 },
+  { id: 7, t0: 480 / 30, t1: 660 / 30 }, { id: 8, t0: 660 / 30, t1: 855 / 30 }, { id: 9, t0: 855 / 30, t1: 1036 / 30 },
+  { id: 10, t0: 1036 / 30, t1: 1181 / 30 },
+];
+const DURATION = 39.367;
+
+/* ---------- math / curves ---------- */
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const F = f => f / FPS;                                   // ref frame -> seconds
+const C = {
+  outExpo: p => p >= 1 ? 1 : 1 - Math.pow(2, -10 * p),
+  outCubic: p => 1 - Math.pow(1 - p, 3),
+  inCubic: p => p * p * p,
+  inOut: p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2,
+  inOutSine: p => -(Math.cos(Math.PI * p) - 1) / 2,
+  // measured: settle with ~12% overshoot (card lands, headline pops)
+  settle: p => { if (p >= 1) return 1; const s = 1 - Math.exp(-6.5 * p) * Math.cos(7.5 * p); return s; },
+  // measured on 897 AD rise: x(t)=1-e^(-t/0.16s) normalised over 33 f
+  rise: p => (1 - Math.exp(-p * 5.2)) / (1 - Math.exp(-5.2)),
+};
+const twos = t => Math.floor(t * FPS / 2) * 2 / FPS;          // animate on twos where the ref is on twos
+const rnd = s => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+
+/* ---------- assets ---------- */
+const IMG = {};
+function loadAll() {
+  const ps = Object.entries(JOB.assets).map(([k, u]) => new Promise(r => {
+    const im = new Image(); im.onload = () => { im._slot = k; IMG[k] = im; r(); }; im.onerror = () => r(); im.src = u;
+  }));
+  return Promise.all(ps);
+}
+function placeholder(slot, hue) {
+  if (IMG['_ph_' + slot]) return IMG['_ph_' + slot];
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const g = c.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 0, 1920);
+  gr.addColorStop(0, `hsl(${hue},35%,38%)`); gr.addColorStop(1, `hsl(${hue + 30},40%,14%)`);
+  g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920);
+  g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 3;
+  for (let i = -20; i < 40; i++) { g.beginPath(); g.moveTo(i * 80, 0); g.lineTo(i * 80 + 900, 1920); g.stroke(); }
+  g.fillStyle = 'rgba(255,255,255,.55)'; g.font = '700 64px Inter'; g.textAlign = 'center'; g.fillText(slot, 540, 960);
+  IMG['_ph_' + slot] = c; return c;
+}
+const img = (slot, hue = 30) => IMG[slot] || placeholder(slot, hue);
+
+/* ---------- drawing helpers ---------- */
+const T = () => THEMES[JOB.theme] || THEMES.reference;
+function off(w = W, h = H) { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; }
+const POOL = {};
+function buf(name) { if (!POOL[name]) POOL[name] = off(); const [c, g] = POOL[name]; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.filter = 'none'; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H); return POOL[name]; }
+
+// draw an image to cover the frame, with camera zoom z, pan (px, py as fraction of frame), rotation (deg)
+function plate(g, im, cam = {}) {
+  const fr = (JOB.frame || {})[im._slot] || {}; const z = (cam.z || 1) * (fr.z || 1), px = (cam.x || 0) + (fr.x || 0), py = (cam.y || 0) + (fr.y || 0), rot = (cam.r || 0) * Math.PI / 180;
+  const s = Math.max(W / im.width, H / im.height) * z;
+  g.save(); g.translate(W / 2 + px * W, H / 2 + py * H); g.rotate(rot);
+  if (cam.blur) g.filter = `blur(${cam.blur}px)`;
+  g.drawImage(im, -im.width * s / 2, -im.height * s / 2, im.width * s, im.height * s);
+  g.restore();
+}
+// directional motion blur: n samples along (dx,dy) px
+function mblur(g, drawFn, dx, dy, n = 8) {
+  const len = Math.hypot(dx, dy); if (len < 1.5) { drawFn(g); return; }
+  const [c, h] = buf('mb');
+  for (let i = 0; i < n; i++) { const k = i / (n - 1) - .5; h.save(); h.globalAlpha = 1 / (i + 1); h.translate(dx * k, dy * k); drawFn(h); h.restore(); }
+  g.drawImage(c, 0, 0);
+}
+function grade(g, { sat = 1, bright = 1, contrast = 1, tint = null, tintA = 0 } = {}) {
+  if (sat !== 1 || bright !== 1 || contrast !== 1) {
+    const [c, h] = buf('grade'); h.drawImage(g.canvas, 0, 0);
+    g.save(); g.filter = `saturate(${sat}) brightness(${bright}) contrast(${contrast})`; g.globalCompositeOperation = 'copy'; g.drawImage(c, 0, 0); g.restore();
+  }
+  if (tint && tintA > 0) { g.save(); g.globalCompositeOperation = 'multiply'; g.globalAlpha = tintA; g.fillStyle = tint; g.fillRect(0, 0, W, H); g.restore(); }
+}
+let GRAIN = null;
+function grain(g, t, a = .10) {
+  if (!GRAIN) { const [c, h] = off(540, 960); const d = h.createImageData(540, 960);
+    for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+    h.putImageData(d, 0, 0); GRAIN = c; }
+  const k = Math.floor(t * 15); g.save(); g.globalAlpha = a; g.globalCompositeOperation = 'overlay';
+  g.drawImage(GRAIN, -rnd(k) * 200, -rnd(k + 9) * 200, W + 400, H + 400); g.restore();
+}
+function vignette(g, a = .45) {
+  const r = g.createRadialGradient(W / 2, H * .48, H * .25, W / 2, H * .5, H * .78);
+  r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(1, `rgba(0,0,0,${a})`); g.fillStyle = r; g.fillRect(0, 0, W, H);
+}
+function spaced(g, s, x, y, sp) { // centred text with letter spacing
+  const ws = [...s].map(ch => g.measureText(ch).width); const tw = ws.reduce((a, b) => a + b, 0) + sp * (s.length - 1);
+  let cx = x - tw / 2; const al = g.textAlign; g.textAlign = 'left';
+  [...s].forEach((ch, i) => { g.fillText(ch, cx, y); cx += ws[i] + sp; }); g.textAlign = al; return tw;
+}
+
+/* ---------- reusable elements ---------- */
+// E1: 3D extruded headline (S2) — face colour + extrusion, soft drop shadow
+function extruded(g, s, x, y, size, face, side, a = 1, blur = 0, sc = 1) {
+  g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(sc, sc); if (blur) g.filter = `blur(${blur}px)`;
+  g.font = `${size}px Lilita`; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 30; g.shadowOffsetY = 18;
+  const depth = Math.round(size * .11);
+  g.fillStyle = side; for (let i = depth; i > 0; i--) g.fillText(s, i * .25, i);
+  g.shadowColor = 'transparent'; g.fillStyle = face; g.fillText(s, 0, 0);
+  g.restore();
+}
+// E2: blur-pop headline (S3, S9): small line + big line
+function popHead(g, lines, cx, y, sizes, colors, p, blurMax = 26, font = 'ArchivoBlack') {
+  const e = C.outCubic(p); if (p <= 0) return;
+  g.save(); g.textAlign = 'center';
+  lines.forEach((s, i) => {
+    const pi = clamp(p * 1.6 - i * .35); if (pi <= 0) return; const ei = C.outCubic(pi);
+    g.save(); g.globalAlpha = clamp(pi * 2); g.filter = `blur(${(1 - ei) * blurMax}px)`;
+    const sc = lerp(1.18, 1, ei); const yy = y + (i ? sizes[0] * .95 + sizes[1] * .78 : 0);
+    g.translate(cx, yy); g.scale(sc, sc); g.font = `${sizes[i]}px ${font}`;
+    g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 24; g.shadowOffsetY = 8;
+    g.fillStyle = colors[i]; g.fillText(s, 0, 0); g.restore();
+  });
+  g.restore();
+}
+// E3: caption pill (S4–S5)
+function pill(g, s, cx, cy, a = 1) {
+  if (!s) return; g.save(); g.globalAlpha = a; g.font = '800 40px Inter';
+  const w = g.measureText(s).width + 48, h = 70;
+  g.fillStyle = T().pillBg; g.beginPath(); g.roundRect(cx - w / 2, cy - h / 2, w, h, 14); g.fill();
+  g.fillStyle = T().pillText; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, cx, cy + 2); g.restore();
+}
+// E4: paper desk world (S4–S5): warm gradient + fine grid + moving window-light rays
+function paperDesk(g, t) {
+  const th = T(); const gr = g.createLinearGradient(0, 0, W * .3, H);
+  gr.addColorStop(0, th.paperMid); gr.addColorStop(.55, th.paperMid); gr.addColorStop(1, th.paperDark);
+  g.fillStyle = gr; g.fillRect(-W, -H, 3 * W, 3 * H);
+  // window light rays (diagonal soft bars), drifting slowly
+  g.save(); g.globalCompositeOperation = 'soft-light'; g.translate(W * .1, H * .2); g.rotate(-0.62);
+  for (let i = 0; i < 5; i++) { const y = -300 + i * 330 + Math.sin(t * .6 + i) * 20 + t * 14;
+    const rg = g.createLinearGradient(0, y - 90, 0, y + 90); rg.addColorStop(0, 'rgba(255,240,200,0)'); rg.addColorStop(.5, 'rgba(255,236,190,.85)'); rg.addColorStop(1, 'rgba(255,240,200,0)');
+    g.fillStyle = rg; g.fillRect(-800, y - 90, 2600, 180); }
+  g.restore();
+  // grid 18px (12px ref ×1.5), darker every line
+  g.save(); g.globalAlpha = .16; g.strokeStyle = '#4a2410'; g.lineWidth = 1.4; g.beginPath();
+  for (let x = 6 - W; x < 2 * W; x += 18) { g.moveTo(x, -H); g.lineTo(x, 2 * H); }
+  for (let y = 6 - H; y < 2 * H; y += 18) { g.moveTo(-W, y); g.lineTo(2 * W, y); }
+  g.stroke(); g.restore();
+  const v = g.createLinearGradient(0, H * .55, 0, H); v.addColorStop(0, 'rgba(60,20,5,0)'); v.addColorStop(1, 'rgba(60,20,5,.45)'); g.fillStyle = v; g.fillRect(-W, -H, 3 * W, 3 * H);
+}
+// E5: engraving name card (S4/S5): white card, B&W portrait, nameplate strip + red highlighter wipe
+const CARDS = {};
+function card(slot, name) {
+  const key = slot + name; if (CARDS[key]) return CARDS[key];
+  const cw = 540, ch = 690; const [c, g] = off(cw, ch);
+  g.fillStyle = T().cardPaper; g.fillRect(0, 0, cw, ch);
+  const im = img(slot, 20); const iw = cw - 50, ih = ch - 120; const s = Math.max(iw / im.width, ih / im.height);
+  g.save(); g.beginPath(); g.rect(25, 25, iw, ih); g.clip(); g.filter = 'grayscale(1) contrast(1.25) brightness(1.08)';
+  g.drawImage(im, 25 + (iw - im.width * s) / 2, 25 + (ih - im.height * s) / 2, im.width * s, im.height * s); g.restore();
+  g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 2; g.strokeRect(25, 25, iw, ih);
+  g.strokeRect(40, ch - 78, cw - 80, 40);
+  g.fillStyle = '#222'; g.font = '700 22px Playfair'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(name, cw / 2, ch - 57);
+  CARDS[key] = c; return c;
+}
+function drawCard(g, slot, name, x, y, rot, sc, hi, blur = 0, dx = 0) {
+  const c = card(slot, name);
+  const fn = h => { h.save(); h.translate(x, y); h.rotate(rot * Math.PI / 180); h.scale(sc, sc);
+    h.shadowColor = 'rgba(40,15,0,.55)'; h.shadowBlur = 40; h.shadowOffsetX = 14; h.shadowOffsetY = 22;
+    h.drawImage(c, -c.width / 2, -c.height / 2); h.shadowColor = 'transparent';
+    if (hi > 0) { h.globalCompositeOperation = 'multiply'; h.fillStyle = T().redHi; h.fillRect(-c.width / 2 + 40, c.height / 2 - 78, (c.width - 80) * hi, 40); }
+    h.restore(); };
+  if (blur) mblur(g, fn, dx, blur * .3, 10); else fn(g);
+}
+// E6: typewriter quote (S6–S8): monospace caps, word-by-word blur-in
+function quote(g, lines, cx, y, size, times, t, color) {
+  g.save(); g.font = `700 ${size}px SpaceMono`; g.textBaseline = 'alphabetic'; g.fillStyle = color || T().quote;
+  g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 18;
+  let wi = 0;
+  lines.forEach((ln, li) => {
+    const words = ln.split(' '); const sp = size * .08;
+    const full = words.join(' '); const tw = [...full].reduce((a, ch) => a + g.measureText(ch).width + sp, 0);
+    let xx = cx - tw / 2;
+    words.forEach(w => {
+      const t0 = times[wi++] ?? 99; const p = seg(t, t0, t0 + F(6));
+      const ww = [...(w + ' ')].reduce((a, ch) => a + g.measureText(ch).width + sp, 0);
+      if (p > 0) { g.save(); g.globalAlpha = p; g.filter = `blur(${(1 - p) * 8}px)`; let x2 = xx;
+        [...w].forEach(ch => { g.fillText(ch, x2, y + li * size * 1.08); x2 += g.measureText(ch).width + sp; }); g.restore(); }
+      xx += ww;
+    });
+  });
+  g.restore();
+}
+// E7: document stack (S8)
+let DOC = null;
+function docCanvas() {
+  if (DOC) return DOC; const d = JOB.text.s8_doc; const dw = 900, dh = 1150; const [c, g] = off(dw + 60, dh + 60);
+  for (let k = 3; k >= 0; k--) { g.save(); g.translate(30 + k * 6, 30 + k * 7); g.rotate((k - 1.5) * .006); g.fillStyle = k ? '#cfa877' : T().docPaper;
+    g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 24; g.fillRect(0, 0, dw, dh); g.restore(); }
+  g.save(); g.translate(30, 30);
+  const pg = g.createRadialGradient(dw / 2, dh / 2, 100, dw / 2, dh / 2, dw); pg.addColorStop(0, 'rgba(255,245,220,.25)'); pg.addColorStop(1, 'rgba(120,70,20,.35)'); g.fillStyle = pg; g.fillRect(0, 0, dw, dh);
+  g.strokeStyle = 'rgba(50,30,10,.7)'; g.lineWidth = 2; g.strokeRect(36, 36, dw - 72, dh - 72);
+  g.beginPath(); g.moveTo(36, 90); g.lineTo(dw - 36, 90); g.stroke();
+  g.fillStyle = T().docInk; g.font = '700 20px Inter'; g.textBaseline = 'middle';
+  g.textAlign = 'left'; spaced(g, d.kicker, 200, 64, 5); g.textAlign = 'right'; g.fillText(d.vol, dw - 60, 64);
+  g.textAlign = 'left'; g.font = '700 18px Playfair'; g.fillText(d.page, 64, 122);
+  g.textAlign = 'center'; g.font = '700 62px Playfair'; d.title.forEach((s, i) => g.fillText(s, dw / 2, 200 + i * 62));
+  g.font = '34px Georgia'; g.textAlign = 'left'; d.lead.forEach((s, i) => g.fillText(s, 84, 350 + i * 44));
+  g.font = '22px Georgia'; let y = 520; d.body.forEach(p => { p.forEach(s => { g.fillText(s, 84, y); y += 30; }); y += 34; });
+  g.restore(); DOC = c; return c;
+}
+// E8: dust world (S9–S10)
+function dust(g, t, base, dark) {
+  const r = g.createRadialGradient(W / 2, H * .45, 50, W / 2, H * .5, H * .8); r.addColorStop(0, base); r.addColorStop(1, dark);
+  g.fillStyle = r; g.fillRect(0, 0, W, H);
+  g.save(); for (let i = 0; i < 70; i++) { const x = rnd(i) * W, y = (rnd(i + 50) * H + t * 30 * (rnd(i + 3) - .3)) % H, s = rnd(i + 7) * 3 + 1;
+    g.globalAlpha = .18 + rnd(i + 2) * .4; g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, s, 0, 7); g.fill(); } g.restore();
+}
+
+/* =====================================  CAMERA (measured)  ===================================== */
+// camera_luts.json: per shot, one 2x3 matrix per ref frame (canvas px), identity at the anchor frame.
+// Tracked from the reference with ORB + RANSAC similarity per frame (director/02 + build/camera_luts.json).
+let CAM = {};
+function camM(name, t) {
+  const L = CAM[name]; if (!L) return [1, 0, 0, 1, 0, 0];
+  const f = clamp(Math.round(t * FPS), L.a, L.b); return L.m[f - L.a];
+}
+function camVel(name, t) { // screen-centre velocity (px/frame) for motion blur
+  const a = camM(name, t), b = camM(name, t - 1 / FPS);
+  const cx = W / 2, cy = H / 2; return [(a[0] * cx + a[2] * cy + a[4]) - (b[0] * cx + b[2] * cy + b[4]), (a[1] * cx + a[3] * cy + a[5]) - (b[1] * cx + b[3] * cy + b[5])];
+}
+function withCam(g, name, t, fn, blurK = 1.4) {
+  const m = camM(name, t), [vx, vy] = camVel(name, t);
+  mblur(g, h => { h.save(); h.transform(m[0], m[1], m[2], m[3], m[4], m[5]); fn(h); h.restore(); }, vx * blurK, vy * blurK, 8);
+}
+// draw an RGBA cut-out at its position in the source plate, using the plate's cover transform, rotated about a pivot (src px)
+function cutAt(g, plateImg, cut, bbox, pivot, deg, cam = {}) {
+  const fr = (JOB.frame || {})[plateImg._slot] || {}; const z = (cam.z || 1) * (fr.z || 1), px = (cam.x || 0) + (fr.x || 0), py = (cam.y || 0) + (fr.y || 0);
+  const s = Math.max(W / plateImg.width, H / plateImg.height) * z;
+  g.save(); g.translate(W / 2 + px * W, H / 2 + py * H); g.scale(s, s); g.translate(-plateImg.width / 2, -plateImg.height / 2);
+  g.translate(pivot[0], pivot[1]); g.rotate(deg * Math.PI / 180); g.translate(-pivot[0], -pivot[1]);
+  g.drawImage(cut, bbox[0], bbox[1]); g.restore();
+}
+
+/* =====================================  TEXTURE STACK (measured)  ===================================== */
+// halftone dot screen over everything: pitch 3.63 px @720 → 5.45 px @1080, angle −14.5° (FFT of every shot), multiply
+let HT = null;
+function halftone(g, a) {
+  if (!HT) { const [c, h] = off(W, H); h.fillStyle = '#c8c8c8'; h.fillRect(0, 0, W, H); h.translate(W / 2, H / 2); h.rotate(-14.5 * Math.PI / 180);
+    const p = 5.45, R = 1600; h.fillStyle = '#383838'; for (let y = -R; y < R; y += p) for (let x = -R; x < R; x += p) { h.beginPath(); h.arc(x, y, p * .34, 0, 7); h.fill(); } HT = c; }
+  g.save(); g.globalCompositeOperation = 'overlay'; g.globalAlpha = a; g.drawImage(HT, 0, 0);
+  g.globalCompositeOperation = 'difference'; g.globalAlpha = a * .09; g.drawImage(HT, 0, 0); g.restore(); // lifts the screen in the shadows like the ref
+}
+function specks(g, t, n = 26) { // film dust: small light/dark specks, new set every 2 frames
+  const k = Math.floor(t * 15); g.save();
+  for (let i = 0; i < n; i++) { const r = rnd(k * 31 + i); const x = rnd(k * 7 + i * 3) * W, y = rnd(k * 13 + i * 5) * H, s = .8 + r * 2.6;
+    g.globalAlpha = .25 + r * .45; g.fillStyle = r > .55 ? '#fff' : '#000'; g.beginPath(); g.ellipse(x, y, s, s * (0.6 + r), r * 6, 0, 7); g.fill(); }
+  g.restore();
+}
+
+/* =====================================  SECTIONS  ===================================== */
+function s1(g, t) {
+  if (t < F(20)) {
+    const pw = seg(t, 0, F(8));
+    withCam(g, 's1_field', t, h => plate(h, img('s1_wide', 110), { blur: t < F(8) ? 30 * (1 - pw) : 0 }));
+    if (t < F(8)) { g.fillStyle = `rgba(255,255,255,${.85 * (1 - C.outCubic(pw))})`; g.fillRect(0, 0, W, H); }
+  } else withCam(g, 's1_grave', t, h => plate(h, img('s1_close', 25), { blur: (1 - seg(t, F(20), F(26))) * 10 }));
+  const fl = 1 - Math.abs(t - F(20)) / F(4); if (fl > 0) { g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = `rgba(255,90,10,${fl * .8})`; g.fillRect(0, 0, W, H); g.restore(); }
+}
+function s2(g, t) {
+  const P = IMG.s2_plate_clean || img('s2_plate', 205);
+  withCam(g, 's2_tilt', t, h => {
+    // sky extension above the plate (the reference opens on pure sky)
+    const fr = (JOB.frame || {}).s2_plate || {}; const s = Math.max(W / P.width, H / P.height) * (fr.z || 1);
+    const top = H / 2 + (fr.y || 0) * H - P.height * s / 2;
+    const sg = h.createLinearGradient(0, top - 1600, 0, top + 40); sg.addColorStop(0, '#1f63d6'); sg.addColorStop(1, '#8fc0f0'); h.fillStyle = sg; h.fillRect(-400, top - 1700, W + 800, 1760);
+    plate(h, P);
+    if (IMG.s2_digger_cut) { const sw = Math.sin(twos(t) * 9.4) * 3.5 + Math.sin(twos(t) * 4.1) * 2; // shovel rock (on twos)
+      cutAt(h, P, IMG.s2_digger_cut, JOB.rig.digger.bbox, JOB.rig.digger.pivot, sw, {}); }
+  });
+  const [a, b] = JOB.text.s2; const hy = H * lerp(.17, .12, seg(t, F(52), F(80)));
+  const pa = seg(t, F(50), F(58)), pb1 = seg(t, F(63), F(67));
+  extruded(g, a, W / 2, hy, 150, T().white, T().extrudeWhite, pa, (1 - pa) * 14, lerp(1.25, 1, C.outCubic(pa)));
+  extruded(g, b, W / 2, hy + 140, 150, T().red, T().extrudeRed, pb1, (1 - pb1) * 14, lerp(1.25, 1, C.outCubic(pb1)));
+}
+function s3(g, t) {
+  withCam(g, 's3_trial', t, h => plate(h, img('s3_plate', 15)), 1.0);
+  if (IMG.s3_cut) { grade(g, { sat: .15 }); withCam(g, 's3_trial', t, h => plate(h, IMG.s3_cut), 1.0); } else grade(g, { sat: .72, contrast: 1.05 });
+  popHead(g, JOB.text.s3, W / 2, H * .145, [92, 196], [T().white, T().yellow], seg(t, F(98), F(112)), 30);
+}
+function desk(g, t) { const m = camM('s45_desk', t); g.save(); g.transform(...m); paperDesk(g, t); g.restore(); }
+function s4(g, t) {
+  desk(g, t);
+  const pr = seg(t, F(143), F(176)); const dateOut = seg(t, F(186), F(212));
+  if (pr > 0) { const m = camM('s45_desk', t); g.save(); g.transform(...m); const y = lerp(H * .98, H * .495, C.rise(pr)); const x = W / 2 + C.inCubic(dateOut) * W * .75;
+    g.globalAlpha = clamp(pr * 3); g.filter = `blur(${(1 - pr) * 14}px)`; g.font = '700 118px Playfair'; g.textAlign = 'center'; g.fillStyle = T().ink;
+    // the desk camera scales the date with the world; divide the zoom back out on the date's own size so it lands at the ref size
+    g.translate(x, y); g.fillText(JOB.text.s4_date, 0, 0); g.restore(); }
+  const pin = seg(t, F(186), F(204)), pout = seg(t, F(240), F(252));
+  if (pin > 0 && pout < 1) { const e = C.settle(pin);
+    const x = lerp(-W * .45, W * .5, e) - C.inCubic(pout) * W, y = H * .44, r = lerp(-22, 4, e) - pout * 8;
+    drawCard(g, 's4_card', JOB.text.s4_name, x, y, r, lerp(1.1, 1, e), C.outCubic(seg(t, F(208), F(216))), (pin < .7 ? (1 - pin) * 80 : 0) + pout * 90, (pin < .7 ? 120 : -140)); }
+  if (t >= F(196) && t < F(198)) { g.save(); g.globalCompositeOperation = 'color'; g.fillStyle = '#2f6fb0'; g.fillRect(0, 0, W, H); g.restore(); }
+}
+function s5(g, t) {
+  desk(g, t);
+  const pin = seg(t, F(252), F(270)); const e = C.settle(pin); const pz = seg(t, F(338), F(358));
+  const x = lerp(W * 1.3, W * .5, e) + pz * 40, y = lerp(H * .62, H * .44, e) + C.inCubic(pz) * 60;
+  const r = lerp(28, -3, e) + lerp(0, -22, C.inOut(pz)), sc = lerp(1.05, 1, e) * lerp(1, 1.35, C.inCubic(pz));
+  drawCard(g, 's5_card', JOB.text.s5_name, x, y + Math.sin(t * 1.3) * 6, r + Math.sin(t * .9) * .6, sc, C.inOut(seg(t, F(306), F(330))), pin < .8 ? (1 - pin) * 70 : 0, -140);
+  const wf = seg(t, F(352), F(360)); if (wf > 0) { g.fillStyle = `rgba(255,252,246,${C.inCubic(wf)})`; g.fillRect(0, 0, W, H); }
+}
+function s6(g, t) {
+  if (t < F(406)) {
+    const P = IMG.s6_wide_clean || img('s6_wide', 10); const bl = seg(t, F(396), F(406)) * 18 + (1 - seg(t, F(360), F(372))) * 10;
+    withCam(g, 's6_wide', t, h => { plate(h, P, { blur: bl });
+      if (IMG.s6_arm_cut) { // arm raise f362 → f372 (down → point), measured on the reference: 10 frames, ease-out
+        const a = lerp(JOB.rig.arm.down, 0, C.outCubic(seg(twos(t), F(362), F(372))));
+        h.save(); if (bl) h.filter = `blur(${bl}px)`; cutAt(h, P, IMG.s6_arm_cut, JOB.rig.arm.bbox, JOB.rig.arm.pivot, a, {}); h.restore(); } });
+  } else withCam(g, 's6_profile', t, h => plate(h, img('s6_close', 15), { blur: (1 - seg(t, F(406), F(412))) * 14 }));
+  vignette(g, .35);
+  if (t > F(410)) quote(g, JOB.text.s6_quote, W * .64, H * .36, 56, [F(414), F(424), F(428), F(436)], t);
+}
+function s7(g, t) {
+  const im = img('s7_plate', 18);
+  if (t < F(508)) withCam(g, 's7_wide', t, h => plate(h, im));
+  else if (t < F(518)) { const p = C.inOut(seg(t, F(508), F(518))); const fw = JOB.frame.s7_pan || {};
+    mblur(g, h => plate(h, im, { x: lerp(0, (fw.px || 0), p), z: lerp(1, fw.pz || 1, p) }), Math.sin(p * Math.PI) * 70, 0, 9); }
+  else { const fw = JOB.frame.s7_pan || {}; withCam(g, 's7_pan', t, h => plate(h, im, { x: fw.px || 0, z: fw.pz || 1 })); }
+  if (IMG.s7_cut) { grade(g, { sat: .1 }); } else grade(g, { sat: .55 });
+  vignette(g, .3);
+  quote(g, JOB.text.s7_quote, W * .42, H * .37, 54, [F(594), F(604), F(612), F(616)], t);
+  const df = seg(t, F(654), F(660)); if (df > 0) { const [c, h] = buf('df'); h.drawImage(g.canvas, 0, 0); g.save(); g.filter = `blur(${df * 22}px)`; g.drawImage(c, 0, 0); g.restore(); }
+}
+function s8(g, t) {
+  if (t < F(723)) {
+    const red = t >= F(683); const sh = red ? Math.max(0, 1 - (t - F(683)) / F(8)) : 0; const p = seg(t, F(660), F(666));
+    withCam(g, 's8_shot', t, h => mblur(h, k => plate(k, img('s8_plate', 0), { x: sh * .03 * Math.sin(t * 90), blur: (1 - p) * 20 }), sh * 70, 0, 6));
+    if (red) { grade(g, { sat: .1, contrast: 1.15 }); g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = '#ff1a1a'; g.fillRect(0, 0, W, H);
+      g.globalCompositeOperation = 'screen'; g.fillStyle = 'rgba(120,0,0,.25)'; g.fillRect(0, 0, W, H); g.restore(); }
+    else grade(g, { sat: .12, contrast: 1.08 });
+    vignette(g, .35);
+    quote(g, JOB.text.s8_quote, W * .45, H * .235, 62, [F(671), F(680), F(687)], t);
+    const pb = seg(t, F(712), F(723)); if (pb > 0) { g.save(); g.fillStyle = T().redBg; g.beginPath();
+      const cx = W * .58, cy = H * .66, R = C.inCubic(pb) * H * 1.05 + 40;
+      for (let i = 0; i <= 48; i++) { const a = i / 48 * Math.PI * 2; const rr = R * (1 + .08 * Math.sin(a * 5 + 1) + .05 * Math.sin(a * 11)); g.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); }
+      g.fill(); g.restore(); }
+    if (t < F(712)) return;
+  }
+  const th = T(); const r = g.createRadialGradient(W * .3, H * .2, 80, W / 2, H / 2, H * .9); r.addColorStop(0, th.redBg); r.addColorStop(1, th.redBgDark);
+  if (t >= F(723)) { g.fillStyle = r; g.fillRect(0, 0, W, H); }
+  const d = docCanvas(); const pin = seg(t, F(712), F(724)), pout = seg(t, F(828), F(855)); const eo = C.inCubic(pout);
+  const hiLines = JOB.docHi.map(([a, b]) => C.inOut(seg(t, a, b)));
+  const docFn = h => { h.save(); h.translate(W / 2, H * .5); h.scale(1.02, 1.02); h.shadowColor = 'rgba(40,0,0,.55)'; h.shadowBlur = 50; h.shadowOffsetY = 26;
+    h.drawImage(d, -d.width / 2, -d.height / 2); h.shadowColor = 'transparent'; h.translate(-d.width / 2 + 30, -d.height / 2 + 30);
+    h.globalCompositeOperation = 'multiply'; h.fillStyle = T().redHi; h.fillRect(66, 325, 8, 3 * 44 + 6);
+    hiLines.forEach((p, i) => { if (p > 0) h.fillRect(82, 328 + i * 44, 760 * p, 40); }); h.restore(); };
+  // measured doc motion (tracked on the reference, anchored at f828): small + tilted at right → crash-in f743 → settle
+  const slideX = (1 - C.outCubic(pin)) * W * .9;
+  mblur(g, h => { h.save(); h.translate(slideX + eo * 260, eo * 520); h.translate(W / 2, H / 2); h.rotate(-32 * eo * Math.PI / 180); h.scale(1 - .45 * eo, 1 - .45 * eo); h.translate(-W / 2, -H / 2);
+    const m = camM('s8_doc', t); h.transform(...m); docFn(h); h.restore(); }, eo * 120 + (pin < 1 ? -120 * (1 - pin) : 0) + camVel('s8_doc', t)[0], eo * 160 + camVel('s8_doc', t)[1], 10);
+}
+function s9(g, t) {
+  if (t < F(930)) {
+    dust(g, t, T().dust, T().dustDark);
+    const words = JOB.text.s9_words; const spots = [[.28, .27, -6], [.65, .25, 0], [.72, .45, 4], [.22, .55, -4], [.62, .73, 6]];
+    const enters = [F(856), F(862), F(866), F(866), F(872)]; const blurOut = seg(t, F(922), F(930));
+    withCam(g, 's9_words', t, h => { h.filter = `blur(${blurOut * 18}px)`;
+      words.forEach((w, i) => { const p = seg(t, enters[i], enters[i] + F(20)); if (p <= 0) return; const e = C.outCubic(p);
+        const [fx, fy, rr] = spots[i]; h.save(); h.globalAlpha = clamp(p * 2.5); h.translate(fx * W + (1 - e) * 300, fy * H + (1 - e) * 220); h.rotate((rr + (1 - e) * 30) * Math.PI / 180);
+        h.font = `700 ${i === 2 || i === 3 ? 88 : 94}px Playfair`; h.textAlign = 'center'; h.fillStyle = '#F4F1EE'; h.shadowColor = 'rgba(0,0,0,.5)'; h.shadowBlur = 10;
+        if (p < 1) h.filter = `blur(${(1 - e) * 10 + blurOut * 18}px)`; h.fillText(w, 0, 0); h.restore(); }); }, .6);
+    return;
+  }
+  const pb = seg(t, F(930), F(942));
+  withCam(g, 's9_top', t, h => plate(h, img('s9_plate', 35), { blur: (1 - pb) * 16 }));
+  const bw = seg(t, F(998), F(1020)); grade(g, { sat: 1 - bw * .95, contrast: 1 + bw * .15 });
+  vignette(g, .45 + bw * .2);
+  popHead(g, JOB.text.s9_head, W / 2, H * .085, [64, 128], ['#EDEDED', '#EDEDED'], seg(t, F(974), F(992)), 30);
+  const word = JOB.text.s9_glow, n = word.length; const pg = seg(t, F(978), F(1012));
+  if (pg > 0) { g.save(); g.font = '120px Anton'; g.textAlign = 'center'; g.fillStyle = T().redGlow; g.shadowColor = T().redGlow; g.shadowBlur = 40;
+    [...word].forEach((ch, i) => { const k = i - (n - 1) / 2; const fromX = (k < 0 ? -1 : 1) * W * .6; const e = C.outCubic(clamp(pg * 1.3 - Math.abs(k) * .1));
+      g.globalAlpha = clamp(e * 1.5) * .95; g.fillText(ch, W / 2 + k * 96 + fromX * (1 - e), H * .49); }); g.restore(); }
+}
+function s10(g, t) {
+  dust(g, t, T().ctaBg, '#111');
+  const th = T(); const [l1, l2, l3] = JOB.text.s10;
+  const up = C.inCubic(seg(t, F(1076), F(1092)));
+  const mk = camM('s10_make', t);
+  g.save(); g.transform(...mk); g.translate(0, -up * H * .25); g.globalAlpha = 1 - seg(t, F(1086), F(1098)); g.textAlign = 'center'; g.fillStyle = th.red; g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 12;
+  const by = H * lerp(.47, .44, C.outCubic(seg(t, F(1050), F(1066))));
+  g.font = '170px Anton'; spaced(g, l1, W / 2, by, 4);
+  const ga = g.globalAlpha; const p2 = seg(t, F(1044), F(1050)); if (p2 > 0) { g.globalAlpha = ga * p2; g.font = '62px Anton'; spaced(g, l2, W / 2, by + 70, 3); }
+  const p3 = seg(t, F(1058), F(1068)); if (p3 > 0) { g.globalAlpha = ga * p3; g.filter = `blur(${(1 - p3) * 14}px)`; g.font = '110px Anton'; spaced(g, l3, W / 2, by + 180, 3); }
+  g.restore();
+  if (t < F(1076)) return;
+  // CRT move read off the reference frames (tracker locked onto the scrolling screen): scale rel. to final / centre y
+  const KS = [[1076, 3.4, 1.45], [1084, 2.7, 1.0], [1090, 2.1, .74], [1100, 1.5, .58], [1110, 1.25, .52], [1130, 1.08, .52], [1150, 1.0, .53], [1180, .98, .53]];
+  const ff = t * FPS; let k = 0; while (k < KS.length - 2 && ff > KS[k + 1][0]) k++;
+  const [fa, sa, ya] = KS[k], [fb, sb, yb] = KS[k + 1]; const q = C.inOutSine(clamp((ff - fa) / (fb - fa)));
+  const sc = Math.exp(lerp(Math.log(sa), Math.log(sb), q)), cy = lerp(ya, yb, q) * H;
+  g.save(); g.translate(W / 2, cy); g.scale(sc, sc); g.translate(-W / 2, -H * .56);
+  crt(g, t);
+  g.restore();
+}
+function crt(g, t) {
+  const th = T(); const cy = H * .56;
+  g.save(); g.translate(W / 2, cy);
+  if (IMG.crt_cut) {
+    const cr = JOB.crt, [bx0, by0, bx1, by1] = cr.bbox, k = 680 / (bx1 - bx0); const ox = -(bx0 + bx1) / 2, oy = -(by0 + by1) / 2;
+    g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 60; g.shadowOffsetY = 30; g.drawImage(IMG.crt_cut, ox * k, oy * k, cr.size[0] * k, cr.size[1] * k); g.shadowColor = 'transparent';
+    const [sx0, sy0, sw0, sh0] = cr.screen; const sx = (sx0 + ox) * k, sy = (sy0 + oy) * k, sw = sw0 * k, sh = sh0 * k;
+    g.save(); g.beginPath(); g.roundRect(sx + 6, sy + 6, sw - 12, sh - 12, 28); g.clip(); g.fillStyle = '#050505'; g.fillRect(sx, sy, sw, sh);
+    const brand = IMG.brand || img('brand', 30); const scroll = C.inOutSine(seg(t, F(1104), F(1180)));
+    const bs = sw / brand.width; g.drawImage(brand, sx, sy - scroll * (brand.height * bs - sh) * .35, sw, brand.height * bs);
+    for (let yy = sy; yy < sy + sh; yy += 4) { g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(sx, yy, sw, 2); }
+    g.restore();
+  }
+  // URL pill sits above the monitor (same layer → moves with it)
+  const pp = seg(t, F(1112), F(1120)); if (pp > 0) { const yy = lerp(-500, -420, C.settle(pp));
+    g.fillStyle = th.urlGreen; g.shadowColor = th.urlGreen; g.shadowBlur = 30; g.beginPath(); g.roundRect(-290, yy - 50, 580, 100, 18); g.fill();
+    g.shadowColor = 'transparent'; const s = JOB.text.url; const kk = Math.floor(seg(t, F(1124), F(1150)) * s.length + .001);
+    g.fillStyle = '#0c2a10'; g.font = '800 52px Inter'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s.slice(0, kk) + (Math.floor(t * 3) % 2 ? '|' : ' '), 0, yy + 2); }
+  g.restore();
+}
+
+const SECTION_FN = [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10];
+
+/* =====================================  TRANSITIONS  ===================================== */
+function sectionAt(t) { for (let i = SEC.length - 1; i >= 0; i--) if (t >= SEC[i].t0) return i; return 0; }
+function drawSec(i, t) { const [c, g] = buf('sec' + i); SECTION_FN[i](g, t); return c; }
+
+function compose(t) {
+  const g = X; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.filter = 'none'; g.clearRect(0, 0, W, H);
+  // 2→3 drop-through: the camera falls past the subject into the next world (vertical blur)
+  if (t >= F(81) && t < F(110)) {
+    const p = seg(t, F(81), F(100)); const sh = C.inOut(p) * H; const v = Math.sin(p * Math.PI) * 140;
+    const a = drawSec(1, Math.min(t, F(96))), b = drawSec(2, Math.max(t, F(97)));
+    mblur(g, h => { h.drawImage(a, 0, -sh); h.drawImage(b, 0, H - sh); }, 0, v, 10); return post(t);
+  }
+  // 3→4 disc-spin wipe
+  if (t >= F(134) && t < F(143)) {
+    g.drawImage(drawSec(3, t), 0, 0); const p = C.inCubic(seg(t, F(134), F(142)));
+    const R = lerp(Math.hypot(W, H) / 2, W * .55, C.outCubic(seg(t, F(134), F(136)))), cy = lerp(H / 2, -H * .45, p), rot = lerp(0, -1.4, p);
+    const a = drawSec(2, t); g.save(); g.beginPath(); g.arc(W / 2, cy, R, 0, 7); g.clip(); g.translate(W / 2, cy); g.rotate(rot); g.drawImage(a, -W / 2, -H / 2); g.restore();
+    g.save(); g.strokeStyle = 'rgba(40,40,40,.85)'; g.lineWidth = 26; g.beginPath(); g.arc(W / 2, cy, R, 0, 7); g.stroke(); g.restore(); return post(t);
+  }
+  // 5→6 iris: black disc opens from the card centre into the dark scene
+  if (t >= F(353) && t < F(372)) {
+    g.drawImage(drawSec(4, Math.min(t, F(359))), 0, 0); const p = seg(t, F(353), F(371));
+    const R = C.inCubic(p) * Math.hypot(W, H) * .62 + 6; const cx = lerp(W * .5, W * .5, p), cy = lerp(H * .42, H * .5, p);
+    const b = drawSec(5, Math.max(t, F(360))); g.save(); g.beginPath(); g.arc(cx, cy, R, 0, 7); g.clip();
+    g.fillStyle = '#0d1418'; g.fillRect(0, 0, W, H); g.globalAlpha = seg(t, F(359), F(366)); g.drawImage(b, 0, 0); g.restore(); return post(t);
+  }
+  // 6→7 circle drop: next shot falls in from above inside a growing circle
+  if (t >= F(470) && t < F(482)) {
+    g.drawImage(drawSec(5, t), 0, 0); const p = C.inCubic(seg(t, F(470), F(481)));
+    const R = lerp(W * .55, Math.hypot(W, H), p), cy = lerp(-H * .25, H * .5, p);
+    const b = drawSec(6, Math.max(t, F(480))); g.save(); g.beginPath(); g.arc(W / 2, cy, R, 0, 7); g.clip(); g.drawImage(b, 0, 0); g.restore(); return post(t);
+  }
+  // 9→10 burn hole from the eyes
+  if (t >= F(1026) && t < F(1038)) {
+    g.drawImage(drawSec(8, t), 0, 0); const p = C.inCubic(seg(t, F(1026), F(1037)));
+    const cx = W / 2, cy = H * .49, R = 20 + p * H * .9; const b = drawSec(9, Math.max(t, F(1036)));
+    g.save(); g.beginPath(); for (let i = 0; i <= 60; i++) { const a = i / 60 * Math.PI * 2; const rr = R * (1 + .12 * Math.sin(a * 7 + 2) + .07 * Math.sin(a * 13)); g.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); }
+    g.closePath(); g.clip(); g.drawImage(b, 0, 0); g.restore();
+    g.save(); g.strokeStyle = 'rgba(255,120,40,.6)'; g.lineWidth = 6; g.filter = 'blur(4px)'; g.beginPath();
+    for (let i = 0; i <= 60; i++) { const a = i / 60 * Math.PI * 2; const rr = R * (1 + .12 * Math.sin(a * 7 + 2) + .07 * Math.sin(a * 13)); g.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } g.stroke(); g.restore();
+    return post(t);
+  }
+  g.drawImage(drawSec(sectionAt(t), t), 0, 0); return post(t);
+}
+// screen-space finish: caption pill (paper sections), grain, soft vignette (shared lens = no tone jumps at cuts)
+function post(t) {
+  const g = X;
+  const c = JOB.captions.find(([a, b]) => t >= a && t < b); if (c) { const inS7 = t >= SEC[6].t0 && t < SEC[6].t1; pill(g, c[2], W / 2, H * (inS7 ? .708 : .754), inS7 ? 1 - seg(t, F(654), F(660)) : 1); }
+  halftone(g, JOB.tex ? JOB.tex.halftone : .62); grain(g, t, JOB.tex ? JOB.tex.grain : .12); specks(g, t);
+  return true;
+}
+
+/* ---------- API for the renderer ---------- */
+window.renderFrame = async t => { compose(twos(t)); return true; };
+window.ready = (async () => {
+  if (window.JOB_URL) JOB = await (await fetch(window.JOB_URL)).json();
+  await Promise.all(['Anton', 'Lilita', '700 10px Playfair', '700 10px SpaceMono', '800 10px Inter', 'ArchivoBlack'].map(f => document.fonts.load(f.includes('px') ? f : `10px ${f}`)));
+  try { CAM = await (await fetch('camera_luts.json')).json(); } catch (e) { CAM = {}; }
+  await loadAll(); DOC = null; Object.keys(CARDS).forEach(k => delete CARDS[k]);
+  compose(0); return true;
+})();
+window.DURATION = DURATION;
+</script></body></html>

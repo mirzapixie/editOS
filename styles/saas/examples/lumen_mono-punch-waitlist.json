@@ -1,0 +1,31 @@
+{
+ "palette": "mono-punch-waitlist",
+ "note": "Made-up brand (\"Lumen\") used only to test that the slots work.",
+ "slots": {
+  "copy": {
+   "email": "hello@lumen.app",
+   "button": "Get early access",
+   "title_1": "Be",
+   "title_2": "on the",
+   "title_big": "GUESTLIST",
+   "title_3": "today",
+   "line2_1": "and",
+   "line2_2": "Ship",
+   "line2_3": "your",
+   "line2_accent": "STORY",
+   "phone_headline": [
+    "One prompt in,",
+    "ten posts out."
+   ],
+   "phone_sub": "Lumen writes while you film.",
+   "phone_button": "Start free"
+  },
+  "colors": {
+   "accent": "#2878ff"
+  },
+  "assets": {
+   "logo_mark": "test_mark.png",
+   "logo_lockup": "test_lockup_light.png"
+  }
+ }
+}

@@ -1,0 +1,690 @@
+{
+ "id": "typed_flat_fable",
+ "name": "Typed Flat Fable",
+ "description": "Music-only flat-2D picture-book fable told in typewritten on-screen text, contrasting two characters who face the same choice and get opposite endings, closed by a 'Moral of the Story' card.",
+ "best_use_case": "Parables and life lessons with a two-path contrast (one acts, one waits); kids' and self-improvement stories readable without voice-over.",
+ "story_structure": [
+  {
+   "beat": "hook",
+   "start_s": 0.0,
+   "end_s": 5.04,
+   "share_pct": 5.3,
+   "template": "Title 'Two ___' over both characters side by side.",
+   "decoded_sections": [
+    1
+   ]
+  },
+  {
+   "beat": "setup",
+   "start_s": 5.07,
+   "end_s": 11.91,
+   "share_pct": 7.2,
+   "template": "'Two ___ lay/lived side by side in the ___.'",
+   "decoded_sections": [
+    2
+   ]
+  },
+  {
+   "beat": "rising_action_path_A",
+   "start_s": 11.95,
+   "end_s": 32.93,
+   "share_pct": 22.1,
+   "template": "'The first ___ said, \"I want to ___! I want to ___...\"' + two lyrical wishes: '\"I want to ___ like ___...\"' / '\"I want to feel the ___ on my ___!\"'",
+   "decoded_sections": [
+    3,
+    4
+   ]
+  },
+  {
+   "beat": "turning_point_path_A_payoff",
+   "start_s": 32.97,
+   "end_s": 37.94,
+   "share_pct": 5.2,
+   "template": "'And so she/he ___ed...' + transformed hero pops in.",
+   "decoded_sections": [
+    5
+   ]
+  },
+  {
+   "beat": "conflict_path_B_fears",
+   "start_s": 37.97,
+   "end_s": 63.93,
+   "share_pct": 27.3,
+   "template": "'On the other hand... The second ___ said, \"Hmmm... If I ___, I don't know ___.\"' -> '\"If I ___, I may ___... what if ___?\"' -> '\"And if I ___, ___ may ___. No, it is much better for me to ___ until ___.\"'",
+   "decoded_sections": [
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "beat": "resolution_path_B_fate",
+   "start_s": 63.96,
+   "end_s": 76.88,
+   "share_pct": 13.6,
+   "template": "'So she/he ___ed...' (alone) -> 'Then, one day... ___ found the ___ and ___.'",
+   "decoded_sections": [
+    9
+   ]
+  },
+  {
+   "beat": "ending_moral",
+   "start_s": 76.91,
+   "end_s": 94.93,
+   "share_pct": 19.0,
+   "template": "Card 'The Moral of the Story' -> 'Those of us who ___ will ___...' (path A world) -> 'Those of us who refuse to ___ will ___...' (path B fate). No CTA.",
+   "decoded_sections": [
+    10
+   ]
+  }
+ ],
+ "hook_template": {
+  "visual": "Static flat strata plate (sky/grass/ground) with both identical characters idling side by side; no camera move.",
+  "text_or_voice": "2-word rounded heavy yellow title 'Two ___' flips up from flat in 7 f, breathes +-5 %, holds ~4 s, slides up out; music fades in at 1.5 s; no voice.",
+  "duration_s": 5.0
+ },
+ "narration": {
+  "mode": "text-only typewriter (no VO), music bed",
+  "tone": "gentle storybook; first-person inner monologue for characters, plain narrator bridges",
+  "wpm": 145,
+  "avg_sentence_words": 16.4,
+  "language_register": "simple, slightly poetic, child-friendly; ellipses for suspense"
+ },
+ "animation_style": {
+  "dimension": "2D",
+  "look": "flat vector fills, soft sky gradient in warm scenes, outlines on characters only, silhouette background layers",
+  "detail_level": "low-medium: one plate per scene, 1-5 props, small idle loops",
+  "frame_rate": {
+   "fps": 29.97,
+   "unique_fps": "12-15 for element animation (on twos/threes); typing advances per frame"
+  }
+ },
+ "protagonist": {
+  "treatment": "two identical simple bean mascots with googly eyes, separated only by position and outcome",
+  "notes": "no lip sync; text block is the voice; hero A transforms (12 f fade, 1 f pop of new form); hero B shown alone before its fate; supporting threats are stock-style illustrations in their own plates; 9:16 hero height ~300 px (184 px@720p would be ~490 px if scaled by height, too big for two side by side)"
+ },
+ "scene_rhythm": {
+  "avg_scene_s": 7.91,
+  "min_scene_s": 5.0,
+  "max_scene_s": 13.98,
+  "connection": "hard cuts timed to the text card (type -> ~2.7 s hold -> cut); plate callbacks (start plate, warm world, antagonist world) tie the moral to earlier images"
+ },
+ "motion": {
+  "easing": [
+   "ease-out-back flip-in (stepped 2-3 f holds)",
+   "ease-in slide-out",
+   "1-frame pop",
+   "linear fade 12 f"
+  ],
+  "speed": "slow; everything static except typing and idle loops",
+  "overshoot_pct": 14,
+  "camera_moves": [
+   {
+    "type": "punch-in cut on hero",
+    "amount": "+30 % scale (184->240 px at 720p), other hero slides off right",
+    "frames": "cut at f358, slide-off 14 f",
+    "curve": "instant cut; slide ease-out"
+   },
+   {
+    "type": "static",
+    "amount": "0",
+    "frames": "all other shots",
+    "curve": "none"
+   },
+   {
+    "type": "ground layer drop (in-shot scene change)",
+    "amount": "full ground band off bottom",
+    "frames": "~4 f",
+    "curve": "ease-in"
+   },
+   {
+    "type": "grade darken / lightning flash",
+    "amount": "-27 % luma in 1 f; +40 % luma flash over 2 f",
+    "frames": "f1228; f1238-1242",
+    "curve": "step"
+   }
+  ]
+ },
+ "typography": {
+  "fonts": [
+   {
+    "role": "title / moral card",
+    "family": "Fredoka (alt: Baloo 2)",
+    "weight": 700,
+    "case": "Title Case",
+    "size_px": 150
+   },
+   {
+    "role": "narrator line",
+    "family": "Open Sans",
+    "weight": 600,
+    "case": "sentence",
+    "size_px": 96
+   },
+   {
+    "role": "scene header",
+    "family": "Open Sans",
+    "weight": 700,
+    "case": "sentence",
+    "size_px": 72
+   },
+   {
+    "role": "character dialogue",
+    "family": "Open Sans",
+    "weight": 700,
+    "case": "sentence, in quotes",
+    "size_px": 64
+   }
+  ],
+  "in_anim": "typewriter 1 char at a time with '|' cursor (narrator 10-17 c/s, dialogue 21-34 c/s); titles/headers flip up from flat (7-10 f, +14 % overshoot)",
+  "out_anim": "cut with the shot (or 1-frame clear); opening title slides up out 387 px in 10 f",
+  "highlight": "none per word; colour by role (narrator white, dialogue cream/terracotta, header navy, title yellow/red)"
+ },
+ "colors": {
+  "primary": "#946D4D",
+  "secondary": "#FFC73F",
+  "accent": "#CD6652",
+  "background": "#AEE1F5",
+  "text": "#FFFCFA",
+  "extra": {
+   "soil_crack": "#755337",
+   "grass": "#7FC589",
+   "grass_dark": "#497966",
+   "sky_horizon_warm": "#FFD267",
+   "ground_warm": "#999F5B",
+   "hills": "#89843D",
+   "title_yellow": "#FFE586",
+   "character_body": "#ECB869",
+   "character_outline": "#53502C",
+   "dialogue_cream": "#FFE191",
+   "header_navy": "#3C3C4C",
+   "moral_red": "#D16457",
+   "light_scene_bg": "#F4F5F2",
+   "light_scene_grass": "#6FB824",
+   "storm_blue": "#2A82A0",
+   "forest_dark": "#393C27",
+   "forest_sky": "#C1CDB1",
+   "forest_ground": "#A3A354",
+   "card_white": "#FFFFFF",
+   "tree_green": "#8A9C3F",
+   "antagonist_red": "#B84037"
+  },
+  "arc": [
+   {
+    "beat": "hook/setup",
+    "shift": "cool earthy strata: sky blue #AEE1F5 + soil #946D4D"
+   },
+   {
+    "beat": "rising_action_path_A",
+    "shift": "warm saturated yellow-orange world #FFC73F->#FFD267"
+   },
+   {
+    "beat": "turning_point_path_A_payoff",
+    "shift": "same warm world, green tree #8A9C3F added"
+   },
+   {
+    "beat": "conflict_path_B_fears",
+    "shift": "warm world darkened -27 % with blue storm #2A82A0 -> back to brown soil -> bright white #F4F5F2"
+   },
+   {
+    "beat": "resolution_path_B_fate",
+    "shift": "lone character on brown -> muted grey-green forest #C1CDB1/#393C27"
+   },
+   {
+    "beat": "ending_moral",
+    "shift": "pure white card with red #D16457 -> warm yellow (good path) -> grey-green forest (bad path)"
+   }
+  ]
+ },
+ "transitions": {
+  "types": [
+   {
+    "type": "hard cut",
+    "count": 10
+   },
+   {
+    "type": "jump cut on same plate + 1-frame pop",
+    "count": 1
+   },
+   {
+    "type": "ground layer drop slide",
+    "count": 1
+   },
+   {
+    "type": "text flip-in (title/header/card)",
+    "count": 4
+   },
+   {
+    "type": "typewriter reveal",
+    "count": 14
+   }
+  ],
+  "per_minute": 7.6
+ },
+ "sound": {
+  "music": "single soft instrumental bed, strongly harmonic, almost no percussion (H/P energy ~106:1, centroid ~710 Hz), tonal centre G/D, starts at 1.5 s",
+  "bpm_range": [
+   117,
+   129
+  ],
+  "bpm_note": "librosa beat tracker per 20 s window; weak pulse, felt as ~60 BPM half-time; estimated from onsets, not by ear",
+  "build": "no climax; phrase swells every 5.5-9 s (2.0, 8.5, 14.5, 19.5, 25.0, 35.0, 43.5, 53.0, 61.5, 70.5, 79.5, 87.5 s)",
+  "sfx": [
+   {
+    "sfx": "none detected in reference",
+    "hits_on": "n/a"
+   },
+   {
+    "sfx": "optional: soft typewriter ticks",
+    "hits_on": "each typed character"
+   },
+   {
+    "sfx": "optional: low thunder",
+    "hits_on": "danger darken hit"
+   }
+  ]
+ },
+ "format": {
+  "ideal_length_s": [
+   60,
+   95
+  ],
+  "aspect_ratio": "9:16 (adapted; reference is 16:9 1280x720)",
+  "resolution": [
+   1080,
+   1920
+  ],
+  "adaptation_9x16": "stack strata vertically: top 35 % (y 250-870) text zone on sky/plain area, middle 35 % stage with characters centred at y~1150, bottom 30 % ground band; extend flat bands instead of cropping props; text inside x 80-1000, clear of top 250 px and bottom 420 px; Shorts cut: holds ~1.8 s, <=20 words per dialogue card -> 55-70 s",
+  "text_contrast_9x16": "Reference keeps light text (title #FFE586, narrator #FFFCFA, dialogue cream #FFE191) over the dark soil/forest band; in the 9:16 stack the text zone (y 250-870) falls on light sky/plain (#AEE1F5, #FFD267, #C1CDB1, #F4F5F2) where those colours measure 1.1-1.6:1. Rule: light-text roles only over dark plates; on light plates put a flat full-width band of header navy #3C3C4C at 65 % opacity behind the block (white on band >=4.5:1) or switch dialogue to terracotta #CD6652 / headers to navy. Tested in tests/r10.",
+  "shorts_cut_9x16": {
+   "length_s": [
+    55,
+    70
+   ],
+   "hold_after_typing_s": 1.8,
+   "narrator_cps": 15,
+   "dialogue_cps": 28,
+   "max_words_per_dialogue_card": 20,
+   "cards": 17,
+   "shots": 12,
+   "expected_avg_shot_s": 5.7,
+   "expected_transitions_per_min": 10.5,
+   "avg_sentence_words": "8-10 (ellipses split long lines)",
+   "note": "scene_rhythm.avg_scene_s 7.91 and transitions.per_minute 7.6 describe the 95 s 16:9 reference; trimming holds keeps the shot count, so a Shorts cut lands near 5.7 s/shot and ~10.5 transitions/min. Two cards may share one shot (title+setup on the opening plate; two wishes on the warm plate with a 1-frame clear) to stay near 12 shots."
+  },
+  "layout_9x16": {
+   "hero_height_px": 300,
+   "heroes_x": [
+    360,
+    720
+   ],
+   "hero_centre_y": 1150,
+   "punch_in": "scale the whole plate +30 % about hero A, anchored so the plate still fills the left edge (A ends near x 470); hero B slides off right in 14 f ease-out",
+   "title_centre_y": 560,
+   "title_slide_out_px": 1030,
+   "header_top_y": 330,
+   "dialogue_top_y_under_header": 480,
+   "narrator_top_y_alone": 400,
+   "moral_title_centre_y": 860,
+   "text_max_width_px": 920
+  }
+ },
+ "dos": [
+  "Give both characters the same look and the same opening plate so only their choice differs.",
+  "Type every line with a cursor and hold ~2-3 s after the last character; one text card per shot.",
+  "Reuse earlier plates for the 'other hand' switch and for each half of the moral."
+ ],
+ "donts": [
+  "Don't move the camera; one punch-in cut is the maximum.",
+  "Don't add voice-over or per-word highlights; colour by role is the only emphasis.",
+  "Don't exceed ~30 words per card or type dialogue slower than ~20 chars/s."
+ ],
+ "source": {
+  "rank": 10,
+  "pin_url": "https://www.pinterest.com/pin/e1_AfqPShxD95FajgmYj6CwO4_EbpYERx-SUfJEy16QhJ113VSTvEOw/",
+  "decoded_from": "r10/director/01_DECODE.md",
+  "video_file": "https://v1.pinimg.com/videos/720p/cb/9b/00/cb9b00f80d66e83a187c7a848da2ab2a.mp4",
+  "post_date": "not shown",
+  "views": "not shown",
+  "reactions": "not shown",
+  "saves": "not shown",
+  "comments": "not shown"
+ },
+ "character_rig": {
+  "applies": true,
+  "build": "cut-out layers (flat vector symbols, Flash/Animate-style rotation tweens) + swaps; supporting cast are mostly static stock cut-outs",
+  "measured_on": "source.mp4 1280x720 29.97 fps; colour-mask moments for body angle/centroid, sclera/pupil centroids, per-region frame diffs (threshold 20/255) on 320x180 copies",
+  "parts": [
+   {
+    "part": "body (bean, one piece incl. outline + inner rim highlight)",
+    "pivot": "body centroid (centroid drifts only 1-2 px while rotating 6-20 deg, so not a base pivot)",
+    "moves": "rotate",
+    "range": "hero A: +6 / -6.5 deg about rest (87.9 -> 93.9 -> 81.4 deg major-axis); hero B: 19-20 deg swing (101.8 -> 83.0 -> 102.7)",
+    "notes": "no translate, no scale, no squash; height constant 184-186 px @720p (=25.6 % frame height)"
+   },
+   {
+    "part": "eyes (2 googly eyes: black ring, cream sclera ~#FFFFAA, big black pupil ~60 % of eye)",
+    "pivot": "eye centre, parented to body",
+    "moves": "translate (pupil only)",
+    "range": "pupil offset inside eye shifts 4-8 px @720p (eye diameter ~40 px, so +-10-20 % of eye), moves with the sway",
+    "notes": "NO lid blink measured: sclera area never drops below 91 % of median in f0-357 or f1917-2066; the 'blink' read in earlier notes is pupil darts + sway"
+   },
+   {
+    "part": "mouth (small yellow ellipse #FFE85A-ish with black outline)",
+    "pivot": "none",
+    "moves": "none",
+    "range": "0",
+    "notes": "never animates; no lip sync, the typed text is the voice"
+   },
+   {
+    "part": "limbs",
+    "pivot": "-",
+    "moves": "none",
+    "range": "-",
+    "notes": "heroes have no arms/legs/hair"
+   },
+   {
+    "part": "hero form swap (bean -> real seed with sprout -> tree)",
+    "pivot": "same screen spot",
+    "moves": "swap",
+    "range": "fade-out 12 f (f388-400, sclera area -> 0) then new form pops in 1 f (f408); tree pops in 1 f at f999",
+    "notes": "transformation = swap, never a morph"
+   },
+   {
+    "part": "sprout (seed + stem + 2 leaves + roots)",
+    "pivot": "whole group",
+    "moves": "translate up + leaf area grow",
+    "range": "leaf tip y 270 -> 0 over f416-552 = 2.0 px/f linear; seed centroid rises 184 px (1.35 px/f); leaf area +49 %",
+    "notes": "linear tween, no ease, runs under the typing; in shot 7 sprout pops in 1 f (~f1458)"
+   },
+   {
+    "part": "supporting cast (worm, spider, caterpillar, hen, child)",
+    "pivot": "-",
+    "moves": "mostly none",
+    "range": "worm/spider/caterpillar/hen changed on 0-1 % of frames; child 4 %; hen-with-seed 4 % (few small peck pose swaps)",
+    "notes": "static stock cut-outs placed on the plate; only flyers loop"
+   },
+   {
+    "part": "flyers (mosquito, fly)",
+    "pivot": "body",
+    "moves": "translate + wing swap",
+    "range": "mosquito changes on 59 % of frames, fly 24 %; small hover drift ~1-3 px/f",
+    "notes": "hover loop ~25-30 f (est, weak autocorrelation)"
+   },
+   {
+    "part": "storm actor (woodcutter with saw, tornado, cloud, lightning)",
+    "pivot": "arms at shoulder (est)",
+    "moves": "rotate/swap",
+    "range": "small saw stroke, flow ~2 px/f median",
+    "notes": "continuous loop on 62 % of frames for the whole storm shot"
+   }
+  ],
+  "pose_method": "in-betweened rotation tweens for idle sway; swaps for transformations; pose-to-pose with long holds (sway runs ~30-73 f then holds the new pose 2.5-5 s until the next text card)",
+  "frame_rate": {
+   "unique_fps": "~24 for tweens (4 new frames in every 5 = 24p cadence inside 29.97) and ~18 for the seed sway (3 of every 5 frames new); title/moral flip-ins hold 2-3 f (~12/s)",
+   "on": "mixed"
+  },
+  "cycles": [
+   {
+    "name": "idle sway hero A",
+    "period_frames": "58 f gesture (f14-72: lean +6 deg by f42, swing to -6.5 deg by f72), then hold ~77 f; second gesture 32 f (f160-192)",
+    "amplitude": "12.5 deg peak-to-peak about centroid"
+   },
+   {
+    "name": "idle sway hero B",
+    "period_frames": "73 f out-and-back (f44-117), later 30 f (f177-207); B starts 30 f after A (offset so the pair never moves in sync)",
+    "amplitude": "19-20 deg peak-to-peak"
+   },
+   {
+    "name": "pupil dart",
+    "period_frames": "rides the sway gestures",
+    "amplitude": "4-8 px @720p"
+   },
+   {
+    "name": "blink",
+    "period_frames": "none",
+    "amplitude": "0 (not used)"
+   },
+   {
+    "name": "talk",
+    "period_frames": "none",
+    "amplitude": "0 (typed text instead)"
+   },
+   {
+    "name": "leaf drift (prop loop)",
+    "period_frames": "~64 f to cross 1280 px",
+    "amplitude": "20 px/f median L->R @720p, p90 30 px/f, vertical ~0"
+   },
+   {
+    "name": "sprout rise",
+    "period_frames": "136 f one-shot",
+    "amplitude": "2.0 px/f linear"
+   }
+  ],
+  "acting": {
+   "expression_changes": 0,
+   "hold_frames_before_cut": "characters hold a still pose for the whole text hold: 36-147 f (1.2-4.9 s, avg ~81 f) before each cut",
+   "overshoot_pct": 0,
+   "squash_stretch": "none on characters (height constant 184-186 px); only text cards overshoot (+14 % moral card, ~+3 % title)"
+  },
+  "secondary": [
+   "pupils lag/lead the body sway",
+   "falling leaves cross the warm plate continuously",
+   "rain streaks + lightning over the storm",
+   "flyer wing flutter"
+  ],
+  "prop_attach": "no hand-held props on heroes; props are separate cut-outs placed on the plate (hen's seed is a swapped pose of the hen, not a parented object)",
+  "rig_recipe": "1) From the Flow character sheet cut ONE body layer (shape + 3-4 px dark outline + lighter inner rim) and two eye layers (ring+cream sclera, separate black pupil) and a static mouth; no limbs. 2) Set the body pivot at its centroid; parent eyes+mouth to the body. 3) Idle = one sway gesture per text card: rotate 0 -> +6 deg -> -6.5 deg over ~58 f (sidekick/second hero 19 deg over ~73 f, started 30 f later), linear-ish ease-in-out, then HOLD until the cut; pupils slide 4-8 px (10-20 % of eye) the opposite way of the lean. 4) Render tweens at 24 unique/s (drop every 5th frame at 30 fps) and the sway at 18/s (3 of every 5 frames). 5) No blink, no talk, no squash. 6) Transformations: fade 12 f -> empty 8 f -> new form pops in 1 f, then a linear 2 px/f (@720p) rise for growth. 7) Supporting cast: static cut-outs; only flyers get a 25-30 f hover loop. 8) 9:16: hero 300 px tall (layout_9x16), pupil travel 7-13 px, sprout rise 0.28 %H/f = 5.3 px/f at 1920 tall, leaves 1.56 %W/f = 17 px/f at 1080 wide."
+ },
+ "camera_rules": {
+  "default": "locked off: 0 px pan, 0 % zoom, 0 rotation in every shot (phase correlation of consecutive frames <0.5 px except where an element, not the frame, moves)",
+  "by_shot_type": [
+   {
+    "shot_type": "two-hero establishing / any plate",
+    "move": "none",
+    "amount": "0",
+    "frames": "whole shot",
+    "curve_lut_2f": [
+     0,
+     0
+    ],
+    "anchor": "-",
+    "trigger": "-",
+    "motion_blur": "none",
+    "depth_layers": "flat plate (sky/grass/soil strata or silhouette hills); no parallax"
+   },
+   {
+    "shot_type": "focus narrows to one hero (punch-in)",
+    "move": "hard-cut LAYER punch-in: hero layer swapped to 1.32x scale (184 -> 243 px, area x1.73), centroid moves -34 px x, +30 px y; background plate NOT scaled (sky/grass diff 0.03, phase shift 0.000 px between f357/f358)",
+    "amount": "+32 % on hero only",
+    "frames": "cut at f358; other hero slides off right from f361, out of frame ~f372 (~20 px/f, near linear)",
+    "curve_lut_2f": [
+     0,
+     0.15,
+     0.22,
+     0.39,
+     0.56,
+     0.78,
+     1
+    ],
+    "anchor": "hero centre",
+    "trigger": "text beat: first line of the chosen hero's speech ('The First seed said,')",
+    "motion_blur": "none",
+    "depth_layers": "hero layer only"
+   },
+   {
+    "shot_type": "in-shot scene change (layer drop)",
+    "move": "foreground ground layer translates straight down out of frame; camera stays locked",
+    "amount": "~720 px (full ground band off the bottom)",
+    "frames": "3-4 f (f1147-1150): top edge y 248 -> 364 -> 640 -> off",
+    "curve_lut_2f": [
+     0,
+     0.16,
+     0.54,
+     1
+    ],
+    "anchor": "-",
+    "trigger": "header 'On the other hand...' fully flipped in",
+    "motion_blur": "none",
+    "depth_layers": "2: ground layer over the next plate"
+   },
+   {
+    "shot_type": "title out",
+    "move": "title text slides up out of frame (element, not camera)",
+    "amount": "~507 px (y 408 -> -99)",
+    "frames": "f129-141 (12 f)",
+    "curve_lut_2f": [
+     0,
+     0.13,
+     0.26,
+     0.47,
+     0.68,
+     0.77,
+     1
+    ],
+    "anchor": "-",
+    "trigger": "end of title hold (~4.3 s)",
+    "motion_blur": "none",
+    "depth_layers": "-"
+   },
+   {
+    "shot_type": "danger hit",
+    "move": "no camera move; grade hit instead (see textures_overlays)",
+    "amount": "-",
+    "frames": "-",
+    "curve_lut_2f": [
+     0,
+     1
+    ],
+    "anchor": "-",
+    "trigger": "storm beat",
+    "motion_blur": "none",
+    "depth_layers": "-"
+   }
+  ],
+  "transitions_camera": "all transitions are hard cuts or 1-frame clears on a locked frame; no speed carried, no whips, no push across cuts",
+  "shake": "none (lightning is a grade flash, not a shake)",
+  "frame_9x16": "keep the camera locked; do the punch-in on the hero layer only (hero 300 -> 396 px), keep the plate at 1.0 so no black edges appear; this supersedes format.layout_9x16.punch_in (plate scale) which was a test guess",
+  "forbidden": [
+   "pan",
+   "tilt",
+   "zoom/push or pull",
+   "dolly/parallax",
+   "Ken Burns drift on plates",
+   "whip pan",
+   "camera shake",
+   "rack focus",
+   "rotation/dutch tilt",
+   "handheld wobble"
+  ]
+ },
+ "textures_overlays": {
+  "layers": [
+   {
+    "name": "flat vector plate",
+    "type": "grade",
+    "order": "under",
+    "blend": "normal",
+    "opacity": "100 %",
+    "size_or_scale": "full frame",
+    "animated": "static",
+    "measured": "flat sky patch std 0.0 per channel, frame-to-frame diff 0 -> no grain, no noise"
+   },
+   {
+    "name": "soil mottling",
+    "type": "paper",
+    "order": "under",
+    "blend": "normal (darker brown shapes baked into the plate)",
+    "opacity": "est 10-20 % darker than base",
+    "size_or_scale": "blotches ~50-150 px @720p; low-freq luma std 16 (sigma-25 blur) on soil #946D4D",
+    "animated": "static",
+    "measured": "soil crop f60 y300-720: mean RGB 154/118/80, hi-freq abs 1.5 (no grain)"
+   },
+   {
+    "name": "soil cracks",
+    "type": "doodle",
+    "order": "under",
+    "blend": "normal",
+    "opacity": "100 %",
+    "size_or_scale": "thin tapered dark lines #755337, 2-6 px",
+    "animated": "static",
+    "measured": "pixel sampling"
+   },
+   {
+    "name": "warm sky gradient",
+    "type": "grade",
+    "order": "under",
+    "blend": "normal",
+    "opacity": "100 %",
+    "size_or_scale": "vertical, warm plates only (#FFC73F -> #FFD267)",
+    "animated": "static",
+    "measured": "pixel sampling"
+   },
+   {
+    "name": "danger darken",
+    "type": "grade",
+    "order": "over",
+    "blend": "normal black layer (multiply-equivalent x0.71 on every channel)",
+    "opacity": "29 %",
+    "size_or_scale": "full frame",
+    "animated": "steps on in 1 f (f1228, mean luma 148.5 -> 107.9) and stays to the end of the shot",
+    "measured": "sky 245/204/99 -> 173/144/71 = x0.71 on R,G,B equally"
+   },
+   {
+    "name": "lightning flash",
+    "type": "glow",
+    "order": "over",
+    "blend": "remove the dark layer",
+    "opacity": "0 % dark (luma back to 153)",
+    "size_or_scale": "full frame",
+    "animated": "f1238 half, f1239-1242 full, f1243 half -> 5-6 f",
+    "measured": "frame mean luma"
+   },
+   {
+    "name": "rain streaks",
+    "type": "scratches",
+    "order": "over",
+    "blend": "normal",
+    "opacity": "est 40-60 %",
+    "size_or_scale": "thin 1-2 px cyan/white lines, ~100-200 px long, ~35-40 deg from horizontal ('/'), sparse (5-10 on screen)",
+    "animated": "per frame (24/s cadence)",
+    "measured": "est from zoom crops; too faint for a reliable Hough fit"
+   },
+   {
+    "name": "falling leaves",
+    "type": "sticker",
+    "order": "over",
+    "blend": "normal",
+    "opacity": "100 %",
+    "size_or_scale": "small flat leaves ~15-30 px @720p",
+    "animated": "per frame, 20 px/f L->R",
+    "measured": "Farneback flow on 320x180"
+   }
+  ],
+  "grade": {
+   "black_point": "p1 luma 49-104 per shot (true black only in outlines/pupils)",
+   "white_point": "p99 229-255; card is pure #FFFFFF",
+   "saturation": "HSV S mean 106-113 strata/forest, 140-146 warm plates, 62 white plate, 9 card",
+   "tint": "none global; colour comes from the plates",
+   "contrast_curve": "linear (no crush, no lift); only the storm hit multiplies x0.71"
+  },
+  "per_section": "all plates clean and static; only the conflict storm shot gets darken + flash + rain; white moral card has no texture at all",
+  "frame_9x16": "same layers, scaled by width (leaves 17 px/f at 1080 wide); darken layer and flash full-frame; keep the 65 % navy text band from format.text_contrast_9x16 as the only extra overlay",
+  "forbidden": [
+   "film grain",
+   "paper texture",
+   "halftone",
+   "vignette (white card corners = centre = 255)",
+   "light leaks",
+   "dust/scratches",
+   "bloom",
+   "DOF blur",
+   "scanlines",
+   "borders/frames",
+   "tape/sticker overlays",
+   "chromatic aberration",
+   "LUT colour casts",
+   "creator watermark/logo (the reference carries one bottom-right: never copy)"
+  ]
+ }
+}

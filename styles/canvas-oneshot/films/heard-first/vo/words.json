@@ -1,0 +1,732 @@
+[
+{
+"w": "The",
+"raw": "The",
+"t": 0.25,
+"e": 0.491,
+"line": 0,
+"cues": [
+"s4_title"
+]
+},
+{
+"w": "best",
+"raw": "best",
+"t": 0.491,
+"e": 0.804,
+"line": 0,
+"cues": []
+},
+{
+"w": "mixers",
+"raw": "mixers",
+"t": 0.804,
+"e": 1.231,
+"line": 0,
+"cues": []
+},
+{
+"w": "find",
+"raw": "find",
+"t": 1.231,
+"e": 1.497,
+"line": 0,
+"cues": [
+"s4_c1"
+]
+},
+{
+"w": "the",
+"raw": "the",
+"t": 1.497,
+"e": 1.675,
+"line": 0,
+"cues": [
+"s4_c2"
+]
+},
+{
+"w": "silence",
+"raw": "silence,",
+"t": 1.675,
+"e": 2.185,
+"line": 0,
+"cues": [
+"s4_c3"
+]
+},
+{
+"w": "shape",
+"raw": "shape",
+"t": 2.185,
+"e": 2.462,
+"line": 0,
+"cues": [
+"s4_hero"
+]
+},
+{
+"w": "the",
+"raw": "the",
+"t": 2.462,
+"e": 2.766,
+"line": 0,
+"cues": [
+"s4_w2"
+]
+},
+{
+"w": "space",
+"raw": "space.",
+"t": 2.766,
+"e": 3.207,
+"line": 0,
+"cues": []
+},
+{
+"w": "But",
+"raw": "But",
+"t": 3.527,
+"e": 3.76,
+"line": 1,
+"cues": []
+},
+{
+"w": "great",
+"raw": "great",
+"t": 3.76,
+"e": 4.031,
+"line": 1,
+"cues": [
+"s6_hero"
+]
+},
+{
+"w": "visuals",
+"raw": "visuals",
+"t": 4.031,
+"e": 4.433,
+"line": 1,
+"cues": []
+},
+{
+"w": "drown",
+"raw": "drown",
+"t": 4.433,
+"e": 4.683,
+"line": 1,
+"cues": [
+"s6_w1"
+]
+},
+{
+"w": "without",
+"raw": "without",
+"t": 4.683,
+"e": 5.045,
+"line": 1,
+"cues": [
+"s6_w2"
+]
+},
+{
+"w": "sound",
+"raw": "sound.",
+"t": 5.045,
+"e": 5.44,
+"line": 1,
+"cues": [
+"s6_w3"
+]
+},
+{
+"w": "Every",
+"raw": "Every",
+"t": 5.76,
+"e": 6.213,
+"line": 2,
+"cues": [
+"s9a_q"
+]
+},
+{
+"w": "editor",
+"raw": "editor",
+"t": 6.213,
+"e": 6.59,
+"line": 2,
+"cues": []
+},
+{
+"w": "wants",
+"raw": "wants",
+"t": 6.59,
+"e": 6.904,
+"line": 2,
+"cues": []
+},
+{
+"w": "a",
+"raw": "a",
+"t": 6.904,
+"e": 7.102,
+"line": 2,
+"cues": []
+},
+{
+"w": "cut",
+"raw": "cut",
+"t": 7.102,
+"e": 7.302,
+"line": 2,
+"cues": []
+},
+{
+"w": "that",
+"raw": "that",
+"t": 7.302,
+"e": 7.541,
+"line": 2,
+"cues": []
+},
+{
+"w": "hits",
+"raw": "hits,",
+"t": 7.541,
+"e": 7.907,
+"line": 2,
+"cues": []
+},
+{
+"w": "but",
+"raw": "but",
+"t": 7.907,
+"e": 8.01,
+"line": 2,
+"cues": [
+"s9a_l2"
+]
+},
+{
+"w": "most",
+"raw": "most",
+"t": 8.01,
+"e": 8.333,
+"line": 2,
+"cues": []
+},
+{
+"w": "edit",
+"raw": "edit",
+"t": 8.333,
+"e": 8.704,
+"line": 2,
+"cues": []
+},
+{
+"w": "with",
+"raw": "with",
+"t": 8.704,
+"e": 8.882,
+"line": 2,
+"cues": []
+},
+{
+"w": "the",
+"raw": "the",
+"t": 8.882,
+"e": 9.018,
+"line": 2,
+"cues": []
+},
+{
+"w": "sound",
+"raw": "sound",
+"t": 9.018,
+"e": 9.311,
+"line": 2,
+"cues": []
+},
+{
+"w": "off",
+"raw": "off.",
+"t": 9.311,
+"e": 9.639,
+"line": 2,
+"cues": [
+"s9a_last"
+]
+},
+{
+"w": "The",
+"raw": "The",
+"t": 9.959,
+"e": 10.155,
+"line": 3,
+"cues": [
+"s7_hero"
+]
+},
+{
+"w": "answer",
+"raw": "answer?",
+"t": 10.155,
+"e": 10.695,
+"line": 3,
+"cues": []
+},
+{
+"w": "Isn't",
+"raw": "Isn't",
+"t": 10.695,
+"e": 11.122,
+"line": 3,
+"cues": [
+"s7_w2"
+]
+},
+{
+"w": "more",
+"raw": "more",
+"t": 11.122,
+"e": 11.306,
+"line": 3,
+"cues": [
+"s7_w3"
+]
+},
+{
+"w": "plugins",
+"raw": "plugins.",
+"t": 11.306,
+"e": 11.844,
+"line": 3,
+"cues": [
+"s7_btn"
+]
+},
+{
+"w": "It's",
+"raw": "It's",
+"t": 11.844,
+"e": 12.052,
+"line": 3,
+"cues": [
+"s7_w4"
+]
+},
+{
+"w": "sharper",
+"raw": "sharper",
+"t": 12.052,
+"e": 12.452,
+"line": 3,
+"cues": [
+"s7_w5"
+]
+},
+{
+"w": "ears",
+"raw": "ears.",
+"t": 12.452,
+"e": 12.934,
+"line": 3,
+"cues": [
+"s7_hero2"
+]
+},
+{
+"w": "The",
+"raw": "The",
+"t": 13.254,
+"e": 13.51,
+"line": 4,
+"cues": [
+"s2_w1"
+]
+},
+{
+"w": "edits",
+"raw": "edits",
+"t": 13.51,
+"e": 13.812,
+"line": 4,
+"cues": [
+"s2_w2"
+]
+},
+{
+"w": "that",
+"raw": "that",
+"t": 13.812,
+"e": 14.054,
+"line": 4,
+"cues": [
+"s2_w3"
+]
+},
+{
+"w": "hit",
+"raw": "hit",
+"t": 14.054,
+"e": 14.256,
+"line": 4,
+"cues": [
+"s2_hero"
+]
+},
+{
+"w": "aren't",
+"raw": "aren't",
+"t": 14.256,
+"e": 14.492,
+"line": 4,
+"cues": [
+"s2_w4"
+]
+},
+{
+"w": "the",
+"raw": "the",
+"t": 14.492,
+"e": 14.588,
+"line": 4,
+"cues": [
+"s2_w5"
+]
+},
+{
+"w": "loudest",
+"raw": "loudest.",
+"t": 14.588,
+"e": 15.14,
+"line": 4,
+"cues": [
+"s2_hero2"
+]
+},
+{
+"w": "Hear",
+"raw": "Hear",
+"t": 15.46,
+"e": 15.796,
+"line": 5,
+"cues": [
+"s5_hero"
+]
+},
+{
+"w": "every",
+"raw": "every",
+"t": 15.796,
+"e": 16.177,
+"line": 5,
+"cues": []
+},
+{
+"w": "beat",
+"raw": "beat.",
+"t": 16.177,
+"e": 16.527,
+"line": 5,
+"cues": []
+},
+{
+"w": "Build",
+"raw": "Build",
+"t": 16.527,
+"e": 16.974,
+"line": 5,
+"cues": []
+},
+{
+"w": "the",
+"raw": "the",
+"t": 16.974,
+"e": 17.188,
+"line": 5,
+"cues": []
+},
+{
+"w": "sound",
+"raw": "sound",
+"t": 17.188,
+"e": 17.534,
+"line": 5,
+"cues": [
+"s5_c1"
+]
+},
+{
+"w": "before",
+"raw": "before",
+"t": 17.534,
+"e": 17.868,
+"line": 5,
+"cues": []
+},
+{
+"w": "you",
+"raw": "you",
+"t": 17.868,
+"e": 17.992,
+"line": 5,
+"cues": []
+},
+{
+"w": "build",
+"raw": "build",
+"t": 17.992,
+"e": 18.351,
+"line": 5,
+"cues": []
+},
+{
+"w": "the",
+"raw": "the",
+"t": 18.351,
+"e": 18.501,
+"line": 5,
+"cues": []
+},
+{
+"w": "picture",
+"raw": "picture.",
+"t": 18.501,
+"e": 19.011,
+"line": 5,
+"cues": [
+"s5_c2"
+]
+},
+{
+"w": "Then",
+"raw": "Then",
+"t": 19.011,
+"e": 19.425,
+"line": 5,
+"cues": [
+"s5_w1"
+]
+},
+{
+"w": "cut",
+"raw": "cut.",
+"t": 19.425,
+"e": 19.804,
+"line": 5,
+"cues": [
+"s5_w2"
+]
+},
+{
+"w": "Great",
+"raw": "Great",
+"t": 20.124,
+"e": 20.56,
+"line": 6,
+"cues": []
+},
+{
+"w": "edits",
+"raw": "edits",
+"t": 20.56,
+"e": 20.915,
+"line": 6,
+"cues": []
+},
+{
+"w": "listen",
+"raw": "listen,",
+"t": 20.915,
+"e": 21.283,
+"line": 6,
+"cues": [
+"s10_v1"
+]
+},
+{
+"w": "layer",
+"raw": "layer,",
+"t": 21.283,
+"e": 21.588,
+"line": 6,
+"cues": [
+"s10_v2"
+]
+},
+{
+"w": "and",
+"raw": "and",
+"t": 21.588,
+"e": 21.928,
+"line": 6,
+"cues": []
+},
+{
+"w": "land",
+"raw": "land.",
+"t": 21.928,
+"e": 22.326,
+"line": 6,
+"cues": [
+"s10_v3"
+]
+},
+{
+"w": "Hear",
+"raw": "Hear",
+"t": 22.646,
+"e": 22.966,
+"line": 7,
+"cues": [
+"s3_hero"
+]
+},
+{
+"w": "the",
+"raw": "the",
+"t": 22.966,
+"e": 23.098,
+"line": 7,
+"cues": [
+"s3_w2"
+]
+},
+{
+"w": "cut",
+"raw": "cut.",
+"t": 23.098,
+"e": 23.482,
+"line": 7,
+"cues": []
+},
+{
+"w": "In",
+"raw": "In",
+"t": 23.802,
+"e": 24.055,
+"line": 8,
+"cues": [
+"s1_w1"
+]
+},
+{
+"w": "a",
+"raw": "a",
+"t": 24.055,
+"e": 24.227,
+"line": 8,
+"cues": [
+"s1_w2"
+]
+},
+{
+"w": "feed",
+"raw": "feed",
+"t": 24.227,
+"e": 24.409,
+"line": 8,
+"cues": [
+"s1_w3"
+]
+},
+{
+"w": "full",
+"raw": "full",
+"t": 24.409,
+"e": 24.637,
+"line": 8,
+"cues": [
+"s1_w4"
+]
+},
+{
+"w": "of",
+"raw": "of",
+"t": 24.637,
+"e": 24.722,
+"line": 8,
+"cues": []
+},
+{
+"w": "static",
+"raw": "static,",
+"t": 24.722,
+"e": 25.061,
+"line": 8,
+"cues": [
+"s1_hero"
+]
+},
+{
+"w": "be",
+"raw": "be",
+"t": 25.061,
+"e": 25.171,
+"line": 8,
+"cues": []
+},
+{
+"w": "heard",
+"raw": "heard.",
+"t": 25.171,
+"e": 25.609,
+"line": 8,
+"cues": []
+},
+{
+"w": "Edit",
+"raw": "Edit",
+"t": 25.929,
+"e": 26.312,
+"line": 9,
+"cues": [
+"cta_logo"
+]
+},
+{
+"w": "OS",
+"raw": "OS.",
+"t": 26.312,
+"e": 26.734,
+"line": 9,
+"cues": []
+},
+{
+"w": "Big",
+"raw": "Big",
+"t": 26.734,
+"e": 27.107,
+"line": 9,
+"cues": [
+"cta_a"
+]
+},
+{
+"w": "ideas",
+"raw": "ideas.",
+"t": 27.107,
+"e": 27.681,
+"line": 9,
+"cues": []
+},
+{
+"w": "Built",
+"raw": "Built",
+"t": 27.681,
+"e": 28.023,
+"line": 9,
+"cues": [
+"cta_b"
+]
+},
+{
+"w": "faster",
+"raw": "faster.",
+"t": 28.023,
+"e": 28.526,
+"line": 9,
+"cues": []
+}
+]

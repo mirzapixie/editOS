@@ -1,0 +1,52 @@
+[
+ {
+  "title": "The patient editor (retro v3)",
+  "plan": [
+   "r_s1",
+   "r_s2",
+   "r_s3",
+   "r_s4",
+   "r_s5",
+   "r_s6",
+   "r_s7",
+   "r_s8",
+   "r_s9",
+   "r_s10"
+  ]
+ },
+ {
+  "title": "Editing is storytelling (story v1)",
+  "plan": [
+   "st_poster",
+   "st_decision",
+   "st_tvman",
+   "st_walker",
+   "st_feeling",
+   "st_cta"
+  ]
+ },
+ {
+  "title": "Sound is half the picture",
+  "plan": [
+   "r_s2",
+   "r_s8",
+   "st_walker",
+   "st_tvman",
+   "r_s5",
+   "st_feeling",
+   "r_s10"
+  ]
+ },
+ {
+  "title": "The first three seconds",
+  "plan": [
+   "r_s1",
+   "r_s8",
+   "st_decision",
+   "r_s4",
+   "st_walker",
+   "st_feeling",
+   "r_s10"
+  ]
+ }
+]

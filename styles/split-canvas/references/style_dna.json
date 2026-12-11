@@ -1,0 +1,64 @@
+{
+ "style_name": "editOS split-canvas explainer",
+ "identity": "Graphic-led explainer: dark dot-grid canvas above a talking-head card, one evolving hero diagram, hard cuts to the speaker",
+ "typography": {
+  "headline": "heavy grotesk + one phrase in italic serif; second line on a red bar",
+  "captions": "1-3 words, lowercase, heavy grotesk, centred above the speaker card",
+  "stand_ins": "Inter Display / Crimson Text Italic (exact reference faces not identified)"
+ },
+ "composition": {
+  "split": "canvas ~70% top, speaker card bottom, rounded corners",
+  "face": "full-frame speaker on pivot/opinion lines"
+ },
+ "color": {
+  "base": "#090909 dot grid",
+  "accent": "red",
+  "semantic": "yellow = active/variable, green = confirmed",
+  "end_card": "light grid paper"
+ },
+ "motion": {
+  "entries": "short overshoot or slide",
+  "lines": "draw on",
+  "section_change": "fast horizontal slide with blur",
+  "speaker": "hard cuts"
+ },
+ "editing_rhythm": {
+  "canvas_change": "roughly every 0.5-1s inside graphic sections",
+  "hook": "graphic at frame 0, title built by ~1s"
+ },
+ "sound": {
+  "note": "reference audio was never heard; sound choices are this editor's, not the reference's"
+ },
+ "invariants": [
+  "split layout",
+  "two-line title with red bar",
+  "one hero object per video",
+  "red single accent",
+  "short lowercase captions",
+  "light-canvas CTA end card"
+ ],
+ "creative_variables": [
+  "hero object",
+  "speaker framing per beat",
+  "which beats get graphics vs speaker",
+  "transition use",
+  "sound placement"
+ ],
+ "anti_patterns": [
+  "raw screen recordings instead of rebuilt UI",
+  "decorative graphics not tied to the spoken word",
+  "more than one accent colour without meaning",
+  "static canvas held for several seconds in a graphic section"
+ ],
+ "confidence": {
+  "layout": "high (seen in 181 of 199 reels)",
+  "color": "high (red accent in 183 of 199)",
+  "typography_family": "medium",
+  "speaker_cut_cadence": "medium (automated detector over-counts)",
+  "sound": "low (not heard)"
+ },
+ "reference_evidence": [
+  "6 reels read frame by frame",
+  "199 reels sampled automatically with 8 frames each reviewed"
+ ]
+}

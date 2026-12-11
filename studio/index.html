@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>editOS Preview Studio</title>
+<style>
+  :root{--bg:#0d0e10;--panel:#16181c;--line:#26292f;--text:#e9eaec;--mute:#8b9099;--acc:#8b5cf6;--warn:#f5a524;--ok:#22c55e;--bad:#ef4444}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:13px/1.4 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif}
+  header{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line)}
+  header b{font-size:14px} header .pill{padding:2px 8px;border:1px solid var(--line);border-radius:99px;color:var(--mute)}
+  header .sp{flex:1}
+  main{display:grid;grid-template-columns:1fr 340px;height:calc(100% - 46px - 170px)}
+  #stageWrap{display:flex;align-items:center;justify-content:center;padding:14px;min-height:0}
+  #stage{position:relative;height:100%;aspect-ratio:9/16;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+  #stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+  #stage video.on{opacity:1}
+  #caps{position:absolute;left:6%;right:6%;text-align:center;pointer-events:none;transform:translateY(-50%)}
+  #caps span{display:inline-block;padding:.08em .25em;border-radius:6px}
+  .ov{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+  .ov.callout{background:rgba(0,0,0,.55);color:#fff;padding:.3em .6em;border-radius:10px;font-weight:700}
+  #draw{position:absolute;inset:0;width:100%;height:100%;cursor:default}
+  #draw.marking{cursor:crosshair}
+  #hud{position:absolute;left:8px;top:8px;font:11px ui-monospace,Menlo,monospace;background:rgba(0,0,0,.55);padding:3px 6px;border-radius:5px;color:#ddd}
+  aside{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+  aside h3{margin:0;padding:10px 12px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);border-bottom:1px solid var(--line)}
+  #noteForm{padding:10px 12px;border-bottom:1px solid var(--line);display:none}
+  #noteForm.show{display:block}
+  #noteForm textarea{width:100%;height:70px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px;font:inherit;resize:vertical}
+  #notes{overflow:auto;flex:1}
+  .note{padding:9px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+  .note:hover{background:var(--panel)}
+  .note .meta{color:var(--mute);font:11px ui-monospace,Menlo,monospace}
+  .note.done{opacity:.5} .note .res{color:var(--ok);margin-top:3px}
+  .note .acts{margin-top:5px;display:flex;gap:6px}
+  button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:5px 10px;font:inherit;cursor:pointer}
+  button:hover{border-color:#3a3f47} button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+  button.on{border-color:var(--warn);color:var(--warn)}
+  footer{height:170px;border-top:1px solid var(--line);padding:8px 16px;position:relative;user-select:none}
+  .row{position:relative;height:30px;margin:4px 0;background:var(--panel);border-radius:5px;overflow:hidden}
+  .row .lab{position:absolute;left:-0px;top:-15px;font-size:10px;color:var(--mute)}
+  .blk{position:absolute;top:0;bottom:0;border-right:1px solid var(--bg);overflow:hidden;white-space:nowrap;font-size:10px;padding:2px 4px;color:#fff;cursor:pointer}
+  .blk.sel{outline:2px solid #fff;outline-offset:-2px}
+  .cap{background:#2b2f36;color:#cfd3da}
+  .mk{position:absolute;top:2px;width:10px;height:10px;border-radius:50%;transform:translateX(-50%)}
+  #tlbox{position:relative;cursor:pointer}
+  #playhead{position:absolute;top:0;bottom:0;width:2px;background:#fff;pointer-events:none;box-shadow:0 0 6px #fff}
+  #info{font:11px ui-monospace,Menlo,monospace;color:var(--mute);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;font-size:10px;color:var(--mute)}
+  .toast{position:fixed;right:16px;bottom:186px;background:var(--acc);color:#fff;padding:8px 12px;border-radius:8px;opacity:0;transition:.3s}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <b>editOS Studio</b><span id="proj" class="pill">…</span><span id="ver" class="pill">v0</span><span id="stg" class="pill">roughcut</span>
+  <span class="sp"></span>
+  <button id="bPlay">▶ Play</button>
+  <span id="clock" style="font:13px ui-monospace,Menlo,monospace">0:00.00 / 0:00.00</span>
+  <button id="bMark" title="Draw a circle on the frame, then write a note (N)">◯ Mark &amp; note</button>
+  <button id="bCaps" class="on">Captions</button>
+  <span style="color:var(--mute)"><kbd>space</kbd> play <kbd>←→</kbd> frame <kbd>⇧←→</kbd> 1 s <kbd>N</kbd> note</span>
+</header>
+<main>
+  <div id="stageWrap"><div id="stage">
+    <video id="vA" preload="auto" playsinline></video><video id="vB" preload="auto" playsinline></video>
+    <div id="ovs"></div><div id="caps"></div>
+    <canvas id="draw"></canvas><div id="hud"></div>
+  </div></div>
+  <aside>
+    <h3>Notes for Claude</h3>
+    <div id="noteForm">
+      <div class="meta" id="nfMeta" style="color:var(--mute);font:11px ui-monospace,Menlo,monospace;margin-bottom:6px"></div>
+      <textarea id="nfText" placeholder="What should change here? (caption fix, cut later, remove this word, add B-roll…)"></textarea>
+      <div style="display:flex;gap:6px;margin-top:6px"><button class="pri" id="nfSave">Save note</button><button id="nfCancel">Cancel</button></div>
+    </div>
+    <div id="notes"></div>
+  </aside>
+</main>
+<footer>
+  <div id="tlbox">
+    <div class="row" id="rSeg"></div>
+    <div class="row" id="rCap" style="height:22px"></div>
+    <div class="row" id="rFx" style="height:18px"></div>
+    <div id="playhead"></div>
+  </div>
+  <div id="info"></div>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+const $ = s => document.querySelector(s);
+const vids = [$('#vA'), $('#vB')]; let act = 0;
+let S = null, segs = [], caps = [], dur = 0, T = 0, playing = false, curSeg = -1, ver = -1, notesM = -1;
+let showCaps = true, marking = false, box = null, drag = null, selSeg = null;
+const colors = ['#7c3aed','#0ea5e9','#16a34a','#ea580c','#db2777','#ca8a04'];
+const srcColor = {};
+const fmt = t => { t = Math.max(0, t); const m = Math.floor(t / 60); return m + ':' + (t - m * 60).toFixed(2).padStart(5, '0'); };
+function toast(m){ const e=$('#toast'); e.textContent=m; e.classList.add('show'); setTimeout(()=>e.classList.remove('show'),1800); }
+
+async function load(keepT){
+  S = await (await fetch('/api/state')).json();
+  $('#proj').textContent = S.project;
+  if(!S.timeline){ $('#info').textContent = 'No timeline yet. Ask Claude to run the rough cut.'; renderNotes(); return; }
+  ver = S.timeline.version; $('#ver').textContent = 'v' + ver; $('#stg').textContent = S.timeline.stage || 'roughcut';
+  segs = S.derived.segments; caps = S.derived.captions; dur = S.derived.duration;
+  Object.keys(S.timeline.sources).forEach((c,i)=> srcColor[c] = colors[i % colors.length]);
+  styleCaps(); drawTimeline(); renderNotes(); buildOverlays();
+  seek(keepT ? Math.min(T, dur) : 0);
+}
+function srcUrl(c){ const s = S.timeline.sources[c]; return '/media/' + (s.proxy || s.file); }
+function segAt(t){ for(let i=0;i<segs.length;i++) if(t < segs[i].t1) return i; return segs.length-1; }
+function prep(v, i, off){ const s = segs[i]; const u = srcUrl(s.src);
+  if(!v.src.endsWith(u)) v.src = u;
+  const go = () => { v.currentTime = s.in + (off||0); };
+  if(v.readyState >= 1) go(); else v.addEventListener('loadedmetadata', go, {once:true}); }
+function seek(t){
+  T = Math.max(0, Math.min(t, dur - 0.001)); curSeg = segAt(T);
+  const v = vids[act]; prep(v, curSeg, T - segs[curSeg].t0);
+  vids.forEach((x,k)=>x.classList.toggle('on', k===act)); vids[1-act].pause();
+  if(curSeg+1 < segs.length) prep(vids[1-act], curSeg+1, 0);
+  if(playing) v.play().catch(()=>{});
+  update();
+}
+function play(on){ playing = on; $('#bPlay').textContent = on ? '❚❚ Pause' : '▶ Play';
+  const v = vids[act]; if(on){ if(T >= dur - 0.05) seek(0); v.play().catch(()=>{}); } else { vids.forEach(x=>x.pause()); stopFx(); } }
+function tick(){
+  if(playing && segs.length){
+    const v = vids[act], s = segs[curSeg];
+    T = s.t0 + (v.currentTime - s.in);
+    if(v.currentTime >= s.out - 0.015 || v.ended){
+      if(curSeg + 1 >= segs.length){ play(false); T = dur; }
+      else { const nv = vids[1-act]; const ns = segs[curSeg+1];
+        if(Math.abs(nv.currentTime - ns.in) > 0.08) prep(nv, curSeg+1, 0);
+        nv.play().catch(()=>{}); nv.classList.add('on'); v.classList.remove('on'); v.pause();
+        act = 1-act; curSeg++; T = ns.t0;
+        if(curSeg+1 < segs.length) prep(vids[1-act], curSeg+1, 0); }
+    }
+    fireFx();
+  }
+  update(); requestAnimationFrame(tick);
+}
+// ---------- captions + overlays
+function styleCaps(){ const c = S.captions_style || {}; const e = $('#caps');
+  e.style.top = (100 - (c.y_pct ?? 72)) + '%'; e.style.fontFamily = (c.font || 'Inter') + ', system-ui, sans-serif';
+  e.style.fontWeight = c.weight || 600; e.style.color = c.color || '#fff'; e.style.textShadow = c.shadow || '0 4px 18px rgba(0,0,0,.55)';
+  e.style.textTransform = c.case === 'upper' ? 'uppercase' : 'none';
+  if(c.stroke_px) e.style.webkitTextStroke = (c.stroke_px/2) + 'px #000'; }
+function update(){
+  const st = $('#stage'); const scale = st.clientHeight / ((S && S.format && S.format.height) || 1920);
+  $('#clock').textContent = fmt(T) + ' / ' + fmt(dur);
+  $('#playhead').style.left = (dur ? T / dur * 100 : 0) + '%';
+  const s = segs[curSeg];
+  $('#hud').textContent = s ? `${s.id} · ${s.src} @ ${(s.in + (T - s.t0)).toFixed(2)}s` : '';
+  const c = caps.find(c => T >= c.t0 && T < c.t1);
+  const ce = $('#caps'); ce.style.fontSize = ((S.captions_style||{}).size_px || 60) * scale + 'px';
+  ce.innerHTML = showCaps && c ? '<span>' + esc(c.text) + '</span>' : '';
+  document.querySelectorAll('.ov').forEach(o => { const on = T >= +o.dataset.t0 && T < +o.dataset.t1; o.style.display = on ? '' : 'none';
+    if(o.tagName === 'VIDEO'){ if(on && playing && o.paused){ o.currentTime = T - o.dataset.t0; o.play().catch(()=>{}); } if(!on && !o.paused) o.pause(); }
+    if(o.classList.contains('callout')) o.style.fontSize = 66 * scale + 'px'; });
+  if(music){ const speaking = !!caps.find(c => T >= c.t0 && T < c.t1); music.volume = Math.min(1, dbToGain((S.timeline.music.gain_db ?? -24) + (speaking ? -6 : 0)) * 4);
+    if(playing && music.paused){ music.currentTime = T % (music.duration || 1e9); music.play().catch(()=>{}); } if(!playing && !music.paused) music.pause(); }
+  document.querySelectorAll('#rSeg .blk').forEach(b => b.classList.toggle('sel', b.dataset.id === (s && s.id)));
+}
+const esc = t => (t||'').replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+const dbToGain = db => Math.pow(10, db / 20);
+let fxEls = [], fxFired = new Set(), music = null;
+function buildOverlays(){
+  const host = $('#ovs'); host.innerHTML = ''; fxEls = []; fxFired.clear();
+  for(const o of (S.timeline.overlays || [])){
+    let e;
+    if(o.type === 'image'){ e = document.createElement('img'); e.src = '/media/' + o.file; }
+    else if(o.type === 'video'){ e = document.createElement('video'); e.src = '/media/' + o.file; e.muted = true; e.playsInline = true; }
+    else { e = document.createElement('div'); e.className = 'callout'; e.textContent = o.text || ''; }
+    e.classList.add('ov'); e.dataset.t0 = o.t0; e.dataset.t1 = o.t1;
+    e.style.left = ((o.x ?? .5) * 100) + '%'; e.style.top = ((o.y ?? (o.type==='image'||o.type==='video' ? .5 : .15)) * 100) + '%';
+    if(o.w) e.style.width = (o.w * 100) + '%';
+    host.appendChild(e);
+  }
+  for(const f of (S.timeline.sfx || [])){ const a = new Audio('/media/' + f.file); a.preload = 'auto'; a.volume = Math.min(1, dbToGain(f.gain_db ?? -8)); fxEls.push({t: f.t, a, id: f.id}); }
+  if(music){ music.pause(); music = null; }
+  if(S.timeline.music){ music = new Audio('/media/' + S.timeline.music.file); music.loop = true; }
+}
+let lastT = 0;
+function fireFx(){ if(T < lastT - 0.05) fxFired.clear();
+  for(const f of fxEls){ if(!fxFired.has(f) && f.t >= lastT - 0.001 && f.t < T + 0.001){ fxFired.add(f); f.a.currentTime = 0; f.a.play().catch(()=>{}); } }
+  lastT = T; }
+function stopFx(){ fxEls.forEach(f => f.a.pause()); }
+// ---------- timeline strip
+function drawTimeline(){
+  const r = $('#rSeg'); r.innerHTML = ''; const rc = $('#rCap'); rc.innerHTML = ''; const rf = $('#rFx'); rf.innerHTML = '';
+  for(const s of segs){ const b = document.createElement('div'); b.className = 'blk'; b.dataset.id = s.id;
+    b.style.left = (s.t0/dur*100) + '%'; b.style.width = ((s.t1-s.t0)/dur*100) + '%'; b.style.background = srcColor[s.src];
+    b.title = `${s.id} ${s.src} ${s.in.toFixed(2)}–${s.out.toFixed(2)}\n${s.caption ?? s.text}`; b.textContent = s.id + ' ' + (s.caption ?? s.text);
+    r.appendChild(b); }
+  for(const c of caps){ const b = document.createElement('div'); b.className = 'blk cap';
+    b.style.left = (c.t0/dur*100) + '%'; b.style.width = ((c.t1-c.t0)/dur*100) + '%'; b.textContent = c.text; rc.appendChild(b); }
+  for(const o of (S.timeline.overlays||[])){ const b = document.createElement('div'); b.className = 'blk';
+    b.style.left = (o.t0/dur*100) + '%'; b.style.width = ((o.t1-o.t0)/dur*100) + '%'; b.style.background = '#0e7490'; b.textContent = o.type + ' ' + (o.text || o.file || ''); rf.appendChild(b); }
+  for(const f of (S.timeline.sfx||[])){ const m = document.createElement('div'); m.className = 'mk'; m.style.left = (f.t/dur*100) + '%'; m.style.background = '#f5a524'; m.title = 'sfx ' + f.file; rf.appendChild(m); }
+  for(const n of (S.notes||[])){ if(n.status === 'done') continue; const m = document.createElement('div'); m.className = 'mk';
+    m.style.left = (n.t/dur*100) + '%'; m.style.background = '#ef4444'; m.style.top = '-6px'; m.title = n.id + ': ' + n.text; r.appendChild(m); }
+  $('#info').textContent = `${segs.length} segments · ${caps.length} caption groups · ${S.removed} cuts removed · ` +
+    (S.history.length ? 'last change: ' + S.history[S.history.length-1].why : '');
+}
+$('#tlbox').addEventListener('mousedown', e => { const r = $('#tlbox').getBoundingClientRect();
+  const go = ev => seek((ev.clientX - r.left) / r.width * dur); go(e);
+  const mv = ev => go(ev); const up = () => { removeEventListener('mousemove', mv); removeEventListener('mouseup', up); };
+  addEventListener('mousemove', mv); addEventListener('mouseup', up); });
+// ---------- marking + notes
+const cv = $('#draw'), cx = cv.getContext('2d');
+function sizeCanvas(){ cv.width = cv.clientWidth * devicePixelRatio; cv.height = cv.clientHeight * devicePixelRatio; paintBox(); }
+function paintBox(){ cx.clearRect(0,0,cv.width,cv.height); if(!box) return; const [x,y,w,h] = box;
+  cx.strokeStyle = '#ef4444'; cx.lineWidth = 3 * devicePixelRatio; cx.beginPath();
+  cx.ellipse((x+w/2)*cv.width, (y+h/2)*cv.height, Math.abs(w/2)*cv.width, Math.abs(h/2)*cv.height, 0, 0, Math.PI*2); cx.stroke(); }
+function startMark(){ play(false); marking = true; box = null; paintBox(); cv.classList.add('marking'); $('#bMark').classList.add('on');
+  openForm(); toast('Drag on the frame to circle the spot (optional), then write the note'); }
+cv.addEventListener('mousedown', e => { if(!marking) return; const r = cv.getBoundingClientRect();
+  drag = [(e.clientX-r.left)/r.width, (e.clientY-r.top)/r.height]; box = [drag[0], drag[1], 0, 0]; });
+addEventListener('mousemove', e => { if(!drag) return; const r = cv.getBoundingClientRect();
+  const x = (e.clientX-r.left)/r.width, y = (e.clientY-r.top)/r.height;
+  box = [Math.min(drag[0],x), Math.min(drag[1],y), Math.abs(x-drag[0]), Math.abs(y-drag[1])]; paintBox(); });
+addEventListener('mouseup', () => { drag = null; });
+function openForm(){ const s = segs[curSeg]; $('#noteForm').classList.add('show');
+  $('#nfMeta').textContent = `at ${fmt(T)} · ${s ? s.id + ' · ' + s.src + ' @ ' + (s.in + T - s.t0).toFixed(2) + 's' : ''}`; $('#nfText').focus(); }
+function closeForm(){ $('#noteForm').classList.remove('show'); $('#nfText').value = ''; marking = false; box = null; paintBox(); cv.classList.remove('marking'); $('#bMark').classList.remove('on'); }
+function snapshot(){ try{ const v = vids[act]; const w = 432, h = 768; const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+  const vr = v.videoWidth / v.videoHeight, cr = w / h; let sw = v.videoWidth, sh = v.videoHeight, sx = 0, sy = 0;
+  if(vr > cr){ sw = sh * cr; sx = (v.videoWidth - sw) / 2; } else { sh = sw / cr; sy = (v.videoHeight - sh) / 2; }
+  g.drawImage(v, sx, sy, sw, sh, 0, 0, w, h);
+  const cc = caps.find(c => T >= c.t0 && T < c.t1); if(showCaps && cc){ g.font = '600 22px Inter, sans-serif'; g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText(cc.text, w/2, h*(1-((S.captions_style||{}).y_pct??72)/100)); }
+  if(box){ g.strokeStyle = '#ef4444'; g.lineWidth = 4; g.beginPath(); g.ellipse((box[0]+box[2]/2)*w, (box[1]+box[3]/2)*h, Math.max(4,box[2]/2*w), Math.max(4,box[3]/2*h), 0, 0, Math.PI*2); g.stroke(); }
+  return c.toDataURL('image/jpeg', .8); } catch(e){ return null; } }
+async function saveNote(){ const text = $('#nfText').value.trim(); if(!text){ $('#nfText').focus(); return; }
+  const s = segs[curSeg];
+  await fetch('/api/notes', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({
+    t: +T.toFixed(3), seg: s && s.id, src: s && s.src, src_t: s ? +(s.in + T - s.t0).toFixed(3) : null,
+    box: box && box[2] > 0.005 ? box.map(v => +v.toFixed(4)) : null, text, image: snapshot() })});
+  closeForm(); toast('Note saved. Tell Claude "notes ready"'); await load(true); }
+function renderNotes(){ const host = $('#notes'); host.innerHTML = ''; const ns = (S.notes||[]).slice().sort((a,b)=> (a.status==='done') - (b.status==='done') || a.t - b.t);
+  if(!ns.length){ host.innerHTML = '<div class="note" style="cursor:default;color:var(--mute)">No notes yet. Pause on a frame, press <b>N</b> or “Mark &amp; note”, circle the spot, write what to change.</div>'; return; }
+  for(const n of ns){ const d = document.createElement('div'); d.className = 'note' + (n.status === 'done' ? ' done' : '');
+    d.innerHTML = `<div class="meta">${n.id} · ${fmt(n.t)} · ${n.seg||''} ${n.box ? '· ◯' : ''} ${n.status==='done' ? '· done' : ''}</div><div>${esc(n.text)}</div>` +
+      (n.resolution ? `<div class="res">✓ ${esc(n.resolution)}</div>` : '') +
+      `<div class="acts">${n.status==='done' ? '<button data-a="open">Reopen</button>' : ''}<button data-a="del">Delete</button></div>`;
+    d.addEventListener('click', ev => { const a = ev.target.dataset && ev.target.dataset.a;
+      if(a === 'del'){ fetch('/api/notes/' + n.id, {method:'POST', body: JSON.stringify({delete:true})}).then(()=>load(true)); return; }
+      if(a === 'open'){ fetch('/api/notes/' + n.id, {method:'POST', body: JSON.stringify({status:'open'})}).then(()=>load(true)); return; }
+      play(false); seek(n.t); box = n.box; paintBox(); setTimeout(()=>{ if(!marking){ box = null; paintBox(); } }, 2500); });
+    host.appendChild(d); } }
+// ---------- controls
+$('#bPlay').onclick = () => play(!playing);
+$('#bMark').onclick = () => marking ? closeForm() : startMark();
+$('#bCaps').onclick = () => { showCaps = !showCaps; $('#bCaps').classList.toggle('on', showCaps); };
+$('#nfSave').onclick = saveNote; $('#nfCancel').onclick = closeForm;
+$('#nfText').addEventListener('keydown', e => { if(e.key === 'Enter' && (e.metaKey || e.ctrlKey)) saveNote(); e.stopPropagation(); });
+addEventListener('keydown', e => { if(e.target.tagName === 'TEXTAREA') return;
+  if(e.code === 'Space'){ e.preventDefault(); play(!playing); }
+  else if(e.key === 'ArrowRight'){ play(false); seek(T + (e.shiftKey ? 1 : 1/30)); }
+  else if(e.key === 'ArrowLeft'){ play(false); seek(T - (e.shiftKey ? 1 : 1/30)); }
+  else if(e.key === 'n' || e.key === 'N'){ e.preventDefault(); startMark(); }
+  else if(e.key === 'Escape'){ closeForm(); } });
+addEventListener('resize', sizeCanvas);
+// ---------- live reload when Claude patches the timeline or notes
+setInterval(async () => { try{ const r = await (await fetch('/api/version')).json();
+  if(r.v !== ver && ver !== -1){ const was = playing; play(false); await load(true); toast('Timeline updated → v' + r.v); if(was) play(true); }
+  else if(r.notes !== notesM){ if(notesM !== -1){ S = await (await fetch('/api/state')).json(); renderNotes(); drawTimeline(); } }
+  notesM = r.notes; } catch(e){} }, 1500);
+sizeCanvas(); load(false).then(()=>{ sizeCanvas(); requestAnimationFrame(tick); });
+</script>
+</body>
+</html>

@@ -1,0 +1,1071 @@
+{
+ "mode": "A - reference replication",
+ "source": {
+  "file": "Untitled_Video.mp4",
+  "duration_s": 74.8,
+  "resolution": "1080x1920",
+  "fps": 25,
+  "observations": [
+   "single take, one camera angle, no usable alternative shots",
+   "no pauses over 0.25s; nothing cut",
+   "loudest line: 'This is how I got over 400' (+4.5 dB vs average)",
+   "open-hand gestures at ~34.8s and ~44.4s"
+  ]
+ },
+ "style_dna": {
+  "style_name": "editOS split-canvas explainer",
+  "identity": "Graphic-led explainer: dark dot-grid canvas above a talking-head card, one evolving hero diagram, hard cuts to the speaker",
+  "typography": {
+   "headline": "heavy grotesk + one phrase in italic serif; second line on a red bar",
+   "captions": "1-3 words, lowercase, heavy grotesk, centred above the speaker card",
+   "stand_ins": "Inter Display / Crimson Text Italic (exact reference faces not identified)"
+  },
+  "composition": {
+   "split": "canvas ~70% top, speaker card bottom, rounded corners",
+   "face": "full-frame speaker on pivot/opinion lines"
+  },
+  "color": {
+   "base": "#090909 dot grid",
+   "accent": "red",
+   "semantic": "yellow = active/variable, green = confirmed",
+   "end_card": "light grid paper"
+  },
+  "motion": {
+   "entries": "short overshoot or slide",
+   "lines": "draw on",
+   "section_change": "fast horizontal slide with blur",
+   "speaker": "hard cuts"
+  },
+  "editing_rhythm": {
+   "canvas_change": "roughly every 0.5-1s inside graphic sections",
+   "hook": "graphic at frame 0, title built by ~1s"
+  },
+  "sound": {
+   "note": "reference audio was never heard; sound choices are this editor's, not the reference's"
+  },
+  "invariants": [
+   "split layout",
+   "two-line title with red bar",
+   "one hero object per video",
+   "red single accent",
+   "short lowercase captions",
+   "light-canvas CTA end card"
+  ],
+  "creative_variables": [
+   "hero object",
+   "speaker framing per beat",
+   "which beats get graphics vs speaker",
+   "transition use",
+   "sound placement"
+  ],
+  "anti_patterns": [
+   "raw screen recordings instead of rebuilt UI",
+   "decorative graphics not tied to the spoken word",
+   "more than one accent colour without meaning",
+   "static canvas held for several seconds in a graphic section"
+  ],
+  "confidence": {
+   "layout": "high (seen in 181 of 199 reels)",
+   "color": "high (red accent in 183 of 199)",
+   "typography_family": "medium",
+   "speaker_cut_cadence": "medium (automated detector over-counts)",
+   "sound": "low (not heard)"
+  },
+  "reference_evidence": [
+   "6 reels read frame by frame",
+   "199 reels sampled automatically with 8 frames each reviewed"
+  ]
+ },
+ "beats": [
+  {
+   "id": "B01",
+   "a": 0.0,
+   "b": 5.96,
+   "role": "hook",
+   "level": 4,
+   "kind": "split",
+   "bg": "D",
+   "treatment": "number count-up + struck-out objections",
+   "family": "data+list",
+   "why": "The claim is the hook; the three 'without' items are the surprise, so each is shown and cancelled on its word."
+  },
+  {
+   "id": "B02",
+   "a": 5.96,
+   "b": 10.06,
+   "role": "evidence",
+   "level": 3,
+   "kind": "split",
+   "bg": "D",
+   "treatment": "growth curve + follower counter",
+   "family": "chart",
+   "why": "Second proof point is a rate over time, so a curve; hard cut in, same topic as B01 so no transition."
+  },
+  {
+   "id": "B03",
+   "a": 10.06,
+   "b": 12.2,
+   "role": "revelation",
+   "level": 1,
+   "kind": "face",
+   "z": [
+    1.34,
+    1.34
+   ],
+   "anchor": 0.1,
+   "treatment": "tight close-up, static",
+   "family": "speaker-tight",
+   "why": "'This one secret tool' is a direct-to-camera reveal; nothing to show yet, so go close and hold."
+  },
+  {
+   "id": "B04",
+   "a": 12.2,
+   "b": 16.58,
+   "role": "problem/contrast",
+   "level": 3,
+   "kind": "split",
+   "bg": "D",
+   "treatment": "hero phone introduced with the old bare-link DM, crossed out",
+   "family": "hero-thread",
+   "why": "Introduces the hero object by showing what to stop doing."
+  },
+  {
+   "id": "B05",
+   "a": 16.58,
+   "b": 25.28,
+   "role": "explanation (step 1)",
+   "level": 3,
+   "kind": "split",
+   "bg": "D",
+   "whip": [
+    16.58,
+    -1
+   ],
+   "treatment": "DM thread: preview card, then variable name resolving",
+   "family": "hero-thread",
+   "why": "Old way to new way is the one real topic turn in the first half, so it gets the slide."
+  },
+  {
+   "id": "B06",
+   "a": 25.28,
+   "b": 28.9,
+   "role": "argument",
+   "level": 2,
+   "kind": "face",
+   "z": [
+    1.12,
+    1.12
+   ],
+   "anchor": 0.3,
+   "treatment": "medium shot, static, caption emphasis only",
+   "family": "speaker-medium",
+   "why": "He is explaining why it works; the graphic was just shown, so stay on him and let it land."
+  },
+  {
+   "id": "B07",
+   "a": 28.9,
+   "b": 34.45,
+   "role": "explanation (step 2) + result",
+   "level": 3,
+   "kind": "split",
+   "bg": "D",
+   "treatment": "follow gate flips to Following; +1 follower tag",
+   "family": "hero-thread",
+   "why": "Same thread continues; the follower tag is the pay-off of this step."
+  },
+  {
+   "id": "B08",
+   "a": 34.45,
+   "b": 35.41,
+   "role": "emotional emphasis",
+   "level": 0,
+   "kind": "face",
+   "z": [
+    1.0,
+    1.0
+   ],
+   "anchor": 0.5,
+   "treatment": "natural full frame, no added treatment, no sound",
+   "family": "speaker-wide",
+   "why": "'Don't stop there' is his loudest short line and he opens both hands; the gesture only reads in the full frame."
+  },
+  {
+   "id": "B09",
+   "a": 35.41,
+   "b": 45.55,
+   "role": "explanation (step 3) + reassurance",
+   "level": 3,
+   "kind": "split",
+   "bg": "D",
+   "treatment": "follow-up card + voice note; 'adds value and builds trust' left quiet over the playing voice note",
+   "family": "hero-thread",
+   "why": "'Builds trust' is said while the voice note plays; adding anything would compete with it."
+  },
+  {
+   "id": "B10",
+   "a": 45.55,
+   "b": 49.9,
+   "role": "evidence",
+   "level": 4,
+   "kind": "split",
+   "bg": "D",
+   "treatment": "400-dot waitlist counter",
+   "family": "data",
+   "why": "Loudest line in the take (+4.5 dB) and the strongest proof; one dot per person makes 400 concrete. Hard cut."
+  },
+  {
+   "id": "B11",
+   "a": 49.9,
+   "b": 58.72,
+   "role": "explanation (step 4)",
+   "level": 3,
+   "kind": "split",
+   "bg": "D",
+   "treatment": "24h divider, offer card, email capture typing",
+   "family": "hero-thread",
+   "why": "Returns to the thread exactly where it left off."
+  },
+  {
+   "id": "B12",
+   "a": 58.72,
+   "b": 63.5,
+   "role": "contrast",
+   "level": 4,
+   "kind": "split",
+   "bg": "D",
+   "whip": [
+    58.72,
+    1
+   ],
+   "treatment": "five subscription tiles collapse into one",
+   "family": "metaphor",
+   "why": "New topic (cost), so the second and last slide; the collapse is the argument."
+  },
+  {
+   "id": "B13",
+   "a": 63.5,
+   "b": 67.8,
+   "role": "explanation",
+   "level": 2,
+   "kind": "split",
+   "bg": "D",
+   "treatment": "the one tile opens into a 2x2 feature panel",
+   "family": "panel",
+   "why": "Features belong to the tool, so they appear inside it; avoids a second stacked-chip list after the hook."
+  },
+  {
+   "id": "B14",
+   "a": 67.8,
+   "b": 70.79,
+   "role": "conclusion",
+   "level": 1,
+   "kind": "face",
+   "z": [
+    1.08,
+    1.17
+   ],
+   "anchor": 0.26,
+   "treatment": "medium shot, the only push-in in the edit",
+   "family": "speaker-push",
+   "why": "The promise is delivered to camera; a single slow push is reserved for the close."
+  },
+  {
+   "id": "B15",
+   "a": 70.79,
+   "b": 74.8,
+   "role": "call to action",
+   "level": 3,
+   "kind": "split",
+   "bg": "L",
+   "treatment": "light canvas, document fan, DM notification",
+   "family": "end-card",
+   "why": "Canvas flip is the reference's end-card convention and is its own transition."
+  }
+ ],
+ "creative_ledger": [
+  {
+   "timestamp": 0.0,
+   "beat_id": "B01",
+   "treatment": "number count-up + struck-out objections",
+   "treatment_family": "data+list",
+   "intensity": 4,
+   "purpose": "The claim is the hook; the three 'without' items are the surprise, so each is shown and cancelled on its word.",
+   "duration": 5.96,
+   "intentional_motif": false
+  },
+  {
+   "timestamp": 5.96,
+   "beat_id": "B02",
+   "treatment": "growth curve + follower counter",
+   "treatment_family": "chart",
+   "intensity": 3,
+   "purpose": "Second proof point is a rate over time, so a curve; hard cut in, same topic as B01 so no transition.",
+   "duration": 4.1,
+   "intentional_motif": false
+  },
+  {
+   "timestamp": 10.06,
+   "beat_id": "B03",
+   "treatment": "tight close-up, static",
+   "treatment_family": "speaker-tight",
+   "intensity": 1,
+   "purpose": "'This one secret tool' is a direct-to-camera reveal; nothing to show yet, so go close and hold.",
+   "duration": 2.14,
+   "intentional_motif": false
+  },
+  {
+   "timestamp": 12.2,
+   "beat_id": "B04",
+   "treatment": "hero phone introduced with the old bare-link DM, crossed out",
+   "treatment_family": "hero-thread",
+   "intensity": 3,
+   "purpose": "Introduces the hero object by showing what to stop doing.",
+   "duration": 4.38,
+   "intentional_motif": true
+  },
+  {
+   "timestamp": 16.58,
+   "beat_id": "B05",
+   "treatment": "DM thread: preview card, then variable name resolving",
+   "treatment_family": "hero-thread",
+   "intensity": 3,
+   "purpose": "Old way to new way is the one real topic turn in the first half, so it gets the slide.",
+   "duration": 8.7,
+   "intentional_motif": true
+  },
+  {
+   "timestamp": 25.28,
+   "beat_id": "B06",
+   "treatment": "medium shot, static, caption emphasis only",
+   "treatment_family": "speaker-medium",
+   "intensity": 2,
+   "purpose": "He is explaining why it works; the graphic was just shown, so stay on him and let it land.",
+   "duration": 3.62,
+   "intentional_motif": false
+  },
+  {
+   "timestamp": 28.9,
+   "beat_id": "B07",
+   "treatment": "follow gate flips to Following; +1 follower tag",
+   "treatment_family": "hero-thread",
+   "intensity": 3,
+   "purpose": "Same thread continues; the follower tag is the pay-off of this step.",
+   "duration": 5.55,
+   "intentional_motif": true
+  },
+  {
+   "timestamp": 34.45,
+   "beat_id": "B08",
+   "treatment": "natural full frame, no added treatment, no sound",
+   "treatment_family": "speaker-wide",
+   "intensity": 0,
+   "purpose": "'Don't stop there' is his loudest short line and he opens both hands; the gesture only reads in the full frame.",
+   "duration": 0.96,
+   "intentional_motif": false
+  },
+  {
+   "timestamp": 35.41,
+   "beat_id": "B09",
+   "treatment": "follow-up card + voice note; 'adds value and builds trust' left quiet over the playing voice note",
+   "treatment_family": "hero-thread",
+   "intensity": 3,
+   "purpose": "'Builds trust' is said while the voice note plays; adding anything would compete with it.",
+   "duration": 10.14,
+   "intentional_motif": true
+  },
+  {
+   "timestamp": 45.55,
+   "beat_id": "B10",
+   "treatment": "400-dot waitlist counter",
+   "treatment_family": "data",
+   "intensity": 4,
+   "purpose": "Loudest line in the take (+4.5 dB) and the strongest proof; one dot per person makes 400 concrete. Hard cut.",
+   "duration": 4.35,
+   "intentional_motif": false
+  },
+  {
+   "timestamp": 49.9,
+   "beat_id": "B11",
+   "treatment": "24h divider, offer card, email capture typing",
+   "treatment_family": "hero-thread",
+   "intensity": 3,
+   "purpose": "Returns to the thread exactly where it left off.",
+   "duration": 8.82,
+   "intentional_motif": true
+  },
+  {
+   "timestamp": 58.72,
+   "beat_id": "B12",
+   "treatment": "five subscription tiles collapse into one",
+   "treatment_family": "metaphor",
+   "intensity": 4,
+   "purpose": "New topic (cost), so the second and last slide; the collapse is the argument.",
+   "duration": 4.78,
+   "intentional_motif": false
+  },
+  {
+   "timestamp": 63.5,
+   "beat_id": "B13",
+   "treatment": "the one tile opens into a 2x2 feature panel",
+   "treatment_family": "panel",
+   "intensity": 2,
+   "purpose": "Features belong to the tool, so they appear inside it; avoids a second stacked-chip list after the hook.",
+   "duration": 4.3,
+   "intentional_motif": false
+  },
+  {
+   "timestamp": 67.8,
+   "beat_id": "B14",
+   "treatment": "medium shot, the only push-in in the edit",
+   "treatment_family": "speaker-push",
+   "intensity": 1,
+   "purpose": "The promise is delivered to camera; a single slow push is reserved for the close.",
+   "duration": 2.99,
+   "intentional_motif": false
+  },
+  {
+   "timestamp": 70.79,
+   "beat_id": "B15",
+   "treatment": "light canvas, document fan, DM notification",
+   "treatment_family": "end-card",
+   "intensity": 3,
+   "purpose": "Canvas flip is the reference's end-card convention and is its own transition.",
+   "duration": 4.01,
+   "intentional_motif": false
+  }
+ ],
+ "sound_ledger": [
+  {
+   "t": 1.5,
+   "sound": "land",
+   "gain_db": -14,
+   "purpose": "the number lands on 3,00,000"
+  },
+  {
+   "t": 3.18,
+   "sound": "tick.crisp",
+   "gain_db": -19,
+   "purpose": "each objection struck out"
+  },
+  {
+   "t": 4.07,
+   "sound": "tick.crisp",
+   "gain_db": -19,
+   "purpose": "each objection struck out"
+  },
+  {
+   "t": 4.92,
+   "sound": "tick.crisp",
+   "gain_db": -19,
+   "purpose": "each objection struck out"
+  },
+  {
+   "t": 15.17,
+   "sound": "hit",
+   "gain_db": -13,
+   "purpose": "old way crossed out"
+  },
+  {
+   "t": 16.66,
+   "sound": "whoosh.short",
+   "gain_db": -16,
+   "purpose": "slide: old way to new way"
+  },
+  {
+   "t": 21.22,
+   "sound": "text",
+   "gain_db": -17,
+   "purpose": "step 1 message arrives"
+  },
+  {
+   "t": 29.59,
+   "sound": "text",
+   "gain_db": -17,
+   "purpose": "step 2 message arrives"
+  },
+  {
+   "t": 30.8,
+   "sound": "click.confirm",
+   "gain_db": -18,
+   "purpose": "Follow becomes Following"
+  },
+  {
+   "t": 38.25,
+   "sound": "text",
+   "gain_db": -17,
+   "purpose": "step 3 message arrives"
+  },
+  {
+   "t": 47.3,
+   "sound": "land",
+   "gain_db": -15,
+   "purpose": "counter reaches 400"
+  },
+  {
+   "t": 54.1,
+   "sound": "text",
+   "gain_db": -17,
+   "purpose": "step 4 message arrives"
+  },
+  {
+   "t": 58.3,
+   "sound": "click.confirm",
+   "gain_db": -18,
+   "purpose": "email captured"
+  },
+  {
+   "t": 58.8,
+   "sound": "whoosh.short",
+   "gain_db": -16,
+   "purpose": "slide: new topic (cost)"
+  },
+  {
+   "t": 60.75,
+   "sound": "riser",
+   "gain_db": -18,
+   "purpose": "lead-in to the collapse"
+  },
+  {
+   "t": 61.45,
+   "sound": "hit",
+   "gain_db": -13,
+   "purpose": "five tiles become one"
+  },
+  {
+   "t": 73.87,
+   "sound": "pop",
+   "gain_db": -17,
+   "purpose": "DM notification"
+  }
+ ],
+ "captions": [
+  [
+   0.08,
+   "i made over"
+  ],
+  [
+   0.89,
+   "3 lakh rupees"
+  ],
+  [
+   1.55,
+   "from instagram"
+  ],
+  [
+   2.26,
+   "without even"
+  ],
+  [
+   2.88,
+   "selling a"
+  ],
+  [
+   3.42,
+   "course"
+  ],
+  [
+   3.77,
+   "running ads"
+  ],
+  [
+   4.44,
+   "or posting 5"
+  ],
+  [
+   5.26,
+   "times a day."
+  ],
+  [
+   5.96,
+   "and i grew"
+  ],
+  [
+   6.61,
+   "my account from"
+  ],
+  [
+   7.55,
+   "0 to 38"
+  ],
+  [
+   8.11,
+   "thousand"
+  ],
+  [
+   8.56,
+   "followers in"
+  ],
+  [
+   9.2,
+   "just 4 months"
+  ],
+  [
+   10.06,
+   "all by"
+  ],
+  [
+   10.45,
+   "using this one"
+  ],
+  [
+   11.28,
+   "secret tool."
+  ],
+  [
+   12.03,
+   "if you are"
+  ],
+  [
+   12.52,
+   "still doing"
+  ],
+  [
+   13.05,
+   "this"
+  ],
+  [
+   13.45,
+   "comment this"
+  ],
+  [
+   13.96,
+   "and i'll send"
+  ],
+  [
+   14.5,
+   "the link"
+  ],
+  [
+   14.89,
+   "just stop"
+  ],
+  [
+   15.43,
+   "and do this"
+  ],
+  [
+   16.06,
+   "instead."
+  ],
+  [
+   16.58,
+   "instead of"
+  ],
+  [
+   17.06,
+   "sending a"
+  ],
+  [
+   17.5,
+   "random link"
+  ],
+  [
+   18.02,
+   "whenever"
+  ],
+  [
+   18.42,
+   "someone"
+  ],
+  [
+   18.77,
+   "comments on"
+  ],
+  [
+   19.29,
+   "your videos"
+  ],
+  [
+   19.91,
+   "use this tool"
+  ],
+  [
+   20.59,
+   "to create a"
+  ],
+  [
+   21.22,
+   "preview of what"
+  ],
+  [
+   22.0,
+   "they're getting"
+  ],
+  [
+   22.72,
+   "and their exact"
+  ],
+  [
+   23.51,
+   "name"
+  ],
+  [
+   23.73,
+   "using the"
+  ],
+  [
+   24.18,
+   "variable text"
+  ],
+  [
+   24.81,
+   "feature."
+  ],
+  [
+   25.28,
+   "this will"
+  ],
+  [
+   25.75,
+   "prompt them to"
+  ],
+  [
+   26.45,
+   "click on your"
+  ],
+  [
+   27.1,
+   "cta"
+  ],
+  [
+   27.28,
+   "rather than"
+  ],
+  [
+   27.84,
+   "seeing a random"
+  ],
+  [
+   28.63,
+   "text."
+  ],
+  [
+   29.02,
+   "now ask them"
+  ],
+  [
+   29.8,
+   "to follow you"
+  ],
+  [
+   30.39,
+   "to receive the"
+  ],
+  [
+   31.01,
+   "content"
+  ],
+  [
+   31.35,
+   "using this"
+  ],
+  [
+   31.86,
+   "feature."
+  ],
+  [
+   32.27,
+   "now a random"
+  ],
+  [
+   32.87,
+   "viewer"
+  ],
+  [
+   33.19,
+   "just became"
+  ],
+  [
+   33.74,
+   "your follower."
+  ],
+  [
+   34.43,
+   "now don't stop"
+  ],
+  [
+   35.04,
+   "there."
+  ],
+  [
+   35.41,
+   "you then have"
+  ],
+  [
+   36.04,
+   "to set up"
+  ],
+  [
+   36.42,
+   "a follow-up"
+  ],
+  [
+   36.87,
+   "message within"
+  ],
+  [
+   37.43,
+   "a few minutes"
+  ],
+  [
+   38.25,
+   "this time with"
+  ],
+  [
+   38.81,
+   "a waitlist"
+  ],
+  [
+   39.47,
+   "another free"
+  ],
+  [
+   40.15,
+   "guide"
+  ],
+  [
+   40.47,
+   "or whatever"
+  ],
+  [
+   41.01,
+   "your offer is"
+  ],
+  [
+   41.65,
+   "along with a"
+  ],
+  [
+   42.23,
+   "voice note"
+  ],
+  [
+   42.74,
+   "using this"
+  ],
+  [
+   43.29,
+   "feature."
+  ],
+  [
+   43.75,
+   "this adds value"
+  ],
+  [
+   44.57,
+   "and builds"
+  ],
+  [
+   45.13,
+   "trust."
+  ],
+  [
+   45.55,
+   "this is how"
+  ],
+  [
+   46.15,
+   "i got over"
+  ],
+  [
+   46.7,
+   "400 plus people"
+  ],
+  [
+   47.52,
+   "to join my"
+  ],
+  [
+   48.0,
+   "waitlist"
+  ],
+  [
+   48.39,
+   "before even"
+  ],
+  [
+   48.92,
+   "launching my"
+  ],
+  [
+   49.55,
+   "product."
+  ],
+  [
+   49.98,
+   "now to top"
+  ],
+  [
+   50.52,
+   "it off you"
+  ],
+  [
+   51.05,
+   "then add"
+  ],
+  [
+   51.48,
+   "another"
+  ],
+  [
+   51.9,
+   "follow-up"
+  ],
+  [
+   52.36,
+   "message in the"
+  ],
+  [
+   53.04,
+   "next 24 hours"
+  ],
+  [
+   53.68,
+   "using an image"
+  ],
+  [
+   54.42,
+   "preview"
+  ],
+  [
+   54.78,
+   "and your offer"
+  ],
+  [
+   55.45,
+   "to warm up"
+  ],
+  [
+   56.04,
+   "the lead."
+  ],
+  [
+   56.52,
+   "this time ask"
+  ],
+  [
+   57.26,
+   "their email"
+  ],
+  [
+   57.79,
+   "using this"
+  ],
+  [
+   58.27,
+   "feature."
+  ],
+  [
+   58.72,
+   "you don't have"
+  ],
+  [
+   59.28,
+   "to pay for"
+  ],
+  [
+   59.68,
+   "5 different"
+  ],
+  [
+   60.13,
+   "subscriptions"
+  ],
+  [
+   60.65,
+   "to do this."
+  ],
+  [
+   61.11,
+   "this single"
+  ],
+  [
+   61.9,
+   "tool replaces"
+  ],
+  [
+   62.67,
+   "everything."
+  ],
+  [
+   63.2,
+   "it has dm"
+  ],
+  [
+   63.75,
+   "automation"
+  ],
+  [
+   64.45,
+   "lead magnets"
+  ],
+  [
+   65.28,
+   "subscriptions"
+  ],
+  [
+   66.23,
+   "courses"
+  ],
+  [
+   66.58,
+   "and all the"
+  ],
+  [
+   67.1,
+   "stuff you need"
+  ],
+  [
+   67.8,
+   "to build a"
+  ],
+  [
+   68.28,
+   "profitable"
+  ],
+  [
+   68.76,
+   "personal brand"
+  ],
+  [
+   69.49,
+   "in the big"
+  ],
+  [
+   70.25,
+   "2026."
+  ],
+  [
+   70.79,
+   "now if you"
+  ],
+  [
+   71.18,
+   "need the exact"
+  ],
+  [
+   71.71,
+   "step-by-step"
+  ],
+  [
+   72.31,
+   "workflow"
+  ],
+  [
+   72.89,
+   "just comment"
+  ],
+  [
+   73.59,
+   "cta"
+  ],
+  [
+   73.87,
+   "and check your"
+  ],
+  [
+   74.39,
+   "dms."
+  ]
+ ]
+}

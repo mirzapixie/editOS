@@ -1,0 +1,191 @@
+{
+ "kit": "talking-head-kit",
+ "version": "1.0",
+ "id": "talking-head-edit-4",
+ "name": "Talking head edit palette 4",
+ "tagline": "Room mode: the presenter stays in his own room with a glowing violet card behind him; white UI beats in between: a counting capsule, typed lines, photo cards that spring and spin in, then one word at a time over faint radar rings.",
+ "use": "9 s hook reel: big promise on a card behind the presenter, a 'what if' stat (counter + typed line + portrait card), a twist (team card), a doubt line back on the presenter, then the answer one word at a time. 9:16 (default: the Sarath avatar clip).",
+ "source": "Recreated frame for frame from Instagram reel DgVOTNLs27H (9.0 s, 270 frames). Camera measured per frame on the reference presenter (optical-flow similarity fit), element boxes, sizes and colours measured on pixels. Presenter: the Sarath avatar blue-room clip in his own room.",
+ "status": "v1, for review",
+ "stage": "stage.html",
+ "format": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frames": 270,
+  "duration": 9.0,
+  "aspect": "9:16"
+ },
+ "renderArgs": {
+  "final": [],
+  "preview": []
+ },
+ "audio": "audio.m4a",
+ "preview": "preview.mp4",
+ "poster": "poster.jpg",
+ "final": "final_renders/talking-head-edit-palette-4_sarath.mp4",
+ "look": {
+  "world": "Room mode (default): Sarath's own clip, scaled 1.15x and pushed down 240 so his hair lands in the card's lower half; the violet card hangs behind him (matte in front). White sections on #f8f8f8 (pure white on the cut frames). No studio, no box.",
+  "fonts": [
+   "Inter 380-500 with tight tracking (-0.045 em), close to the reference neo-grotesk"
+  ],
+  "colours": {
+   "accent": "#1a0ee8",
+   "card edge": "#e2dff4",
+   "paper": "#f8f8f8",
+   "ink": "#151314",
+   "streak": "accent",
+   "portrait backdrop": "mint green"
+  },
+  "motion": "Measured camera per frame: pull-back from 1.79x at 0 s and 1.22x at 5 s (ease-out to 1.0 by f20 / f165), then a slow accelerating drift left (exit). White sections: measured slide-in from the left (-362 px to 0, ease-out), a whip out left with blur at 3.2 s, spring rotations on the cards, pull-out 0.78x at 4.9 s and on the last word.",
+  "texture": "White silhouette strobe on frames 1, 3, 5, 7 (the presenter's matte, swollen and softened), motion blur on fast camera moves and card whips, letter smear on every typed letter, blur-in on cards, fine grain (stronger on the room shots).",
+  "sound": "The reference reel's own soundtrack, copied as is: no voice, only SFX (whooshes, risers, a click on every word). Same timing (correlation 0.999 at 0 ms)."
+ },
+ "sections": [
+  {
+   "id": "s1",
+   "name": "Pull-back, white silhouette strobe, violet card rises behind the presenter: \"Build your future\"",
+   "from": 0,
+   "to": 38,
+   "job": "Promise / stop the scroll",
+   "slots": [
+    "card_small",
+    "card_big"
+   ]
+  },
+  {
+   "id": "s2",
+   "name": "White: slide in, capsule counts 0 to 17 %, pill icon spring, \"Imagine being\" types, blue dot",
+   "from": 39,
+   "to": 72,
+   "job": "The what-if",
+   "slots": [
+    "counter_to",
+    "counter_unit",
+    "counter_label",
+    "line1"
+   ]
+  },
+  {
+   "id": "s3",
+   "name": "Capsule bursts into x / o marks, portrait card springs in, whips out left",
+   "from": 73,
+   "to": 97,
+   "job": "Make it personal",
+   "slots": [
+    "portrait",
+    "line1"
+   ]
+  },
+  {
+   "id": "s4",
+   "name": "Team card spins in, \"and already having\", pull-out",
+   "from": 98,
+   "to": 149,
+   "job": "The twist",
+   "slots": [
+    "team",
+    "photo_label",
+    "line2"
+   ]
+  },
+  {
+   "id": "s5",
+   "name": "Back in the room: \"Sounds unrealistic?\" + thinking bubble, blue brush streak",
+   "from": 150,
+   "to": 179,
+   "job": "Voice the doubt",
+   "slots": [
+    "question",
+    "emoji"
+   ]
+  },
+  {
+   "id": "s6",
+   "name": "One word at a time over radar rings, last word pulls out",
+   "from": 180,
+   "to": 269,
+   "job": "The answer",
+   "slots": [
+    "words"
+   ]
+  }
+ ],
+ "slots": {
+  "note": "Words are the reference copy. \"copy\" = text slots, \"colors\" = hex, \"assets\" = files.",
+  "labels": {
+   "card_small": "Card small line (section 1)",
+   "card_big": "Card big word (section 1)",
+   "counter_to": "Counter end value",
+   "counter_unit": "Counter unit",
+   "counter_label": "Counter label",
+   "line1": "Typed lines, sections 2-3 (2 entries)",
+   "photo_label": "Label on the team card",
+   "line2": "Typed lines, section 4 (2 entries)",
+   "question": "Question lines, section 5 (2 entries)",
+   "emoji": "Bubble emoji",
+   "words": "One word per beat, section 6 (11 entries: beats at f180, 188, 196, 204, 221, 232, 236, 240, 248, 253, 261)",
+   "footage_mode": "'room' = the presenter's own clip (default), 'cutout' = plain backdrop",
+   "avatar_scale": "Room mode: presenter size",
+   "room_offset": "Room mode: push-down",
+   "accent": "Accent: turns every saturated drawn colour by the same hue step (card, capsule, dot, marks, streak); the presenter clip is not recoloured",
+   "footage": "Presenter footage, packed (clip left, matte right), 69 frames: 0-38 section 1, 39-68 section 5",
+   "portrait": "Portrait card image (square)",
+   "team": "Team card image (square)"
+  },
+  "defaults": {
+   "copy": {
+    "card_small": "Build your",
+    "card_big": "future",
+    "counter_to": 17,
+    "counter_unit": "%",
+    "counter_label": "of life",
+    "line1": [
+     "Imagine",
+     "being"
+    ],
+    "photo_label": "employees,",
+    "line2": [
+     "and already",
+     "having"
+    ],
+    "question": [
+     "Sounds",
+     "unrealistic?"
+    ],
+    "emoji": "🤔",
+    "words": [
+     "That's",
+     "because",
+     "most",
+     "students",
+     "never",
+     "get",
+     "the",
+     "chance",
+     "to",
+     "build",
+     "one."
+    ],
+    "footage_mode": "room",
+    "avatar_scale": 1.15,
+    "room_offset": 240
+   },
+   "colors": {
+    "accent": "#1a0ee8"
+   },
+   "assets": {
+    "footage": "footage.webm",
+    "portrait": "card_portrait.jpg",
+    "team": "card_team.jpg"
+   }
+  }
+ },
+ "knownGaps": [
+  "The reference presenter sits on a wall, shot from below, full body. By the room-mode rule Sarath stays in his own room, waist up and bigger; his gestures are his own (hands together in section 1, open palm in section 5), not the reference's.",
+  "The two photo cards default to images made from the Sarath clip (portrait on mint green, three Sarath poses as the 'team'), not Flow images: Flow could not be reached from the build session. Prompts for Flow versions: FLOW_PROMPTS.md.",
+  "The reference blurs the presenter's face with a mosaic; not copied, so the avatar is visible.",
+  "Words do not move the timing; long words get wider. The soundtrack is the reference SFX, so a voice-over would need its own cut.",
+  "The emoji is drawn with the system emoji font (Noto Color Emoji on the render machine)."
+ ]
+}

@@ -1,0 +1,64 @@
+[
+ {
+  "rank": 1,
+  "name": "Archive Collage Origin Story",
+  "errors": [],
+  "warnings": []
+ },
+ {
+  "rank": 2,
+  "name": "Crimson Collage Essay",
+  "errors": [],
+  "warnings": []
+ },
+ {
+  "rank": 3,
+  "name": "Silent Sacrifice Toon",
+  "errors": [],
+  "warnings": []
+ },
+ {
+  "rank": 4,
+  "name": "Sunset Poster History",
+  "errors": [],
+  "warnings": []
+ },
+ {
+  "rank": 5,
+  "name": "Silent Twist Short",
+  "errors": [],
+  "warnings": []
+ },
+ {
+  "rank": 6,
+  "name": "Caricature Diorama Chronicle",
+  "errors": [],
+  "warnings": []
+ },
+ {
+  "rank": 7,
+  "name": "Satellite Zoom Explainer",
+  "errors": [],
+  "warnings": []
+ },
+ {
+  "rank": 8,
+  "name": "Evidence Board Whodunit",
+  "errors": [],
+  "warnings": [
+   "bpm_range not numeric: [None, None]"
+  ]
+ },
+ {
+  "rank": 9,
+  "name": "Papercraft Pantomime",
+  "errors": [],
+  "warnings": []
+ },
+ {
+  "rank": 10,
+  "name": "Typed Flat Fable",
+  "errors": [],
+  "warnings": []
+ }
+]

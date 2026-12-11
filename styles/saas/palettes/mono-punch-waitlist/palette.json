@@ -1,0 +1,186 @@
+{
+ "kit": "editos-palette-kit",
+ "version": "0.1",
+ "id": "mono-punch-waitlist",
+ "name": "Mono Punch Waitlist",
+ "tagline": "Glass search bar, a click, a 3D phone, one orange word.",
+ "use": "Waitlist or sign-up teaser, 15 s",
+ "source": "Accepted edit 1: waitlist v2 \"Mono Punch\" (accepted 2026-12-06)",
+ "status": "accepted edit, ported to slots (v0.1)",
+ "stage": "stage.html",
+ "format": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "frames": 445,
+  "duration": 14.83,
+  "aspect": "16:9"
+ },
+ "renderArgs": {
+  "final": [
+   6
+  ],
+  "preview": [
+   1
+  ]
+ },
+ "audio": "audio.m4a",
+ "preview": "preview.mp4",
+ "poster": "poster.jpg",
+ "look": {
+  "world": "Black and white glass, soft sparkles, 24-in-30 frame cadence with motion blur",
+  "fonts": [
+   "Inter",
+   "Anton"
+  ],
+  "colours": {
+   "background": "#0a0a0a",
+   "text": "#ffffff",
+   "accent": "#f17c04"
+  },
+  "motion": "Mono Punch curves (MOVE, ENTER, SNAP, EXIT, DRIFT), springs, 0.2 s zoom-blur cuts, measured 3D phone pose per frame (50 mm lens)",
+  "sound": "Kit music + SFX, mixed at -14 LUFS (taken from the accepted render)"
+ },
+ "sections": [
+  {
+   "id": "s1",
+   "name": "Glass bar appears",
+   "from": 0,
+   "to": 23,
+   "job": "Curiosity",
+   "slots": []
+  },
+  {
+   "id": "s2",
+   "name": "Email types in",
+   "from": 24,
+   "to": 60,
+   "job": "Viewer action",
+   "slots": [
+    "email"
+   ]
+  },
+  {
+   "id": "s3-5",
+   "name": "Button close-up, cursor click, push through the glass",
+   "from": 61,
+   "to": 119,
+   "job": "The click",
+   "slots": [
+    "button"
+   ]
+  },
+  {
+   "id": "s6",
+   "name": "New world, play tile",
+   "from": 120,
+   "to": 140,
+   "job": "Release",
+   "slots": []
+  },
+  {
+   "id": "s7",
+   "name": "Title slam",
+   "from": 141,
+   "to": 212,
+   "job": "The ask",
+   "slots": [
+    "title_1",
+    "title_2",
+    "title_big",
+    "title_3"
+   ]
+  },
+  {
+   "id": "s8",
+   "name": "3D phone drops in",
+   "from": 213,
+   "to": 256,
+   "job": "Proof: the product",
+   "slots": [
+    "phone_headline",
+    "phone_sub",
+    "phone_button"
+   ]
+  },
+  {
+   "id": "s9",
+   "name": "Phone swings, benefit line",
+   "from": 257,
+   "to": 320,
+   "job": "Benefit",
+   "slots": [
+    "line2_1",
+    "line2_2",
+    "line2_3",
+    "line2_accent"
+   ]
+  },
+  {
+   "id": "s10",
+   "name": "Logo mark squash and lockup pop",
+   "from": 321,
+   "to": 444,
+   "job": "Brand",
+   "slots": [
+    "logo_mark",
+    "logo_lockup"
+   ]
+  }
+ ],
+ "slots": {
+  "note": "Every default is placeholder copy guessed during the recreate, unless the label says otherwise. \"copy\" = named text slots, \"text\" = whole lines swapped wherever the film draws them, \"colors\" = hex, \"assets\" = image files.",
+  "labels": {
+   "email": "Email typed into the bar",
+   "button": "Button label",
+   "title_1": "Title, small word 1",
+   "title_2": "Title, small word 2",
+   "title_big": "Title, big slam word",
+   "title_3": "Title, last small word",
+   "line2_1": "Benefit line, word 1",
+   "line2_2": "Benefit line, word 2 (flips in)",
+   "line2_3": "Benefit line, word 3",
+   "line2_accent": "Benefit line, accent word",
+   "phone_headline": "Phone screen headline (2 lines)",
+   "phone_sub": "Phone screen sub-line",
+   "phone_button": "Phone screen button",
+   "accent": "Accent colour (the one coloured word and the bar on the phone)",
+   "logo_mark": "Logo mark (square-ish PNG, transparent)",
+   "logo_lockup": "Logo lockup for a dark background (wide PNG, transparent)"
+  },
+  "defaults": {
+   "copy": {
+    "email": "reels@gmail.com",
+    "button": "Join Waitlist",
+    "title_1": "Join",
+    "title_2": "the",
+    "title_big": "WAITLIST",
+    "title_3": "now",
+    "line2_1": "and",
+    "line2_2": "Grow",
+    "line2_3": "your",
+    "line2_accent": "REACH",
+    "phone_headline": [
+     "Raw clips in,",
+     "reels out."
+    ],
+    "phone_sub": "Type one prompt. Get a finished edit.",
+    "phone_button": "Get started"
+   },
+   "colors": {
+    "accent": "#f17c04"
+   },
+   "assets": {
+    "logo_lockup": "../../assets/brand/lockup.png",
+    "logo_mark": "../../assets/brand/mark.png"
+   },
+   "text": {}
+  }
+ },
+ "knownGaps": [
+  "The phone body, glass bar and tiles stay black and white; only the accent colour changes.",
+  "The soundtrack is cut to the default timing and copy; it is only added to full-length renders.",
+  "Phone motion blur is heavier than the reference; \"Grow\" is a spring scale, not a per-letter flip.",
+  "Long words can overflow: keep the big title word near 8 letters and each benefit word near 5."
+ ]
+}

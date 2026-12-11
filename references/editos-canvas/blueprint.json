@@ -1,0 +1,1876 @@
+{
+ "meta": {
+  "job": "editOS canvas one-shot",
+  "reference": "references/canvas-oneshot/r01/source.mp4 (Instagram DZxV_EEqKAj)",
+  "size": [
+   1080,
+   1920
+  ],
+  "fps": 30,
+  "unique_fps": 15,
+  "ref_duration": 35.43,
+  "vo": "audio/vo_v4.mp3",
+  "our_duration": 38.2667,
+  "engine": "build/stage_full.html",
+  "category": "motion-graphics"
+ },
+ "world": {
+  "paper": "#F4F4F4",
+  "grid": "warm pink-orange, ~10% alpha",
+  "dark_bg": "#121010",
+  "palette": {
+   "orange": "#DE8814",
+   "orange_hot": "#E37818",
+   "teal": "#26A5C0",
+   "select": "#58A2AB",
+   "ink": "#111111",
+   "search_text": "#3A3A3A",
+   "logo_a": "#F07532",
+   "logo_b": "#EE6C2F",
+   "brush_red": "#D8352A",
+   "brush_yellow": "#F2C230"
+  },
+  "fonts": {
+   "body": "Inter 400",
+   "bold": "Inter 800",
+   "serif_italic": "Play italic 900",
+   "condensed": "Anton"
+  }
+ },
+ "curves": {
+  "C_CARDPUSH": [
+   0,
+   0.22,
+   1
+  ],
+  "C_SETTLE": [
+   0,
+   0.37,
+   0.68,
+   0.83,
+   0.93,
+   1.02,
+   1.08,
+   1.11,
+   1.13,
+   1.14,
+   1.15,
+   1.11,
+   1.1,
+   1.05,
+   1.04,
+   1
+  ],
+  "C_PULLOUT": [
+   0,
+   0.03,
+   0.09,
+   0.19,
+   0.41,
+   0.64,
+   0.74,
+   0.8,
+   0.86,
+   0.94,
+   0.98,
+   1.05,
+   1.08,
+   1.05,
+   1
+  ],
+  "C_CRASH": [
+   0,
+   0.41,
+   0.74,
+   0.79,
+   0.8,
+   1
+  ],
+  "C_RELAX": [
+   0,
+   0.07,
+   0.16,
+   0.27,
+   0.38,
+   0.49,
+   0.58,
+   0.67,
+   0.75,
+   0.82,
+   0.89,
+   0.94,
+   0.98,
+   1
+  ],
+  "C_COLLAGE": [
+   0,
+   0.38,
+   0.64,
+   0.8,
+   0.91,
+   0.93,
+   0.95,
+   0.99,
+   1.01,
+   1.02,
+   1.02,
+   1.01,
+   1
+  ],
+  "C_CARDIN": [
+   0,
+   0.11,
+   0.53,
+   0.99,
+   1.08,
+   1.11,
+   1.15,
+   1.12,
+   1.1,
+   1.07,
+   1.05,
+   1.03,
+   1
+  ],
+  "C_DRIFTOUT": [
+   0,
+   0.06,
+   0.12,
+   0.18,
+   0.24,
+   0.31,
+   0.4,
+   0.5,
+   0.62,
+   0.8,
+   1
+  ],
+  "C_VERB": [
+   0,
+   0.12,
+   0.18,
+   0.26,
+   0.39,
+   0.54,
+   0.76,
+   1
+  ],
+  "C_BOUNCE": [
+   0,
+   0.27,
+   0.46,
+   0.62,
+   0.74,
+   0.84,
+   0.91,
+   0.97,
+   0.99,
+   1,
+   0.98,
+   0.95,
+   0.81,
+   0.73,
+   0.66,
+   0.62,
+   0.59,
+   0.57,
+   0.56,
+   0.556
+  ],
+  "C_REVEAL": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.07,
+   0.21,
+   0.3,
+   0.4,
+   0.48,
+   0.58,
+   0.63,
+   0.73,
+   0.8,
+   0.83,
+   0.87,
+   0.9,
+   0.92,
+   0.94,
+   0.96,
+   0.97,
+   0.98,
+   0.99,
+   1
+  ],
+  "existing": "C_GLOBE C_PUSH C_EXITL C_PULL C_RISE C_WHIP C_OPEN C_SLIDE C_DROP C_WORD are in the engine"
+ },
+ "camera_measured": {
+  "5a experiences card": {
+   "frames": [
+    268,
+    304
+   ],
+   "zoom_pct": 9.4,
+   "pan_x": -214,
+   "pan_y": 0,
+   "lost": 2,
+   "lut_of": "zoom",
+   "lut_2f": [
+    0.0,
+    -0.001,
+    -0.017,
+    -0.02,
+    -0.037,
+    -0.038,
+    -0.069,
+    -0.08,
+    -0.077,
+    -0.088,
+    -0.06,
+    -0.069,
+    -0.063,
+    -0.048,
+    0.037,
+    0.216,
+    0.216,
+    1.0,
+    1.0
+   ]
+  },
+  "5b mindmap communities": {
+   "frames": [
+    306,
+    334
+   ],
+   "zoom_pct": -0.1,
+   "pan_x": 0,
+   "pan_y": -231,
+   "lost": 9,
+   "lut_of": "pan_y",
+   "lut_2f": [
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    0.0,
+    -0.0,
+    0.02,
+    0.02,
+    0.02,
+    0.02,
+    1.0,
+    1.0
+   ]
+  },
+  "5c pan to campaigns": {
+   "frames": [
+    336,
+    394
+   ],
+   "zoom_pct": 21.3,
+   "pan_x": -170,
+   "pan_y": -214,
+   "lost": 7,
+   "lut_of": "zoom",
+   "lut_2f": [
+    0.0,
+    0.0,
+    -0.016,
+    -0.016,
+    -0.042,
+    -0.02,
+    0.027,
+    0.001,
+    0.001,
+    0.001,
+    0.369,
+    0.682,
+    0.682,
+    0.83,
+    0.932,
+    1.018,
+    1.077,
+    1.112,
+    1.129,
+    1.137,
+    1.14,
+    1.146,
+    1.151,
+    1.112,
+    1.098,
+    1.052,
+    1.04,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "6 pills field": {
+   "frames": [
+    396,
+    452
+   ],
+   "zoom_pct": -44.6,
+   "pan_x": 24,
+   "pan_y": -202,
+   "lost": 10,
+   "lut_of": "zoom",
+   "lut_2f": [
+    -0.0,
+    -0.0,
+    -0.0,
+    0.0,
+    0.0,
+    0.016,
+    0.016,
+    0.017,
+    0.033,
+    0.091,
+    0.193,
+    0.41,
+    0.637,
+    0.637,
+    0.637,
+    0.735,
+    0.735,
+    0.802,
+    0.864,
+    0.938,
+    0.979,
+    0.979,
+    0.979,
+    1.052,
+    1.052,
+    1.075,
+    1.084,
+    1.052,
+    1.0
+   ]
+  },
+  "7 solution/strategy": {
+   "frames": [
+    460,
+    548
+   ],
+   "zoom_pct": -33.1,
+   "pan_x": -194,
+   "pan_y": -452,
+   "lost": 5,
+   "lut_of": "zoom",
+   "lut_2f": [
+    -0.0,
+    0.13,
+    0.149,
+    0.148,
+    0.139,
+    0.104,
+    -0.09,
+    -0.09,
+    -0.09,
+    -0.326,
+    -0.326,
+    -0.326,
+    -0.327,
+    -0.327,
+    -0.188,
+    -0.142,
+    0.165,
+    0.677,
+    1.121,
+    1.406,
+    1.562,
+    1.637,
+    1.655,
+    1.655,
+    1.655,
+    1.654,
+    1.652,
+    1.678,
+    1.687,
+    1.685,
+    1.683,
+    1.676,
+    1.671,
+    1.656,
+    1.613,
+    1.534,
+    1.413,
+    1.306,
+    1.22,
+    1.154,
+    1.106,
+    1.069,
+    1.041,
+    1.016,
+    1.0
+   ]
+  },
+  "8a collage bolder": {
+   "frames": [
+    552,
+    580
+   ],
+   "zoom_pct": 1.2,
+   "pan_x": -178,
+   "pan_y": -108,
+   "lost": 1,
+   "lut_of": "pan_x",
+   "lut_2f": [
+    -0.0,
+    0.383,
+    0.642,
+    0.803,
+    0.914,
+    0.914,
+    0.926,
+    0.952,
+    0.987,
+    1.007,
+    1.02,
+    1.02,
+    1.018,
+    1.008,
+    1.0
+   ]
+  },
+  "8b storytelling/stay": {
+   "frames": [
+    584,
+    662
+   ],
+   "zoom_pct": 10.6,
+   "pan_x": -24,
+   "pan_y": -188,
+   "lost": 1,
+   "lut_of": "zoom",
+   "lut_2f": [
+    0.0,
+    0.111,
+    0.111,
+    0.532,
+    0.994,
+    1.082,
+    1.108,
+    1.149,
+    1.121,
+    1.099,
+    1.094,
+    1.067,
+    1.06,
+    1.049,
+    1.031,
+    0.795,
+    0.799,
+    0.801,
+    0.801,
+    0.801,
+    0.801,
+    0.801,
+    0.801,
+    0.801,
+    0.801,
+    0.801,
+    0.801,
+    0.801,
+    0.801,
+    0.801,
+    0.801,
+    0.801,
+    0.801,
+    0.801,
+    0.801,
+    0.801,
+    0.801,
+    0.801,
+    0.79,
+    1.0
+   ]
+  },
+  "9a search bar": {
+   "frames": [
+    668,
+    770
+   ],
+   "zoom_pct": -9.8,
+   "pan_x": -744,
+   "pan_y": -134,
+   "lost": 7,
+   "lut_of": "zoom",
+   "lut_2f": [
+    -0.0,
+    0.09,
+    0.118,
+    0.133,
+    -0.185,
+    -0.185,
+    -0.185,
+    -0.184,
+    -0.184,
+    -0.325,
+    -0.591,
+    -0.693,
+    -0.728,
+    -0.743,
+    -0.744,
+    -0.752,
+    -0.759,
+    -0.766,
+    -0.759,
+    -0.77,
+    -0.779,
+    -0.784,
+    -0.784,
+    -0.784,
+    -0.784,
+    -0.758,
+    -0.734,
+    -0.667,
+    -0.705,
+    -0.703,
+    -0.703,
+    -0.714,
+    -0.707,
+    -0.701,
+    -0.704,
+    -0.691,
+    -0.686,
+    -0.684,
+    -0.682,
+    -0.659,
+    -0.657,
+    -0.635,
+    -0.659,
+    -0.671,
+    -0.675,
+    -0.679,
+    -0.674,
+    -0.59,
+    -0.464,
+    -0.258,
+    0.241,
+    1.0
+   ]
+  },
+  "9b partner execute": {
+   "frames": [
+    772,
+    822
+   ],
+   "zoom_pct": -14.6,
+   "pan_x": 41,
+   "pan_y": -20,
+   "lost": 9,
+   "lut_of": "zoom",
+   "lut_2f": [
+    -0.0,
+    -0.0,
+    -0.0,
+    0.198,
+    0.198,
+    0.198,
+    0.198,
+    0.198,
+    0.198,
+    0.198,
+    -0.093,
+    -0.093,
+    -0.188,
+    -0.113,
+    -0.046,
+    0.034,
+    0.086,
+    0.177,
+    0.223,
+    0.28,
+    0.35,
+    0.433,
+    0.525,
+    0.652,
+    0.836,
+    1.0
+   ]
+  },
+  "10a thinks": {
+   "frames": [
+    834,
+    848
+   ],
+   "zoom_pct": -17.7,
+   "pan_x": -87,
+   "pan_y": -10,
+   "lost": 0,
+   "lut_of": "zoom",
+   "lut_2f": [
+    -0.0,
+    0.117,
+    0.178,
+    0.258,
+    0.385,
+    0.535,
+    0.756,
+    1.0
+   ]
+  },
+  "10b builds": {
+   "frames": [
+    860,
+    870
+   ],
+   "zoom_pct": -20.7,
+   "pan_x": -11,
+   "pan_y": -7,
+   "lost": 0,
+   "lut_of": "zoom",
+   "lut_2f": [
+    -0.0,
+    0.186,
+    0.313,
+    0.462,
+    0.698,
+    1.0
+   ]
+  },
+  "10c delivers": {
+   "frames": [
+    882,
+    898
+   ],
+   "zoom_pct": -36.2,
+   "pan_x": -3,
+   "pan_y": 11,
+   "lost": 1,
+   "lut_of": "zoom",
+   "lut_2f": [
+    -0.0,
+    0.109,
+    0.21,
+    0.286,
+    0.366,
+    0.492,
+    0.676,
+    1.0,
+    1.0
+   ]
+  },
+  "10d logo wall": {
+   "frames": [
+    900,
+    950
+   ],
+   "zoom_pct": -20.6,
+   "pan_x": 34,
+   "pan_y": 12,
+   "lost": 4,
+   "lut_of": "zoom",
+   "lut_2f": [
+    -0.0,
+    0.477,
+    0.832,
+    1.114,
+    1.34,
+    1.511,
+    1.646,
+    1.746,
+    1.792,
+    1.802,
+    1.773,
+    1.702,
+    1.702,
+    1.702,
+    1.702,
+    1.702,
+    1.459,
+    1.308,
+    1.188,
+    1.107,
+    1.064,
+    1.032,
+    1.009,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "10e dark logo": {
+   "frames": [
+    952,
+    1062
+   ],
+   "zoom_pct": -69.0,
+   "pan_x": 8,
+   "pan_y": -194,
+   "lost": 5,
+   "lut_of": "zoom",
+   "lut_2f": [
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    0.069,
+    0.207,
+    0.3,
+    0.395,
+    0.479,
+    0.584,
+    0.634,
+    0.725,
+    0.798,
+    0.829,
+    0.874,
+    0.903,
+    0.919,
+    0.94,
+    0.959,
+    0.968,
+    0.975,
+    0.976,
+    0.978,
+    0.98,
+    0.981,
+    0.983,
+    0.985,
+    0.986,
+    0.989,
+    0.992,
+    0.992,
+    0.994,
+    0.998,
+    0.999,
+    0.999,
+    0.999,
+    0.999,
+    0.999,
+    0.999,
+    0.999,
+    0.999,
+    0.999,
+    0.999,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "elements": {
+  "photoCard": "see 03_MOTION_GRAPHICS.md",
+  "mindMap": "see 03_MOTION_GRAPHICS.md",
+  "chip": "see 03_MOTION_GRAPHICS.md",
+  "selectBox": "see 03_MOTION_GRAPHICS.md",
+  "pill": "see 03_MOTION_GRAPHICS.md",
+  "block": "see 03_MOTION_GRAPHICS.md",
+  "serifQuestion": "see 03_MOTION_GRAPHICS.md",
+  "adsCursor": "see 03_MOTION_GRAPHICS.md",
+  "collageTiles": "see 03_MOTION_GRAPHICS.md",
+  "verticalWords": "see 03_MOTION_GRAPHICS.md",
+  "storyStack": "see 03_MOTION_GRAPHICS.md",
+  "searchBar": "see 03_MOTION_GRAPHICS.md",
+  "contrastLine": "see 03_MOTION_GRAPHICS.md",
+  "verbCard": "see 03_MOTION_GRAPHICS.md",
+  "logoWall": "see 03_MOTION_GRAPHICS.md",
+  "darkLogoReveal": "see 03_MOTION_GRAPHICS.md"
+ },
+ "broll": "see 04_BROLL.md (slots B5-1..3, B8-1..8, B10-1..4, T1)",
+ "sections": [
+  {
+   "id": "s01",
+   "name": "Film reel + phone pop",
+   "state": "APPROVED",
+   "ref_frames": [
+    0,
+    54
+   ],
+   "ref_words": "",
+   "our_time": [
+    0,
+    1.97
+   ],
+   "our_words": "",
+   "story_job": "see HANDOFF + MOTION_CHART_s1-3.md",
+   "shots": [],
+   "check_pairs": []
+  },
+  {
+   "id": "s02",
+   "name": "Card wall",
+   "state": "APPROVED",
+   "ref_frames": [
+    56,
+    128
+   ],
+   "ref_words": "",
+   "our_time": [
+    1.97,
+    5.07
+   ],
+   "our_words": "",
+   "story_job": "see HANDOFF + MOTION_CHART_s1-3.md",
+   "shots": [],
+   "check_pairs": []
+  },
+  {
+   "id": "s03",
+   "name": "Photo trio + Feel the cut",
+   "state": "APPROVED",
+   "ref_frames": [
+    130,
+    177
+   ],
+   "ref_words": "",
+   "our_time": [
+    5.07,
+    7.22
+   ],
+   "our_words": "",
+   "story_job": "see HANDOFF + MOTION_CHART_s1-3.md",
+   "shots": [],
+   "check_pairs": []
+  },
+  {
+   "id": "s04",
+   "name": "Dark world staircase + ball",
+   "state": "SENT v4c",
+   "ref_frames": [
+    178,
+    266
+   ],
+   "ref_words": "",
+   "our_time": [
+    7.22,
+    10.55
+   ],
+   "our_words": "",
+   "story_job": "see HANDOFF + MOTION_CHART_s1-3.md",
+   "shots": [],
+   "check_pairs": []
+  },
+  {
+   "id": "s05",
+   "name": "Every beat card + mind map FEELING\u2192TIMELINE",
+   "state": "todo",
+   "ref_frames": [
+    266,
+    394
+   ],
+   "ref_words": "create experiences, build communities before they build campaigns, but even the",
+   "our_time": [
+    10.55,
+    15.62
+   ],
+   "our_words": "land every beat and build the feeling before they build the timeline. But even",
+   "story_job": "list end \u2192 the 'before' idea",
+   "shots": [
+    {
+     "id": "5a",
+     "ref_frames": [
+      268,
+      304
+     ],
+     "enter": "hard cut",
+     "exit": "push+blur, hard cut",
+     "camera": {
+      "curve": "C_CARDPUSH"
+     },
+     "beats": [
+      {
+       "ref_f": 268,
+       "our_t": 10.6,
+       "element": "photoCard",
+       "text": "Every beat",
+       "anim": "on, full-bleed",
+       "curve": "\u2014",
+       "cause": "VO every beat"
+      },
+      {
+       "ref_f": 278,
+       "our_t": 10.95,
+       "element": "photoCard",
+       "text": "",
+       "anim": "shrink to card",
+       "curve": "C_OPEN",
+       "cause": "end of word"
+      },
+      {
+       "ref_f": 284,
+       "our_t": 11.1,
+       "element": "photoCard",
+       "text": "",
+       "anim": "swap image",
+       "curve": "step",
+       "cause": "rhythm"
+      },
+      {
+       "ref_f": 292,
+       "our_t": 11.36,
+       "element": "photoCard",
+       "text": "",
+       "anim": "swap image",
+       "curve": "step",
+       "cause": "rhythm"
+      }
+     ]
+    },
+    {
+     "id": "5b",
+     "ref_frames": [
+      306,
+      334
+     ],
+     "enter": "hard cut",
+     "exit": "whip down",
+     "camera": {
+      "curve": "C_WHIP",
+      "pan": [
+       0,
+       -231
+      ]
+     },
+     "beats": [
+      {
+       "ref_f": 306,
+       "our_t": 12.74,
+       "element": "chip",
+       "text": "FEELING",
+       "anim": "on",
+       "curve": "\u2014",
+       "cause": "VO feeling"
+      },
+      {
+       "ref_f": 308,
+       "our_t": 12.8,
+       "element": "mindMap",
+       "text": "",
+       "anim": "orange stroke-on",
+       "curve": "linear",
+       "cause": "VO feeling"
+      }
+     ]
+    },
+    {
+     "id": "5c",
+     "ref_frames": [
+      336,
+      394
+     ],
+     "enter": "whip",
+     "exit": "push-through",
+     "camera": {
+      "curve": "C_SETTLE",
+      "zoom_pct": 21
+     },
+     "beats": [
+      {
+       "ref_f": 336,
+       "our_t": 13.4,
+       "element": "mindMap",
+       "text": "",
+       "anim": "line draws down",
+       "curve": "ENTER",
+       "cause": "camera arrives"
+      },
+      {
+       "ref_f": 356,
+       "our_t": 14.38,
+       "element": "chip+selectBox",
+       "text": "TIMELINE",
+       "anim": "on",
+       "curve": "step",
+       "cause": "VO timeline"
+      },
+      {
+       "ref_f": 376,
+       "our_t": 15.32,
+       "element": "word",
+       "text": "but",
+       "anim": "blur-in",
+       "curve": "C_WORD",
+       "cause": "VO but"
+      },
+      {
+       "ref_f": 380,
+       "our_t": 15.48,
+       "element": "word",
+       "text": "even",
+       "anim": "blur-in",
+       "curve": "C_WORD",
+       "cause": "VO even"
+      }
+     ]
+    }
+   ],
+   "check_pairs": [
+    [
+     10.7,
+     270
+    ],
+    [
+     11.0,
+     282
+    ],
+    [
+     11.3,
+     292
+    ],
+    [
+     12.8,
+     308
+    ],
+    [
+     13.1,
+     320
+    ],
+    [
+     13.4,
+     336
+    ],
+    [
+     14.4,
+     358
+    ],
+    [
+     15.4,
+     380
+    ]
+   ]
+  },
+  {
+   "id": "s06",
+   "name": "Pills: Great Editors drown in the Busywork",
+   "state": "todo",
+   "ref_frames": [
+    396,
+    458
+   ],
+   "ref_words": "best brands go unheard in the noise",
+   "our_time": [
+    15.62,
+    18.22
+   ],
+   "our_words": "great editors drown in the busy work",
+   "story_job": "the hero gets lost",
+   "shots": [
+    {
+     "id": "6a",
+     "ref_frames": [
+      396,
+      458
+     ],
+     "enter": "push-through",
+     "exit": "whip up",
+     "camera": {
+      "curve": "C_PULLOUT",
+      "zoom_pct": -45,
+      "pan": [
+       24,
+       -202
+      ]
+     },
+     "beats": [
+      {
+       "ref_f": 396,
+       "our_t": 15.62,
+       "element": "pill",
+       "text": "Great Editors",
+       "anim": "hero on",
+       "curve": "\u2014",
+       "cause": "VO great editors"
+      },
+      {
+       "ref_f": 416,
+       "our_t": 16.52,
+       "element": "word",
+       "text": "drown",
+       "anim": "blur-in + pull-back starts",
+       "curve": "C_WORD",
+       "cause": "VO drown"
+      },
+      {
+       "ref_f": 436,
+       "our_t": 16.92,
+       "element": "word",
+       "text": "in the",
+       "anim": "blur-in",
+       "curve": "C_WORD",
+       "cause": "VO in the"
+      },
+      {
+       "ref_f": 440,
+       "our_t": 17.2,
+       "element": "word",
+       "text": "Busywork",
+       "anim": "blur-in bold",
+       "curve": "C_WORD",
+       "cause": "VO busy work"
+      },
+      {
+       "ref_f": 452,
+       "our_t": 17.8,
+       "element": "all",
+       "text": "",
+       "anim": "whip up",
+       "curve": "C_WHIP",
+       "cause": "end"
+      }
+     ]
+    }
+   ],
+   "check_pairs": [
+    [
+     15.7,
+     398
+    ],
+    [
+     16.55,
+     416
+    ],
+    [
+     16.95,
+     436
+    ],
+    [
+     17.25,
+     442
+    ],
+    [
+     17.6,
+     450
+    ]
+   ]
+  },
+  {
+   "id": "s07",
+   "name": "The Answer? isn't more Hours \u2192 sharper Tools",
+   "state": "todo",
+   "ref_frames": [
+    460,
+    550
+   ],
+   "ref_words": "The solution isn't more ads. It's a sharper strategy",
+   "our_time": [
+    18.22,
+    21.55
+   ],
+   "our_words": "The answer isn't more hours. It's sharper tools",
+   "story_job": "wrong answer becomes the cursor that picks the right one",
+   "shots": [
+    {
+     "id": "7a",
+     "ref_frames": [
+      460,
+      550
+     ],
+     "enter": "whip lands",
+     "exit": "hard cut",
+     "camera": {
+      "curve": "C_CRASH then C_RELAX",
+      "zoom_pct": -33
+     },
+     "beats": [
+      {
+       "ref_f": 460,
+       "our_t": 18.32,
+       "element": "serifQuestion",
+       "text": "The Answer?",
+       "anim": "blur-in",
+       "curve": "C_WORD",
+       "cause": "VO the answer"
+      },
+      {
+       "ref_f": 468,
+       "our_t": 18.5,
+       "element": "block",
+       "text": "",
+       "anim": "wipe from left",
+       "curve": "C_OPEN",
+       "cause": "VO answer"
+      },
+      {
+       "ref_f": 476,
+       "our_t": 18.78,
+       "element": "camera",
+       "text": "isn't",
+       "anim": "crash in x3",
+       "curve": "C_CRASH",
+       "cause": "VO isn't"
+      },
+      {
+       "ref_f": 488,
+       "our_t": 19.22,
+       "element": "word",
+       "text": "more",
+       "anim": "pull back + blur-in",
+       "curve": "C_WORD",
+       "cause": "VO more"
+      },
+      {
+       "ref_f": 496,
+       "our_t": 19.44,
+       "element": "adsCursor",
+       "text": "Hours",
+       "anim": "button rises",
+       "curve": "C_RISE",
+       "cause": "VO hours"
+      },
+      {
+       "ref_f": 508,
+       "our_t": 20.28,
+       "element": "adsCursor",
+       "text": "it's",
+       "anim": "collapse to square",
+       "curve": "SNAP",
+       "cause": "VO it's"
+      },
+      {
+       "ref_f": 520,
+       "our_t": 20.52,
+       "element": "word",
+       "text": "sharper",
+       "anim": "blur-in",
+       "curve": "C_WORD",
+       "cause": "VO sharper"
+      },
+      {
+       "ref_f": 532,
+       "our_t": 20.9,
+       "element": "adsCursor+selectBox",
+       "text": "Tools",
+       "anim": "click, Tools on",
+       "curve": "step",
+       "cause": "VO tools"
+      }
+     ]
+    }
+   ],
+   "check_pairs": [
+    [
+     18.4,
+     462
+    ],
+    [
+     18.55,
+     470
+    ],
+    [
+     18.85,
+     480
+    ],
+    [
+     19.3,
+     490
+    ],
+    [
+     19.5,
+     498
+    ],
+    [
+     20.3,
+     510
+    ],
+    [
+     20.7,
+     526
+    ],
+    [
+     20.95,
+     534
+    ],
+    [
+     21.4,
+     546
+    ]
+   ]
+  },
+  {
+   "id": "s08",
+   "name": "Collage FASTER CUTS + Edits \u2026 STAY",
+   "state": "todo",
+   "ref_frames": [
+    552,
+    666
+   ],
+   "ref_words": "bolder content, storytelling that makes people stop and stay",
+   "our_time": [
+    21.55,
+    25.75
+   ],
+   "our_words": "faster cuts. Edits that make people stop and stay",
+   "story_job": "proof by footage, payoff word",
+   "shots": [
+    {
+     "id": "8a",
+     "ref_frames": [
+      552,
+      582
+     ],
+     "enter": "hard cut",
+     "exit": "whip-blur",
+     "camera": {
+      "curve": "C_COLLAGE",
+      "pan": [
+       -178,
+       -108
+      ]
+     },
+     "beats": [
+      {
+       "ref_f": 552,
+       "our_t": 21.55,
+       "element": "collageTiles",
+       "text": "",
+       "anim": "on, playing",
+       "curve": "\u2014",
+       "cause": "VO faster"
+      },
+      {
+       "ref_f": 560,
+       "our_t": 21.66,
+       "element": "verticalWords",
+       "text": "FASTER",
+       "anim": "slide in",
+       "curve": "C_COLLAGE",
+       "cause": "VO faster"
+      },
+      {
+       "ref_f": 568,
+       "our_t": 22.0,
+       "element": "verticalWords",
+       "text": "CUTS",
+       "anim": "slide in",
+       "curve": "C_COLLAGE",
+       "cause": "VO cuts"
+      }
+     ]
+    },
+    {
+     "id": "8b",
+     "ref_frames": [
+      584,
+      666
+     ],
+     "enter": "card slides in",
+     "exit": "blur whip",
+     "camera": {
+      "curve": "C_CARDIN",
+      "zoom_pct": 11
+     },
+     "beats": [
+      {
+       "ref_f": 584,
+       "our_t": 22.7,
+       "element": "storyStack",
+       "text": "",
+       "anim": "card in",
+       "curve": "C_CARDIN",
+       "cause": "VO edits"
+      },
+      {
+       "ref_f": 588,
+       "our_t": 22.76,
+       "element": "storyStack",
+       "text": "Edits",
+       "anim": "word drop",
+       "curve": "C_WORD",
+       "cause": "VO edits"
+      },
+      {
+       "ref_f": 604,
+       "our_t": 23.06,
+       "element": "word",
+       "text": "that",
+       "anim": "blur-in",
+       "curve": "C_WORD",
+       "cause": "VO"
+      },
+      {
+       "ref_f": 608,
+       "our_t": 23.28,
+       "element": "word",
+       "text": "make",
+       "anim": "blur-in",
+       "curve": "C_WORD",
+       "cause": "VO"
+      },
+      {
+       "ref_f": 612,
+       "our_t": 23.46,
+       "element": "word",
+       "text": "people",
+       "anim": "blur-in",
+       "curve": "C_WORD",
+       "cause": "VO"
+      },
+      {
+       "ref_f": 620,
+       "our_t": 23.74,
+       "element": "word",
+       "text": "stop",
+       "anim": "blur-in",
+       "curve": "C_WORD",
+       "cause": "VO"
+      },
+      {
+       "ref_f": 636,
+       "our_t": 24.22,
+       "element": "word",
+       "text": "and",
+       "anim": "blur-in",
+       "curve": "C_WORD",
+       "cause": "VO"
+      },
+      {
+       "ref_f": 644,
+       "our_t": 24.96,
+       "element": "storyStack",
+       "text": "STAY",
+       "anim": "STAY rise",
+       "curve": "C_RISE",
+       "cause": "VO stay"
+      }
+     ]
+    }
+   ],
+   "check_pairs": [
+    [
+     21.6,
+     554
+    ],
+    [
+     21.7,
+     562
+    ],
+    [
+     22.05,
+     570
+    ],
+    [
+     22.8,
+     590
+    ],
+    [
+     23.5,
+     614
+    ],
+    [
+     24.25,
+     638
+    ],
+    [
+     25.0,
+     648
+    ],
+    [
+     25.4,
+     656
+    ]
+   ]
+  },
+  {
+   "id": "s09",
+   "name": "Search bar + Not one that just AUTOMATES",
+   "state": "todo",
+   "ref_frames": [
+    668,
+    822
+   ],
+   "ref_words": "Every brand needs a creative partner that knows exactly how to make it heard. A partner that doesn't just execute",
+   "our_time": [
+    25.75,
+    31.75
+   ],
+   "our_words": "Every editor needs a creative partner that knows exactly how they work. Not one that just automates",
+   "story_job": "the need as a search query, then the contrast",
+   "shots": [
+    {
+     "id": "9a",
+     "ref_frames": [
+      668,
+      770
+     ],
+     "enter": "slide from right",
+     "exit": "hard cut",
+     "camera": {
+      "curve": "C_CRASH, linear caret track, C_PULLOUT",
+      "pan": [
+       -744,
+       -134
+      ]
+     },
+     "beats": [
+      {
+       "ref_f": 668,
+       "our_t": 25.8,
+       "element": "searchBar",
+       "text": "",
+       "anim": "slide in + typing",
+       "curve": "ENTER",
+       "cause": "VO every"
+      },
+      {
+       "ref_f": 676,
+       "our_t": 26.05,
+       "element": "camera",
+       "text": "",
+       "anim": "crash in",
+       "curve": "C_CRASH",
+       "cause": "entry"
+      },
+      {
+       "ref_f": 716,
+       "our_t": 27.72,
+       "element": "searchBar",
+       "text": "",
+       "anim": "line wrap",
+       "curve": "step",
+       "cause": "VO that"
+      },
+      {
+       "ref_f": 744,
+       "our_t": 28.7,
+       "element": "camera",
+       "text": "",
+       "anim": "pull out",
+       "curve": "C_PULLOUT",
+       "cause": "VO how they work"
+      }
+     ]
+    },
+    {
+     "id": "9b",
+     "ref_frames": [
+      772,
+      822
+     ],
+     "enter": "hard cut",
+     "exit": "whip zoom",
+     "camera": {
+      "curve": "C_DRIFTOUT",
+      "zoom_pct": -15
+     },
+     "beats": [
+      {
+       "ref_f": 772,
+       "our_t": 29.5,
+       "element": "word",
+       "text": "Not",
+       "anim": "blur-in",
+       "curve": "C_WORD",
+       "cause": "VO"
+      },
+      {
+       "ref_f": 776,
+       "our_t": 30.02,
+       "element": "word",
+       "text": "one",
+       "anim": "blur-in",
+       "curve": "C_WORD",
+       "cause": "VO"
+      },
+      {
+       "ref_f": 780,
+       "our_t": 30.28,
+       "element": "word",
+       "text": "that",
+       "anim": "blur-in",
+       "curve": "C_WORD",
+       "cause": "VO"
+      },
+      {
+       "ref_f": 788,
+       "our_t": 30.44,
+       "element": "word",
+       "text": "just",
+       "anim": "blur-in",
+       "curve": "C_WORD",
+       "cause": "VO"
+      },
+      {
+       "ref_f": 796,
+       "our_t": 30.62,
+       "element": "word",
+       "text": "AUTOMATES",
+       "anim": "blur-in orange caps",
+       "curve": "C_WORD",
+       "cause": "VO"
+      }
+     ]
+    }
+   ],
+   "check_pairs": [
+    [
+     25.85,
+     672
+    ],
+    [
+     26.3,
+     690
+    ],
+    [
+     27.75,
+     716
+    ],
+    [
+     28.9,
+     752
+    ],
+    [
+     29.4,
+     768
+    ],
+    [
+     29.55,
+     774
+    ],
+    [
+     30.3,
+     784
+    ],
+    [
+     30.7,
+     800
+    ],
+    [
+     31.4,
+     818
+    ]
+   ]
+  },
+  {
+   "id": "s10",
+   "name": "THINKS / BUILDS / DELIVERS + editOS logo",
+   "state": "todo",
+   "ref_frames": [
+    824,
+    1063
+   ],
+   "ref_words": "but thinks, builds, and delivers. Creative. Hyper-creative. Hypervisuals. Big ideas. Bigger execution.",
+   "our_time": [
+    31.75,
+    38.27
+   ],
+   "our_words": "but one that thinks, builds and delivers. editOS. Big ideas, built faster.",
+   "story_job": "three verbs, then the brand",
+   "shots": [
+    {
+     "id": "10a",
+     "ref_frames": [
+      824,
+      850
+     ],
+     "enter": "whip zoom",
+     "exit": "whip zoom",
+     "camera": {
+      "curve": "C_VERB",
+      "zoom_pct": -18
+     },
+     "beats": [
+      {
+       "ref_f": 832,
+       "our_t": 32.04,
+       "element": "verbCard",
+       "text": "THINKS",
+       "anim": "sharp + pull",
+       "curve": "C_VERB",
+       "cause": "VO thinks"
+      }
+     ]
+    },
+    {
+     "id": "10b",
+     "ref_frames": [
+      856,
+      872
+     ],
+     "enter": "whip zoom",
+     "exit": "whip zoom",
+     "camera": {
+      "curve": "C_VERB",
+      "zoom_pct": -21
+     },
+     "beats": [
+      {
+       "ref_f": 860,
+       "our_t": 32.8,
+       "element": "verbCard",
+       "text": "BUILDS",
+       "anim": "sharp + pull",
+       "curve": "C_VERB",
+       "cause": "VO builds"
+      }
+     ]
+    },
+    {
+     "id": "10c",
+     "ref_frames": [
+      878,
+      898
+     ],
+     "enter": "whip zoom",
+     "exit": "cut",
+     "camera": {
+      "curve": "C_VERB",
+      "zoom_pct": -36
+     },
+     "beats": [
+      {
+       "ref_f": 880,
+       "our_t": 33.78,
+       "element": "verbCard",
+       "text": "DELIVERS",
+       "anim": "sharp + pull",
+       "curve": "C_VERB",
+       "cause": "VO delivers"
+      }
+     ]
+    },
+    {
+     "id": "10d",
+     "ref_frames": [
+      900,
+      950
+     ],
+     "enter": "cut",
+     "exit": "hard cut to black",
+     "camera": {
+      "curve": "C_BOUNCE"
+     },
+     "beats": [
+      {
+       "ref_f": 900,
+       "our_t": 34.62,
+       "element": "logoWall",
+       "text": "Edit",
+       "anim": "on + Edit",
+       "curve": "C_BOUNCE",
+       "cause": "VO edit"
+      },
+      {
+       "ref_f": 924,
+       "our_t": 35.0,
+       "element": "logoWall",
+       "text": "OS",
+       "anim": "scribble write-on",
+       "curve": "linear",
+       "cause": "VO OS"
+      }
+     ]
+    },
+    {
+     "id": "10e",
+     "ref_frames": [
+      952,
+      1063
+     ],
+     "enter": "hard cut",
+     "exit": "end",
+     "camera": {
+      "curve": "C_REVEAL",
+      "zoom_pct": -69,
+      "pan": [
+       8,
+       -194
+      ]
+     },
+     "beats": [
+      {
+       "ref_f": 952,
+       "our_t": 35.32,
+       "element": "darkLogoReveal",
+       "text": "",
+       "anim": "extreme close-up, pull",
+       "curve": "C_REVEAL",
+       "cause": "brand"
+      },
+      {
+       "ref_f": 960,
+       "our_t": 35.6,
+       "element": "darkLogoReveal",
+       "text": "",
+       "anim": "spotlight sweep",
+       "curve": "MOVE",
+       "cause": "\u2014"
+      },
+      {
+       "ref_f": 980,
+       "our_t": 35.8,
+       "element": "darkLogoReveal",
+       "text": "",
+       "anim": "heat to orange + bloom",
+       "curve": "ENTER",
+       "cause": "\u2014"
+      },
+      {
+       "ref_f": 988,
+       "our_t": 35.92,
+       "element": "darkLogoReveal",
+       "text": "BIG IDEAS.",
+       "anim": "tagline 1",
+       "curve": "C_WORD",
+       "cause": "VO big ideas"
+      },
+      {
+       "ref_f": 1012,
+       "our_t": 37.16,
+       "element": "darkLogoReveal",
+       "text": "BUILT FASTER.",
+       "anim": "tagline 2",
+       "curve": "C_WORD",
+       "cause": "VO built faster"
+      }
+     ]
+    }
+   ],
+   "check_pairs": [
+    [
+     32.1,
+     834
+    ],
+    [
+     32.85,
+     862
+    ],
+    [
+     33.85,
+     884
+    ],
+    [
+     34.7,
+     904
+    ],
+    [
+     35.05,
+     928
+    ],
+    [
+     35.4,
+     956
+    ],
+    [
+     35.8,
+     972
+    ],
+    [
+     36.1,
+     990
+    ],
+    [
+     37.3,
+     1014
+    ]
+   ]
+  }
+ ]
+}

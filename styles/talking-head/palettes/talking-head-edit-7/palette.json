@@ -1,0 +1,101 @@
+{
+ "kit": "talking-head-kit",
+ "version": "1.0",
+ "id": "talking-head-edit-7",
+ "name": "Talking head edit palette 7: Glow Glass",
+ "tagline": "Room mode with the editOS glow look: giant glowing words behind the head, frosted glass UI in front, neon counter ring, timeline ruler, glass 3D tiles, waitlist bar, comment CTA; one orange accent.",
+ "use": "Creator / product talking-head reel with numbers and a comment-keyword CTA, 21.7 s, 9:16 (default: the Sarath avatar blue-room clip)",
+ "source": "New palette (not a recreate), inspired by editOS palette kit v0.1 (glow-3d-launch glow field, light source, timeline ruler, pixel-grid transition, push-to-bloom, glass badge; glass-ai-promo counter ring and glass cards; mono-punch-waitlist glass bar). Presenter: Sarath avatar blue-room clip (palette 1 footage + matte), voice separated from palette 1's mix with Demucs htdemucs, words timed with Whisper small.",
+ "status": "Accepted for the product by Sarath, 2026-12-06",
+ "stage": "stage.html",
+ "format": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frames": 650,
+  "duration": 21.67,
+  "aspect": "9:16"
+ },
+ "renderArgs": {
+  "final": [],
+  "preview": []
+ },
+ "audio": "audio.m4a",
+ "preview": "preview.mp4",
+ "poster": "poster.jpg",
+ "look": {
+  "world": "Room mode: he stays in his own blue room, own colour, big (clip at 1.7x, face centre y 825), no box. Top of the room darkened for type; a warm light source top right (kit glow field) and drifting dust. Giant words (Anton) hang behind his head through the matte; frosted glass UI rides in front.",
+  "fonts": [
+   "Anton (giant words)",
+   "Inter 500-900 (glass UI, captions, counter)"
+  ],
+  "colours": {
+   "accent": "#ff7a1a (kit product orange), light #ffb88a",
+   "glass": "white 20%->5% over a downsampled frosted copy, rim white 75%->accent",
+   "text": "#f7f3ec"
+  },
+  "motion": "Kit curves (OUT3, INOUT, OUTBACK, spring). Camera pivots on the face: whip pull-back open 1.55->1.0, punch-ins on hit words (spring), accelerating push into a zoom-blur cut, whip pan, light-leak pull-out, slow orbit with roll, whip tilt, push-to-bloom. Every fast move is motion-blurred (shutter 180 deg, transform-sampled).",
+  "textures": "Film grain (overlay, 3 cycling plates), lens vignette, glow bloom on type and rings, light leak (beat 4->5), bloom flash (6->7), RGB slice glitch on the hook word, pixel-grid transition on twos (1->2).",
+  "sound": "His voice (separated) + synthesised SFX on every move: whooshes on whips, sub hits on giant words, typing ticks, counter ticks, click + bell on the button, riser into the bloom. tools/sfx_talking_head_7.py."
+ },
+ "sections": [
+  {
+   "id": "b1",
+   "name": "Hook: whip pull-back, glass pill, giant word behind the head, glitch punch on the hero word",
+   "from": 0,
+   "to": 80
+  },
+  {
+   "id": "b2",
+   "name": "Timeline ruler behind the head, glowing word, punch word",
+   "from": 81,
+   "to": 173
+  },
+  {
+   "id": "b3",
+   "name": "Neon counter ring around the head, count-up, land flash",
+   "from": 174,
+   "to": 226
+  },
+  {
+   "id": "b4",
+   "name": "Whip pan in; giant word; glass search bar types and is struck; clock chip struck",
+   "from": 227,
+   "to": 319
+  },
+  {
+   "id": "b5",
+   "name": "Light leak; glass 3D tiles swing in (behind and in front of him)",
+   "from": 320,
+   "to": 429
+  },
+  {
+   "id": "b6",
+   "name": "Whip tilt in; giant number; waitlist bar types, cursor clicks, avatars pop",
+   "from": 430,
+   "to": 563
+  },
+  {
+   "id": "b7",
+   "name": "Push to bloom; giant keyword in accent; comment bubble types the keyword, send, heart",
+   "from": 564,
+   "to": 649
+  }
+ ],
+ "knownGaps": [
+  "Timing is fixed to this cut (like palettes 1-6): new words in the slots must fit the same beats; captions carry their own times.",
+  "A new clip needs a matte (tools/matte.py) and a new cut.",
+  "Matte is the palette 1 matte: soft on hair edges and fast hands.",
+  "Voice was separated from a mix (Demucs): a clean voice file is better when available."
+ ],
+ "final": "final_renders/talking-head-edit-palette-7_sarath.mp4",
+ "slots": {
+  "copy": "see SLOT_LABELS in stage.html (hook, beats 2-7 words, ruler labels, counter target, tile texts, waitlist email/button, comment keyword, captions with their times, presenter scale and face y)",
+  "colors": {
+   "accent": "#ff7a1a"
+  },
+  "assets": {
+   "footage": "footage.webm (clip left, matte right, 1440x1280)"
+  }
+ }
+}

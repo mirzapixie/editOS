@@ -1,0 +1,240 @@
+{
+ "kit": "talking-head-kit",
+ "version": "1.0",
+ "id": "talking-head-edit-6",
+ "name": "Talking head edit palette 6",
+ "tagline": "Room mode: the presenter stays in his own room with a glass phone panel behind him; a light streak orbits him and whips into a glass arrow card that drops into red; a moss sphere grows out of it into a green world with pixel blocks and popping task cards; back in the room for a big end word with a thought bubble.",
+ "use": "8.1 s problem-agitate reel: claim on a phone panel, typed twist on an arrow card, cause in a green world with task cards, big end word. 9:16 (default: the Sarath avatar clip).",
+ "source": "Recreated frame for frame from Instagram reel De9DKKssi7a (8.10 s, 243 frames). Camera LUTs measured per frame on the reference (ORB + RANSAC similarity, chained per shot: tools/th6_track.py + tools/th6_cam.py), element positions, sizes and colours measured on pixels. Presenter: the Sarath avatar blue-room clip, room mode.",
+ "status": "v1, for review",
+ "stage": "stage.html",
+ "format": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frames": 243,
+  "duration": 8.1,
+  "aspect": "9:16"
+ },
+ "renderArgs": {
+  "final": [],
+  "preview": []
+ },
+ "audio": "audio.m4a",
+ "preview": "preview.mp4",
+ "poster": "poster.jpg",
+ "final": "final_renders/talking-head-edit-palette-6_sarath.mp4",
+ "look": {
+  "world": "Room mode (Sarath's rule from palette 3): he stays in his own blue room with his own colour, big in frame (clip at full width, pushed down 150 so the words sit above his head), no box or cube. In sections 1-3 a glass phone panel hangs behind him (the matte puts him in front of it) with chips in front. Sections 4-7 are on near-black (navy, then red). Sections 7-9 are a green world. Section 10 is back in the room.",
+  "fonts": [
+   "Inter 400/500/800/900 with tight tracking (-4.5%)",
+   "Playfair Display italic, condensed to 78%, neon glow (the green script word)"
+  ],
+  "colours": {
+   "panel": "#3f8fe3 to #2758ad, lavender bloom #dec4e6",
+   "rim": "#6eb4ff",
+   "black": "#04040a",
+   "red": "#e60a1e / glow #5f000c",
+   "green bg": "#3f5a1c to #a9c767 (measured #93ad56, #a8c666)",
+   "neon": "#e2ff4e",
+   "pixel blocks": "#e9fb6a / #c7e24c",
+   "card label high": "#f2a291",
+   "card label low/medium": "#eaf78c"
+  },
+  "motion": "Measured camera LUT per frame for each shot: A (f0-61) whip pull-back 1.81x to 1.0 by f21, hold, accelerating push-in to 1.21x by f60, whip pan with horizontal blur; card (f62-107) slide-in 0.86 to 1.0, hold, pull-out to 0.78; green (f103-183) zoom-through 1.34x to 0.80 by f160, then push-in; D (f184-242) defocus push-in 0.85 to 1.0. Text blur-ins, card pops with an overshoot, light streak with glow trail.",
+  "textures": "Soft digital grain on every frame (heavier on the grey glitch frames f162-166), lens vignette in the room, glow on the streak, card rims, neon word and ring, motion blur on every fast camera move, defocus blur on the cuts (f182-189).",
+  "sound": "The reference reel's own soundtrack, copied as is (same file): it has no voice, only SFX (risers, whooshes, clicks on every word and card). Same sounds, same timing."
+ },
+ "sections": [
+  {
+   "id": "s1",
+   "name": "Whip pull-back open: glass phone panel rises behind him, chips slide in, pixel dissolve, \"You\"",
+   "from": 0,
+   "to": 8,
+   "job": "Stop the scroll",
+   "slots": [
+    "line1"
+   ]
+  },
+  {
+   "id": "s2",
+   "name": "\"You are\" + \"Growing\" blur-in on the panel, slow settle",
+   "from": 9,
+   "to": 35,
+   "job": "Hook claim",
+   "slots": [
+    "line1",
+    "line2"
+   ]
+  },
+  {
+   "id": "s3",
+   "name": "The panel's top pill becomes a light streak that orbits him; push-in starts",
+   "from": 36,
+   "to": 59,
+   "job": "Hold the eye",
+   "slots": []
+  },
+  {
+   "id": "s4",
+   "name": "Whip pan right with blur, cut to black: the streak shoots into a glass arrow card",
+   "from": 60,
+   "to": 68,
+   "job": "Pattern break",
+   "slots": []
+  },
+  {
+   "id": "s5",
+   "name": "Typed line under the arrow; the arrow turns from right to down-right; chart line behind",
+   "from": 69,
+   "to": 80,
+   "job": "The twist",
+   "slots": [
+    "card"
+   ]
+  },
+  {
+   "id": "s6",
+   "name": "Red drop: card, line and glow turn red, arrow red to pink to white",
+   "from": 81,
+   "to": 98,
+   "job": "The pain",
+   "slots": [
+    "card"
+   ]
+  },
+  {
+   "id": "s7",
+   "name": "A moss sphere grows out of the card in particles, a ring flashes out, zoom-through into green",
+   "from": 99,
+   "to": 107,
+   "job": "Turn",
+   "slots": []
+  },
+  {
+   "id": "s8",
+   "name": "Green world: line typed with pixel blocks, neon script word",
+   "from": 108,
+   "to": 140,
+   "job": "The cause",
+   "slots": [
+    "green1",
+    "green2",
+    "green3"
+   ]
+  },
+  {
+   "id": "s9",
+   "name": "Task cards pop around the sphere on a pull-out, grey glitch flash, push-in, defocus",
+   "from": 141,
+   "to": 183,
+   "job": "Proof / pile-up",
+   "slots": [
+    "tasks"
+   ]
+  },
+  {
+   "id": "s10",
+   "name": "Back in the room: defocus push-in, \"more operational\" + big \"costs\", thought dots and an icon bubble",
+   "from": 184,
+   "to": 242,
+   "job": "Payoff",
+   "slots": [
+    "end1",
+    "end2",
+    "end3"
+   ]
+  }
+ ],
+ "slots": {
+  "note": "Words are the reference copy. \"copy\" = text slots, \"colors\" = hex, \"assets\" = files.",
+  "labels": {
+   "line1": "Panel line 1 (2 words, the 2nd appears 5 frames later)",
+   "line2": "Panel big word",
+   "card": "Card line, typed in 3 steps",
+   "green1": "Green line, 3 words typed with pixel blocks",
+   "green2": "Green line 2, plain word",
+   "green3": "Green neon script word",
+   "tasks": "Task cards: [label, title] x8 (label 'High' gets the red pill)",
+   "end1": "End word 1",
+   "end2": "End word 2",
+   "end3": "End big word",
+   "room_offset": "How far the clip is pushed down (room units) so the words sit above the head",
+   "face_mosaic": "1 = pixel mosaic over the face like the reference",
+   "accent": "Accent: turns every saturated colour by the same hue step",
+   "footage": "Presenter footage, packed (clip left, matte right), 123 frames: 0-61 for sections 1-4, 62-122 for section 10",
+   "sphere": "The sphere image (Flow, on a plain light background; the stage finds the ball and crops it)",
+   "bubble_icon": "Icon inside the thought bubble (square image)"
+  },
+  "defaults": {
+   "copy": {
+    "line1": "You are",
+    "line2": "Growing",
+    "card": [
+     "Your",
+     "profits",
+     "aren't"
+    ],
+    "green1": [
+     "More",
+     "customers",
+     "mean"
+    ],
+    "green2": "more",
+    "green3": "tasks",
+    "tasks": [
+     [
+      "High",
+      "Update Spreadsheet"
+     ],
+     [
+      "Low",
+      "Reply to Client"
+     ],
+     [
+      "High",
+      "Update CRM"
+     ],
+     [
+      "Medium",
+      "GENERATE INVOICE"
+     ],
+     [
+      "Medium",
+      "Generate Report"
+     ],
+     [
+      "Policy",
+      "Fix mobile Proxy"
+     ],
+     [
+      "Preset",
+      "Hire new Designer"
+     ],
+     [
+      "Promo",
+      "Plan new Campaign"
+     ]
+    ],
+    "end1": "more",
+    "end2": "operational",
+    "end3": "costs",
+    "room_offset": 150,
+    "face_mosaic": 0
+   },
+   "colors": {
+    "accent": "#c8f04a"
+   },
+   "assets": {
+    "footage": "footage.webm",
+    "sphere": "sphere.png",
+    "bubble_icon": "bubble_icon.png"
+   }
+  }
+ },
+ "knownGaps": [
+  "The reference presenter sits full body on a stool; Sarath's clip is waist-up at his desk, so he is bigger in frame (by request) and his own calm hands-together gesture stands in for the reference pose.",
+  "Timing is fixed to the reference: longer words are scaled to fit, not re-timed.",
+  "The reference blurs its presenter's face; ours is off by default (slot face_mosaic)."
+ ]
+}

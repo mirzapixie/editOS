@@ -1,0 +1,209 @@
+<!doctype html><html><head><meta charset="utf-8"></head>
+<body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// r09 Papercraft Pantomime test stage. All colours/timings/moves from r09/palette.json.
+// 2D canvas stand-ins mimic paper layers (cast shadows, bevel edges, grain, corrugation). Real look needs 3D papercraft renders (Flow).
+const W=1080,H=1920,C=document.getElementById('c'),X=C.getContext('2d');
+const P={primary:'#967554',desk:'#AA8360',secondary:'#4A3413',skin:'#D59E76',hair:'#5E3726',accent:'#2270BF',red:'#833129',
+ bgStuck:'#635850',low:'#492D19',shadow:'#170902',sun:'#C08D67',paper:'#CDBBB3',cool:'#D4D5E3',sky:'#89B6D6',facade:'#A68A75',facadeDk:'#4B4449',rewarm:'#A47D5A'};
+// shots snapped to 152 BPM eighth grid from music entry 1.4 s
+const SH=[0,1.4,4.952,6.532,9.689,12.847,14.426,17.979,21.5];
+window.DURATION=21.5;
+let seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+const G=document.createElement('canvas');G.width=G.height=256;
+{const g=G.getContext('2d'),im=g.createImageData(256,256);for(let i=0;i<im.data.length;i+=4){const v=128+(rnd()-0.5)*110;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;}g.putImageData(im,0,0);}
+const grain=X.createPattern(G,'repeat');
+const h2r=h=>{h=h.replace('#','');return [0,2,4].map(i=>parseInt(h.substr(i,2),16));};
+const toH=A=>'#'+A.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+const mix=(a,b,p)=>{const A=h2r(a),B=h2r(b);return toH(A.map((v,i)=>v+(B[i]-v)*p));};
+const sh=(a,f)=>toH(h2r(a).map(v=>f<=1?v*f:v+(255-v)*(f-1)));
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lin=p=>cl(p), eio=p=>{p=cl(p);return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2}, eo=p=>1-Math.pow(1-cl(p),4);
+const q=t=>Math.floor(t*15+1e-6)/15; // characters on twos (unique_fps 15); camera on ones
+const sm=(a,b,x)=>{const p=cl((x-a)/(b-a));return p*p*(3-2*p);};
+function rr(x,y,w,h,r){X.moveTo(x+r,y);X.arcTo(x+w,y,x+w,y+h,r);X.arcTo(x+w,y+h,x,y+h,r);X.arcTo(x,y+h,x,y,r);X.arcTo(x,y,x+w,y,r);X.closePath();}
+function poly(pts){X.moveTo(pts[0][0],pts[0][1]);for(const p of pts.slice(1))X.lineTo(p[0],p[1]);X.closePath();}
+// paper layer: soft cast shadow + fill + light bevel on the cut edge
+function paper(path,fill,d=1){
+ X.save();X.shadowColor='rgba(23,9,2,0.55)';X.shadowBlur=22*d;X.shadowOffsetX=7*d;X.shadowOffsetY=11*d;
+ X.beginPath();path();X.fillStyle=fill;X.fill();X.restore();
+ X.save();X.beginPath();path();X.clip();X.lineWidth=7;X.strokeStyle='rgba(255,244,228,0.17)';X.beginPath();path();X.stroke();X.restore();
+}
+function corrugated(x,y,w,h,c,vert=true,step=22){X.fillStyle=c;X.fillRect(x,y,w,h);
+ for(let i=0;i<(vert?w:h);i+=step){X.fillStyle='rgba(255,240,220,0.06)';vert?X.fillRect(x+i,y,step*0.35,h):X.fillRect(x,y+i,w,step*0.35);
+  X.fillStyle='rgba(23,9,2,0.10)';vert?X.fillRect(x+i+step*0.55,y,step*0.25,h):X.fillRect(x,y+i+step*0.55,w,step*0.25);}}
+function curl(x,y,r,lag,i){X.save();X.translate(x,y);X.rotate(lag*(i%2?1:-1));paper(()=>X.arc(0,0,r,0,7),P.hair,.6);
+ X.strokeStyle=sh(P.hair,.55);X.lineWidth=5;X.beginPath();for(let a=0;a<12;a+=.3){const k=r*0.85*(1-a/13);X.lineTo(Math.cos(a+i)*k,Math.sin(a+i)*k);}X.stroke();X.restore();}
+// front-view head; o: px,py pupils, lid, wide, smile, tilt, brow, lag
+function head(x,y,s,o){
+ X.save();X.translate(x,y);X.rotate(o.tilt||0);X.scale(s,s);
+ paper(()=>X.ellipse(0,-50,195,175,0,0,7),sh(P.hair,.85),1.2);
+ for(let i=0;i<9;i++){const a=Math.PI*(1.05+i*0.1);curl(Math.cos(a)*190,-40+Math.sin(a)*165,44,(o.lag||0)*.2,i);}
+ paper(()=>{X.ellipse(-150,15,34,48,0,0,7);X.moveTo(184,15);X.ellipse(150,15,34,48,0,0,7);},sh(P.skin,.9),.6);
+ paper(()=>X.ellipse(0,25,150,168,0,0,7),P.skin,1);
+ X.save();X.beginPath();X.ellipse(0,25,150,168,0,0,7);X.clip();X.fillStyle='rgba(80,40,20,0.14)';X.beginPath();poly([[35,-150],[170,-60],[170,210],[55,210]]);X.fill();X.restore();
+ const w=o.wide||0,ey=-5,ry=50*(1+0.3*w),rx=42*(1+0.15*w);
+ for(const sx of[-1,1]){const ex=sx*62;
+  paper(()=>X.ellipse(ex,ey,rx,ry,0,0,7),'#EFE6DA',.3);
+  const ppx=ex+(o.px||0)*rx*0.45,ppy=ey+(o.py||0)*ry*0.45;
+  X.fillStyle=P.shadow;X.beginPath();X.arc(ppx,ppy,17+3*w,0,7);X.fill();
+  X.fillStyle='rgba(255,255,255,.85)';X.beginPath();X.arc(ppx-6,ppy-7,5,0,7);X.fill();
+  const L=cl(o.lid||0);if(L>0){X.save();X.beginPath();X.ellipse(ex,ey,rx+2,ry+2,0,0,7);X.clip();X.fillStyle=sh(P.skin,.93);
+   const ly=ey-ry-4+(2*ry+8)*L;X.fillRect(ex-rx-4,ey-ry-4,2*rx+8,ly-(ey-ry-4));X.strokeStyle=sh(P.skin,.5);X.lineWidth=5;X.beginPath();X.moveTo(ex-rx,ly);X.lineTo(ex+rx,ly);X.stroke();X.restore();}
+  X.save();X.translate(ex,ey-ry-24-w*10);X.rotate(sx*(o.brow||0));paper(()=>rr(-38,-9,76,18,9),P.hair,.4);X.restore();
+ }
+ X.fillStyle=sh(P.skin,1.1);X.beginPath();poly([[0,15],[-24,82],[0,90]]);X.fill();
+ X.fillStyle=sh(P.skin,.75);X.beginPath();poly([[0,15],[24,82],[0,90]]);X.fill();
+ X.lineCap='round';
+ if((o.smile||0)>0){const m=o.smile;X.strokeStyle=sh(P.skin,.45);X.lineWidth=8;X.beginPath();X.arc(0,95,48,Math.PI*(0.5-0.3*m),Math.PI*(0.5+0.3*m));X.stroke();}
+ else{X.strokeStyle=sh(P.skin,.6);X.lineWidth=6;X.beginPath();X.moveTo(-20,128);X.lineTo(20,128);X.stroke();}
+ for(let i=0;i<6;i++)curl(-125+i*50,-150+Math.abs(i-2.5)*10,40,(o.lag||0),i+3);
+ X.restore();
+}
+// faceted folded-paper hand; f = finger extensions [index..pinky], th thumb
+function hand(x,y,s,rot,f,th){
+ X.save();X.translate(x,y);X.rotate(rot);X.scale(s,s);
+ for(let i=0;i<4;i++){const L=40+70*f[i],fx=-54+i*36;
+  paper(()=>rr(fx,-L-50,30,L+20,12),i%2?sh(P.skin,.95):P.skin,.5);
+  X.fillStyle='rgba(80,40,20,.16)';X.fillRect(fx+15,-L-44,13,L+10);}
+ paper(()=>poly([[-64,-60],[72,-60],[80,40],[-70,50]]),P.skin,.8);
+ X.fillStyle='rgba(80,40,20,.15)';X.beginPath();poly([[4,-60],[72,-60],[80,40],[10,46]]);X.fill();
+ X.save();X.translate(-66,-10);X.rotate(-0.9+0.6*(1-th));paper(()=>rr(-16,-80,32,86,14),sh(P.skin,.92),.5);X.restore();
+ paper(()=>rr(-80,40,160,140,20),P.secondary,.8);
+ X.restore();
+}
+function cam(z,px,py,rollDeg){X.translate(540+px,960+py);X.rotate(rollDeg*Math.PI/180);X.scale(z,z);X.translate(-540,-960);}
+function blanket(y,c){paper(()=>{X.moveTo(-100,y);X.bezierCurveTo(300,y-50,700,y-40,1180,y+10);X.lineTo(1180,2100);X.lineTo(-100,2100);X.closePath();},c,1.4);
+ X.strokeStyle='rgba(23,9,2,.18)';X.lineWidth=5;for(let i=1;i<5;i++){X.beginPath();X.moveTo(-100,y+i*110);X.bezierCurveTo(300,y+i*110-30,700,y+i*110-20,1180,y+i*110+10);X.stroke();}}
+function lamp(x,y,on){paper(()=>rr(x-12,y-150,24,150,6),P.secondary,.6);paper(()=>poly([[x-80,y-150],[x+80,y-150],[x+55,y-260],[x-55,y-260]]),on?'#E8C690':sh(P.paper,.75),.9);
+ if(on){const g=X.createRadialGradient(x,y-200,10,x,y-200,420);g.addColorStop(0,'rgba(255,214,150,.45)');g.addColorStop(1,'rgba(255,214,150,0)');X.fillStyle=g;X.fillRect(x-420,y-620,840,840);}}
+function book(x,y,s){X.save();X.translate(x,y);X.scale(s,s);paper(()=>rr(-150,-40,300,60,6),P.secondary,.8);
+ paper(()=>rr(-140,-62,280,34,4),P.paper,.5);X.strokeStyle='rgba(23,9,2,.15)';X.lineWidth=2;for(let i=0;i<5;i++){X.beginPath();X.moveTo(-136,-56+i*6);X.lineTo(136,-56+i*6);X.stroke();}
+ paper(()=>rr(-150,-92,300,34,6),sh(P.secondary,1.15),.6);X.restore();}
+function clock(x,y,r,t){paper(()=>X.arc(x,y,r,0,7),P.paper,1);X.strokeStyle=P.shadow;X.lineCap='round';
+ const ticks=[0.07,0.49,0.88].filter(v=>t>=v).length+Math.max(0,Math.floor((t-0.88)/0.79));
+ for(const[a,l,w]of[[-0.6,r*.5,9],[ticks*Math.PI/30-1.57,r*.8,4]]){X.lineWidth=w;X.beginPath();X.moveTo(x,y);X.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);X.stroke();}
+ X.fillStyle=P.shadow;X.beginPath();X.arc(x,y,8,0,7);X.fill();}
+function dim(a,c='23,9,2'){if(a<=0)return;X.fillStyle=`rgba(${c},${a})`;X.fillRect(-500,-500,W+1000,H+1000);}
+function teddy(x,y,s){X.save();X.translate(x,y);X.scale(s,s);const c=sh(P.desk,.85);
+ paper(()=>{X.arc(-55,-150,32,0,7);X.moveTo(87,-150);X.arc(55,-150,32,0,7);},c,.5);paper(()=>X.ellipse(0,-100,80,72,0,0,7),c,.7);paper(()=>X.ellipse(0,40,95,110,0,0,7),c,.8);
+ X.fillStyle=P.shadow;X.beginPath();X.arc(-25,-110,8,0,7);X.arc(25,-110,8,0,7);X.fill();paper(()=>X.ellipse(0,-80,26,18,0,0,7),sh(c,1.2),.3);X.restore();}
+function sheep(x,y,s,rot){X.save();X.translate(x,y);X.rotate(rot);X.scale(s,s);const c=sh(P.paper,.8);
+ X.fillStyle=P.shadow;X.fillRect(-40,20,14,50);X.fillRect(26,20,14,50);
+ paper(()=>{for(let i=0;i<7;i++){const a=i/7*6.28;X.moveTo(Math.cos(a)*55+28,Math.sin(a)*30);X.arc(Math.cos(a)*55,Math.sin(a)*30,28,0,7);}},c,.6);
+ paper(()=>X.ellipse(70,-18,26,20,-.3,0,7),sh(P.shadow,3),.4);X.restore();}
+function firefly(x,y,s,t){const g=X.createRadialGradient(x,y,4,x,y,150*s);g.addColorStop(0,'rgba(34,112,191,.75)');g.addColorStop(.35,'rgba(34,112,191,.25)');g.addColorStop(1,'rgba(34,112,191,0)');
+ X.fillStyle=g;X.fillRect(x-160*s,y-160*s,320*s,320*s);X.save();X.translate(x,y);X.scale(s,s);
+ const fl=Math.sin(t*30*Math.PI)>0?1:0.35; // wings on ones
+ X.fillStyle='rgba(212,213,227,.85)';X.beginPath();X.ellipse(-14,-20,26,12*fl,-.7,0,7);X.ellipse(14,-20,26,12*fl,.7,0,7);X.fill();
+ paper(()=>X.ellipse(0,0,16,26,0,0,7),P.accent,.4);X.fillStyle='#8FC4F2';X.beginPath();X.ellipse(0,14,12,12,0,0,7);X.fill();X.restore();}
+// ---------------- shots ----------------
+function shot1(t){const u=t,p=u/1.4,step=cl(Math.floor((t-0.95)*30)/6);// light drop over 6 f at ~1 s
+ cam(1+0.071*lin(p),-39*lin(p),-68*lin(p),0);
+ const wall=mix(P.primary,P.bgStuck,step);corrugated(-100,-100,1280,1700,wall);
+ corrugated(-100,1560,1280,500,sh(P.desk,.75),false,30);
+ paper(()=>rr(90,300,330,420,10),sh(P.facadeDk,.7),1);for(const cx of[90,270])paper(()=>rr(cx,290,150,450,30),sh(P.secondary,1.3),1);
+ clock(800,470,95,t);
+ paper(()=>rr(160,860,760,260,40),P.secondary,1.3);
+ paper(()=>rr(300,980,480,190,70),P.paper,1);
+ head(540,1050,.55,{px:0,py:-.85,lid:.15});
+ blanket(1210,P.desk);
+ paper(()=>rr(840,1280,260,300,8),sh(P.desk,.8),1.2);book(950,1270,.6);lamp(1010,1180,step<1);
+ dim(0.22*step);}
+function shot2(t){const u=t-SH[1],L=SH[2]-SH[1],p=u/L,c=q(u);
+ cam(1+0.128*eio(p),0,0,3.3*Math.sin(Math.PI*cl(p)));
+ const w1=cl(Math.floor((u-2.6)*30)/3)*0.5+cl(Math.floor((u-2.83)*30)/1)*0.5;// re-warm in two steps (~7 f)
+ corrugated(-200,-200,1480,1500,mix(P.bgStuck,P.rewarm,w1));
+ paper(()=>rr(-100,560,1280,560,50),P.secondary,1.3);
+ paper(()=>rr(120,700,840,520,120),sh(P.paper,.95),1);
+ const px=c<.53?.95:c<.8?-.15:c<1.4?.95:0, sigh=Math.sin(Math.PI*cl((c-1.5)/0.9));
+ const lid=c<1.5?.1:c<2.4?.1+.35*sm(1.5,1.9,c):.45+.55*sm(2.4,2.8,c);
+ head(540,880-sigh*18,1.15,{px,py:c<1.5?0:-.3,lid,brow:c>1.5?-.25:0,tilt:-.05*sigh,lag:Math.sin(c*9)*.4*sigh});
+ blanket(1300-sigh*40,P.desk);
+ dim(0.18*(1-w1));}
+function shot3(t){const u=t-SH[2],L=SH[3]-SH[2],p=u/L,c=q(u);
+ cam(1.04,0,0,-4-7*p+1.2*Math.sin(u*4.3)); // handheld roll drift -4..-11 deg
+ X.save();X.filter='blur(14px)';corrugated(-300,-300,1680,1500,P.rewarm);lamp(820,900,false);X.restore();
+ X.save();X.filter='blur(3px)';corrugated(-300,1150,1680,1100,sh(P.desk,.8),false,36);X.restore();
+ book(560,1260,2.0);
+ const reach=Math.sin(Math.PI*cl(c/1.4)); // comes in, hovers, retreats
+ hand(-120+reach*520,1000-reach*40,1.25,1.35,[.6,.4,.3,.3],.5);
+ dim(0.08);}
+function shot4(t){const u=t-SH[3],L=SH[4]-SH[3],p=u/L,c=q(u);
+ cam(1+0.066*eo(p),0,0,0);
+ corrugated(-200,-200,1480,2400,mix(P.bgStuck,P.low,p*.6));
+ paper(()=>rr(-100,1380,1280,700,60),sh(P.paper,.85),1.3);
+ const lid=sm(1.1,1.6,c)-sm(1.9,2.4,c);
+ head(540,920,1.75,{px:0,py:-.9,lid:.1+.9*lid,brow:.08});
+ blanket(1620,sh(P.desk,.9));dim(0.15+0.1*p);}
+function shot5(t){const u=t-SH[4],L=SH[5]-SH[4],p=u/L,c=q(u);
+ cam(1+0.15*lin(p),0,0,-20);
+ corrugated(-500,-500,2100,2000,P.low,true,30);
+ paper(()=>rr(-500,1350,2100,200,0),sh(P.low,.7),1.5);
+ let lookX=0;
+ for(let i=0;i<4;i++){const s0=0.2+i*0.75,k=(c-s0)/0.9;if(k<0)continue;
+  let x,y,rot=0;if(i<3){if(k>1.3)continue;x=-50+k*900;y=700-Math.sin(Math.PI*cl(k))*260;}else{const kk=Math.min(k,0.45);x=-50+kk*900;y=700-Math.sin(Math.PI*kk)*260+Math.max(0,k-0.45)*0;rot=k>.45?.4*Math.sin((k-.45)*8):0;}
+  sheep(x,y,1.2,rot);if(k<=1.1)lookX=(x-540)/540;}
+ head(560,1640,1.35,{px:cl(lookX,-1,1),py:-.95,lid:.05,brow:.15});
+ dim(0.12);}
+function shot6(t){const u=t-SH[5],L=SH[6]-SH[5],p=u/L,c=q(u);
+ cam(1.05,0,0,-4-7*p+1.5*Math.sin(u*3.7));
+ X.save();X.filter='blur(2px)';corrugated(-400,-400,1880,2700,P.cool,false,48);X.restore();
+ X.strokeStyle='rgba(23,9,2,.12)';X.lineWidth=8;for(let i=0;i<6;i++){X.beginPath();X.moveTo(-300,300+i*300);X.bezierCurveTo(200,250+i*300,700,360+i*300,1400,280+i*300);X.stroke();}
+ const f=[sm(.05,.15,c),sm(.35,.45,c),sm(.65,.75,c),0].map(v=>v*(1-sm(1.0,1.15,c)));
+ const flop=sm(1.0,1.2,c);
+ hand(540,1020+flop*80,1.6,-0.15+flop*1.2,f,.2+.6*(1-flop));
+ dim(0.05);}
+function shot7(t){const u=t-SH[6],L=SH[7]-SH[6],p=u/L,c=q(u);
+ cam(1+0.123*lin(p),-117*lin(p),-119*lin(p),0);
+ X.fillStyle=P.shadow;X.fillRect(-300,-300,1680,2600);
+ corrugated(-300,-300,1680,2600,sh(P.shadow,1.06));
+ paper(()=>rr(300,420,520,700,12),P.facadeDk,1.2);
+ const g=X.createLinearGradient(0,450,0,1090);g.addColorStop(0,P.sky);g.addColorStop(1,sh(P.sky,.8));X.fillStyle=g;X.fillRect(330,450,460,640);
+ paper(()=>X.arc(690,600,46,0,7),P.cool,.4);
+ X.fillStyle=P.facadeDk;X.fillRect(545,450,30,640);X.fillRect(330,760,460,26);
+ paper(()=>rr(260,1110,600,44,6),sh(P.desk,.7),1);
+ X.fillStyle='rgba(192,141,103,0.9)';X.beginPath();poly([[340,1300],[800,1300],[980,1800],[200,1800]]);X.fill(); // sunlight/lamp patch #C08D67
+ X.fillStyle='rgba(192,141,103,0.5)';X.beginPath();poly([[330,450],[790,450],[790,1090],[330,1090]]);X.globalCompositeOperation='multiply';X.fill();X.globalCompositeOperation='source-over';
+ // hero walks in (in-frame entrance) 1.0-2.5 s on twos with stop-motion bob
+ const wk=sm(1.0,2.5,c);if(c>0.9){const x=-250+wk*800,bob=Math.abs(Math.sin(c*9))*18*(1-sm(2.3,2.6,c)),tl=sm(2.6,3.0,c);
+  X.save();X.translate(x,1350-bob);
+  paper(()=>rr(-120,0,240,420,60),P.secondary,1.2);
+  teddy(150,170,.75);
+  X.save();X.translate(0,-30-tl*20);paper(()=>X.ellipse(0,-120,170,160,0,0,7),sh(P.hair,.85),1.2);
+  for(let i=0;i<8;i++){const a=i/8*6.28;curl(Math.cos(a)*130,-120+Math.sin(a)*120,46,Math.sin(c*10)*.3*(1-tl),i);}
+  paper(()=>{X.ellipse(-165,-90,26,38,0,0,7);X.moveTo(191,-90);X.ellipse(165,-90,26,38,0,0,7);},sh(P.skin,.6),.4);X.restore();X.restore();}
+ dim(0.05);}
+function shot8(t){const u=t-SH[7],L=SH[8]-SH[7],p=u/L,c=q(u);
+ cam(1+0.005*p,0,0,0);
+ corrugated(-100,-100,1280,2200,P.facade);
+ paper(()=>rr(140,380,800,1000,16),P.facadeDk,1.6);
+ X.fillStyle=sh(P.shadow,1.25);X.fillRect(190,430,700,900);
+ const g0=X.createRadialGradient(540,1000,40,540,1000,500);g0.addColorStop(0,'rgba(192,141,103,.55)');g0.addColorStop(1,'rgba(192,141,103,0)');X.fillStyle=g0;X.fillRect(190,430,700,900);
+ const look=sm(1.8,2.0,c),wide=sm(2.2,2.45,c),smile=sm(2.6,2.9,c);
+ paper(()=>rr(330,1150,420,180,80),P.secondary,1);
+ head(540,930,.95,{px:-.1+0.9*look,py:.4-0.1*look,lid:.35*(1-wide),wide,smile,tilt:.12*look,brow:-.15*(1-wide),lag:Math.sin(c*12)*.3*look*(1-sm(2.1,2.4,c))});
+ teddy(390,1250,.55);
+ paper(()=>rr(80,1320,920,80,10),sh(P.facade,.85),1.5);
+ // red prop
+ paper(()=>poly([[170,1320],[290,1320],[275,1210],[185,1210]]),P.red,1);
+ X.strokeStyle=sh(P.secondary,1.3);X.lineWidth=8;X.beginPath();X.moveTo(230,1210);X.lineTo(225,1100);X.stroke();
+ paper(()=>{X.ellipse(205,1120,30,14,-.6,0,7);X.moveTo(275,1090);X.ellipse(250,1095,30,14,.6,0,7);},sh(P.secondary,1.4),.5);
+ // firefly on ones: flies in 0-1.4 s, lands on sill, tiny settle
+ const fp=cl(u/1.4),e=eo(fp);const x0=1200,y0=150,x1=800,y1=1295;
+ const fx=x0+(x1-x0)*e+Math.sin(u*11)*40*(1-e),fy=y0+(y1-y0)*e-Math.sin(Math.PI*fp)*160+Math.cos(u*13)*30*(1-e);
+ const pulse=.85+.15*Math.sin(u*4);firefly(fx,fy,1.4*pulse+.25*sm(1.4,2.2,u),u);
+ dim(0.1*(1-sm(1.8,3.0,u)));
+ if(u>1.8){X.fillStyle=`rgba(255,214,150,${0.08*sm(1.8,3.0,u)})`;X.globalCompositeOperation='soft-light';X.fillRect(0,0,W,H);X.globalCompositeOperation='source-over';}}
+const SHOTS=[shot1,shot2,shot3,shot4,shot5,shot6,shot7,shot8];
+window.renderFrame=function(t){
+ let i=SHOTS.length-1;for(let k=0;k<SHOTS.length;k++)if(t<SH[k+1]){i=k;break;}
+ X.setTransform(1,0,0,1,0,0);X.fillStyle='#000';X.fillRect(0,0,W,H);
+ X.save();SHOTS[i](t);X.restore();
+ X.setTransform(1,0,0,1,0,0);
+ X.save();X.globalAlpha=.10;X.globalCompositeOperation='overlay';X.translate((Math.floor(t*15)%4)*37,(Math.floor(t*15)%3)*53);X.fillStyle=grain;X.fillRect(-200,-200,W+400,H+400);X.restore();
+ const v=X.createRadialGradient(540,960,500,540,960,1250);v.addColorStop(0,'rgba(23,9,2,0)');v.addColorStop(1,'rgba(23,9,2,.45)');X.fillStyle=v;X.fillRect(0,0,W,H);
+ X.font='22px sans-serif';X.fillStyle='rgba(255,255,255,.55)';X.textAlign='center';X.fillText('placeholder: 2D stand-in for 3D papercraft art (Flow)',540,1880);
+};
+window.ready=Promise.resolve();
+</script></body></html>

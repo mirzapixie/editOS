@@ -1,0 +1,164 @@
+{
+ "palette": "r10 Typed Flat Fable",
+ "topic": "Two Birds: one practises flying daily despite falling; the other waits for a perfect calm day and is left behind when the flock migrates.",
+ "style_prefix": "Flat 2D vector picture-book illustration: clean flat fills, soft sky gradients only in warm scenes, outlines only on characters (thin #53502C), silhouette background layers, no texture except soil mottling and cracks, linear contrast with no crush or lift, no global tint; palette sky #AEE1F5, soil #946D4D, cracks #755337, grass #7FC589 / #497966, warm sky #FFC73F -> #FFD267, hills #89843D, ground #999F5B, character body #ECB869, storm blue #2A82A0, forest #393C27 / #C1CDB1 / #A3A354, accent terracotta #CD6652; 9:16 vertical, generous clear space in the upper text zone; no text, no logos, no real people.",
+ "assets": [
+  {
+   "id": "r10_a01",
+   "kind": "character_sheet",
+   "prompt": "Model sheet of one invented flat 2D vector mascot: a simple upright bean-shaped little bird with no arms, legs or hair, body #ECB869 with a thin inner rim highlight, thin dark outline #53502C, two big googly eyes (black ring, cream sclera #FFFFAA, big black pupil ~60 % of the eye), tiny yellow ellipse mouth with black outline; shown in a row: idle front, idle swayed left 6 deg, idle swayed right 6 deg, pupils looking left, pupils looking up; same size in every view, picture-book flat fills, no gradients, plain flat light grey #E0E0E0 background, no text.",
+   "size": "1920x1080",
+   "ref_ids": [],
+   "shots": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s12",
+    "s13"
+   ],
+   "rig_use": "Both birds are this same symbol (A and B differ only by position/outcome). Cut-out layers: body rotates about its centroid (A +-6 deg, B 19-20 deg swing), pupils translate 4-8 px inside the eyes, mouth never animates; on twos/threes, no squash, no translate.",
+   "priority": 1
+  },
+  {
+   "id": "r10_a02",
+   "kind": "pose",
+   "prompt": "The same flat bean bird from the model sheet in three separate poses spaced apart: (1) mid-hop, tilted forward with a short motion arc line; (2) fallen over on its back, eyes dizzy; (3) transformed flying form with two simple flat wings spread wide, body slightly stretched horizontally, joyful pupils; identical colours #ECB869 / outline #53502C, flat fills, plain flat light grey #E0E0E0 background, no text.",
+   "size": "1920x1080",
+   "ref_ids": [
+    "r10_a01"
+   ],
+   "shots": [
+    "s04",
+    "s05",
+    "s12"
+   ],
+   "rig_use": "Swap symbols: hop and fallen poses loop on the warm plate (A_hops_and_falls_loop); payoff = 12 f fade of the bean then a 1 f pop to the flying form; flying form reused in the warm callback.",
+   "priority": 1
+  },
+  {
+   "id": "r10_a03",
+   "kind": "plate",
+   "prompt": "Flat vector picture-book landscape in horizontal strata, 9:16: soft sky blue #AEE1F5 upper half with two simple white rounded clouds, a band of tall meadow grass in #7FC589 with darker blades #497966 on the horizon line, a thick lower band of brown soil #946D4D with mottling and thin crack lines #755337; no outlines on scenery, no characters, empty stage in the grass band for two small characters side by side, no text.",
+   "size": "1080x1920",
+   "ref_ids": [],
+   "shots": [
+    "s01",
+    "s02",
+    "s03",
+    "s06",
+    "s09"
+   ],
+   "rig_use": "Locked-off static plate (0 pan/zoom); birds placed side by side on the grass; reused as the callback (B alone) and punched-in for shot 3.",
+   "priority": 1
+  },
+  {
+   "id": "r10_a04",
+   "kind": "plate",
+   "prompt": "Flat vector warm autumn field, 9:16: smooth sky gradient from golden #FFC73F at top to pale #FFD267 at the horizon, a low round sun, rolling olive hills #89843D, flat ground #999F5B in the lower third, no outlines, no characters, open sky for flight, no text.",
+   "size": "1080x1920",
+   "ref_ids": [],
+   "shots": [
+    "s04",
+    "s05",
+    "s07",
+    "s12"
+   ],
+   "rig_use": "Locked-off plate for path A and its callback; storm shot reuses it darkened -27 % (x0.71 multiply in 1 f) with rain/lightning overlay (r10_a06).",
+   "priority": 1
+  },
+  {
+   "id": "r10_a05",
+   "kind": "cutout",
+   "prompt": "Flat vector rounded tree with a simple brown trunk and a lumpy green #8A9C3F canopy, no outline, picture-book style, isolated on a plain flat pure light grey #E0E0E0 background.",
+   "size": "1080x1080",
+   "ref_ids": [],
+   "shots": [
+    "s05",
+    "s12"
+   ],
+   "rig_use": "Added to the warm plate at the payoff ('And so she flew'); static.",
+   "priority": 3
+  },
+  {
+   "id": "r10_a06",
+   "kind": "cutout",
+   "prompt": "Flat vector storm overlay: many thin diagonal rain streaks in blue #2A82A0 falling at about 20 degrees across the whole frame plus one jagged white-yellow lightning bolt in the upper third, nothing else, on a plain flat pure green #00FF00 background.",
+   "size": "1080x1920",
+   "ref_ids": [],
+   "shots": [
+    "s07"
+   ],
+   "rig_use": "Over the darkened warm plate: rain scrolls diagonally on twos; lightning bolt shown for 2 f at +1.0 s with a full-frame flash.",
+   "priority": 2
+  },
+  {
+   "id": "r10_a07",
+   "kind": "plate",
+   "prompt": "Full-frame flat vector brown soil plate #946D4D, 9:16, with darker mottling and a network of thin crack lines #755337, a slightly darker hollow near the bottom centre, no outlines, no characters, no text.",
+   "size": "1080x1920",
+   "ref_ids": [],
+   "shots": [
+    "s08"
+   ],
+   "rig_use": "Locked-off fear plate; ground drops 4 f between cards; cat (r10_a08) placed at frame edge.",
+   "priority": 2
+  },
+  {
+   "id": "r10_a08",
+   "kind": "cutout",
+   "prompt": "Flat stock-style vector illustration of a crouching dark grey cat seen from the side, menacing, glowing red eyes #B84037, simple shapes, no outline style mismatch, isolated on a plain flat light grey #E0E0E0 background.",
+   "size": "1080x1080",
+   "ref_ids": [],
+   "shots": [
+    "s08"
+   ],
+   "rig_use": "Static stock cut-out (supporting threat), slides in from the edge on twos.",
+   "priority": 2
+  },
+  {
+   "id": "r10_a09",
+   "kind": "plate",
+   "prompt": "Flat vector muted autumn forest, 9:16: pale grey-green sky #C1CDB1, rows of dark simple pine silhouettes #393C27 in two depths, flat ground #A3A354 in the lower quarter with a small empty spot in front for one character, a few small leaves on the ground, no outlines, no text.",
+   "size": "1080x1920",
+   "ref_ids": [],
+   "shots": [
+    "s10",
+    "s13"
+   ],
+   "rig_use": "Locked-off fate plate: bird B alone, the flock (r10_a10) crosses the sky and leaves; leaves (r10_a11) drift; reused as the final callback.",
+   "priority": 1
+  },
+  {
+   "id": "r10_a10",
+   "kind": "cutout",
+   "prompt": "A V-formation of twelve small flat dark bird silhouettes in flight, wings in alternating up and down positions, simple shapes, on a plain flat light grey #E0E0E0 background.",
+   "size": "1920x1080",
+   "ref_ids": [],
+   "shots": [
+    "s10"
+   ],
+   "rig_use": "Moves across and out of frame (left to right/up) on twos with a 2-pose wing flap swap.",
+   "priority": 2
+  },
+  {
+   "id": "r10_a11",
+   "kind": "cutout",
+   "prompt": "Three small flat vector autumn leaves, one orange, one olive, one yellow-brown, simple shapes with a central vein, spaced apart, on a plain flat light grey #E0E0E0 background.",
+   "size": "1080x1080",
+   "ref_ids": [],
+   "shots": [
+    "s10",
+    "s13"
+   ],
+   "rig_use": "Falling-leaves overlay: drift down with slow sway rotation on twos.",
+   "priority": 3
+  }
+ ],
+ "count": 11
+}

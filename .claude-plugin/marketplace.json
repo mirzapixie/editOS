@@ -1,0 +1,7 @@
+{
+  "name": "editos",
+  "owner": { "name": "Sarath" },
+  "plugins": [
+    { "name": "editos", "source": "./", "description": "editOS editing engine (private)." }
+  ]
+}

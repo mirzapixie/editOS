@@ -1,0 +1,150 @@
+{
+ "palette": "r08 Evidence Board Whodunit",
+ "topic": "Who really invented the telephone? (1876 patent race; rivals' claims; 2008 notebook reading; courts upheld the patent)",
+ "style_prefix": "Photographic true-crime evidence-board collage, shot top-down and locked off, textured paper everywhere: aged black-and-white halftone portrait photos with white sticker-cut edges, torn newsprint, cork, tape, wax seals, push-pins, red string; warm grade (Lab b* +7..+20), medium contrast, creamy whites never clipped, deep blacks only in photos, low saturation (17-42 %) with colour only in red #B3393A / #712C25, mustard #C69E48 and cork #BA7D48; palette newsprint #DACFBA, background dark wood #1A150E; frame filled edge to edge with overlapping pieces; text only where exact short text is given; no logos, no real person's likeness.",
+ "assets": [
+  {
+   "id": "r08_a01",
+   "kind": "character_sheet",
+   "prompt": "Reference sheet of one invented generic 1870s inventor (not any real person, no likeness to any historical figure): man in his late 20s, full dark beard, swept-back dark hair, high forehead, dark frock coat, wing collar, bow tie; rendered as aged black-and-white albumen studio photographs with halftone grain; four views side by side: front head-and-shoulders, three-quarter left, profile, and a slightly downcast three-quarter; same lighting in each, plain light grey #E0E0E0 background between photos, no text.",
+   "size": "1920x1080",
+   "ref_ids": [],
+   "shots": [
+    "s01",
+    "s04"
+   ],
+   "rig_use": "Identity reference for the main-suspect portrait in plates A and D and the notebook page; never animated itself.",
+   "priority": 1
+  },
+  {
+   "id": "r08_a02",
+   "kind": "pose",
+   "prompt": "Large black-and-white 1870s head-and-shoulders studio photograph of the invented bearded inventor from the reference sheet, three-quarter view, calm serious gaze, halftone print grain, aged paper, thick white sticker-cut border with a slightly torn corner and a strip of yellowed tape at the top; below it a typed paper label strip reading exactly 'A. G. BELL'; isolated on a plain flat pure green #00FF00 background.",
+   "size": "1080x1350",
+   "ref_ids": [
+    "r08_a01"
+   ],
+   "shots": [
+    "s01",
+    "s04"
+   ],
+   "rig_use": "Rigid sprite on 2-D transforms: hero portrait ~70 % of frame width on plate A; lifts with contact shadow on bursts and snaps back to its pin (no overshoot), smaller and greyed on plate D.",
+   "priority": 1
+  },
+  {
+   "id": "r08_a03",
+   "kind": "cutout",
+   "prompt": "Three small black-and-white 19th-century mug-shot style photographs side by side with gaps, each with a white sticker border and a typed paper label strip beneath: (1) an invented clean-shaven 1870s engineer with side-parted hair, label 'E. GRAY'; (2) an invented older 1850s craftsman with grey moustache and receding hair, label 'A. MEUCCI'; (3) an invented young 1870s experimenter with short hair and a loose necktie, label 'T. EDISON'. Generic invented faces, no likeness to any real person, halftone grain, on a plain flat pure green #00FF00 background.",
+   "size": "1920x1080",
+   "ref_ids": [],
+   "shots": [
+    "s02",
+    "s04"
+   ],
+   "rig_use": "Crop into three sprites pinned in the lineup on plate B; each bursts up and snaps back on its name word; red string drawn to each.",
+   "priority": 1
+  },
+  {
+   "id": "r08_a04",
+   "kind": "plate",
+   "prompt": "Top-down photograph of a true-crime evidence collage filling the whole frame edge to edge: overlapping 1870s newspaper clippings with illegible small print, torn mustard (#C69E48) paper scraps, a faded map card of Boston streets, brass push-pins, red string (#712C25) zigzags, strips of yellowed tape, a handwritten note card reading exactly 'WHO?'; a clear pinned blank cream paper rectangle in the upper-middle 70 % width to receive a portrait; light newsprint tones (#C8B79D), soft even daylight, no vignette.",
+   "size": "1080x1920",
+   "ref_ids": [],
+   "shots": [
+    "s01"
+   ],
+   "rig_use": "Locked-off static hero plate (no camera move); cut-out pieces on top scatter and reassemble on each new idea.",
+   "priority": 1
+  },
+  {
+   "id": "r08_a05",
+   "kind": "plate",
+   "prompt": "Top-down photograph of a warm orange cork board (#BA7D48 / #985E34) in a dark-wood frame filling the frame: a lineup of four empty pinned paper slots with white borders, red string web between brass pins, two large hand-painted red question marks (#A63018), telegram scraps, torn newsprint with illegible print, a handwritten card reading exactly 'WHO REALLY INVENTED IT?', a magnifying glass on the lower edge; dark frame vignette, warm lamp light.",
+   "size": "1080x1920",
+   "ref_ids": [],
+   "shots": [
+    "s02"
+   ],
+   "rig_use": "Locked-off lineup plate; mug-shot sprites (r08_a03) pinned into the slots; impulse burst on the cut, standard bursts on each name.",
+   "priority": 1
+  },
+  {
+   "id": "r08_a06",
+   "kind": "plate",
+   "prompt": "Low-key top-down photograph of a dark wood desk (#1A150E): an open mustard case folder (#AC7F31) on old newsprint, patent-office papers with illegible copperplate script and an embossed seal, a red wax seal, red string (#95231E), a brass magnifier catching a pool of warm lamp light in the centre, heavy dark surround on all edges.",
+   "size": "1080x1920",
+   "ref_ids": [],
+   "shots": [
+    "s03"
+   ],
+   "rig_use": "Locked-off caveat/turn plate; notebook page and patent sprites burst up over it.",
+   "priority": 1
+  },
+  {
+   "id": "r08_a07",
+   "kind": "plate",
+   "prompt": "Top-down photograph of a bright off-white dossier (#E6E3DA) open on a near-black desk (#130D08): a neat evidence grid of empty white-bordered photo slots, dark-red push-pins (#850B11), red strings converging from every slot to one central slot, a few small black glass balls, a pen, paper clips; crisp bright light on the dossier, deep black around.",
+   "size": "1080x1920",
+   "ref_ids": [],
+   "shots": [
+    "s04"
+   ],
+   "rig_use": "Locked-off verdict plate; portraits and culprit silhouette (r08_a10) pinned into slots, big impulse burst on the cut, final 'open' burst on the closing line.",
+   "priority": 1
+  },
+  {
+   "id": "r08_a08",
+   "kind": "cutout",
+   "prompt": "Black-and-white halftone photograph of an antique 1870s experimental telephone: a wooden base, a vertical brass cone mouthpiece over a small cup of liquid with a wire, coiled wires, aged print look, white sticker-cut border, isolated on a plain flat pure green #00FF00 background.",
+   "size": "1080x1080",
+   "ref_ids": [],
+   "shots": [
+    "s01",
+    "s02"
+   ],
+   "rig_use": "Rigid sprite; bursts in on 'telephone' in the hook and lifts during the Meucci/Gray beats.",
+   "priority": 2
+  },
+  {
+   "id": "r08_a09",
+   "kind": "cutout",
+   "prompt": "Two aged paper documents side by side with a gap: (1) an 1876-style patent document page with decorative header rule and illegible copperplate script and a red ribbon seal; (2) a yellowed notebook page with an ink pen sketch of a simple liquid-transmitter diagram (cone, cup, wire) and illegible handwriting; flat top-down, isolated on a plain flat light grey #E0E0E0 background.",
+   "size": "1920x1080",
+   "ref_ids": [],
+   "shots": [
+    "s01",
+    "s03"
+   ],
+   "rig_use": "Crop to two sprites: patent lifts on '1876 patent'; notebook page slides out of the folder on 'notebook' and the sketch is circled in red in compositing.",
+   "priority": 2
+  },
+  {
+   "id": "r08_a10",
+   "kind": "cutout",
+   "prompt": "A cream paper card with a plain solid black head-and-shoulders silhouette of a person and a large hand-painted red (#B3393A) question mark '?' over the face, white sticker border, slight paper texture, isolated on a plain flat pure green #00FF00 background.",
+   "size": "1080x1350",
+   "ref_ids": [],
+   "shots": [
+    "s04"
+   ],
+   "rig_use": "Central culprit slot on plate D; all red strings converge to it; pops in on 'race, not a lone genius'.",
+   "priority": 2
+  },
+  {
+   "id": "r08_a11",
+   "kind": "cutout",
+   "prompt": "Evidence props spaced apart on a plain flat light grey #E0E0E0 background, top-down: two red wax seals, five brass push-pins, three dark-red map pins, a brass magnifying glass, three small black glass balls, a short strip of yellowed tape.",
+   "size": "1920x1080",
+   "ref_ids": [],
+   "shots": [
+    "s01",
+    "s02",
+    "s03",
+    "s04"
+   ],
+   "rig_use": "Burst-only accent sprites: fly in and out during bursts with contact shadows; never on screen at rest except pins.",
+   "priority": 3
+  }
+ ],
+ "count": 11
+}

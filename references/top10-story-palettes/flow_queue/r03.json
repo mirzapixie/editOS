@@ -1,0 +1,222 @@
+{
+ "palette": "r03 silent_sacrifice_toon",
+ "topic": "Night-shift nurse mother: ward grind, a fee note and her child's drawing reveal why, home at dawn she pulls off her mask and smiles for her kid.",
+ "style_prefix": "Flat cel-shaded 2D cartoon frame, music-video short: clean dark outlines (#1E1718), flat colour fills with exactly one hard cel shadow tone, soft painted-gradient backgrounds, simple characters on detailed backgrounds, crowds as flat grey silhouettes #5F5D5E with no faces. Clean linear contrast, no blown whites, blacks only crushed at night. Palette: grey office #706B6B, sky cyan #8EDBEC, warm home-window orange #E39E6C, night navy #1B2D46 / #0C111B, commute beige #DDB586, red-wood #AA533E, screen cyan #5ED0F9, note yellow #F6F3C4, dim train brown #8E5B36. Hero nurse: white uniform top #E8ECF0, navy lanyard and collar #464E78, dark hair in a bun #302E2F, skin #ECB98C, dark trousers #2E2C34, brown shoulder bag #772C01, steel tiffin box and folded umbrella. 9:16 portrait, camera locked (moves are added later as a 2D crop). No logos, no brand marks, no real people.",
+ "assets": [
+  {
+   "id": "r03_a01",
+   "kind": "character_sheet",
+   "prompt": "Character sheet of ONE invented nurse mother in her 30s (not any real person): full-body front, back, left profile, plus head close-ups worried, bowed, tired half-closed eyes, forced grin, and with a light-blue surgical mask on; identical uniform, lanyard, hair bun, shoulder bag, tiffin box and folded umbrella in every view. Plain flat light grey #E0E0E0 background.",
+   "size": "2880x1920",
+   "ref_ids": [],
+   "shots": [
+    "sh01",
+    "sh02",
+    "sh03",
+    "sh05",
+    "sh06",
+    "sh08",
+    "sh09",
+    "sh10",
+    "sh11",
+    "sh12",
+    "sh13"
+   ],
+   "rig_use": "Identity and costume lock for every per-shot still; no bones or cut-out parts.",
+   "priority": 1
+  },
+  {
+   "id": "r03_a02",
+   "kind": "pose",
+   "prompt": "Evening city bus interior, warm beige #DDB586, packed with flat grey faceless silhouettes; the nurse from the sheet stands still in the centre, front-on, full body, holding the steel tiffin box and folded umbrella, calm tired face.",
+   "size": "1180x2100",
+   "ref_ids": [
+    "r03_a01"
+   ],
+   "shots": [
+    "sh01"
+   ],
+   "rig_use": "IMAGE-TO-VIDEO, locked camera, low motion, 2-4 s; trim to the action and freeze the last frame to the cut; camera move added after as a 2D crop: 'subtle breathing and sway' only (+-6-9 px, no blink); push-in +8.1% over 57 f linear.",
+   "priority": 1
+  },
+  {
+   "id": "r03_a03",
+   "kind": "pose",
+   "prompt": "The nurse from the sheet seen from behind, small in frame, facing a tall flat cartoon hospital facade under a pale blue sky #ABE3F6, a slate #3D4752 sign on the facade reading exactly: HOSPITAL",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r03_a01"
+   ],
+   "shots": [
+    "sh02"
+   ],
+   "rig_use": "Static still (optional idle sway clip); dip to black out.",
+   "priority": 1
+  },
+  {
+   "id": "r03_a04",
+   "kind": "pose",
+   "prompt": "Grey ward nurse station #706B6B at night, cyan glass partition, the nurse from the sheet behind the desk with a worried face, a colleague's arm (sleeve only, from frame edge) dropping a tall pile of patient charts; the top folder tab reads exactly: CHART - A",
+   "size": "1240x2200",
+   "ref_ids": [
+    "r03_a01"
+   ],
+   "shots": [
+    "sh03"
+   ],
+   "rig_use": "IMAGE-TO-VIDEO, locked camera, low motion, 2-4 s; trim to the action and freeze the last frame to the cut; camera move added after as a 2D crop: 'the arm lowers the stack of charts onto the desk'; push-in +21.4% over 20 f ease-in-out at 4.47 s.",
+   "priority": 1
+  },
+  {
+   "id": "r03_a05",
+   "kind": "pose",
+   "prompt": "Over-the-shoulder from behind the nurse (her shoulder and bun blurred in the foreground): an invented middle-aged male doctor in a white coat shouting angrily behind a red-wood #AA533E desk with a nameplate reading exactly: DOCTOR; glass office windows with a city skyline behind him.",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r03_a01"
+   ],
+   "shots": [
+    "sh04"
+   ],
+   "rig_use": "IMAGE-TO-VIDEO, locked camera, low motion, 2-4 s; trim to the action and freeze the last frame to the cut; camera move added after as a 2D crop: 'pounds his fist once on the desk while shouting', mouth poses held ~4 f; static frame.",
+   "priority": 1
+  },
+  {
+   "id": "r03_a06",
+   "kind": "pose",
+   "prompt": "Reverse shot in a glass-walled room: the nurse from the sheet, chest-up, head bowed in shame, eyes down, cool grey light.",
+   "size": "1280x2270",
+   "ref_ids": [
+    "r03_a01"
+   ],
+   "shots": [
+    "sh05"
+   ],
+   "rig_use": "IMAGE-TO-VIDEO, locked camera, low motion, 2-4 s; trim to the action and freeze the last frame to the cut; camera move added after as a 2D crop: 'lowers her head a little further', minimal; push-in +17.9% with tilt-up 72 px over 51 f ease-out.",
+   "priority": 1
+  },
+  {
+   "id": "r03_a07",
+   "kind": "pose",
+   "prompt": "The nurse from the sheet back at the grey nurse station, mid-shot, frowning silently, one fist clenched on the desk beside the chart pile, cyan monitor glow.",
+   "size": "1130x2000",
+   "ref_ids": [
+    "r03_a01"
+   ],
+   "shots": [
+    "sh06"
+   ],
+   "rig_use": "IMAGE-TO-VIDEO, locked camera, low motion, 2-4 s; trim to the action and freeze the last frame to the cut; camera move added after as a 2D crop: 'clenches her fist tighter', small; slow push +4% linear.",
+   "priority": 2
+  },
+  {
+   "id": "r03_a08",
+   "kind": "plate",
+   "prompt": "Close insert: a pale-yellow #F6F3C4 handwritten paper note taped to the edge of a cyan #5ED0F9 computer monitor, sharp focus. The note reads exactly, line by line: IMPORTANT / SCHOOL FEE - DEC 10 / RENT - DEC 1 / BOOKS + UNIFORM / EXAM FEE RS 12,000",
+   "size": "1130x1920",
+   "ref_ids": [],
+   "shots": [
+    "sh07"
+   ],
+   "rig_use": "Foreground of a rack-focus pair (same framing as r03_a09): sharp, then blurs over 10 f at 11.97 s; whole frame drifts 42 px over 90 f.",
+   "priority": 1
+  },
+  {
+   "id": "r03_a09",
+   "kind": "plate",
+   "prompt": "The same framing as the fee-note insert, but focus pulled past it to a child's crayon drawing taped to a metal locker behind: a stick-figure nurse and a small kid holding hands under a sun, crayon letters reading exactly: MY MOM. The note in the foreground is soft and blurred.",
+   "size": "1130x1920",
+   "ref_ids": [],
+   "shots": [
+    "sh07"
+   ],
+   "rig_use": "Background of the rack-focus pair; crossfaded in during the 10 f focus pull while the music swells.",
+   "priority": 1
+  },
+  {
+   "id": "r03_a10",
+   "kind": "pose",
+   "prompt": "Wide grey nurse station at night: the nurse from the sheet working at the desk, a round wall clock reading 11 o'clock, a window with a dark night sky #203E5B, a tall to-do chart pile on the left and an empty tray on the right.",
+   "size": "1400x1920",
+   "ref_ids": [
+    "r03_a01"
+   ],
+   "shots": [
+    "sh08"
+   ],
+   "rig_use": "IMAGE-TO-VIDEO time-lapse (or end-frame pair): clock hands spin 11 -> 5, window night -> pre-dawn, charts move from left pile to right; 14 f hold then truck right 311 px over 64 f ease-in-out as a 2D crop.",
+   "priority": 1
+  },
+  {
+   "id": "r03_a11",
+   "kind": "pose",
+   "prompt": "The same bus interior as the hook but at dawn: dim brown #8E5B36 light, nearly empty, the nurse from the sheet sitting slumped by the window, drained, holding the tiffin box.",
+   "size": "1130x2000",
+   "ref_ids": [
+    "r03_a01"
+   ],
+   "shots": [
+    "sh09"
+   ],
+   "rig_use": "IMAGE-TO-VIDEO, locked camera, low motion, 2-4 s; trim to the action and freeze the last frame to the cut; camera move added after as a 2D crop: 'subtle breathing' only; push-in +4% linear (mirror of the hook).",
+   "priority": 2
+  },
+  {
+   "id": "r03_a12",
+   "kind": "pose",
+   "prompt": "Extreme close-up of the nurse's face from the sheet against a dim bus window with pre-dawn blue outside: eyes half-closed, exhausted.",
+   "size": "1110x1970",
+   "ref_ids": [
+    "r03_a01"
+   ],
+   "shots": [
+    "sh10"
+   ],
+   "rig_use": "IMAGE-TO-VIDEO, locked camera, low motion, 2-4 s; trim to the action and freeze the last frame to the cut; camera move added after as a 2D crop: 'eyelids droop slowly', no full blink; drift 12 px linear.",
+   "priority": 2
+  },
+  {
+   "id": "r03_a13",
+   "kind": "pose",
+   "prompt": "Pre-dawn street: a small brick house with a navy sky #1B2D46, two glowing orange #E39E6C windows and a porch light; the nurse from the sheet walking toward the door, seen from behind, bag on her shoulder.",
+   "size": "1190x2110",
+   "ref_ids": [
+    "r03_a01"
+   ],
+   "shots": [
+    "sh11"
+   ],
+   "rig_use": "IMAGE-TO-VIDEO, locked camera, low motion, 2-4 s; trim to the action and freeze the last frame to the cut; camera move added after as a 2D crop: 'walks slowly toward the door'; pull-back -9.7% over 60 f linear.",
+   "priority": 1
+  },
+  {
+   "id": "r03_a14",
+   "kind": "pose",
+   "prompt": "Front view at the home door under the warm porch light: the nurse from the sheet, waist-up, tired eyes, light-blue surgical mask still covering her mouth and nose, hand at the mask.",
+   "size": "1470x2620",
+   "ref_ids": [
+    "r03_a01"
+   ],
+   "shots": [
+    "sh12"
+   ],
+   "rig_use": "IMAGE-TO-VIDEO, locked camera, low motion, 2-4 s; trim to the action and freeze the last frame to the cut; camera move added after as a 2D crop: 'pulls the mask down and puts on a warm smile over tired eyes'; pull-back -26.6% over 51 f ease-out, then hold on the grin.",
+   "priority": 1
+  },
+  {
+   "id": "r03_a15",
+   "kind": "pose",
+   "prompt": "The nurse from the sheet seen from behind facing her front door, the door opening a crack of warm orange #E39E6C light, a small child's dark silhouette in the gap; navy night around.",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r03_a01"
+   ],
+   "shots": [
+    "sh13"
+   ],
+   "rig_use": "IMAGE-TO-VIDEO, locked camera, low motion, 2-4 s; trim to the action and freeze the last frame to the cut; camera move added after as a 2D crop: 'the door opens a little wider', static frame; final shot, no end card.",
+   "priority": 1
+  }
+ ],
+ "count": 15
+}

@@ -1,0 +1,704 @@
+{
+  "id": "silent_twist_short",
+  "name": "Silent Twist Short",
+  "description": "Wordless 2D cartoon micro-story: a character sets out to do something bad, finds three things that change their mind, and does the opposite; told only through held poses, expression pops and object inserts, with music and SFX.",
+  "best_use_case": "Heartwarming or ironic turn-around stories with one character and one location (thief/bully/inspector/rival who sees the other side); language-free.",
+  "story_structure": [
+    {
+      "beat": "hook",
+      "start_s": 0.0,
+      "end_s": 3.77,
+      "share_pct": 12.0,
+      "template": "A [villain-type character] sneaks up to [the door/gate of a target] at [night] with [a sign of their intent].",
+      "decoded_sections": [
+        1
+      ]
+    },
+    {
+      "beat": "setup",
+      "start_s": 3.77,
+      "end_s": 11.27,
+      "share_pct": 24.0,
+      "template": "They get in, freeze in a shock pose, and through their eyes we see [the target place] is [poor/sad/bare]: [3 details of lack].",
+      "decoded_sections": [
+        2,
+        3
+      ]
+    },
+    {
+      "beat": "conflict",
+      "start_s": 11.27,
+      "end_s": 21.27,
+      "share_pct": 31.9,
+      "template": "They go for [object 1], which is [broken/worthless], then a [panic close-up]; they try [object 2], find [nothing worth taking], then a [comic detail cut-in].",
+      "decoded_sections": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "beat": "turning_point",
+      "start_s": 21.27,
+      "end_s": 26.2,
+      "share_pct": 15.8,
+      "template": "[Object 3] is the last straw ([a single worn everyday item]): a ??? spiral, then the first tear.",
+      "decoded_sections": [
+        8
+      ]
+    },
+    {
+      "beat": "resolution",
+      "start_s": 26.2,
+      "end_s": 28.57,
+      "share_pct": 7.6,
+      "template": "Crying, they take out [their own valuable] and leave it [next to the owner's everyday item].",
+      "decoded_sections": [
+        9
+      ]
+    },
+    {
+      "beat": "ending",
+      "start_s": 28.57,
+      "end_s": 31.3,
+      "share_pct": 8.7,
+      "template": "A held wide shot: [the character] alone [on a roof/bench] over [the town at night]; hard cut to black, no CTA.",
+      "decoded_sections": [
+        10
+      ]
+    }
+  ],
+  "hook_template": {
+    "visual": "Locked-off night wide of [target door]; character tiptoes in from the frame edge (~13 fps walk); one comic sky detail; warm window light on blue night.",
+    "text_or_voice": "None. Sneaky staccato music from frame 0, a hit about every 0.55 s.",
+    "duration_s": 3.77
+  },
+  "narration": {
+    "mode": "none (no VO, no captions; non-verbal character grunts only)",
+    "tone": "comic-pathetic turning bittersweet",
+    "wpm": 0,
+    "avg_sentence_words": 0,
+    "language_register": "wordless and universal; symbols (z z z, sweat, ?, tears) instead of words"
+  },
+  "animation_style": {
+    "dimension": "2D",
+    "look": "thick-outline cartoon; flat cel characters on softly painted, lit backgrounds; flat grey/white cards for emotional close-ups",
+    "detail_level": "rich backgrounds in wides, minimal in close-ups",
+    "frame_rate": {
+      "fps": 30,
+      "unique_fps": 12.8
+    },
+    "unique_fps_by_shot": {
+      "walk": 13,
+      "held_dialogue_free_medium": "1-8",
+      "sweat_or_buzz_loops": 23,
+      "camera_pan": 30,
+      "coda": 1.5,
+      "target_mean": 12.8
+    },
+    "outline_px_at_1080": "~8-10 (estimate from look; not measured)",
+    "rendering": "backgrounds are painted with soft lighting/gradients and texture (not flat fills); characters flat cel with thick outline; character shown in 3/4 and from behind (OTS), crouched/acting body poses, not front-on"
+  },
+  "protagonist": {
+    "treatment": "single silent protagonist with an iconic high-contrast silhouette (dark body, light face) and oversized round eyes; all acting through eyes/brows/mouth plus cartoon symbols",
+    "notes": "Victim never shown close (sleeping shape, a hand at most); audience stays in the protagonist's POV. Design an original character."
+  },
+  "scene_rhythm": {
+    "avg_scene_s": 2.41,
+    "min_scene_s": 0.63,
+    "max_scene_s": 5.27,
+    "connection": "hard cuts by eyeline (look to POV/OTS), object match, cause-to-reaction, axial cut-in, shared element (cobweb, tears)"
+  },
+  "motion": {
+    "easing": [
+      "hold + pose pop (no in-betweens)",
+      "linear camera pan",
+      "ease-out object moves (door swing ~30 f, drawer slide ~32 f)"
+    ],
+    "speed": "mostly still; secondary loops (sweat ~23 unique fps, spider bob, smoke, tears) keep holds alive",
+    "overshoot_pct": 0,
+    "camera_moves": [
+      {
+        "type": "locked off",
+        "amount": "scale 0.994-1.001, drift <= 5 px",
+        "frames": "12 of 13 shots",
+        "curve": "none"
+      },
+      {
+        "type": "POV pan (content slides left)",
+        "amount": "37.5% of frame width (270 px @720w = 405 px @1080w), scale 0.991",
+        "frames": "66 (f271-337)",
+        "curve": "linear, 4.1 px/f @720w"
+      },
+      {
+        "type": "axial cut-in",
+        "amount": "x1.97",
+        "frames": "cut f556/557",
+        "curve": "instant (cut)"
+      }
+    ],
+    "pose_pops_s": [
+      8.8,
+      15.77,
+      23.7
+    ],
+    "hold_after_pop_before_cut_f": 6
+  },
+  "typography": {
+    "fonts": [
+      {
+        "role": "doodle symbols (? glyphs)",
+        "family": "Patrick Hand",
+        "weight": 400,
+        "case": "symbol",
+        "size_px": 33
+      }
+    ],
+    "in_anim": "glyphs appear one every 2-3 frames along a curling path toward the head (12 in 24 f)",
+    "out_anim": "disappear on the next pose (cut-off)",
+    "highlight": "none",
+    "symbol_glyphs": [
+      "?",
+      "z z z",
+      "sweat drops",
+      "tear streams"
+    ]
+  },
+  "colors": {
+    "primary": "#08173b",
+    "secondary": "#725c4f",
+    "accent": "#d09b5d",
+    "background": "#d9d7d6",
+    "text": "#ffffff",
+    "arc": [
+      {
+        "beat": "hook",
+        "shift": "blue night #08173b/#070b1b with warm window light #d09b5d (luma 31)"
+      },
+      {
+        "beat": "setup",
+        "shift": "warm beige interior #725c4f, wood #613b20 (luma 56), then dim grey-brown room (39)"
+      },
+      {
+        "beat": "conflict",
+        "shift": "object accents pop (#e79228 band, #2057a9 screen), brightest flat card #d9d7d6 at panic (luma 128), then greys #191918-#6e6b6a"
+      },
+      {
+        "beat": "turning_point",
+        "shift": "near-monochrome dark greys #100e14-#47454b (luma 37)"
+      },
+      {
+        "beat": "resolution",
+        "shift": "flat dark-grey sorrow card #373132, light-blue tears; warm brown table #403028"
+      },
+      {
+        "beat": "ending",
+        "shift": "back to night blue #1a243b/#0d0e12 (luma 26), bookending the hook"
+      }
+    ],
+    "key_prop": "#e79228",
+    "sorrow_card": "#373132",
+    "luma_targets": {
+      "hook": 31,
+      "setup": 56,
+      "conflict_panic_card": 128,
+      "turning_point": 37,
+      "resolution": "~55",
+      "ending": 26
+    },
+    "arc_check": "bookend: the ENDING is the darkest beat (luma 26), not the turning point (37); a 'turn is darkest' check does not apply to this palette"
+  },
+  "transitions": {
+    "types": [
+      {
+        "type": "hard cut",
+        "count": 12
+      },
+      {
+        "type": "cut to black (1 frame, end)",
+        "count": 1
+      }
+    ],
+    "per_minute": 23.0
+  },
+  "sound": {
+    "music": "sneaky staccato comedy 'tiptoe' cue, busy during the sneak, softer bed under the sad part",
+    "bpm_range": [
+      100,
+      115
+    ],
+    "build": "densest onsets 0.2-8.5 s, then thins; no swell at the twist (picture carries the emotion)",
+    "sfx": [
+      {
+        "sfx": "tiptoe footsteps on beat",
+        "hits_on": "1.3, 1.86, 2.39 s"
+      },
+      {
+        "sfx": "door/entry hit",
+        "hits_on": "3.8-4.0 s (cut f113)"
+      },
+      {
+        "sfx": "shock sting",
+        "hits_on": "8.5 s (pose pop 8.80 s)"
+      },
+      {
+        "sfx": "screen reveal hit",
+        "hits_on": "13.65 s (insert cut 13.33 s)"
+      },
+      {
+        "sfx": "character scream",
+        "hits_on": "15.28-16.62 s (pose pop 15.77 s)"
+      },
+      {
+        "sfx": "character mumble",
+        "hits_on": "17.3-20.6 s (wardrobe)"
+      },
+      {
+        "sfx": "'Huh!' grunt",
+        "hits_on": "21.1 s (5 f before drawer cut)"
+      },
+      {
+        "sfx": "'Hah?' grunt",
+        "hits_on": "25.0 s (end of ??? spiral)"
+      }
+    ]
+  },
+  "format": {
+    "ideal_length_s": [
+      25,
+      35
+    ],
+    "aspect_ratio": "9:16",
+    "resolution": [
+      1080,
+      1920
+    ]
+  },
+  "dos": [
+    "Hold drawings; let pose pops and small secondary loops (sweat, tears, a bug, smoke) do the acting.",
+    "Use three escalating objects, each with its own insert or cut-in, before the turn.",
+    "Bookend the colours: same night palette at start and end, drain the middle to greys as sympathy grows."
+  ],
+  "donts": [
+    "Don't add narration or captions; the joke and the heart must read without words.",
+    "Don't move the camera for decoration; locked off, one motivated POV pan at most.",
+    "Don't end on a punchline card or CTA; end on a quiet held wide and cut to black."
+  ],
+  "source": {
+    "rank": 5,
+    "pin_url": "https://www.pinterest.com/pin/e1_AfqPShzsDvMU-kk9L6s2S-rNiFqzUMC1HetPFL1aNYUmLYBu0f7jTg/",
+    "decoded_from": "r05/director/01_DECODE.md",
+    "video_file": "https://v1.pinimg.com/videos/iht/expMp4/d8/69/dd/d869ddd41bbdec05d23d09e4058da074_720w.mp4",
+    "post_date": "not shown",
+    "views": "not shown",
+    "reactions": "not shown",
+    "saves": "not shown",
+    "comments": "not shown"
+  },
+  "shot_grammar": [
+    {
+      "shot": 1,
+      "start_s": 0.0,
+      "end_s": 3.77,
+      "beat": "hook",
+      "framing": "locked-off night wide of the target door",
+      "job": "who + intent; walk-in ~13 unique fps"
+    },
+    {
+      "shot": 2,
+      "start_s": 3.77,
+      "end_s": 9.03,
+      "beat": "setup",
+      "framing": "reverse angle inside, same door",
+      "job": "door swing ease-out ~30 f, steps in, pose pop 8.80 then hold ~6 f before cut"
+    },
+    {
+      "shot": 3,
+      "start_s": 9.03,
+      "end_s": 11.27,
+      "beat": "setup",
+      "framing": "OTS/POV from behind his head (foreground silhouette)",
+      "job": "the linear POV pan over 3 details of lack; victim as a sleeping shape"
+    },
+    {
+      "shot": "4-6",
+      "start_s": 11.27,
+      "end_s": 14.2,
+      "beat": "conflict",
+      "framing": "insert -> MCU -> insert (0.6-2.0 s each)",
+      "job": "object 1, object match into the insert"
+    },
+    {
+      "shot": 7,
+      "start_s": 14.2,
+      "end_s": 16.2,
+      "beat": "conflict",
+      "framing": "big CU on flat #d9d7d6 card",
+      "job": "panic, pose pop 15.77, sweat ~23 fps"
+    },
+    {
+      "shot": "8-9",
+      "start_s": 16.2,
+      "end_s": 21.27,
+      "beat": "conflict",
+      "framing": "object 2 medium, then axial cut-in x1.97 on the same set",
+      "job": "object 2 + comic detail gag"
+    },
+    {
+      "shot": 10,
+      "start_s": 21.27,
+      "end_s": 26.2,
+      "beat": "turning_point",
+      "framing": "one held medium on object 3 (no cut; pose pop 23.70 inside the shot)",
+      "job": "object 3, ??? spiral, first tear"
+    },
+    {
+      "shot": "11-12",
+      "start_s": 26.2,
+      "end_s": 28.57,
+      "beat": "resolution",
+      "framing": "MCU on flat #373132 card, then hands insert on the table",
+      "job": "gives his own valuable"
+    },
+    {
+      "shot": 13,
+      "start_s": 28.57,
+      "end_s": 31.27,
+      "beat": "ending",
+      "framing": "held night wide, character small and alone",
+      "job": "coda ~1.5 unique fps, 1 black frame"
+    }
+  ],
+  "character_rig": {
+    "applies": true,
+    "build": "image-to-video (AI clips from painted key stills, native 24 fps padded to 30 fps by duplicating ~every 5th frame) + freeze-frame holds + still-swap pose pops; NOT a cut-out or bone rig",
+    "build_evidence": "duplicate-frame spacing 4/5/6 f (mean 5) in shots f426-485, f557-637, f786-812 = 24->30 fps padding; per-frame change is organic and local (median 0.4-1.9 % of pixels, background bit-static), no rigid part transforms; character style differs between painted wides (f0-425) and flat grey cards (f426+), i.e. separately generated stills; pop f711 swaps the whole figure (12 % of pixels in 1 frame) on an identical background (affine scale 1.000)",
+    "parts": [
+      {
+        "part": "whole body (walk)",
+        "pivot": "feet/ground line",
+        "moves": "translate",
+        "range": "x +165 px @720 over 92 f (1.8 px/f @720 = 2.7 px/f @1080); vertical bob p5-p95 13.5 px @720",
+        "notes": "crouched tiptoe, knees bent, arms up at chest; measured on face centroid f0-112"
+      },
+      {
+        "part": "head",
+        "pivot": "neck",
+        "moves": "rotate/translate (i2v drift)",
+        "range": "est +-5 deg; peek-in translate ~60 px f128-190",
+        "notes": "head leads body when peeking round the door"
+      },
+      {
+        "part": "eyes",
+        "pivot": "eye centre",
+        "moves": "swap + pupil translate",
+        "range": "swap: narrow slit in mask (sneak) -> huge round white disc ~1/4 face width (shock); pupil dart est +-8 px",
+        "notes": "the main acting part; big round eyes from the first shock onward"
+      },
+      {
+        "part": "brows/lids",
+        "pivot": "above eye",
+        "moves": "swap",
+        "range": "angry-down (sneak) / raised (shock) / sagging (sad)",
+        "notes": "changes only on pose pops"
+      },
+      {
+        "part": "mouth",
+        "pivot": "mouth centre",
+        "moves": "swap",
+        "range": "smirk / gritted teeth / open O scream / wobbling frown",
+        "notes": "gritted-teeth tremble in close-up f426-472 at 24 fps"
+      },
+      {
+        "part": "upper/lower arm + gloved hand",
+        "pivot": "shoulder / elbow / wrist",
+        "moves": "rotate",
+        "range": "est 0-90 deg reach",
+        "notes": "reach to knob f92, pull drawer f640-672, hold phone up f357-399, pull notes from wallet f786-812"
+      },
+      {
+        "part": "legs",
+        "pivot": "hip / knee",
+        "moves": "rotate",
+        "range": "est 20-40 deg stride (tiptoe)",
+        "notes": "only in shot 1 and the entry step-in"
+      },
+      {
+        "part": "sweat drops",
+        "pivot": "forehead",
+        "moves": "translate + swap",
+        "range": "3-6 drops, est 5-15 px slide",
+        "notes": "added on panic poses; more drops after each pop"
+      },
+      {
+        "part": "tears",
+        "pivot": "lower lid",
+        "moves": "translate down + scale",
+        "range": "first tear f752, runs f756-785; streams in f786-812",
+        "notes": "light blue"
+      },
+      {
+        "part": "props",
+        "pivot": "hand",
+        "moves": "translate with hand",
+        "range": "phone, drawer handle, wallet, banknotes, cigarette",
+        "notes": "see prop_attach"
+      }
+    ],
+    "pose_method": "pose-to-pose holds with i2v micro-motion inside the hold; pose changes are swaps (no in-betweens)",
+    "frame_rate": {
+      "unique_fps": "native clip rate 24 fps in moving shots (measured dup every ~5th frame); freeze holds 1 unique frame for 11-21 f; inserts 1 frame for 19 f; mean across video 12.8 (decode) with a strict threshold",
+      "on": "mixed: ones at 24 fps inside clips, long freezes between"
+    },
+    "cycles": [
+      {
+        "name": "tiptoe walk",
+        "period_frames": "~16.5 (one step per music beat 0.55 s; est, autocorr unclear)",
+        "amplitude": "vertical bob 13.5 px @720 (20 px @1080), forward 1.8 px/f @720"
+      },
+      {
+        "name": "panic tremble (close-up)",
+        "period_frames": "irregular, 24 fps jitter",
+        "amplitude": "1.9 % of pixels change per frame (median), est 2-4 px"
+      },
+      {
+        "name": "spider bob (secondary)",
+        "period_frames": "irregular, slow drift",
+        "amplitude": "31.7 px @720 total over 80 f"
+      },
+      {
+        "name": "sobbing",
+        "period_frames": "est 10-11 (diff-centroid autocorr 0.41)",
+        "amplitude": "0.23 % px/frame"
+      },
+      {
+        "name": "cigarette smoke (coda)",
+        "period_frames": "est 9-15",
+        "amplitude": "0.05 % px/frame; body fully still"
+      },
+      {
+        "name": "blink",
+        "period_frames": "none observed",
+        "amplitude": "-"
+      }
+    ],
+    "acting": {
+      "expression_changes": "3 big pose pops (f264, f473, f711) + 1 tear onset f752; f264 snaps over 3 frames (8.6 % / 11.3 % / 6.6 % pixels changed), f711 in 1 frame (12.0 %) with 0 change for 3 f either side",
+      "hold_frames_before_cut": "6 after the f264 pop; 13 after the f711 pop before tears start; coda held 81 f",
+      "overshoot_pct": 0,
+      "squash_stretch": "none (shapes are rigid drawings; emotion = eye size swap)"
+    },
+    "secondary": [
+      "sweat drops multiply after each pop",
+      "tear forms on lid then runs (f752-785)",
+      "spider bob on thread",
+      "cigarette smoke curl",
+      "phone screen glow lights the face (f364-376)",
+      "'?' glyphs spiral down 1 per 2-3 f (doodle overlay, not rig)"
+    ],
+    "prop_attach": "props are painted into each key still in the hand and move with the i2v motion (no separate layer); inserts show the prop alone in a held still (phone f338-356: 1 unique frame)",
+    "rig_recipe": "1) From the Flow character sheet make an original dark-bodied, light-faced character with oversized round eyes and a simple mask/hat silhouette. 2) For each shot paint/generate ONE key still per pose on the final background plate (same plate for pose A and pose B of a pop). 3) Animate each still with image-to-video at 24 fps, prompt for small motion only (tiptoe steps, tremble, sweat, tears, smoke), camera static; reject clips with camera drift > 0.6 % scale. 4) Convert 24->30 fps by frame duplication (no interpolation). 5) Pose pop = hard swap from clip A's last frame to pose-B still/clip on the same plate, 1-3 frames, no in-betweens, then hold >= 6 f. 6) Between actions, freeze the last frame (holds 10-20 f). 7) Add sweat/tear/'?' symbols as extra drawn elements if the i2v pass did not create them. Fallback if no i2v: cut-out layers (body, head, eyes, brows, mouth swaps, arms) with the same swap-and-hold timing.",
+    "notes_conflict": "Unique-fps differs by threshold: ~24 fps in moving shots by a loose diff threshold, 12-13 by the decode threshold. Build moving clips at 24 fps padded to 30; hold poses as freezes."
+  },
+  "camera_rules": {
+    "default": "locked off: no push, no drift. Measured first->last affine on 10 held shots: scale 0.994-1.0007, translation <= 2.4 px @720 (except character-dominated cards); mean frame-to-frame shift <= 0.53 px",
+    "by_shot_type": [
+      {
+        "shot_type": "establishing night wide (hook, coda)",
+        "move": "locked off",
+        "amount": "scale 1.0002, |t| 0.1 px",
+        "frames": "113 / 81",
+        "curve_lut_2f": null,
+        "anchor": "house door / roof edge",
+        "trigger": "-",
+        "motion_blur": "none",
+        "depth_layers": "one painted plate; character on it"
+      },
+      {
+        "shot_type": "interior medium (entry, wardrobe, drawer)",
+        "move": "locked off",
+        "amount": "scale 1.0002-1.0007, |t| <= 1.2 px",
+        "frames": "158 / 71 / 148",
+        "curve_lut_2f": null,
+        "anchor": "door / wardrobe",
+        "trigger": "-",
+        "motion_blur": "none",
+        "depth_layers": "one plate"
+      },
+      {
+        "shot_type": "POV/OTS reveal",
+        "move": "horizontal pan, content slides left",
+        "amount": "-243 to -266 px @720 (34-37 % of width; phase-corr sum vs first-last), slight scale 0.991",
+        "frames": "66 (f271-337)",
+        "curve_lut_2f": [
+          0.0,
+          0.092,
+          0.168,
+          0.284,
+          0.391,
+          0.507,
+          0.623,
+          0.726,
+          0.809,
+          0.894,
+          1.0
+        ],
+        "anchor": "foreground head silhouette stays bottom-left",
+        "trigger": "cut on the shock pop; ends on the wall socket (object match to next insert)",
+        "motion_blur": "none",
+        "depth_layers": "est 2 (foreground head silhouette + room plate) moving together"
+      },
+      {
+        "shot_type": "MCU with prop / sorrow card",
+        "move": "locked off (micro scale drift)",
+        "amount": "scale 0.994-0.997 over 26-43 f (treat as locked)",
+        "frames": "43 / 27",
+        "curve_lut_2f": null,
+        "anchor": "face",
+        "trigger": "-",
+        "motion_blur": "none",
+        "depth_layers": "flat card or plate"
+      },
+      {
+        "shot_type": "panic close-up on flat card",
+        "move": "locked off",
+        "amount": "card corners constant (luma 216-218); character fills frame",
+        "frames": "60",
+        "curve_lut_2f": null,
+        "anchor": "face centre",
+        "trigger": "pop at f473",
+        "motion_blur": "none",
+        "depth_layers": "flat card + character"
+      },
+      {
+        "shot_type": "detail gag",
+        "move": "axial cut-in x1.97 (a cut, not a zoom)",
+        "amount": "x1.97",
+        "frames": "cut at f557",
+        "curve_lut_2f": null,
+        "anchor": "cobweb/spider",
+        "trigger": "after the clothes reveal",
+        "motion_blur": "none",
+        "depth_layers": "one plate"
+      },
+      {
+        "shot_type": "insert (phone, cash on table)",
+        "move": "locked off",
+        "amount": "0 px",
+        "frames": "19-44",
+        "curve_lut_2f": null,
+        "anchor": "object",
+        "trigger": "object match from previous shot",
+        "motion_blur": "none",
+        "depth_layers": "one plate"
+      }
+    ],
+    "transitions_camera": "hard cuts only; no speed is carried across a cut; no whips; scale changes happen by cutting (reverse angle, OTS, x1.97 cut-in), never by zooming",
+    "shake": "none (frame-to-frame shift <= 0.53 px mean outside the pan); panic tremble is in the character, not the camera",
+    "forbidden": [
+      "zooms/push-ins",
+      "whip pans",
+      "handheld shake",
+      "dolly/parallax moves",
+      "dutch tilts",
+      "speed ramps",
+      "more than one camera move per video"
+    ]
+  },
+  "textures_overlays": {
+    "layers": [
+      {
+        "name": "painted plate texture",
+        "type": "paper",
+        "order": "under",
+        "blend": "normal (baked into background)",
+        "opacity": 1.0,
+        "size_or_scale": "fine brush/wall texture, high-pass std 0.3-0.95 luma in flat areas",
+        "animated": "static",
+        "measured": "high-pass (sigma 3) std on low-gradient pixels per shot"
+      },
+      {
+        "name": "baked painted light (lamp/window glow, warm wall light cone)",
+        "type": "glow",
+        "order": "under",
+        "blend": "normal (baked)",
+        "opacity": 1.0,
+        "size_or_scale": "window/lamp #d09b5d; entry-shot wall light makes edges 2.16x brighter than centre",
+        "animated": "static",
+        "measured": "edge/centre luma ratio per shot"
+      },
+      {
+        "name": "baked painted vignette/falloff in night and dim shots",
+        "type": "vignette",
+        "order": "under",
+        "blend": "normal (baked)",
+        "opacity": "edge/centre luma 0.34-0.47",
+        "size_or_scale": "whole frame",
+        "animated": "static",
+        "measured": "mean luma r>1.1 vs r<0.4 (night wide 0.42, POV 0.34, roof coda 0.75)"
+      },
+      {
+        "name": "flat emotion cards",
+        "type": "grade",
+        "order": "under",
+        "blend": "normal",
+        "opacity": 1.0,
+        "size_or_scale": "panic card #d9d7d6 (corner luma 216-218, high-pass std 0.03 = no texture, no vignette); sorrow card luma 50-54 flat",
+        "animated": "static",
+        "measured": "corner/centre samples f430, f789"
+      },
+      {
+        "name": "screen glow on face",
+        "type": "glow",
+        "order": "over",
+        "blend": "screen/add (est)",
+        "opacity": "est 0.4-0.6",
+        "size_or_scale": "blue-teal pool on mask/eyes, p99 luma 227",
+        "animated": "per frame (f364-376)",
+        "measured": "p99 luma f357-399"
+      },
+      {
+        "name": "doodle '?' glyphs",
+        "type": "doodle",
+        "order": "over",
+        "blend": "normal",
+        "opacity": 1.0,
+        "size_or_scale": "~22 px tall @720 (33 @1080), white",
+        "animated": "one added every 2-3 f",
+        "measured": "decode crops f728-752"
+      },
+      {
+        "name": "character outline",
+        "type": "border",
+        "order": "over",
+        "blend": "normal",
+        "opacity": 1.0,
+        "size_or_scale": "close-up card ~8 px @720 (12 @1080); medium shots ~4 px @720 (6 @1080); wides 1-5 px @720",
+        "animated": "static",
+        "measured": "dark run-lengths between bright pixels on scanlines (f460, f600, f700, f200, f30)"
+      }
+    ],
+    "grade": {
+      "black_point": "p1 luma 0-4 (true black)",
+      "white_point": "p99 luma 94 (coda) / 136-173 (night, interiors) / 227-250 (phone, panic card)",
+      "saturation": "HSV mean S: hook 174, entry 119, POV 85, phone insert 135, panic card 18, wardrobe 23-27, drawer 59, sorrow 40, cash insert 112, coda 90",
+      "tint": "R-B: night -23 (blue), interior +14 (warm), wardrobe/cards 0 (neutral grey), cash insert +16, coda -8",
+      "contrast_curve": "high: deep blacks (outline/body) against mid-tone painted plates; no lifted blacks, no bloom"
+    },
+    "per_section": "hook/coda: blue night, saturated, baked falloff; setup: warm interior light; conflict: saturation collapses to ~20 from the panic card on (neutral greys); turn: greys + small blue accents (tears); resolution: warm insert then blue night coda",
+    "forbidden": [
+      "animated film grain (held 19-f insert has 0 unique change)",
+      "overlay vignette on cards",
+      "light leaks",
+      "dust/scratches",
+      "scanlines/VHS",
+      "halftone",
+      "bloom",
+      "DOF blur",
+      "borders/frames",
+      "stickers/tape",
+      "lifted-black film looks"
+    ]
+  }
+}

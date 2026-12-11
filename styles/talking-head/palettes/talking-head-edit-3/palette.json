@@ -1,0 +1,213 @@
+{
+ "kit": "talking-head-kit",
+ "version": "1.0",
+ "id": "talking-head-edit-3",
+ "name": "Talking head edit palette 3",
+ "tagline": "Room mode: the presenter stays in their own room; a black portal hangs behind them, pixel-bitmap words one at a time, a white pixel that jumps across the frame, a typed line on black, dots that become a starburst, a white brand card.",
+ "use": "Short 6.8 s hook reel: one-word-at-a-time question, typed pain line, starburst 'focus' beat, brand card, end line with brackets. 9:16 (default: the Sarath avatar clip).",
+ "source": "Recreated frame for frame from Instagram reel DfWvqYMM7uA (6.77 s, 203 frames). Camera LUTs fitted on the reference presenter and portal, element positions and colours measured on pixels. Presenter: the Sarath avatar blue-room clip, cut out and graded into the room.",
+ "status": "v1, for review",
+ "stage": "stage.html",
+ "format": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frames": 203,
+  "duration": 6.77,
+  "aspect": "9:16"
+ },
+ "renderArgs": {
+  "final": [],
+  "preview": []
+ },
+ "audio": "audio.m4a",
+ "preview": "preview.mp4",
+ "poster": "poster.jpg",
+ "final": "final_renders/talking-head-edit-palette-3_sarath.mp4",
+ "look": {
+  "world": "Room mode (default, Sarath's choice): the presenter's own clip, pushed down 380 so the words sit above the head, top darkened. In sections 1-4 a black portal panel hangs behind the presenter (the matte puts them in front of it). Sections 5-8 are black with a crimson glow from the left, section 9 is a white card. Studio mode (footage_mode 'studio') cuts the presenter into a drawn crimson studio behind a white cube like the reference.",
+  "fonts": [
+   "Space Grotesk 300/400/500, drawn as a low-resolution bitmap (pixel steps of 3 to 10 px)"
+  ],
+  "colours": {
+   "wall": "#1c0809 to #3a0f10",
+   "floor": "#843b3e",
+   "portal": "#0b0103",
+   "glow": "#5a0017",
+   "accent": "#d47453",
+   "dot": "#d9164a",
+   "text": "#ffffff",
+   "card text": "#0d0d0d"
+  },
+  "motion": "Measured camera LUT per frame (scale + pan) for the presenter and a separate LUT for the portal (it sits on the back wall and moves less). Whip pull-backs with vertical motion blur at 0 s and 5.6 s, whip pan right with horizontal blur at 2.1 s, punch-in on every typed word, starburst lines grow from the centre pixel in 4 frames, card scale 804 to 692 px then fills the frame.",
+  "sound": "The reference reel's own soundtrack, copied as is: it has no voice, only SFX (clicks and ticks on every word, pixel and cut). Same sounds, same timing (correlation 0.999 at 0 ms offset)."
+ },
+ "sections": [
+  {
+   "id": "s1",
+   "name": "Whip pull-back open, \"Why\" drops in",
+   "from": 0,
+   "to": 7,
+   "job": "Stop the scroll",
+   "slots": [
+    "words"
+   ]
+  },
+  {
+   "id": "s2",
+   "name": "Portal hold: dash and corner dots close in, slow pull-out",
+   "from": 8,
+   "to": 44,
+   "job": "Hook question",
+   "slots": [
+    "words"
+   ]
+  },
+  {
+   "id": "s3",
+   "name": "Word swap on a push-in to 1.29x",
+   "from": 45,
+   "to": 62,
+   "job": "Hook question",
+   "slots": [
+    "words"
+   ]
+  },
+  {
+   "id": "s4",
+   "name": "White pixel jumps word, face, chest; whip pan right",
+   "from": 63,
+   "to": 72,
+   "job": "Pattern break",
+   "slots": []
+  },
+  {
+   "id": "s5",
+   "name": "Black: pixel slides in, line types word by word with punch-ins, 3-dot loader",
+   "from": 73,
+   "to": 104,
+   "job": "The pain",
+   "slots": [
+    "line"
+   ]
+  },
+  {
+   "id": "s6",
+   "name": "Line smears out, pixel dots pop in, \"Focus\"",
+   "from": 105,
+   "to": 118,
+   "job": "Turn",
+   "slots": [
+    "focus"
+   ]
+  },
+  {
+   "id": "s7",
+   "name": "\"on what matters\": dots become a starburst",
+   "from": 119,
+   "to": 138,
+   "job": "The fix",
+   "slots": [
+    "focus"
+   ]
+  },
+  {
+   "id": "s8",
+   "name": "Centre pixel turns accent, opens into a white card, card fills the frame",
+   "from": 139,
+   "to": 147,
+   "job": "Reveal",
+   "slots": []
+  },
+  {
+   "id": "s9",
+   "name": "White card: brand line + burst, slow pull-out",
+   "from": 148,
+   "to": 166,
+   "job": "Brand",
+   "slots": [
+    "brand"
+   ]
+  },
+  {
+   "id": "s10",
+   "name": "Vertical whip back to the room, \"Handle the rest.\" with brackets",
+   "from": 167,
+   "to": 202,
+   "job": "Promise / close",
+   "slots": [
+    "end_big",
+    "end_small1",
+    "end_small2"
+   ]
+  }
+ ],
+ "slots": {
+  "note": "Words are the reference copy except the brand line. \"copy\" = text slots, \"colors\" = hex, \"assets\" = files.",
+  "labels": {
+   "words": "Portal words, one at a time (sections 1-4, 5 entries)",
+   "line": "Typed line, one entry per punch (section 5, 4 entries)",
+   "focus": "Starburst words (sections 6-7, 4 entries)",
+   "brand": "Brand line on the white card",
+   "end_big": "Big end word",
+   "end_small1": "End small word 1",
+   "end_small2": "End small word 2 (red dot after it)",
+   "footage_box": "Studio mode: presenter box: left, top, width",
+   "face_mosaic": "1 = pixel mosaic over the face like the reference",
+   "accent": "Accent: turns every saturated colour by the same hue step (room, glow, burst, dot)",
+   "footage": "Presenter footage, packed (clip left, matte right), 114 frames: 0-74 for sections 1-4, 75-113 for section 10",
+   "footage_mode": "'room' = the presenter's own clip as the background (default), 'studio' = cut out into the drawn crimson studio behind a white cube",
+   "room_offset": "Room mode: how far the clip is pushed down (room units) so the words sit above the head"
+  },
+  "defaults": {
+   "copy": {
+    "words": [
+     "Why",
+     "waste",
+     "hours",
+     "on",
+     "work"
+    ],
+    "line": [
+     "that",
+     "should",
+     "take",
+     "minutes?"
+    ],
+    "focus": [
+     "Focus",
+     "on",
+     "what",
+     "matters"
+    ],
+    "brand": "Let AI",
+    "end_big": "Handle",
+    "end_small1": "the",
+    "end_small2": "rest",
+    "footage_box": [
+     195,
+     397,
+     620
+    ],
+    "face_mosaic": 0,
+    "footage_mode": "room",
+    "room_offset": 380
+   },
+   "colors": {
+    "accent": "#d47453"
+   },
+   "assets": {
+    "footage": "footage.webm"
+   }
+  }
+ },
+ "knownGaps": [
+  "The reference presenter is full body in a crimson studio on a white cube. By Sarath's choice the default keeps him in his own room (no cube, no studio). His gestures are his own (hands together for sections 1-4, open palm for section 10), not the reference's arm moves.",
+  "Studio mode's room and cube are drawn in the stage, not a Flow plate (no Flow key in this session).",
+  "The reference has a pixel mosaic on the face. It is off by default so the avatar is visible (face_mosaic: 1 turns it on).",
+  "The burst on the card is a generic 12-ray asterisk and the brand line defaults to 'Let AI'; the reference shows another company's logo and name, which are not copied.",
+  "Fonts: Space Grotesk drawn as a bitmap, close to but not the same as the reference pixel grotesk; 'the rest.' is a pixel serif in the reference.",
+  "Words do not move the timing; long words get wider. The soundtrack is the reference SFX, so a voice-over would need its own cut.",
+  "The live preview seeks video per frame and can lag; the renderer is the reference."
+ ]
+}

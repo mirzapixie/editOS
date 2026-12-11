@@ -1,0 +1,238 @@
+{
+ "kit": "editos-palette-kit",
+ "version": "0.1",
+ "id": "glass-ai-promo",
+ "name": "Glass AI Promo",
+ "tagline": "Purple neon to light glass: prompt bubble, neon counter, glass cards, logo resolve.",
+ "use": "AI product promo with a prompt-to-result story, 26 s",
+ "source": "Accepted edit 3: pin 5 AI promo v2 \"camera motion\" (accepted 2026-12-06)",
+ "status": "accepted edit, ported to slots (v0.1)",
+ "stage": "stage.html",
+ "format": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "frames": 1558,
+  "duration": 25.97,
+  "aspect": "16:9"
+ },
+ "renderArgs": {
+  "final": [
+   false
+  ],
+  "preview": [
+   true
+  ]
+ },
+ "audio": null,
+ "preview": "preview.mp4",
+ "poster": "poster.jpg",
+ "look": {
+  "world": "Deep purple gradient with magenta neon, cutting to a light blue glass world",
+  "fonts": [
+   "Outfit"
+  ],
+  "colours": {
+   "accent": "#8214eb",
+   "neon": "#ff3bf5",
+   "light": "#eaf6ff"
+  },
+  "motion": "One world and one camera per scene, measured curves (whip, push, crash, rise), glide on every hold, depth blur by layer, motion blur in the fast ranges, bloom + vignette + grain finish",
+  "sound": "None yet (silent)"
+ },
+ "sections": [
+  {
+   "id": "s1",
+   "name": "Giant glowing word pans past",
+   "from": 0,
+   "to": 69,
+   "job": "Hook",
+   "slots": [
+    "big"
+   ]
+  },
+  {
+   "id": "s2-3",
+   "name": "Promise types in, then punches in",
+   "from": 70,
+   "to": 235,
+   "job": "Promise",
+   "slots": [
+    "l1",
+    "l2"
+   ]
+  },
+  {
+   "id": "s4",
+   "name": "Helper line with orb",
+   "from": 236,
+   "to": 340,
+   "job": "Name the helper",
+   "slots": [
+    "s4",
+    "s4hero"
+   ]
+  },
+  {
+   "id": "s5",
+   "name": "Light world, glass ask card",
+   "from": 341,
+   "to": 415,
+   "job": "Product enters",
+   "slots": [
+    "ask"
+   ]
+  },
+  {
+   "id": "s6",
+   "name": "Prompt bubble types, Generate button",
+   "from": 416,
+   "to": 559,
+   "job": "The ask",
+   "slots": [
+    "bubble",
+    "gen"
+   ]
+  },
+  {
+   "id": "s7",
+   "name": "Star flash, word cloud",
+   "from": 560,
+   "to": 803,
+   "job": "The machine works",
+   "slots": [
+    "cloud"
+   ]
+  },
+  {
+   "id": "s8",
+   "name": "Slam word and neon counter",
+   "from": 804,
+   "to": 961,
+   "job": "Result",
+   "slots": [
+    "boost"
+   ]
+  },
+  {
+   "id": "s9",
+   "name": "Glass cards stack, mini card burst, typed word",
+   "from": 962,
+   "to": 1187,
+   "job": "Proof",
+   "slots": [
+    "cards",
+    "typed"
+   ]
+  },
+  {
+   "id": "s10",
+   "name": "Widget cards, mark spins in, lockup resolves",
+   "from": 1188,
+   "to": 1557,
+   "job": "Brand",
+   "slots": [
+    "logo_mark",
+    "logo_lockup"
+   ]
+  }
+ ],
+ "slots": {
+  "note": "Every default is placeholder copy guessed during the recreate, unless the label says otherwise. \"copy\" = named text slots, \"text\" = whole lines swapped wherever the film draws them, \"colors\" = hex, \"assets\" = image files.",
+  "labels": {
+   "big": "Giant opening word",
+   "l1": "Promise, line 1",
+   "l2": "Promise, line 2 (neon)",
+   "s4": "Helper line (one word per beat)",
+   "s4hero": "Which word gets the orb (0 = first)",
+   "ask": "Ask card text",
+   "bubble": "Prompt bubble (4 lines)",
+   "gen": "Button label",
+   "cloud": "Word cloud phrase",
+   "boost": "Slam word before the counter",
+   "typed": "Typed word in the card burst",
+   "cards": "Six glass card headlines (2 lines each)",
+   "accent": "Accent colour (turns the whole colour scheme)",
+   "logo_mark": "Logo mark (PNG, transparent)",
+   "logo_lockup": "Logo lockup for a light background (wide PNG, transparent)"
+  },
+  "defaults": {
+   "copy": {
+    "big": "Edit",
+    "l1": "Edit the way",
+    "l2": "you want to",
+    "s4": [
+     "With",
+     "Claude",
+     "on",
+     "your",
+     "side"
+    ],
+    "s4hero": 1,
+    "ask": "Ask editOS",
+    "bubble": [
+     "Cut my podcast into five",
+     "punchy reels with captions,",
+     "b-roll and sound design,",
+     "ready to post today."
+    ],
+    "gen": "Generate",
+    "cloud": "story first edits",
+    "boost": "Boost",
+    "typed": "reels...",
+    "cards": [
+     [
+      "Raw clips in.",
+      "Reels out."
+     ],
+     [
+      "Captions on",
+      "every beat"
+     ],
+     [
+      "Hooks that",
+      "hold attention"
+     ],
+     [
+      "Sound design",
+      "built in"
+     ],
+     [
+      "Timelines that",
+      "cut themselves"
+     ],
+     [
+      "Edit faster",
+      "with Claude"
+     ]
+    ]
+   },
+   "colors": {
+    "accent": "#8214eb"
+   },
+   "assets": {
+    "image_01": "../../assets/samples/sample_01.jpg",
+    "image_02": "../../assets/samples/sample_02.jpg",
+    "image_03": "../../assets/samples/sample_03.jpg",
+    "image_04": "../../assets/samples/sample_04.jpg",
+    "image_05": "../../assets/samples/sample_05.jpg",
+    "image_06": "../../assets/samples/sample_06.jpg",
+    "image_07": "../../assets/samples/sample_07.jpg",
+    "image_08": "../../assets/samples/sample_08.jpg",
+    "image_09": "../../assets/samples/sample_09.jpg",
+    "image_10": "../../assets/samples/sample_10.jpg",
+    "image_11": "../../assets/samples/sample_11.jpg",
+    "logo_lockup": "../../assets/brand/lockup_ink.png",
+    "logo_mark": "../../assets/brand/mark.png"
+   },
+   "text": {}
+  }
+ },
+ "knownGaps": [
+  "Silent.",
+  "The sample card images are Pinterest screen captures used as placeholders: replace them with your own before publishing.",
+  "The counter runs 100 to 302 (not a slot yet).",
+  "The accent colour turns every colour by the same hue step, so the light scenes change too.",
+  "Neon rings are thinner and glass cards flatter than the reference."
+ ]
+}

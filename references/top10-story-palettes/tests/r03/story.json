@@ -1,0 +1,33 @@
+{
+ "topic": "Night-shift nurse mother: exhausted grind on the ward, one insert reveals why (school fee note + her child's drawing), home at dawn she pulls off her surgical mask and puts on a smile for her kid.",
+ "narration": "none (music only, no captions). Diegetic words only: sign HOSPITAL, nameplate DOCTOR, chart labels CHART - A..F, the fee note.",
+ "hero": "nurse mother; white uniform top #E8ECF0, navy lanyard/collar #464E78, dark hair bun #302E2F, skin #ECB98C, dark trousers #2E2C34, brown shoulder bag #772C01, steel tiffin box + folded umbrella as the two daily props",
+ "beats": [
+  {"beat": "hook", "start_s": 0.0, "end_s": 1.9, "template_fill": "Hero stands still in a crowded [evening bus], front-on, full body, holding [tiffin box + folded umbrella]; crowd as flat grey silhouettes."},
+  {"beat": "setup", "start_s": 1.9, "end_s": 5.67, "template_fill": "Hero arrives at [HOSPITAL] (back view) -> dip to black -> a colleague's arm dumps [a pile of patient charts CHART - A..F] on the nurse station; worried face, push-in."},
+  {"beat": "conflict", "start_s": 5.67, "end_s": 10.37, "template_fill": "Dip to black -> [doctor] shouts behind a [DOCTOR] nameplate (over-shoulder) -> reverse: nurse head bowed, push-in + tilt -> back at the nurse station, fist clenched, silent."},
+  {"beat": "turning_point", "start_s": 10.37, "end_s": 13.33, "template_fill": "Insert of a note taped to the ward monitor: IMPORTANT -> SCHOOL FEE (DEC 10) / RENT (DEC 1) / BOOKS + UNIFORM / EXAM FEE (RS 12,000), sharp -> rack focus at 11.97 s to [her child's crayon drawing: MY MOM, a nurse and a small kid holding hands]; music swells on the pull."},
+  {"beat": "resolution", "start_s": 13.33, "end_s": 20.17, "template_fill": "Time-lapse at the nurse station, wall clock spins 11 -> 5, window night -> pre-dawn, charts move from to-do side to done side (truck right) -> same bus as the hook, dim and drained -> cut-in on half-closed eyes -> walks to [home door with warm-lit windows] at pre-dawn (back view, pull-back)."},
+  {"beat": "ending", "start_s": 20.17, "end_s": 23.83, "template_fill": "Front view at the door: she pulls her surgical mask down and puts on a smile over her tired eyes (pull-back, hold on the grin) -> cut to the door: she faces it, door opens a crack of warm light, her kid's small silhouette. No end card."}
+ ],
+ "shots": [0.0, 1.9, 3.167, 5.667, 7.4, 8.9, 10.367, 13.333, 16.067, 17.433, 18.1, 20.167, 22.9],
+ "shot_list": [
+  {"n": 1, "start_s": 0.0, "end_s": 1.9, "what": "evening bus, front full body, grey crowd", "move": "push-in +8.1% 57 f linear", "out": "hard cut"},
+  {"n": 2, "start_s": 1.9, "end_s": 3.167, "what": "back view facing HOSPITAL sign", "move": "static", "out": "dip to black (out 2.73-2.97, black to 3.17)"},
+  {"n": 3, "start_s": 3.167, "end_s": 5.667, "what": "nurse station, chart pile dumped, worried face", "move": "push-in +21.4% 20 f ease-in-out at 4.47-5.13", "out": "dip to black (out 5.47-5.67, black 4 f, in 7 f)"},
+  {"n": 4, "start_s": 5.667, "end_s": 7.4, "what": "over-shoulder: doctor shouting behind DOCTOR nameplate, red-wood room", "move": "static, lip poses held 4 f", "out": "hard cut"},
+  {"n": 5, "start_s": 7.4, "end_s": 8.9, "what": "reverse: nurse head bowed", "move": "push-in +17.9% + tilt-up 72 px, 51 f ease-out", "out": "hard cut"},
+  {"n": 6, "start_s": 8.9, "end_s": 10.367, "what": "back at the station, frown + clenched fist", "move": "slow push +4% linear", "out": "hard cut"},
+  {"n": 7, "start_s": 10.367, "end_s": 13.333, "what": "INSERT: fee note sharp -> rack focus to child's drawing", "move": "drift 42 px 90 f linear; focus 10 f at 11.97", "out": "hard cut (on beat)"},
+  {"n": 8, "start_s": 13.333, "end_s": 16.067, "what": "time-lapse nurse station, clock 11->5, window night->pre-dawn, charts to done side", "move": "14 f hold, truck right 311 px 64 f ease-in-out", "out": "hard cut (on beat)"},
+  {"n": 9, "start_s": 16.067, "end_s": 17.433, "what": "hook mirror: same bus, dim brown, drained", "move": "push-in +4% linear", "out": "hard cut (on beat)"},
+  {"n": 10, "start_s": 17.433, "end_s": 18.1, "what": "cut-in: half-closed tired eyes, bus window", "move": "drift 12 px linear", "out": "hard cut (on beat)"},
+  {"n": 11, "start_s": 18.1, "end_s": 20.167, "what": "home at pre-dawn, warm windows, back view walking to door", "move": "pull-back -9.7% 60 f linear", "out": "hard cut (on beat)"},
+  {"n": 12, "start_s": 20.167, "end_s": 22.9, "what": "front view at door: pulls surgical mask down, forced grin", "move": "pull-back -26.6% 51 f ease-out, then hold", "out": "hard cut (on beat)"},
+  {"n": 13, "start_s": 22.9, "end_s": 23.833, "what": "facing the door, door opens a crack, kid silhouette in warm light", "move": "static", "out": "end, no card"}
+ ],
+ "turning_point_s": 10.367,
+ "rack_focus_s": 11.967,
+ "hook_text_s": 1.9,
+ "music": "synth stand-in: 88 BPM pad, -22 dB bed, +8 dB swell at 11.97 s, ~-15 dB to 21 s, fade to ~-27.6 dB at 23.8 s; post-swell cuts on the beat grid anchored at 11.97 s"
+}

@@ -1,0 +1,144 @@
+{
+ "palette": "A",
+ "topic": "How one rejection created the city's most famous bakery (fictional demo topic, same beats)",
+ "duration": 27.07,
+ "vo": null,
+ "assets": {},
+ "sections": [
+  {
+   "id": 1,
+   "kind": "hook",
+   "t0": 0.0,
+   "t1": 1.4,
+   "refStart": 0,
+   "ghost": "You're Done",
+   "ghostSmall": "you can't",
+   "label": "One Rejection"
+  },
+  {
+   "id": 2,
+   "kind": "establish",
+   "t0": 1.4,
+   "t1": 4.867,
+   "refStart": 21,
+   "line1": [
+    "Most",
+    "famous"
+   ],
+   "line1Times": [
+    2.53,
+    2.73
+   ],
+   "big": "Bakeries",
+   "title": "History",
+   "titleSmall": "in",
+   "tag": "Costa Bakery"
+  },
+  {
+   "id": 3,
+   "kind": "name",
+   "t0": 4.867,
+   "t1": 6.267,
+   "refStart": 73,
+   "name": "Maria Costa"
+  },
+  {
+   "id": 4,
+   "kind": "setup",
+   "t0": 6.267,
+   "t1": 7.933,
+   "refStart": 94,
+   "caption": "Worked at",
+   "banner": "Le Grand"
+  },
+  {
+   "id": 5,
+   "kind": "problem",
+   "t0": 7.933,
+   "t1": 10.333,
+   "refStart": 119,
+   "tag": "Bread",
+   "overlay": [
+    "Too Simple",
+    "Too Rustic",
+    "Too Plain"
+   ],
+   "notes": [
+    "Ch",
+    "one o",
+    "most",
+    "fam",
+    "bake"
+   ]
+  },
+  {
+   "id": 6,
+   "kind": "action",
+   "t0": 10.333,
+   "t1": 13.0,
+   "refStart": 155
+  },
+  {
+   "id": 7,
+   "kind": "response",
+   "t0": 13.0,
+   "t1": 16.133,
+   "refStart": 195,
+   "bubble": [
+    "STICK TO",
+    "SELLING",
+    "ROLLS."
+   ]
+  },
+  {
+   "id": 8,
+   "kind": "reversal",
+   "t0": 16.133,
+   "t1": 19.267,
+   "refStart": 242,
+   "lines": [
+    "So Maria did",
+    "exactly the opposite."
+   ],
+   "swapAt": 17
+  },
+  {
+   "id": 9,
+   "kind": "payoff",
+   "t0": 19.267,
+   "t1": 21.8,
+   "refStart": 289,
+   "lines": [
+    "She opened a shop",
+    "to beat"
+   ],
+   "hero": "Le Grand.",
+   "line2At": 17
+  },
+  {
+   "id": 10,
+   "kind": "closer",
+   "t0": 21.8,
+   "t1": 27.07,
+   "refStart": 327,
+   "stack": [
+    "that's",
+    "How",
+    "one",
+    "no"
+   ],
+   "stackAt": [
+    1,
+    3,
+    7,
+    9
+   ],
+   "cutAt": 24,
+   "box": [
+    "Bakery",
+    "history"
+   ],
+   "boxAt": 30
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+# The first three seconds: plan seed 12 (r_s1, r_s8, st_decision, r_s4, st_walker, st_feeling, r_s10)
+{s1}Every viewer decides fast.
+{s8}They {s8_word2}judge {s8_word3}your {s8_when}video {s8_line2}in {s8_hot}seconds. {s8_now}So your {s8_topic}hook does {s8_digits}one {s8_flip}hundred {s8_percent}percent of the work.
+{st_decision}Every {st_decision.cut}frame is a {st_decision.decision}promise.
+{s4}So don't {s4_hero}warm up. {s4_count1}One, {s4_count2}two, {s4_count3}three, {s4_years}payoff.
+{st_walker}{st_walker.word}Time is more than a {st_walker.skill}clock.
+{st_feeling}Hook them early. It's a {st_feeling.feeling}habit.
+{s10}Editors, {s10_line}edit it all on {s10_phone-0.18}{s10_logo}edit O S.

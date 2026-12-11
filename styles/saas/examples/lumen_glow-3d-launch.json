@@ -1,0 +1,39 @@
+{
+ "palette": "glow-3d-launch",
+ "note": "Made-up brand (\"Lumen\") used only to test that the slots work.",
+ "slots": {
+  "copy": {
+   "brand_a": "Lu",
+   "brand_b": "men",
+   "spread_word": "GO"
+  },
+  "colors": {
+   "problem": "#ff4d6d",
+   "product": "#2878ff"
+  },
+  "text": {
+   "Reel": "Launch",
+   "editing": "planning",
+   "takes": "eats",
+   "8+ hours": "3 weeks",
+   "and costs": "and burns",
+   "$500+": "$9K+",
+   "Edit with Claude": "Plan with Lumen",
+   "end-to-end": "start to finish",
+   "Drop raw clips into a clean": "Drop your notes into a clear",
+   "timeline in": "launch plan in",
+   "<30 secs": "<5 mins",
+   "auto-generate a": "auto-draft every",
+   "from your footage": "from your notes",
+   "and finish your": "and ship your",
+   "reel in one click": "launch in one click",
+   "REEL": "LAUNCH",
+   "Reel Ready": "Launch Ready",
+   "in minutes": "in days",
+   "not hours": "not weeks",
+   "See our work": "Try Lumen",
+   "STUDIO": "LUMEN",
+   "editOS · the Claude editing studio": "Lumen · the launch planner"
+  }
+ }
+}

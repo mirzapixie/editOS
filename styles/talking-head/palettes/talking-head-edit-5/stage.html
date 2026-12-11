@@ -1,0 +1,209 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Talking head edit palette 5</title>
+<style>
+@font-face{font-family:'SpaceG';src:url('../../engine/fonts/space-grotesk-latin-wght-normal.woff2') format('woff2');font-weight:300 700}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../engine/kit.js"></script>
+<script>
+/* Talking head edit palette 5: 9:16, 30 fps, 266 frames (8.87 s). frame = pure function of the frame number.
+   Recreated from Instagram reel DfZivEts0Fz, frame for frame: same 10 sections, same frame counts, camera measured per frame
+   (ECC fit on the reference: scale + pan), element positions, sizes and colours measured on its pixels.
+   Presenter: the Sarath avatar blue-room clip, kept in his own room (room mode, default) or cut out on a white seamless (studio mode).
+   Sections (reference frames):
+     1  0-17    Open: lime "Congrats!" tag flies in from huge, big word scrambles, "You built a" types; two push-ins
+     2  18-43   Big word resolves ("product."), lime corner brackets, hold
+     3  44-53   Pull-out starts (1.0 to 0.79x)
+     4  54-71   Lime light streak whips up to an orb; "But", the two bars (Your's / Competitor's) and a glow ring; pull-out to 0.6x
+     5  72-95   Hold on the comparison, then a whip pan left with motion blur
+     6  96-118  Question card slides in from the right: "?", typed question, list that steps value / difference / advantage / uniqueness
+     7  119-135 Whip tilt down from the list to the presenter
+     8  136-165 Lime pixel burst with glow above the head, "let's show the world" types
+     9  166-208 "why it" tag pops, "matters." drops in letter by letter, slow pull-out
+     10 209-265 Blur zoom to the brand card: name + lime tag, settles with a long ease-out */
+const W=1080,H=1920,FPS=30,N=266;
+const COPY=KIT.copy({
+  tag:'Congrats!', lead:['You','built','a'], big:'product',           // sections 1-2
+  but:'But', bar_main:"Your's", bar_other:"Competitor's",               // section 4
+  question:"does anyone understand it's", list:['value','difference','advantage','uniqueness'], // section 6
+  line:["let's",'show','the','world'], tag2:'why it', big2:'matters',  // sections 8-9
+  brand:'editOS', brand_tag:'works',                                     // section 10
+  footage_mode:'room',   // 'room' = Sarath in his own room (default); 'studio' = cut out on a white seamless like the reference
+  room_offset:200,       // how far the clip sits below the top of the world (room units, 1080 wide): words sit above the head, head overlaps the big word
+  face_mosaic:0          // 1 = pixel mosaic over the face like the reference
+});
+KIT.accentShift('#dbfd00'); // the user's accent turns the lime (tags, bars, brackets, glow, pixels) by the same hue step
+const CAM_A=[[0.8571,53.2,269.0],[0.8822,45.3,203.6],[0.8939,45.0,169.5],[0.8888,52.6,160.7],[0.879,65.3,173.3],[0.8943,61.1,167.7],[0.8942,62.6,171.3],[0.9029,59.8,169.3],[0.9139,60.7,160.6],[0.6843,179.8,356.6],[0.7199,159.3,320.6],[0.751,142.0,284.0],[0.7926,121.0,243.8],[0.8332,101.2,203.3],[0.8756,82.9,162.5],[0.9175,61.5,119.6],[0.953,41.1,82.3],[0.9715,29.8,61.0],[0.984,22.4,44.6],[0.9911,16.0,34.3],[0.9926,13.9,29.2],[0.9916,12.7,28.7],[0.9884,13.2,28.7],[0.9852,13.5,29.0],[0.9832,13.4,28.2],[0.9838,12.1,25.1],[0.9835,10.8,23.1],[0.9878,7.7,16.7],[0.9925,5.0,10.3],[0.9965,2.4,4.9],[1.0,0.0,0.0],[1.003,-2.7,-4.5],[1.0053,-4.8,-8.1],[1.0079,-6.7,-11.8],[1.011,-8.6,-16.4],[1.0138,-9.9,-20.2],[1.0131,-10.0,-20.3],[1.0132,-9.7,-20.6],[1.0106,-8.5,-18.1],[1.0068,-6.5,-14.3],[1.0023,-4.1,-9.3],[0.9968,-1.3,-2.8],[0.9903,2.3,5.0],[0.9827,7.0,14.5],[0.9735,12.5,26.3],[0.9622,19.3,41.0],[0.9474,27.3,59.7],[0.9306,37.0,81.6],[0.9097,48.8,108.4],[0.8839,62.5,141.2],[0.8541,78.4,179.1],[0.8244,94.4,217.2],[0.7939,110.8,255.8],[0.7668,125.2,290.0],[0.7444,137.2,318.4],[0.7265,146.7,341.2],[0.7114,154.8,360.9],[0.6996,160.5,376.4],[0.6872,165.7,394.5],[0.6735,172.4,415.3],[0.6604,179.3,434.2],[0.6497,184.7,450.5],[0.6409,188.4,466.2],[0.6343,190.6,480.7],[0.628,192.9,493.9],[0.6211,196.7,505.1],[0.613,201.7,515.3],[0.6059,206.6,524.4],[0.5996,211.1,533.1],[0.5946,214.3,540.7],[0.5893,217.6,547.3],[0.5838,221.5,553.2],[0.5787,225.3,558.5],[0.5742,228.7,563.3],[0.5705,231.2,567.6],[0.5672,233.4,571.4],[0.5646,235.1,574.8],[0.5622,235.5,577.9],[0.5605,233.3,580.6],[0.5596,228.1,583.0],[0.5596,219.9,585.1],[0.5603,208.3,586.9],[0.5618,192.8,588.5],[0.5643,172.7,589.9],[0.5678,147.4,591.1],[0.572,117.0,591.9],[0.5757,81.8,592.9],[0.5806,40.3,592.8],[0.586,-8.4,592.9],[0.5912,-63.3,593.4],[0.5936,-117.7,594.3],[0.5947,-171.8,594.1],[0.5946,-225.7,594.3],[0.5927,-275.4,593.9],[0.5895,-318.4,593.3],[0.5828,-351.1,592.4],[0.5747,-376.7,592.3],[0.568,-400.2,592.5],[0.5617,-420.0,592.5],[0.5557,-436.9,592.2],[0.5506,-452.7,591.8],[0.5506,-480.7,591.8],[0.5506,-508.7,591.8],[0.5506,-536.7,591.8]];
+const CAM_B=[[0.95,1002.6,1287.5],[0.95,902.6,1286.5],[0.95,802.6,1285.5],[0.9462,713.2,1279.5],[0.9425,623.8,1273.5],[0.9387,588.4,1267.5],[0.935,553.0,1261.6],[0.9313,523.1,1255.6],[0.9275,493.2,1249.6],[0.9238,473.3,1243.6],[0.92,453.4,1237.6],[0.925,436.9,1243.2],[0.93,420.4,1248.9],[0.935,386.0,1254.6],[0.94,351.5,1260.2],[0.945,322.1,1265.8],[0.95,292.6,1271.5],[0.9562,268.3,1278.8],[0.9625,243.9,1286.1],[0.9688,222.1,1293.4],[0.975,200.3,1300.8],[0.9812,175.5,1308.1],[0.9875,150.7,1315.4],[0.9938,122.3,1322.7],[1.0,108.0,1330.0],[0.9945,111.4,1314.7],[0.989,114.8,1298.2],[0.9868,112.7,1284.3],[0.9845,110.5,1268.2],[0.9822,108.4,1251.0],[0.9596,106.0,1218.6],[0.9586,103.3,1194.3],[0.958,101.1,1165.4],[0.9582,99.3,1131.2],[0.9577,98.0,1087.7],[0.9572,97.1,1032.2],[0.9569,96.3,959.9],[0.9561,95.9,865.5],[0.9562,95.7,755.1],[0.9582,93.9,641.5],[0.9614,91.5,545.3],[0.9645,89.6,468.1],[0.9684,87.5,405.0],[0.9683,87.5,354.3],[0.973,84.8,309.8],[0.9762,82.8,272.6],[0.9779,81.5,240.5],[0.9785,80.8,212.4],[0.9787,80.7,187.6],[0.9791,80.4,166.0],[0.9803,80.2,146.3],[0.9835,79.5,126.7],[0.9874,77.1,109.0],[0.9887,75.0,92.5],[0.9921,70.1,80.0],[0.9925,66.9,69.1],[0.9926,63.0,59.2],[0.9939,56.5,48.6],[0.9954,49.1,39.1],[0.9965,41.5,31.5],[0.9975,34.2,25.1],[0.9987,27.2,19.0],[1.0,20.3,13.5],[1.0007,14.1,8.7],[1.0018,7.8,4.6],[1.0015,3.4,1.3],[1.0,0.0,0.0],[0.9968,-1.9,0.2],[0.9966,-6.0,-1.5],[0.9936,-8.0,-1.8],[0.9913,-10.3,-2.9],[0.9893,-12.2,-3.9],[0.9885,-14.6,-4.9],[0.9878,-17.7,-4.2],[0.9886,-21.6,-4.8],[0.9881,-23.6,-3.1],[0.9879,-25.3,0.3],[0.9864,-25.7,3.4],[0.9847,-25.7,4.0],[0.9835,-25.8,3.5],[0.9839,-26.3,-2.2],[0.9862,-27.5,-12.5],[0.9886,-28.1,-22.1],[0.9889,-28.0,-27.2],[0.9908,-27.7,-31.6],[0.9918,-26.8,-33.1],[0.9916,-25.9,-32.2],[0.9898,-24.2,-28.8],[0.9883,-23.3,-23.8],[0.9865,-21.3,-18.2],[0.9845,-19.2,-11.2],[0.9823,-17.5,-3.3],[0.9792,-15.4,5.5],[0.9767,-14.2,13.3],[0.9725,-11.6,22.0],[0.9676,-8.7,30.9],[0.9626,-5.8,39.2],[0.958,-3.4,46.6],[0.9538,-1.1,52.8],[0.9493,1.4,59.5],[0.945,4.0,66.0],[0.9407,6.8,72.4],[0.9372,9.2,77.7],[0.932,12.1,85.3],[0.9286,14.1,90.8],[0.9247,16.5,97.3],[0.9187,20.6,106.6],[0.9114,25.1,118.0],[0.9047,29.0,128.9],[0.8963,33.6,142.1],[0.8882,37.7,154.8],[0.8806,41.7,167.1],[0.8723,46.2,180.8],[0.8609,52.7,198.4],[0.8493,58.9,217.4],[0.8333,67.4,243.3]]; // from frame 94
+const CAM_E=[[0.6487,-186.2,578.9],[0.5967,-131.2,616.8],[0.5673,-99.7,638.2],[0.545,-76.1,654.5],[0.5266,-56.4,668.0],[0.5108,-39.7,679.6],[0.4969,-25.0,689.8],[0.4846,-12.2,698.8],[0.4736,-0.4,707.0],[0.4637,10.4,714.2],[0.4546,20.1,720.9],[0.4464,28.7,726.9],[0.4387,36.8,732.5],[0.4317,44.2,737.7],[0.4255,50.8,742.1],[0.4197,57.0,746.5],[0.4143,63.0,750.3],[0.4094,68.3,754.0],[0.4048,73.4,757.4],[0.4005,78.0,760.5],[0.3965,82.3,763.5],[0.393,86.4,766.0],[0.3897,89.8,768.5],[0.3866,93.2,770.8],[0.3838,96.3,772.7],[0.3811,99.1,774.7],[0.3789,101.7,776.3],[0.3767,104.0,778.0],[0.3746,106.2,779.5],[0.3729,108.0,780.7],[0.3713,109.7,781.9],[0.37,111.2,782.8],[0.3688,112.6,783.7],[0.3676,113.8,784.5],[0.3667,114.8,785.2],[0.3659,115.6,785.7],[0.3653,116.3,786.2],[0.3649,116.7,786.5],[0.3645,117.2,786.8],[0.3642,117.5,787.0],[0.3641,117.5,787.0],[0.3641,117.5,787.0],[0.3641,117.5,787.0],[0.3641,117.5,787.0],[0.3641,117.5,787.0],[0.3641,117.5,787.0],[0.3641,117.5,787.0],[0.3641,117.5,787.0],[0.3641,117.5,787.0],[0.3641,117.5,787.0],[0.3641,117.5,787.0],[0.3641,117.5,787.0],[0.3641,117.5,787.0],[0.3641,117.5,787.0],[0.3641,117.5,787.0],[0.3641,117.5,787.0]]; // from frame 210
+const ROOMMODE=COPY.footage_mode!=='studio';
+const LIME='#dbfd00',PALE='#f5fca7',TAGINK='#1d2108';
+const INK=ROOMMODE?'#f4f4f4':'#343434',GREY=ROOMMODE?['#ffffff',.42]:['#a3a3a3',1],SOFT=ROOMMODE?['#ffffff',.5]:['#b5b5b5',1];
+window.SLOT_LABELS={tag:'Lime tag (section 1)',lead:'Small line above the big word, one entry per word',big:'Big word (sections 1-2)',but:'Big grey word (section 4)',bar_main:'Lime bar (yours)',bar_other:'Pale bar (theirs)',question:'Question line (section 6)',list:'List, steps one by one (4 entries)',line:'Typed line (section 8), one entry per word',tag2:'Lime tag (section 9)',big2:'Big word, drops in letter by letter (section 9)',brand:'Brand name (end card)',brand_tag:'Lime tag on the end card',footage_mode:"'room' or 'studio'",room_offset:'Clip offset below the words',face_mosaic:'Face mosaic (0/1)'};
+
+const c=document.getElementById('c'),g=c.getContext('2d');
+const mk=(w,h)=>{const k=document.createElement('canvas');k.width=w;k.height=h;return k};
+const cl=(x,lo=0,hi=1)=>Math.min(hi,Math.max(lo,x)),lerp=(a,b,t)=>a+(b-a)*t,pr=(t,a,b)=>cl((t-a)/(b-a));
+const eo3=t=>1-Math.pow(1-t,3),eob=t=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
+const rnd=s=>{const x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+function key(K,f){if(f<=K[0][0])return K[0].slice(1);for(let i=1;i<K.length;i++)if(f<=K[i][0]){const a=K[i-1],b=K[i],t=(f-a[0])/(b[0]-a[0]);return a.slice(1).map((v,j)=>lerp(v,b[j+1],t))}return K[K.length-1].slice(1)}
+function camAt(L,f0,f){const i=f-f0;if(i<=0)return L[0];if(i>=L.length-1)return L[L.length-1];const a=L[Math.floor(i)],b=L[Math.ceil(i)],t=i-Math.floor(i);return[lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)]}
+
+const WT=size=>size<150?400:300; // light weight for the big words, regular for small type (thin strokes vanish at 3 px steps)
+// ---------- pixel type: every word in the reference is a low-resolution bitmap of a light grotesk
+const PT=new Map(),MC=mk(8,8).getContext('2d');
+function pixText(txt,size,px,weight=WT(size),col='#ffffff'){const k=[txt,size,px,weight,col].join('|');let r=PT.get(k);if(r)return r;
+  const fs=size/px,t=mk(8,8),x=t.getContext('2d');x.font=`${weight} ${fs}px SpaceG`;const w=Math.ceil(x.measureText(txt).width)+4,h=Math.ceil(fs*1.45);
+  t.width=w;t.height=h;x.font=`${weight} ${fs}px SpaceG`;x.fillStyle='#fff';x.fillText(txt,2,Math.round(fs*1.08));
+  const d=x.getImageData(0,0,w,h),p=d.data,[R,G,B]=KIT.rgb(KIT.shift(col));for(let i=0;i<p.length;i+=4){p[i]=R;p[i+1]=G;p[i+2]=B;p[i+3]=p[i+3]>(px<5?60:100)?255:0}x.putImageData(d,0,0);
+  r={c:t,w:w*px,h:h*px,base:Math.round(fs*1.08)*px,pad:2*px};if(PT.size>3000)PT.clear();PT.set(k,r);return r}
+const tw=(txt,size,weight=WT(size))=>{MC.font=`${weight} ${size}px SpaceG`;return MC.measureText(txt).width};
+// pixel word with its baseline at y; align 'left' (x = left edge), 'center' or 'right'. o: size, px, col ([hex,alpha] or hex), scale, ghost, weight
+function pw(x,txt,X,Y,o){if(!txt)return null;const col=Array.isArray(o.col)?o.col:[o.col||INK,1],P=pixText(txt,o.size,o.px||4,o.weight||WT(o.size),col[0]),sc=o.scale||1;
+  const w=P.w*sc,h=P.h*sc,tw0=(P.w-2*P.pad)*sc;let left=o.align==='center'?X-tw0/2:o.align==='right'?X-tw0:X;left-=P.pad*sc;const top=Y-P.base*sc;
+  x.save();x.imageSmoothingEnabled=false;const a=(o.alpha??1)*col[1];
+  if(o.ghost){x.globalAlpha=a*.4;x.drawImage(P.c,left-o.ghost,top,w,h);x.drawImage(P.c,left+o.ghost*.7,top,w,h)}
+  x.globalAlpha=a;x.drawImage(P.c,left,top,w,h);x.restore();return{l:left+P.pad*sc,r:left+P.pad*sc+tw0,t:Y-o.size*.74*sc,b:Y}}
+// lime tag: rotated rectangle with dark pixel text, centred at (cx,cy)
+function tag(x,txt,cx,cy,size,rot,o={}){const tw0=tw(txt,size),pad=size*.32,w=tw0+pad*2,h=size*1.18,sc=o.scale??1;if(sc<=0)return;
+  x.save();x.translate(cx,cy);x.rotate(rot);x.scale(sc,sc);x.globalAlpha=o.alpha??1;if(o.blur)x.filter=`blur(${o.blur}px)`;x.fillStyle=o.fill||LIME;x.fillRect(-w/2,-h/2,w,h);x.filter='none';
+  pw(x,txt,0,size*.33,{size,px:o.px||3,align:'center',col:TAGINK,alpha:o.alpha??1,ghost:o.ghost});x.restore()}
+// pixel heart (filled or outline)
+const HEART=[' ##   ## ','#### ####','#########','#########',' ####### ','  #####  ','   ###   ','    #    '];
+function heart(x,cx,cy,s,fill,col){const u=s/9;x.fillStyle=col;for(let r=0;r<8;r++)for(let k=0;k<9;k++){if(HEART[r][k]!=='#')continue;
+  if(!fill){const n=(rr,kk)=>rr>=0&&rr<8&&kk>=0&&kk<9&&HEART[rr][kk]==='#';if(n(r-1,k)&&n(r+1,k)&&n(r,k-1)&&n(r,k+1))continue}
+  x.fillRect(cx-s/2+k*u,cy-s*.45+r*u,u+.5,u+.5)}}
+function corner(x,X,Y,dx,dy,arm,th,col){x.fillStyle=col;x.fillRect(dx>0?X:X-arm,dy>0?Y:Y-th,arm,th);x.fillRect(dx>0?X:X-th,dy>0?Y:Y-arm,th,arm)}
+
+// ---------- presenter: packed footage (left = clip, right = matte). 0-102 = sections 1-5, 103-187 = sections 7-9.
+const vid=document.createElement('video');vid.muted=true;vid.playsInline=true;vid.preload='auto';
+const MV=mk(720,1280),mv=MV.getContext('2d',{willReadFrequently:true}),FV=mk(720,1280),fv=FV.getContext('2d'),CO=mk(720,1280),co=CO.getContext('2d'),FE=mk(720,1280);
+let vidOK=false,curIdx=-1;const vFrames=188;
+{const x=FE.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,720,1280);x.globalCompositeOperation='destination-out';const k=70;
+  for(const[a,b,c2,d]of[[0,0,k,0],[720,0,720-k,0],[0,0,0,k],[0,1280,0,1280-k]]){const G=x.createLinearGradient(a,b,c2,d);G.addColorStop(0,'rgba(0,0,0,1)');G.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=G;x.fillRect(0,0,720,1280)}}
+function grab(){try{mv.drawImage(vid,720,0,720,1280,0,0,720,1280);const d=mv.getImageData(0,0,720,1280),p=d.data;for(let i=0;i<p.length;i+=4){p[i+3]=p[i];p[i]=p[i+1]=p[i+2]=255}mv.putImageData(d,0,0);
+  fv.globalCompositeOperation='source-over';fv.clearRect(0,0,720,1280);fv.drawImage(vid,0,0,720,1280,0,0,720,1280);
+  if(+COPY.face_mosaic){const fx=250,fy=230,fw=240,fh=260,b=20,t=mk(fw/b,fh/b);t.getContext('2d').drawImage(FV,fx,fy,fw,fh,0,0,fw/b,fh/b);fv.save();fv.imageSmoothingEnabled=false;fv.drawImage(t,fx,fy,fw,fh);fv.restore()}
+  co.globalCompositeOperation='source-over';co.clearRect(0,0,720,1280);co.drawImage(FV,0,0);co.globalCompositeOperation='destination-in';co.drawImage(MV,0,0);co.globalCompositeOperation='source-over';
+  if(ROOMMODE){fv.globalCompositeOperation='destination-in';fv.drawImage(FE,0,0);fv.globalCompositeOperation='source-over'}
+  else{co.globalCompositeOperation='destination-in';const G=co.createLinearGradient(0,1080,0,1280);G.addColorStop(0,'#000');G.addColorStop(1,'rgba(0,0,0,0)');co.fillStyle=G;co.fillRect(0,0,720,1280);co.globalCompositeOperation='source-over'}
+}catch(e){}}
+function seek(idx){if(!vidOK)return Promise.resolve();idx=Math.min(vFrames-1,Math.max(0,Math.round(idx)));if(idx===curIdx)return Promise.resolve();
+  return new Promise(r=>{let done=false;const fin=()=>{if(done)return;done=true;curIdx=idx;grab();r()};vid.addEventListener('seeked',fin,{once:true});setTimeout(fin,3000);vid.currentTime=(idx+.5)/30})}
+const vidIdx=f=>f<=95?Math.min(f,102):f<=208?103+Math.max(0,f-124):-1;
+
+// ---------- the room: clean plate of Sarath's room (tools/th5_plate.py), extended so the camera can pull out to 0.56x and tilt above the wall
+const PLATE=new Image();let plateOK=false;
+function bg(x){const o=+COPY.room_offset;
+  if(ROOMMODE){if(plateOK)x.drawImage(PLATE,-1500,-1800+(o-200),4080,5000);else{x.fillStyle='#0d1a33';x.fillRect(-2000,-3000,5000,8000)}
+    if(vidOK&&curIdx>=0)x.drawImage(FV,0,o,1080,1920);
+    // legibility: the top of the room is darkened (the words sit there), fading out above the face
+    const G=x.createLinearGradient(0,o-300,0,o+520);G.addColorStop(0,'rgba(0,0,0,.6)');G.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=G;x.fillRect(-2000,o-300,5000,820);x.fillStyle='rgba(0,0,0,.6)';x.fillRect(-2000,-3000,5000,o-300+3000)}
+  else{x.fillStyle='#fdfdfd';x.fillRect(-3000,-4000,7000,9000)}}
+function presenter(x){const o=+COPY.room_offset;if(!(vidOK&&curIdx>=0))return;
+  if(!ROOMMODE){x.save();x.filter='blur(30px)';x.fillStyle='rgba(60,60,70,.22)';x.beginPath();x.ellipse(540,o+1720,520,80,0,0,7);x.fill();x.restore()}
+  x.drawImage(CO,0,o,1080,1920)}
+
+// ---------- measured layout (world units = screen pixels at camera 1.0; world A = reference f30, world B = reference f160)
+const L={};// filled in ready(): font sizes fitted so the default words have the measured widths
+function fit(txt,width,big){return 100*width/tw(txt,100,big?300:400)}
+const SCR='abcdefghijklmnopqrstuvwxyz';
+function bigWordA(x,f){// "product": scrambles, then resolves left to right (f18 2 letters, f20 5, f22 all)
+  const T=COPY.big,n=T.length,k=f<16?0:f<18?1:f<20?2:f<22?Math.ceil(n*.7):n;let s='';for(let i=0;i<n;i++)s+=i<k?T[i]:SCR[Math.floor(rnd(f*7.3+i*13.1)*26)];
+  const r=pw(x,s,L.bigX,680,{size:L.bigS,px:6,align:'center'});return r}
+function worldA(x,f){
+  // corner brackets + big word + lime period
+  const tb={l:L.bigX-L.bigW/2,r:L.bigX+L.bigW/2};
+  corner(x,tb.r+55,522,-1,1,50,12,LIME);corner(x,tb.l-72,788,1,-1,50,12,LIME);
+  const r=bigWordA(x,f);if(f>=22){x.fillStyle=LIME;x.fillRect(tb.r+18,648,24,24)}
+  // "You built a": word by word, each one grey for its first frames
+  const LD=COPY.lead,AT=[12,14,18];let s='',xx=L.leadX;
+  for(let i=0;i<LD.length;i++){const t0=AT[i]??(18+i*2);if(f<t0)break;const w=LD[i];pw(x,w,xx,490,{size:L.leadS,px:3,align:'left',col:f<t0+2?GREY:INK});xx+=tw(w+' ',L.leadS)}
+  // lime tag (lands on f10) + sparks
+  if(f>=10)tag(x,COPY.tag,340,392,L.tagS,-.24);
+  if(f>=10&&f<=17){const u=pr(f,10,17);x.save();x.strokeStyle=LIME;x.lineWidth=9;x.globalAlpha=1-u*.7;x.lineCap='butt';
+    for(let i=0;i<6;i++){const a=-2.6+i*.55+(rnd(i)-.5)*.3,d0=lerp(150,230,eo3(u)),l=lerp(34,18,u);x.beginPath();x.moveTo(340+Math.cos(a)*d0*1.3,392+Math.sin(a)*d0*.8);x.lineTo(340+Math.cos(a)*(d0*1.3+l),392+Math.sin(a)*(d0*.8+l*.6));x.stroke()}x.restore()}
+  if(f>=58){// section 4 world: "But", glow ring, the two bars
+    pw(x,COPY.but,-430,-250,{size:L.butS,px:14,align:'left',col:GREY});
+    const gr=eo3(pr(f,58,66)),ga=f<70?1:lerp(1,.35,pr(f,70,95));
+    x.save();x.globalAlpha=.55*ga;x.filter='blur(26px)';x.strokeStyle=LIME;x.lineWidth=70;x.beginPath();x.ellipse(530,-150,lerp(220,420,gr),lerp(160,300,gr),-.1,0,7);x.stroke();x.filter='none';
+    const RG=x.createRadialGradient(530,-150,40,530,-150,620);RG.addColorStop(0,'rgba(219,253,0,.35)');RG.addColorStop(1,'rgba(219,253,0,0)');x.globalAlpha=ga*gr;x.fillStyle=RG;x.fillRect(-200,-900,1500,1500);x.restore();
+    if(f>=64){const s=f<66?lerp(.3,1,pr(f,64,66)):1;x.save();x.translate(532,-345);x.rotate(-.03);x.scale(s,s);x.fillStyle=PALE;x.fillRect(-575,-145,1150,290);
+      heart(x,-382,0,150,false,TAGINK);pw(x,COPY.bar_other,-196,34,{size:L.otherS,px:4,align:'left',col:TAGINK});x.restore()}
+    if(f>=60){const s=f<62?lerp(.6,1,pr(f,60,62)):1;x.save();x.translate(545,-131);x.scale(s,s);x.fillStyle=LIME;x.fillRect(-535,-102,1070,204);
+      heart(x,-350,0,180,true,TAGINK);pw(x,COPY.bar_main,-56,44,{size:L.mainS,px:4,align:'left',col:TAGINK});x.restore()}}}
+// screen-space overlays of world A: tag fly-in (f0-9) and the lime light streak (f53-58)
+function overA(f){
+  const FLY={0:[250,130,2.5,6],1:[255,125,2.45,6],2:[262,118,2.4,8],3:[268,112,2.4,8],4:[275,110,2.35,10],5:[285,140,2.2,12],6:[300,190,2.0,14],7:[370,260,1.65,14],8:[460,330,1.3,12],9:[430,370,1.0,6]};
+  const F=FLY[f];if(F)tag(g,COPY.tag,F[0],F[1],L.tagS,-.24,{scale:F[2],blur:F[3]*.5,ghost:F[3]});
+  const SK=[[52,1080,1260],[53,1000,1150],[54,900,980],[55,700,600],[56,450,200],[57,430,250],[58,490,355]];
+  if(f>=53&&f<=57){const h=key(SK,f),t=key(SK,f-1.6);g.save();g.lineCap='round';g.strokeStyle=LIME;g.filter='blur(18px)';g.globalAlpha=.8;g.lineWidth=60;g.beginPath();g.moveTo(t[0],t[1]);g.lineTo(h[0],h[1]);g.stroke();
+    g.filter='blur(3px)';g.globalAlpha=1;g.lineWidth=16;g.stroke();g.restore()}
+  if(f>=58&&f<=60){const a=f===58?1:f===59?.6:.25;g.save();g.globalAlpha=a;const RG=g.createRadialGradient(490,355,10,490,355,260);RG.addColorStop(0,'rgba(240,255,120,1)');RG.addColorStop(.25,'rgba(219,253,0,.85)');RG.addColorStop(1,'rgba(219,253,0,0)');g.fillStyle=RG;g.fillRect(200,60,600,600);g.restore()}}
+
+// world B: the question card sits above the presenter (offset measured on the tilt: -108, -1330)
+const OX=-108,OY=-1330,SELK=[[96,0],[103,0],[105,1],[108,1],[110,2],[113,2],[115,3]];
+function listCard(x,f){x.save();x.translate(OX,OY);
+  pw(x,'?',550,610,{size:L.qmS,px:12,align:'center',col:GREY});
+  const Q=COPY.question,nc=Math.floor(cl((f-93)*3.3,0,Q.length));if(nc>0)pw(x,Q.slice(0,nc),537-tw(Q,L.qS)/2,724,{size:L.qS,px:3,align:'left'});
+  const LI=COPY.list,sel=key(SELK,f)[0],fr=sel-Math.floor(sel);const fs=LI.map((_,i)=>58+47*Math.max(0,1-Math.abs(i-sel)));
+  const ys=[];let y=0;for(let i=0;i<LI.length;i++){if(i)y+=fs[i-1]*.42+fs[i]*.5+12;ys.push(y)}
+  const si=Math.min(LI.length-1,Math.floor(sel)),sj=Math.min(LI.length-1,si+1),ysel=lerp(ys[si],ys[sj],fr),off=lerp(1035,1090,sel/3)-ysel;
+  for(let i=0;i<LI.length;i++){const w=Math.max(0,1-Math.abs(i-sel)),moving=fr>.05&&fr<.95&&(i===si||i===sj);
+    pw(x,LI[i],345,ys[i]+off,{size:fs[i],px:3,align:'left',col:w>.5?INK:(i<sel?SOFT:GREY),ghost:moving?16:0})}
+  const ay=ysel+off-L.selS*.26;x.fillStyle=LIME;x.beginPath();x.moveTo(250,ay-26);x.lineTo(285,ay);x.lineTo(250,ay+26);x.closePath();x.fill();x.restore()}
+const PIX=Array.from({length:8},(_,i)=>{const a=-Math.PI*.98+i*Math.PI*.28+(rnd(i*3.1)-.5)*.3;return{a,r:lerp(.8,1.15,rnd(i*1.7)),cells:[[0,0],[rnd(i)>.5?1:0,1],[rnd(i*2.2)>.5?-1:1,rnd(i*5)>.5?1:0]],u:lerp(40,64,rnd(i*4.4)),t0:136+Math.floor(rnd(i*6.1)*4)}});
+function worldB(x,f){
+  if(f<=136)listCard(x,f);
+  if(f>=136&&f<=157){const e=eo3(pr(f,136,148)),fade=1-pr(f,150,157),CX=540,CY=430;
+    x.save();x.globalAlpha=fade*.6*cl(e*2);const RG=x.createRadialGradient(CX,CY,30,CX,CY,620);RG.addColorStop(0,'rgba(219,253,0,.75)');RG.addColorStop(.5,'rgba(219,253,0,.3)');RG.addColorStop(1,'rgba(219,253,0,0)');x.fillStyle=RG;x.fillRect(CX-700,CY-700,1400,1400);x.restore();
+    for(const p of PIX){if(f<p.t0)continue;const R=lerp(120,380,e)*p.r,px=CX+Math.cos(p.a)*R*1.25,py=CY+Math.sin(p.a)*R*.75-60,u=p.u*lerp(.35,1,pr(f,p.t0,p.t0+5));
+      x.save();x.globalAlpha=fade;x.shadowColor='rgba(219,253,0,.9)';x.shadowBlur=40;x.fillStyle=LIME;for(const[cx,cy]of p.cells)x.fillRect(px+cx*u,py+cy*u,u,u);x.restore()}}
+  if(f>=146){// typed line, centred, each word grey for its first two frames
+    const LN=COPY.line,AT=[146,150,154,160];let n=0;for(let i=0;i<LN.length;i++)if(f>=(AT[i]??160+i*3))n=i+1;
+    const full=LN.slice(0,n).join(' '),w0=tw(full,L.lineS);let xx=L.lineX-w0/2;
+    for(let i=0;i<n;i++){pw(x,LN[i],xx,417,{size:L.lineS,px:3,align:'left',col:f<(AT[i]??0)+2?GREY:INK});xx+=tw(LN[i]+' ',L.lineS)}}
+  if(f>=166){const s=f<168?lerp(.15,1,pr(f,166,168)):f<171?lerp(1.08,1,pr(f,168,171)):1;tag(x,COPY.tag2,522,488,L.tag2S,-.15,{scale:s})}
+  if(f>=170){const T=COPY.big2,left=L.big2X-tw(T,L.big2S)/2;let xx=left;
+    for(let i=0;i<T.length;i++){const t0=170+2*i;if(f<t0)break;const u=eob(pr(f,t0,t0+4)),s=lerp(.3,1,u),ch=T[i],cw=tw(ch,L.big2S);
+      pw(x,ch,xx+(1-u)*cw*.9,689+(1-u)*30,{size:L.big2S,px:6,align:'left',scale:s,col:u<.5?SOFT:INK});xx+=cw}
+    const t0=170+2*T.length;if(f>=t0){const s=lerp(.3,1,eob(pr(f,t0,t0+3)));x.fillStyle=LIME;x.fillRect(xx+14,677-24*s/2,24*s,24*s)}}}
+
+// ---------- end card (section 10), in end-screen coordinates (= screen at f250); camera measured on the reference logo
+function endCard(x){bgEnd(x);const w0=tw(COPY.brand,L.brandS),cx=510;pw(x,COPY.brand,cx-w0/2,994,{size:L.brandS,px:6,align:'left'});tag(x,COPY.brand_tag,cx+w0/2-30,812,L.btagS,.14)}
+let ENDBG=null;function bgEnd(x){if(!ROOMMODE){x.fillStyle='#fdfdfd';x.fillRect(-3000,-3000,8000,9000);return}if(ENDBG)x.drawImage(ENDBG,-1500,-1500,4080,4920)}
+
+// ---------- draw one frame: world + camera, motion blur when the camera moves fast, overlays, grain
+const WS=mk(W,H),ws=WS.getContext('2d');
+function camFor(t){if(t<95.5)return['A',camAt(CAM_A,0,t)];if(t<208.5)return['B',camAt(CAM_B,94,t)];return['E',camAt(CAM_E,210,Math.max(210,t))]}
+function scene(x,f,t){const[w,cm]=camFor(t);x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);
+  if(w==='E'){const sE=.3641,tE=[117.5,787],k=cm[0]/sE;x.setTransform(k,0,0,k,cm[1]-k*tE[0],cm[2]-k*tE[1]);endCard(x);return}
+  x.setTransform(cm[0],0,0,cm[0],cm[1],cm[2]);bg(x);if(w==='A')worldA(x,f);else worldB(x,f);presenter(x);
+  if(w==='B'&&t<103){const a=camAt(CAM_A,0,t);x.setTransform(a[0],0,0,a[0],a[1],a[2]);worldA(x,f);presenter(x)}}// the whip pans across: world A is still in frame at the left edge
+function paint(f){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.filter='none';
+  const sp=t=>{const a=camFor(t-.5)[1],b=camFor(t+.5)[1];return Math.hypot(b[1]-a[1]+(b[0]-a[0])*540,b[2]-a[2]+(b[0]-a[0])*960)};
+  const v=(f>=95&&f<=96)||(f>=208&&f<=209)?60:sp(f),n=v>20?Math.min(12,Math.ceil(v/16)+2):1;g.fillStyle='#000';g.fillRect(0,0,W,H);
+  for(let i=0;i<n;i++){const t=n===1?f:f-.5+i/(n-1);scene(ws,f,t);g.globalAlpha=1/(i+1);g.drawImage(WS,0,0)}g.globalAlpha=1;
+  if(f<=60)overA(f);
+  // blur zoom into the end card (reference: soft from f205, peak at the cut f209, sharp again by f216)
+  const bl=key([[204,0],[206,3],[208,8],[209,12],[210,12],[212,6],[214,2],[216,0]],f)[0];if(bl>.3){ws.setTransform(1,0,0,1,0,0);ws.clearRect(0,0,W,H);ws.drawImage(c,0,0);g.filter=`blur(${bl}px)`;g.drawImage(WS,0,0);g.filter='none'}
+  // texture: soft lens vignette + fine grain (the reference is a soft, slightly noisy studio render)
+  const G=g.createRadialGradient(540,900,520,540,900,1350);G.addColorStop(0,'rgba(0,0,0,0)');G.addColorStop(1,ROOMMODE?'rgba(0,0,0,.38)':'rgba(0,0,0,.05)');g.fillStyle=G;g.fillRect(0,0,W,H);
+  g.save();g.globalCompositeOperation='overlay';g.globalAlpha=ROOMMODE?.06:.035;const ox=Math.floor(rnd(f*1.7)*200),oy=Math.floor(rnd(f*2.3)*300);g.drawImage(GRAIN,-ox,-oy,1080+400,1920+600);g.restore()}
+const GRAIN=mk(540,960);{const x=GRAIN.getContext('2d'),d=x.createImageData(540,960);for(let i=0;i<d.data.length;i+=4){const v=rnd(i*.013)*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}x.putImageData(d,0,0)}
+
+let LIVE=false;
+window.renderFrame=function(f){f=Math.max(0,Math.min(N-1,f|0));const idx=vidIdx(f);if(!vidOK||idx<0){paint(f);return}if(LIVE){seek(idx);paint(f);return}return seek(idx).then(()=>paint(f))};
+window.ready=(async()=>{for(const w of[300,400,500])await document.fonts.load(`${w} 40px SpaceG`);
+  // sizes fitted to the reference widths with the default words, then kept for any words
+  Object.assign(L,{bigS:fit('product',730,1),bigX:545,leadS:fit('You built a',374),leadX:370,tagS:fit('Congrats!',300)*1,
+    butS:fit('But',916,1),mainS:fit("Your's",320),otherS:fit("Competitor's",560),qmS:340,qS:fit("does anyone understand it's",626),selS:105,
+    lineS:fit("let's show the world",522),lineX:565,tag2S:fit('why it',220),big2S:fit('matters',735,1),big2X:545,brandS:fit('aslani',480,1),btagS:fit('edits',210)});
+  L.bigW=tw(COPY.big,L.bigS);
+  await new Promise(r=>{PLATE.onload=()=>{plateOK=true;r()};PLATE.onerror=()=>r();PLATE.src=KIT.asset('room_plate','room_plate.jpg')});
+  if(plateOK){ENDBG=mk(1020,1230);const x=ENDBG.getContext('2d');x.filter='blur(10px) brightness(.55)';x.drawImage(PLATE,650,900,740,1100,-40,-40,1100,1310)}
+  const src=KIT.asset('footage','footage.webm');await new Promise(r=>{vid.addEventListener('loadeddata',()=>{vidOK=true;r()},{once:true});vid.addEventListener('error',()=>r(),{once:true});setTimeout(r,8000);vid.src=src});
+  if(vidOK){await seek(0)}paint(0)})();
+if(new URLSearchParams(location.search).get('play')){LIVE=true;window.ready.then(()=>{const t0=performance.now();(function loop(){renderFrame(Math.floor((performance.now()-t0)/1000*FPS)%N);requestAnimationFrame(loop)})()})}
+</script></body></html>

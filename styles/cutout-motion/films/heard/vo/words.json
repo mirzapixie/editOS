@@ -1,0 +1,544 @@
+[
+{
+"w": "Fifty",
+"raw": "Fifty",
+"t": 0.25,
+"e": 0.722,
+"line": 0,
+"cues": [
+"s2"
+]
+},
+{
+"w": "percent",
+"raw": "percent",
+"t": 0.722,
+"e": 1.003,
+"line": 0,
+"cues": [
+"s2_slam"
+]
+},
+{
+"w": "of",
+"raw": "of",
+"t": 1.003,
+"e": 1.053,
+"line": 0,
+"cues": []
+},
+{
+"w": "a",
+"raw": "a",
+"t": 1.053,
+"e": 1.208,
+"line": 0,
+"cues": []
+},
+{
+"w": "film",
+"raw": "film",
+"t": 1.208,
+"e": 1.468,
+"line": 0,
+"cues": [
+"s2_write"
+]
+},
+{
+"w": "is",
+"raw": "is",
+"t": 1.468,
+"e": 1.66,
+"line": 0,
+"cues": []
+},
+{
+"w": "sound",
+"raw": "sound.",
+"t": 1.66,
+"e": 1.99,
+"line": 0,
+"cues": []
+},
+{
+"w": "Your",
+"raw": "Your",
+"t": 2.31,
+"e": 2.594,
+"line": 1,
+"cues": [
+"s8"
+]
+},
+{
+"w": "eyes",
+"raw": "eyes",
+"t": 2.594,
+"e": 2.907,
+"line": 1,
+"cues": [
+"s8_word2"
+]
+},
+{
+"w": "see",
+"raw": "see",
+"t": 2.907,
+"e": 2.987,
+"line": 1,
+"cues": [
+"s8_word3"
+]
+},
+{
+"w": "what's",
+"raw": "what's",
+"t": 2.987,
+"e": 3.268,
+"line": 1,
+"cues": [
+"s8_when"
+]
+},
+{
+"w": "in",
+"raw": "in",
+"t": 3.268,
+"e": 3.354,
+"line": 1,
+"cues": [
+"s8_line2"
+]
+},
+{
+"w": "front",
+"raw": "front.",
+"t": 3.354,
+"e": 3.698,
+"line": 1,
+"cues": [
+"s8_hot"
+]
+},
+{
+"w": "But",
+"raw": "But",
+"t": 4.018,
+"e": 4.255,
+"line": 2,
+"cues": [
+"s8_now"
+]
+},
+{
+"w": "sound",
+"raw": "sound",
+"t": 4.255,
+"e": 4.609,
+"line": 2,
+"cues": [
+"s8_topic"
+]
+},
+{
+"w": "comes",
+"raw": "comes",
+"t": 4.609,
+"e": 4.905,
+"line": 2,
+"cues": []
+},
+{
+"w": "from",
+"raw": "from",
+"t": 4.905,
+"e": 5.087,
+"line": 2,
+"cues": []
+},
+{
+"w": "three",
+"raw": "three",
+"t": 5.087,
+"e": 5.339,
+"line": 2,
+"cues": [
+"s8_digits"
+]
+},
+{
+"w": "hundred",
+"raw": "hundred",
+"t": 5.339,
+"e": 5.683,
+"line": 2,
+"cues": []
+},
+{
+"w": "and",
+"raw": "and",
+"t": 5.683,
+"e": 5.911,
+"line": 2,
+"cues": []
+},
+{
+"w": "sixty",
+"raw": "sixty",
+"t": 5.911,
+"e": 6.194,
+"line": 2,
+"cues": [
+"s8_flip"
+]
+},
+{
+"w": "degrees",
+"raw": "degrees.",
+"t": 6.194,
+"e": 6.902,
+"line": 2,
+"cues": [
+"s8_percent"
+]
+},
+{
+"w": "Sound",
+"raw": "Sound",
+"t": 7.222,
+"e": 7.642,
+"line": 3,
+"cues": [
+"st_walker",
+"st_walker.word"
+]
+},
+{
+"w": "is",
+"raw": "is",
+"t": 7.642,
+"e": 7.719,
+"line": 3,
+"cues": []
+},
+{
+"w": "more",
+"raw": "more",
+"t": 7.719,
+"e": 7.895,
+"line": 3,
+"cues": []
+},
+{
+"w": "than",
+"raw": "than",
+"t": 7.895,
+"e": 8.078,
+"line": 3,
+"cues": []
+},
+{
+"w": "an",
+"raw": "an",
+"t": 8.078,
+"e": 8.174,
+"line": 3,
+"cues": []
+},
+{
+"w": "effect",
+"raw": "effect.",
+"t": 8.174,
+"e": 8.589,
+"line": 3,
+"cues": [
+"st_walker.skill"
+]
+},
+{
+"w": "Every",
+"raw": "Every",
+"t": 8.909,
+"e": 9.279,
+"line": 4,
+"cues": [
+"st_tvman"
+]
+},
+{
+"w": "footstep",
+"raw": "footstep",
+"t": 9.279,
+"e": 9.666,
+"line": 4,
+"cues": [
+"st_tvman.frame"
+]
+},
+{
+"w": "tells",
+"raw": "tells",
+"t": 9.666,
+"e": 9.955,
+"line": 4,
+"cues": []
+},
+{
+"w": "a",
+"raw": "a",
+"t": 9.955,
+"e": 10.052,
+"line": 4,
+"cues": []
+},
+{
+"w": "story",
+"raw": "story.",
+"t": 10.052,
+"e": 10.497,
+"line": 4,
+"cues": [
+"st_tvman.story"
+]
+},
+{
+"w": "Good",
+"raw": "Good",
+"t": 10.817,
+"e": 11.21,
+"line": 5,
+"cues": [
+"s5"
+]
+},
+{
+"w": "editors",
+"raw": "editors",
+"t": 11.21,
+"e": 11.733,
+"line": 5,
+"cues": []
+},
+{
+"w": "layer",
+"raw": "layer",
+"t": 11.733,
+"e": 12.081,
+"line": 5,
+"cues": [
+"s5_word"
+]
+},
+{
+"w": "it",
+"raw": "it:",
+"t": 12.081,
+"e": 12.223,
+"line": 5,
+"cues": []
+},
+{
+"w": "room",
+"raw": "room",
+"t": 12.223,
+"e": 12.646,
+"line": 5,
+"cues": [
+"s5_board"
+]
+},
+{
+"w": "tone",
+"raw": "tone,",
+"t": 12.646,
+"e": 13.06,
+"line": 5,
+"cues": []
+},
+{
+"w": "foley",
+"raw": "foley,",
+"t": 13.06,
+"e": 13.655,
+"line": 5,
+"cues": [
+"s5_boardA"
+]
+},
+{
+"w": "and",
+"raw": "and",
+"t": 13.655,
+"e": 13.752,
+"line": 5,
+"cues": [
+"s5_lens"
+]
+},
+{
+"w": "music",
+"raw": "music,",
+"t": 13.752,
+"e": 14.229,
+"line": 5,
+"cues": []
+},
+{
+"w": "three",
+"raw": "three",
+"t": 14.229,
+"e": 14.459,
+"line": 5,
+"cues": [
+"s5_num"
+]
+},
+{
+"w": "layers",
+"raw": "layers",
+"t": 14.459,
+"e": 14.952,
+"line": 5,
+"cues": []
+},
+{
+"w": "deep",
+"raw": "deep.",
+"t": 14.952,
+"e": 15.375,
+"line": 5,
+"cues": []
+},
+{
+"w": "You",
+"raw": "You",
+"t": 15.695,
+"e": 15.961,
+"line": 6,
+"cues": [
+"st_feeling"
+]
+},
+{
+"w": "don't",
+"raw": "don't",
+"t": 15.961,
+"e": 16.151,
+"line": 6,
+"cues": []
+},
+{
+"w": "hear",
+"raw": "hear",
+"t": 16.151,
+"e": 16.299,
+"line": 6,
+"cues": []
+},
+{
+"w": "it",
+"raw": "it.",
+"t": 16.299,
+"e": 16.404,
+"line": 6,
+"cues": []
+},
+{
+"w": "It's",
+"raw": "It's",
+"t": 16.404,
+"e": 16.641,
+"line": 6,
+"cues": []
+},
+{
+"w": "a",
+"raw": "a",
+"t": 16.641,
+"e": 16.745,
+"line": 6,
+"cues": []
+},
+{
+"w": "feeling",
+"raw": "feeling.",
+"t": 16.745,
+"e": 17.175,
+"line": 6,
+"cues": [
+"st_feeling.feeling"
+]
+},
+{
+"w": "Editors",
+"raw": "Editors,",
+"t": 17.495,
+"e": 18.059,
+"line": 7,
+"cues": [
+"s10"
+]
+},
+{
+"w": "edit",
+"raw": "edit",
+"t": 18.059,
+"e": 18.321,
+"line": 7,
+"cues": [
+"s10_line"
+]
+},
+{
+"w": "it",
+"raw": "it",
+"t": 18.321,
+"e": 18.412,
+"line": 7,
+"cues": []
+},
+{
+"w": "all",
+"raw": "all",
+"t": 18.412,
+"e": 18.627,
+"line": 7,
+"cues": []
+},
+{
+"w": "on",
+"raw": "on",
+"t": 18.627,
+"e": 18.859,
+"line": 7,
+"cues": []
+},
+{
+"w": "edit",
+"raw": "edit",
+"t": 18.859,
+"e": 19.147,
+"line": 7,
+"cues": [
+"s10_phone-0.18",
+"s10_logo"
+]
+},
+{
+"w": "O",
+"raw": "O",
+"t": 19.147,
+"e": 19.311,
+"line": 7,
+"cues": []
+},
+{
+"w": "S",
+"raw": "S.",
+"t": 19.311,
+"e": 19.685,
+"line": 7,
+"cues": []
+}
+]

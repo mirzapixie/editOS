@@ -1,0 +1,882 @@
+{
+ "id": "crimson_collage_essay",
+ "name": "Crimson Collage Essay",
+ "description": "Kinetic condensed-serif captions over a dark-crimson halftone/engraved photo collage; a fast VO essay that reframes a familiar belief in ~22 s.",
+ "best_use_case": "'The real problem isn't X, it's Y' idea-history / critique stories about how an industry, habit or myth shaped a belief.",
+ "story_structure": [
+  {
+   "beat": "hook",
+   "start_s": 0.0,
+   "end_s": 3.96,
+   "share_pct": 14.6,
+   "template": "What if [common fear] was never the problem, but [hidden cause] was?",
+   "decoded_sections": [
+    1,
+    2
+   ]
+  },
+  {
+   "beat": "setup",
+   "start_s": 3.96,
+   "end_s": 7.08,
+   "share_pct": 11.5,
+   "template": "For [time span], [industry/group] turned [neutral fact] into [flaw]...",
+   "decoded_sections": [
+    3,
+    4
+   ]
+  },
+  {
+   "beat": "conflict",
+   "start_s": 7.08,
+   "end_s": 10.79,
+   "share_pct": 13.7,
+   "template": "...and [thing] into something to fight. And once you feared [thing]...",
+   "decoded_sections": [
+    5,
+    6
+   ]
+  },
+  {
+   "beat": "turning_point",
+   "start_s": 10.79,
+   "end_s": 14.92,
+   "share_pct": 15.2,
+   "template": "...there was always something to sell you. [Product 1], [product 2], [product 3].",
+   "decoded_sections": [
+    7,
+    8
+   ]
+  },
+  {
+   "beat": "resolution",
+   "start_s": 14.92,
+   "end_s": 17.83,
+   "share_pct": 10.7,
+   "template": "[Solution] can [small benefit], but it can't [impossible thing].",
+   "decoded_sections": [
+    9
+   ]
+  },
+  {
+   "beat": "ending",
+   "start_s": 17.83,
+   "end_s": 21.75,
+   "share_pct": 14.5,
+   "template": "[Group] didn't invent [thing]. It just learned how to profit from your [hidden cause].",
+   "decoded_sections": [
+    10
+   ]
+  },
+  {
+   "beat": "cta",
+   "start_s": 21.75,
+   "end_s": 27.1,
+   "share_pct": 19.8,
+   "template": "Own end card (reference CTA not copied).",
+   "decoded_sections": []
+  }
+ ],
+ "hook_template": {
+  "visual": "Open mid-move on a centred halftone portrait in a crimson vignette, push-in +44% over 1.2 s (accelerating); hook words as a giant cream serif block bottom-left, other words orbiting small, '?' marks spiralling; at ~1.2 s a dark-red ribbon sweeps L->R carrying an engraved version of the subject that splits half face / half skull on the turn word.",
+  "text_or_voice": "VO: 'What if [X] was never the problem, but [Y] was?'; turn word 'BUT' in red, rest stacked one word per VO word.",
+  "duration_s": 3.0
+ },
+ "narration": {
+  "mode": "voice-over + kinetic captions",
+  "tone": "calm, low, conspiratorial documentary; rhetorical question then declarative verdicts",
+  "wpm": 224,
+  "avg_sentence_words": 10.1,
+  "language_register": "plain conversational English, second person",
+  "wpm_basis": "224 = words / speech time excluding pauses",
+  "wpm_whole_window": 196,
+  "speech_s": 19.02,
+  "sentences": 7,
+  "words": 71
+ },
+ "animation_style": {
+  "dimension": "2.5D kinetic typography + photo/engraving collage",
+  "look": "textured: hex/dot halftone photos, engraved B&W cut-outs, deckle paper edges, chalk scratches, grain, heavy vignette, text bloom",
+  "detail_level": "high on the centred hero object, sparse elsewhere",
+  "frame_rate": {
+   "fps": 24,
+   "unique_fps": 18,
+   "repeat_pattern": "every 4th frame repeats the previous one (24 fps file, 18 unique)"
+  }
+ },
+ "protagonist": {
+  "treatment": "no character; a recurring centred human face stands for everyone",
+  "notes": "same portrait returns (match-back), alternates with engraved heads/skulls swapped every 4 f, finally ages on screen (dark -> grey hair morph); invented faces only"
+ },
+ "scene_rhythm": {
+  "avg_scene_s": 1.98,
+  "min_scene_s": 0.79,
+  "max_scene_s": 3.17,
+  "connection": "one hard cut per sentence on its first word (+-2 f); centred object hands over to centred object; in-frame ribbon/torn-strip/collage wipes; invert flashes; iris to black",
+  "content_shots": 11,
+  "applies_to": "content 0-21.75 s; CTA slot not measured (keep CTA shots <= 3.2 s too)"
+ },
+ "motion": {
+  "easing": [
+   "ease-in push (accelerating +10% then +15% per 12 f)",
+   "ease-out arrival push (x2.19 in 16 f)",
+   "one-step crash zoom (x2.27 between two unique frames)",
+   "1-frame word pops"
+  ],
+  "speed": "fast: constant motion, typing ~0.7 char/f, counter ~+25 units/f",
+  "overshoot_pct": 0,
+  "camera_moves": [
+   {
+    "type": "push-in",
+    "amount": "+44%",
+    "frames": 28,
+    "curve": "accelerating"
+   },
+   {
+    "type": "pull-back",
+    "amount": "x0.75",
+    "frames": 12,
+    "curve": "linear-ish"
+   },
+   {
+    "type": "push-in",
+    "amount": "+11%",
+    "frames": 24,
+    "curve": "linear drift"
+   },
+   {
+    "type": "crash-zoom",
+    "amount": "x2.27",
+    "frames": 1,
+    "curve": "step, hold 2 f, cut"
+   },
+   {
+    "type": "pull-out to iris",
+    "amount": "x0.73 then x0.84",
+    "frames": 20,
+    "curve": "decelerating"
+   },
+   {
+    "type": "push-in",
+    "amount": "x2.19",
+    "frames": 16,
+    "curve": "ease-out"
+   },
+   {
+    "type": "diagonal push/pan down-left",
+    "amount": "not measured",
+    "frames": 70,
+    "curve": "slow drift"
+   }
+  ]
+ },
+ "typography": {
+  "fonts": [
+   {
+    "role": "hero word",
+    "family": "DM Serif Display (alt Gloock)",
+    "weight": 400,
+    "case": "upper",
+    "size_px": 150
+   },
+   {
+    "role": "giant cropped kicker",
+    "family": "DM Serif Display",
+    "weight": 400,
+    "case": "upper",
+    "size_px": 240
+   },
+   {
+    "role": "secondary stack",
+    "family": "DM Serif Display",
+    "weight": 400,
+    "case": "upper",
+    "size_px": 58
+   },
+   {
+    "role": "tiny orbit labels",
+    "family": "DM Serif Display",
+    "weight": 400,
+    "case": "upper",
+    "size_px": 30
+   },
+   {
+    "role": "wide-tracked sub-label",
+    "family": "DM Serif Display",
+    "weight": 400,
+    "case": "upper",
+    "size_px": 20,
+    "tracking": "wide"
+   }
+  ],
+  "in_anim": "1-frame pop on VO word; typewriter ~0.7 char/f; RGB-split glitch for emotion words; letter spray; echo copies (3-4 smaller, one mirrored)",
+  "out_anim": "carried out by the transition (wipe/cut), no fades",
+  "highlight": "turn word in red #9d5d60, chalk ellipse + arrow around key phrase, soft bloom",
+  "size_basis": "cap_height_px (font-size = cap / ~0.70 for DM Serif Display)",
+  "layout": "words sit over/around the centred hero object (overlapping it), not confined to top/bottom bands; hero words that exceed the frame width are cropped kickers, not shrunk (from test side-by-side, not measured)"
+ },
+ "colors": {
+  "primary": "#430506",
+  "secondary": "#808080",
+  "accent": "#d74f5e",
+  "background": "#200000",
+  "text": "#dcd5d5",
+  "arc": [
+   {
+    "beat": "hook",
+    "shift": "muted crimson + grey halftone photo"
+   },
+   {
+    "beat": "setup",
+    "shift": "near greyscale photo, only red surgical marks"
+   },
+   {
+    "beat": "conflict",
+    "shift": "hard cut to saturated crimson; cyan invert flash #93bec1"
+   },
+   {
+    "beat": "turning_point",
+    "shift": "crimson with grey halftone props, warm coin copper"
+   },
+   {
+    "beat": "resolution",
+    "shift": "colour skin tones, then iris to black"
+   },
+   {
+    "beat": "ending",
+    "shift": "warm amber lamp #c19060 and pink glowing heart #ae7671"
+   }
+  ],
+  "extra": {
+   "lit_centre": "#752021",
+   "halftone_light": "#bcbab8",
+   "engraving_ink": "#111111",
+   "engraving_paper": "#dfdbd3",
+   "background_alt": "#160809",
+   "turn_word": "#9d5d60",
+   "invert_flash": "#93bec1",
+   "lamp": "#c19060",
+   "heart": "#ae7671"
+  },
+  "darkest_beat": "resolution (iris to black); the turning point is NOT the darkest beat in this palette"
+ },
+ "transitions": {
+  "types": [
+   {
+    "type": "hard cut",
+    "count": 3
+   },
+   {
+    "type": "hard cut + 1-frame invert flash",
+    "count": 2
+   },
+   {
+    "type": "ribbon/torn-paper in-frame wipe",
+    "count": 2
+   },
+   {
+    "type": "crash-zoom into cut",
+    "count": 1
+   },
+   {
+    "type": "2-frame liquid macro interstitial cut",
+    "count": 1
+   },
+   {
+    "type": "iris-out to black + build-on",
+    "count": 1
+   }
+  ],
+  "per_minute": 27.6
+ },
+ "sound": {
+  "music": "dark cinematic ambient pulse under VO",
+  "bpm_range": [
+   90,
+   100
+  ],
+  "build": "low end rises ~21 dB (1-6 s) to ~27 dB from 17 s; opens on a low boom",
+  "sfx": [
+   {
+    "sfx": "low boom",
+    "hits_on": "0.0 s open"
+   },
+   {
+    "sfx": "hit",
+    "hits_on": "2.3 s half-skull reveal"
+   },
+   {
+    "sfx": "ticks",
+    "hits_on": "5.3-6.2 s counter/red lines"
+   },
+   {
+    "sfx": "whoosh",
+    "hits_on": "9.2 s into flash cut 9.5 s"
+   },
+   {
+    "sfx": "coin burst",
+    "hits_on": "11.9 s"
+   },
+   {
+    "sfx": "liquid/bubbles",
+    "hits_on": "13-14 s"
+   },
+   {
+    "sfx": "mechanical clicks / light-on",
+    "hits_on": "18.9-20.0 s"
+   },
+   {
+    "sfx": "flash hit",
+    "hits_on": "20.9 s"
+   }
+  ]
+ },
+ "format": {
+  "ideal_length_s": [
+   20,
+   30
+  ],
+  "aspect_ratio": "9:16",
+  "resolution": [
+   1080,
+   1920
+  ]
+ },
+ "dos": [
+  "Cut on the first word of every sentence and pop each key word on its VO word.",
+  "Keep one centred hero object per shot in halftone/engraving on crimson with a heavy vignette.",
+  "Escalate colour: desaturated setup, full crimson conflict, warm light verdict."
+ ],
+ "donts": [
+  "Don't use clean flat vector art or sans-serif captions.",
+  "Don't hold any shot longer than ~3.2 s or fade text out slowly.",
+  "Don't use real faces, brand logos or the reference creator's end card/script."
+ ],
+ "source": {
+  "rank": 2,
+  "pin_url": "https://www.pinterest.com/pin/e1_AfqPShx9N4XcghWoy2fdxitPx4tsnEtSGQg6vrBE7wFnRQTw58TjPA/",
+  "decoded_from": "r02/director/01_DECODE.md",
+  "video_file": "https://v1.pinimg.com/videos/iht/expMp4/f5/e7/b0/f5e7b0c1e9abb325ad0e749ea04fab6a_720w.mp4",
+  "post_date": "not shown",
+  "views": "not shown",
+  "reactions": "not shown",
+  "saves": "not shown",
+  "comments": "not shown"
+ },
+ "character_rig": {
+  "applies": true,
+  "build": "cut-out layers (rigid stills, moved as whole layers, plus image swaps); image-to-video only for one face shot (aging + expression) and the liquids",
+  "measured_on": "720x1280 ref; optical-flow residual after fitting a similarity transform to each face/object crop (rigid layer = residual median <=0.5 px; noise floor on the static photo f150-168 = 0.3-1.6 px)",
+  "parts": [
+   {
+    "part": "hero face / head (photo or engraving)",
+    "pivot": "face centre (eye line ~1/3 from top of the head)",
+    "moves": "scale/translate only",
+    "range": "scale x0.50-x2.16 per shot, translate up to 322 px@720 per shot, roll <=4 deg",
+    "notes": "rigid: residual 0.1-0.4 px on S1 f4-22, S2 f40-56, S6 f232-256; no blinks, no lip movement, no head turns anywhere"
+   },
+   {
+    "part": "head swap set (4 engraved heads incl. skull)",
+    "pivot": "eyes aligned to the same screen point",
+    "moves": "swap",
+    "range": "cycle skull -> old man A -> old woman -> old man B -> skull, one swap every 3-4 f (14 swaps f171-227)",
+    "notes": "swap frames show residual 12-27 px, between swaps residual 0.15 px = stills"
+   },
+   {
+    "part": "half face / half skull",
+    "pivot": "vertical seam through the nose",
+    "moves": "swap (right half replaced)",
+    "range": "f56-60, 1 swap on the turn word",
+    "notes": "two aligned engravings of the same head, split, not morphed"
+   },
+   {
+    "part": "aging face (S9)",
+    "pivot": "face centre",
+    "moves": "image-to-video morph",
+    "range": "dark -> grey hair + wrinkles f388-404 (residual 1.5-4.6 px); brow furrow + mouth opens f404-418 (residual 8-10 px)",
+    "notes": "the only part animation in the video; no blinks"
+   },
+   {
+    "part": "eyes / lids / mouth / hair",
+    "pivot": "-",
+    "moves": "none",
+    "range": "0",
+    "notes": "never rigged; only changed inside the S9 i2v clip"
+   },
+   {
+    "part": "cream tube + swirl",
+    "pivot": "tube nozzle",
+    "moves": "i2v extrude + layer push",
+    "range": "flow 5-9 px/f non-rigid (inliers 6-13 %), whole layer x1.28 f302-318",
+    "notes": "halftone filter over a generated clip"
+   },
+   {
+    "part": "dropper drop",
+    "pivot": "dropper tip",
+    "moves": "i2v stretch and fall",
+    "range": "drop stretches f322-334 then falls; residual 10-47 px",
+    "notes": "bubbles rise in front"
+   },
+   {
+    "part": "piggy bank",
+    "pivot": "centre",
+    "moves": "scale/translate",
+    "range": "x0.74 f276-292 then x1.20 f292-299",
+    "notes": "still (residual 0.2-1.1 px when coins clear)"
+   },
+   {
+    "part": "heart",
+    "pivot": "centre",
+    "moves": "scale",
+    "range": "x2.14 f504-520",
+    "notes": "still, no beat (residual 0.3-1.2 px)"
+   },
+   {
+    "part": "props: coins, banknote fan, microscope parts, collage items, ribbon, torn strip",
+    "pivot": "own centre / frame edge",
+    "moves": "translate/rotate/scale",
+    "range": "coins burst out on a ring f276-284; banknote fan rotates in f456-500; microscope parts slide/build in from the frame edge f432-448; collage slides in from L f116-124 and out L f136-170 (17-57 px/f)",
+    "notes": "each prop is one rigid cut-out"
+   }
+  ],
+  "pose_method": "swaps (no in-betweened poses); hero stills hold one pose and only the layer moves",
+  "frame_rate": {
+   "unique_fps": 18,
+   "on": "mixed: 3:4 pulldown, every 4th 24-fps frame repeats the previous one (images held 1 or 2 frames)"
+  },
+  "cycles": [
+   {
+    "name": "head-swap loop",
+    "period_frames": "4 heads x 3-4 f = ~14 f",
+    "amplitude": "whole head replaced"
+   },
+   {
+    "name": "blink / breath / talk / walk",
+    "period_frames": "none",
+    "amplitude": "0 (none measured)"
+   }
+  ],
+  "acting": {
+   "expression_changes": "1 (S9: neutral -> furrowed brow -> mouth open, f404-418)",
+   "hold_frames_before_cut": "0-2 f usually (crash-in holds 2 f); longest hold 20 f on the static S3 photo (f150-170); S9 face holds 12 f at peak scale (f388-400)",
+   "overshoot_pct": 0,
+   "squash_stretch": "none"
+  },
+  "secondary": [
+   "silk ribbon waves while crossing (f28-56)",
+   "torn paper strip peels away L (f96-104)",
+   "coins burst on a ring",
+   "bubbles rise (S8)",
+   "sparks / white specks drift (S6, S7, S10)",
+   "clock rings drift (S9)",
+   "light cone switches on f456-470"
+  ],
+  "prop_attach": "props are separate cut-outs, not parented to the face; they move on their own paths (slide in from frame edges, burst on a ring, rotate in); type is a separate layer that moves less than the hero (parallax)",
+  "rig_recipe": "1) From the Flow character sheet make 1 front, neutral, centred portrait still (eye line 1/3 from top), plus an engraved B&W version and a matching skull aligned on the eyes. 2) Cut each out with alpha; no bones or mesh. 3) For swaps make 3 more invented heads at the same eye positions and cycle them every 3-4 f. 4) For a half/half reveal split the face and skull on a vertical seam through the nose and swap the right half on the turn word. 5) If the story needs the face to change (age, emotion), make 1 image-to-video clip from the still (age morph ~16 f, then expression ~14 f), no blinks or lip-sync. 6) Animate only the layer: scale/translate per the camera_rules curves, at 18 unique fps (hold every 4th frame)."
+ },
+ "camera_rules": {
+  "default": "never fully static: the hero layer drifts or pushes 0.1-0.5 %/f (S2 x1.05 with a +4.1 deg roll over 30 f); the only near-static hold is the history photo f124-170 (scale x1.00, drift <=0.6 px/f), where props slide in instead. The 'camera' is a 2D layer transform (no 3D camera).",
+  "measured_on": "template matching (multi-scale NCC) on the hero crop, plus ORB/RANSAC and Farneback flow between unique frames; scales at 720x1280",
+  "by_shot_type": [
+   {
+    "shot_type": "hook portrait",
+    "move": "push-in on face layer; type and ? particles move faster (whole frame x1.46 f2-32)",
+    "amount": "x1.33",
+    "frames": "f4-30 (26)",
+    "curve_lut_2f": [
+     0,
+     0.13,
+     0.07,
+     0.07,
+     0.13,
+     0.13,
+     0.26,
+     0.45,
+     0.58,
+     0.58,
+     0.65,
+     0.71,
+     0.84,
+     1.0
+    ],
+    "anchor": "face centre, drifts ~60 px",
+    "trigger": "opens mid-move at 0 s",
+    "motion_blur": "none",
+    "depth_layers": "bg crimson field / photo / type + particles (parallax)"
+   },
+   {
+    "shot_type": "cut-out arriving on ribbon",
+    "move": "push + drift up-left, accelerating into the split",
+    "amount": "x1.29, (-174,-79) px",
+    "frames": "f40-56 (16)",
+    "curve_lut_2f": [
+     0,
+     0.06,
+     0.16,
+     0.2,
+     0.29,
+     0.33,
+     0.45,
+     0.55,
+     1.0
+    ],
+    "anchor": "engraved face",
+    "trigger": "turn word BUT",
+    "motion_blur": "none",
+    "depth_layers": "faded photo / ribbon / cut-out / type"
+   },
+   {
+    "shot_type": "reframe hold",
+    "move": "slow push + roll",
+    "amount": "x1.05, +4.1 deg",
+    "frames": "f60-90 (30)",
+    "curve_lut_2f": "linear (est)",
+    "anchor": "frame centre",
+    "trigger": "word stack",
+    "motion_blur": "none",
+    "depth_layers": "3"
+   },
+   {
+    "shot_type": "pull-back to match-back",
+    "move": "pull-out of the photo layer",
+    "amount": "x0.50",
+    "frames": "f88-104 (16)",
+    "curve_lut_2f": "accelerating (per-frame scale 0.997 -> 0.91)",
+    "anchor": "face",
+    "trigger": "ribbon tears away",
+    "motion_blur": "none",
+    "depth_layers": "photo / torn strip"
+   },
+   {
+    "shot_type": "static history photo",
+    "move": "hold; props slide in/out instead",
+    "amount": "x1.00 (drift <=0.6 px/f)",
+    "frames": "f124-170",
+    "curve_lut_2f": "n/a",
+    "anchor": "face",
+    "trigger": "-",
+    "motion_blur": "none",
+    "depth_layers": "photo / collage / type / red lines"
+   },
+   {
+    "shot_type": "head-swap montage",
+    "move": "pull then push, then heads slide up",
+    "amount": "x0.75 then x1.11; slide up 4-25 px/f accelerating",
+    "frames": "f176-188, f194-208, f216-224",
+    "curve_lut_2f": "pull ease-out (per-frame 0.994,0.983,0.969,0.918,0.975), push ease-out (1.034,1.03,1.02,1.011,1.005)",
+    "anchor": "eyes",
+    "trigger": "cut on 'aging'",
+    "motion_blur": "none",
+    "depth_layers": "field / head / giant word / chalk marks"
+   },
+   {
+    "shot_type": "emotion head (glitch)",
+    "move": "rise + push",
+    "amount": "x1.20, rise 322 px@720",
+    "frames": "f232-256 (24)",
+    "curve_lut_2f": [
+     0,
+     0.01,
+     0.04,
+     0.06,
+     0.16,
+     0.23,
+     0.5,
+     0.67,
+     0.88,
+     0.92,
+     0.98,
+     0.99,
+     1.0
+    ],
+    "anchor": "head",
+    "trigger": "cut on 'feared'",
+    "motion_blur": "none",
+    "depth_layers": "field / glitch type copies / head / crosses + sparks"
+   },
+   {
+    "shot_type": "object burst then crash-in",
+    "move": "pull-out as coins burst, push-in, then 1-step crash",
+    "amount": "x0.74; x1.20; crash x2.0-2.27",
+    "frames": "f276-292; f292-299; f299->300 (hold 2 f, cut f302)",
+    "curve_lut_2f": [
+     0,
+     0,
+     0.28,
+     0.49,
+     0.82,
+     0.88,
+     0.99,
+     1.0,
+     1.0
+    ],
+    "anchor": "object centre then hero word SELL",
+    "trigger": "coin burst on 'something'; crash on 'you'",
+    "motion_blur": "none",
+    "depth_layers": "field / coins / pig / type"
+   },
+   {
+    "shot_type": "product macro",
+    "move": "push + slight roll",
+    "amount": "x1.28, +1.9 deg",
+    "frames": "f302-318 (16)",
+    "curve_lut_2f": "slowing (per-frame 1.024 -> 1.009)",
+    "anchor": "nozzle",
+    "trigger": "cut on list item",
+    "motion_blur": "none",
+    "depth_layers": "field / product / labels"
+   },
+   {
+    "shot_type": "portrait push, hold, pull into iris",
+    "move": "collage pops and grows, face push, hold, pull-out + centre drops",
+    "amount": "collage x1.66 (f358-376); face x1.55 (f364-388); hold 12 f; pull x0.62 (f400-424), centre y 470 -> 746 px",
+    "frames": "24 + 12 + 24",
+    "curve_lut_2f": "push per 4 f [0,0.24,0.40,0.59,0.91,0.99,1.0]; pull per 4 f [0,0.07,0.30,0.45,0.59,0.89,1.0]",
+    "anchor": "face",
+    "trigger": "cut on 'Skin'; pull starts on 'but'",
+    "motion_blur": "none",
+    "depth_layers": "field / collage props / face / clock rings / type / iris"
+   },
+   {
+    "shot_type": "build-on from black",
+    "move": "pull-out while parts slide in",
+    "amount": "x0.73",
+    "frames": "f428-456",
+    "curve_lut_2f": "est linear",
+    "anchor": "stage",
+    "trigger": "'The'",
+    "motion_blur": "none",
+    "depth_layers": "field / microscope / light cone / type"
+   },
+   {
+    "shot_type": "diagonal push on metaphor object",
+    "move": "push + travel down-left (object exits top-left)",
+    "amount": "x2.16, (-660,-162) px",
+    "frames": "f452-500 (48)",
+    "curve_lut_2f": [
+     0,
+     0,
+     -0.01,
+     0,
+     0.04,
+     0.09,
+     0.22,
+     0.25,
+     0.32,
+     0.33,
+     0.37,
+     0.38,
+     0.43,
+     0.45,
+     0.48,
+     0.5,
+     0.53,
+     0.54,
+     0.56,
+     0.58,
+     0.62,
+     0.67,
+     0.78,
+     0.83,
+     1.0
+    ],
+    "anchor": "objective lenses",
+    "trigger": "light switches on 'invent'",
+    "motion_blur": "none",
+    "depth_layers": "field / microscope / banknote fan / type"
+   },
+   {
+    "shot_type": "final arrival",
+    "move": "push-in, ease-out",
+    "amount": "x2.14",
+    "frames": "f504-520 (16)",
+    "curve_lut_2f": [
+     0,
+     0.39,
+     0.65,
+     0.71,
+     0.86,
+     0.9,
+     0.96,
+     0.98,
+     1.0
+    ],
+    "anchor": "heart centre (drifts 14 px)",
+    "trigger": "cut after invert flash, on 'fear'",
+    "motion_blur": "none",
+    "depth_layers": "field / heart / type"
+   }
+  ],
+  "transitions_camera": "speed is carried, not stopped: a push into a cut is followed by a new move from the first frame of the next shot; crash-in is one step (x2.0-2.27 between two unique frames), hold 2 f, hard cut; flashes (f230, f502) are 1-frame inverts at the cut; iris-out ends with a pull-out; no whip pans",
+  "shake": "none (static photo jitter <=0.6 px/f, roll <=0.1 deg/f outside planned rolls)",
+  "forbidden": [
+   "handheld shake",
+   "whip pans",
+   "3D orbit / parallax camera moves around an object",
+   "rack focus / DOF pulls",
+   "motion-blur trails",
+   "slow eased crossfades between shots",
+   "locked-off shots longer than ~2 s without props moving"
+  ]
+ },
+ "textures_overlays": {
+  "layers": [
+   {
+    "name": "crimson field with lit centre",
+    "type": "grade",
+    "order": "under",
+    "blend": "normal",
+    "opacity": 1.0,
+    "size_or_scale": "full frame radial gradient: centre #752021 -> mid #430506 -> edge #200000",
+    "animated": "static (changes per shot)",
+    "measured": "pixel sampling per shot"
+   },
+   {
+    "name": "heavy vignette",
+    "type": "vignette",
+    "order": "over",
+    "blend": "multiply",
+    "opacity": "mean luma centre 128 -> r0.5 92 -> r0.9 49 -> corner 27.5 (corner/centre 0.21)",
+    "size_or_scale": "elliptical, follows the 9:16 frame",
+    "animated": "static",
+    "measured": "mean luma by normalised radius over every 6th content frame"
+   },
+   {
+    "name": "halftone on photos / objects",
+    "type": "halftone",
+    "order": "over hero only",
+    "blend": "multiply",
+    "opacity": "strong on objects, faint hex on portraits",
+    "size_or_scale": "hex dot pitch 11.7 px@720 (S1 portrait, 1.6 % of width); line/dot screen 6-8 px on objects (tube 6.1, screaming head 7.9 px, horizontal)",
+    "animated": "static (moves with its layer)",
+    "measured": "FFT peak on crops f10, f312, f244"
+   },
+   {
+    "name": "engraving / stipple cut-outs",
+    "type": "paper",
+    "order": "over",
+    "blend": "normal",
+    "opacity": 1.0,
+    "size_or_scale": "ink #111 on paper #dfdbd3, hard alpha edge",
+    "animated": "static",
+    "measured": "pixel sampling (from PALETTE)"
+   },
+   {
+    "name": "low-frequency paper mottle",
+    "type": "paper",
+    "order": "under",
+    "blend": "overlay",
+    "opacity": "est 10-15 %",
+    "size_or_scale": "blotches 50-150 px@720",
+    "animated": "static",
+    "measured": "contrast-stretched crops of flat field (f452, f512); fine grain is crushed by the codec: high-pass std <=0.6 on flat fields, temporal change 0.11 on the static photo"
+   },
+   {
+    "name": "text bloom",
+    "type": "glow",
+    "order": "over text",
+    "blend": "screen",
+    "opacity": "est +10-40 luma",
+    "size_or_scale": "halo ~20-40 px@720 around 150-px caps (est)",
+    "animated": "static",
+    "measured": "luma vs distance from letter mask (noisy, est)"
+   },
+   {
+    "name": "1-frame invert flash",
+    "type": "grade",
+    "order": "over",
+    "blend": "difference",
+    "opacity": 1.0,
+    "size_or_scale": "full frame, mean RGB (149,188,185) = #95bcb9",
+    "animated": "1 frame at f230 and f502",
+    "measured": "frame mean BGR"
+   },
+   {
+    "name": "RGB-split glitch copies",
+    "type": "glow",
+    "order": "over",
+    "blend": "screen",
+    "opacity": "text copies only",
+    "size_or_scale": "est 6-10 px channel offset; the global frame stays aligned (phase-correlation R/B shift 0.0-0.3 px)",
+    "animated": "per unique frame",
+    "measured": "phase correlation on f232-244"
+   },
+   {
+    "name": "chalk scratches, tally marks, red crosses, ECG line, chalk ellipse + arrow",
+    "type": "doodle",
+    "order": "over",
+    "blend": "normal",
+    "opacity": 1.0,
+    "size_or_scale": "strokes 6-12 px@720 (est)",
+    "animated": "pop / draw on, on 18 fps",
+    "measured": "visual (sheets 02)"
+   },
+   {
+    "name": "glowing dotted surgical lines",
+    "type": "doodle",
+    "order": "over face",
+    "blend": "add",
+    "opacity": 1.0,
+    "size_or_scale": "#d74f5e dots ~6 px, gap ~6 px (est)",
+    "animated": "draw on f136-156",
+    "measured": "visual"
+   },
+   {
+    "name": "sparks / dust specks",
+    "type": "dust",
+    "order": "over",
+    "blend": "add",
+    "opacity": "est 60-100 %",
+    "size_or_scale": "2-6 px dots and 10-30 px streaks",
+    "animated": "per unique frame (drift)",
+    "measured": "visual (S6, S7, S10)"
+   },
+   {
+    "name": "deckle paper arc / torn strip",
+    "type": "paper",
+    "order": "over",
+    "blend": "normal",
+    "opacity": 1.0,
+    "size_or_scale": "rough white edge 10-20 px",
+    "animated": "slides with its layer",
+    "measured": "visual (S3)"
+   },
+   {
+    "name": "furry iris vignette",
+    "type": "vignette",
+    "order": "over",
+    "blend": "normal",
+    "opacity": 1.0,
+    "size_or_scale": "closes from full frame to black in 10 f (f416-426)",
+    "animated": "per frame",
+    "measured": "visual"
+   },
+   {
+    "name": "warm light cone",
+    "type": "light leak",
+    "order": "over",
+    "blend": "add",
+    "opacity": "est 70 %",
+    "size_or_scale": "trapezoid under the lens, #c19060",
+    "animated": "switches on f456-470",
+    "measured": "pixel sampling (from PALETTE)"
+   }
+  ],
+  "grade": {
+   "black_point": "luma 0.5 % percentile median 9 (1 % percentile 6-23 per section): soft lifted toe",
+   "white_point": "99.5 % percentile median 219 (only flashes reach 253): whites never clip",
+   "saturation": "mean HSV S by section: S1 102, S2 49, S3 73, S4 80, S5 164, S6 102, S7 144, S8 119, S9 108, iris 98, S10 microscope 159, heart 205",
+   "tint": "red shadows: frame edges #2b181a -> #190c0f (setup) -> #29090a (conflict) -> #1e0001 (heart)",
+   "contrast_curve": "dark mid (median luma 48), soft toe, rolled-off highlights at ~220"
+  },
+  "per_section": "setup S2-S4 near greyscale (sat 49-80); conflict S5 and S7 full crimson (sat 144-164); S6 adds glitch + sparks; S8 adds bubbles; S9 adds colour skin then the iris; S10 adds the warm cone and the most saturated heart (sat 205); invert flashes only at f230 and f502",
+  "forbidden": [
+   "clean flat vector fills",
+   "clipped pure white",
+   "global chromatic aberration (only on glitch text)",
+   "colour grades outside crimson / grey / the cyan flash / amber lamp / pink heart",
+   "slow film-burn or light-leak washes over the whole frame",
+   "visible fine film grain (the reference is smooth; use paper mottle instead)"
+  ]
+ }
+}

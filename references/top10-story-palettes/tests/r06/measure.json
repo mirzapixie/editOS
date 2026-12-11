@@ -1,0 +1,77 @@
+{
+ "file": "/mnt/project-files/top10_story_palettes/tests/r06/test_r06.mp4",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 16.0,
+ "duration_s": 35.19,
+ "ideal_length_s": [
+  30,
+  40
+ ],
+ "length_ok": true,
+ "measured_cuts": 13,
+ "declared_shots": 16,
+ "avg_shot_s": 2.51,
+ "palette_avg_shot_s": 2.13,
+ "shot_len_ok": true,
+ "min_shot_s": 1.06,
+ "max_shot_s": 4.5,
+ "beats": [
+  {
+   "beat": "hook",
+   "luma": 83.4,
+   "sat": 0.364,
+   "share_pct": 8.0
+  },
+  {
+   "beat": "setup",
+   "luma": 62.9,
+   "sat": 0.598,
+   "share_pct": 24.9
+  },
+  {
+   "beat": "conflict",
+   "luma": 41.1,
+   "sat": 0.465,
+   "share_pct": 15.1
+  },
+  {
+   "beat": "turning_point",
+   "luma": 104.0,
+   "sat": 0.931,
+   "share_pct": 5.2
+  },
+  {
+   "beat": "resolution",
+   "luma": 59.6,
+   "sat": 0.266,
+   "share_pct": 23.9
+  },
+  {
+   "beat": "ending_cta",
+   "luma": 71.9,
+   "sat": 0.532,
+   "share_pct": 23.0
+  }
+ ],
+ "palette_beat_share_pct": {
+  "hook": 8.6,
+  "setup": 18.1,
+  "conflict": 19.1,
+  "turning_point": 5.5,
+  "resolution": 27.7,
+  "ending_cta": 21.1
+ },
+ "turn_is_darkest": false,
+ "color_coverage_pct_within_40": {
+  "primary": 12.88,
+  "secondary": 28.29,
+  "accent": 2.07,
+  "background": 27.77,
+  "text": 0.35
+ },
+ "first_cut_s": 2.75,
+ "turning_point_pct": 48.0
+}

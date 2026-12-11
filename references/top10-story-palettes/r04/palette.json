@@ -1,0 +1,845 @@
+{
+ "id": "sunset-poster-history",
+ "name": "Sunset Poster History",
+ "description": "Flat geometric vector explainer in a three-colour dusk palette (crimson / orange / plum + cream), told as a fast rise-and-fall mini-history with VO and one keyword per scene.",
+ "best_use_case": "'What happened to ___?' stories: a job, object or tradition that boomed, was made obsolete by a chain of causes, and survives in a changed form today.",
+ "story_structure": [
+  {
+   "beat": "hook",
+   "start_s": 0.0,
+   "end_s": 4.3,
+   "share_pct": 8,
+   "template": "What happened to [SUBJECT]? Once a symbol of [PLACE/ERA], where did they go?",
+   "decoded_sections": [
+    1
+   ]
+  },
+  {
+   "beat": "setup",
+   "start_s": 4.3,
+   "end_s": 17.2,
+   "share_pct": 25,
+   "template": "In the [ERA], [ACTIVITY] was booming. [CUSTOMERS] needed to [TASK] from [A] to [B]. And [SUBJECT] were the ones who did it, spending [LONG TIME] [HARD WORK].",
+   "decoded_sections": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "beat": "conflict",
+   "start_s": 17.2,
+   "end_s": 33.7,
+   "share_pct": 32,
+   "template": "But by the [NEW ERA], things changed. [CAUSE 1]. Not to mention [CAUSE 2] made [OLD WAY] a thing of the past. And [CAUSE 3] meant [RESULT]. No [SUBJECT] needed.",
+   "decoded_sections": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "beat": "turning_point",
+   "start_s": 33.7,
+   "end_s": 36.6,
+   "share_pct": 6,
+   "template": "So, did [SUBJECT] disappear? Well, not exactly.",
+   "decoded_sections": [
+    9
+   ]
+  },
+  {
+   "beat": "resolution",
+   "start_s": 36.6,
+   "end_s": 44.0,
+   "share_pct": 14,
+   "template": "Today, [MODERN PEOPLE] still [SAME VERBS], but with [TOOL 1], [TOOL 2] and [TOOL 3] instead of [OLD TOOLS].",
+   "decoded_sections": [
+    9
+   ]
+  },
+  {
+   "beat": "ending",
+   "start_s": 44.0,
+   "end_s": 51.7,
+   "share_pct": 15,
+   "template": "[THE OLD ERA] may be history, but [SUBJECT] are still here, just not the way [POP CULTURE] remembers them.",
+   "decoded_sections": [
+    10
+   ]
+  }
+ ],
+ "hook_template": {
+  "visual": "Wide dusk poster: crimson sky, orange sun disc, plum hill with a tiny silhouette of the subject on the crest; push into the crest at 1.2-1.5 s, hard cut to the subject's symbol prop swinging in on a damped pendulum.",
+  "text_or_voice": "VO asks 'What happened to [SUBJECT]?' at 0 s; small plum kicker builds word-by-word, then the subject in huge cream serif caps on the VO word (0.67 s); 'Where did they go?' as a small caption under the prop.",
+  "duration_s": 3.0
+ },
+ "narration": {
+  "mode": "VO + keyword on-screen text (no subtitles)",
+  "tone": "curious, friendly documentary; rhetorical questions at hook and twist; warm, wry ending",
+  "wpm": 202,
+  "avg_sentence_words": 10.6,
+  "language_register": "plain spoken English driven by connectives (But by / Not to mention / And / So / Well / Today)",
+  "max_sentence_words": 23,
+  "wpm_note": "202 = words / speech span (first word start to last word end), excluding the 2.6 s outro hold"
+ },
+ "animation_style": {
+  "dimension": "2D flat with 2.5D perspective cards and parallax planes",
+  "look": "flat fills, no outlines, long hard drop shadows, fine film grain, soft edge gradient",
+  "detail_level": "medium-low: geometric silhouettes, one strong prop per scene",
+  "frame_rate": {
+   "fps": 30,
+   "unique_fps": 24,
+   "frame_unit": "all frame counts in motion/typography are 24 fps animation frames (1 f = 41.7 ms)"
+  },
+  "ambient_decor": "small cream/orange triangle sparkles and tiny cacti-type props scattered in skies and fields, twinkling; keep 3-8 per frame"
+ },
+ "protagonist": {
+  "treatment": "faceless type, never a person: plum silhouettes or cream flat figure with tiny plum rider",
+  "notes": "carried by one recurring symbol prop (hat) in hook, twist and ending; animals get a single eye, people get no features"
+ },
+ "scene_rhythm": {
+  "avg_scene_s": 3.23,
+  "min_scene_s": 1.17,
+  "max_scene_s": 7.37,
+  "connection": "hard cuts 0-0.15 s before each new sentence; designed in-beat moves (vertical push, panel wipe, crane reveal, light flood, page flip) and colour/shape rhymes",
+  "cut_exceptions": "hook cuts at sentence 2 start (push-in fills the gap); 'So, did X disappear? Well, not exactly.' stays ONE shot (text drops in, no cut); 3-word verdict ('No X needed.') may run ~1 s"
+ },
+ "motion": {
+  "easing": [
+   "ease-out entrances (expo-out: 50% in 5 f, 90% in 24 f)",
+   "ease-in-out pushes",
+   "linear walks and travel",
+   "damped pendulum on hanging props"
+  ],
+  "speed": "fast in (4-16 frames), long hold under VO",
+  "overshoot_pct": 25,
+  "camera_moves": [
+   {
+    "type": "push-in",
+    "amount": "+9%",
+    "frames": 8,
+    "curve": "ease-in-out"
+   },
+   {
+    "type": "push-in",
+    "amount": "+10%",
+    "frames": 6,
+    "curve": "ease-out"
+   },
+   {
+    "type": "crane-up + push",
+    "amount": "+8%",
+    "frames": 10,
+    "curve": "ease-out"
+   },
+   {
+    "type": "dolly-left",
+    "amount": "~90% of frame width",
+    "frames": 108,
+    "curve": "ease-out (50% in 25 f)"
+   },
+   {
+    "type": "pull-back",
+    "amount": "-45%",
+    "frames": 30,
+    "curve": "expo-out"
+   },
+   {
+    "type": "settle drift",
+    "amount": "2-5%",
+    "frames": 60,
+    "curve": "linear"
+   }
+  ]
+ },
+ "typography": {
+  "fonts": [
+   {
+    "role": "hero word / title",
+    "family": "EB Garamond (alt. Libre Caslon Text)",
+    "weight": "700-800",
+    "case": "upper",
+    "size_px": 170,
+    "position": "upper third (baseline ~20-40% of frame height), one per scene, fitted to <=90% width"
+   },
+   {
+    "role": "giant year",
+    "family": "Inter",
+    "weight": "800",
+    "case": "numerals",
+    "size_px": 400,
+    "fit_to_width_pct": 86,
+    "layout": "1 line for 4 characters; decades like '1950s' fit to 86% width (font shrinks to ~260 px) or stack 2 lines (19 / 50s) at ~850 px block height",
+    "shadow": "plum extrusion down-right, ~6% of font size, hard edged"
+   },
+   {
+    "role": "scene title / subhead",
+    "family": "Inter",
+    "weight": "600-700",
+    "case": "title",
+    "size_px": 60
+   },
+   {
+    "role": "kicker / small label",
+    "family": "Inter",
+    "weight": "600",
+    "case": "title",
+    "size_px": 45
+   },
+   {
+    "role": "stacked list",
+    "family": "Inter",
+    "weight": "700",
+    "case": "title",
+    "size_px": 45
+   }
+  ],
+  "in_anim": "word-by-word fade + 10-15 px rise every 4 f; hero caps fade 40->100% in 4 f; years wipe up per digit pair; months roll like an odometer; lists letter-by-letter with tracking-in",
+  "out_anim": "fade 4-8 f or carried out by the scene move",
+  "highlight": "none; emphasis = one hero word per scene in serif caps",
+  "hanging_prop_pendulum": {
+   "enter_deg": -21,
+   "rest_deg": -2,
+   "period_s": 1.5,
+   "decay_tau_s": 0.8,
+   "note": "first swing peak +5.4, second -7.7 as measured; tau 0.8 s reproduces the first peak"
+  }
+ },
+ "colors": {
+  "primary": "#E12D45",
+  "secondary": "#EC9747",
+  "accent": "#FCD3A9",
+  "background": "#4B173D",
+  "text": "#FCD3A9",
+  "arc": [
+   {
+    "beat": "hook",
+    "shift": "crimson dusk sky, orange sun, plum hill; then orange"
+   },
+   {
+    "beat": "setup",
+    "shift": "alternates crimson / plum / orange, warm and busy"
+   },
+   {
+    "beat": "conflict",
+    "shift": "drops to navy #020427 + crimson at the turn, then orange, muted crimson #D53742, plum night"
+   },
+   {
+    "beat": "turning_point",
+    "shift": "pale sand #F9D1A4 -> #E7A054, the only desaturated, empty scene"
+   },
+   {
+    "beat": "resolution",
+    "shift": "back to full-saturation crimson field + orange sky"
+   },
+   {
+    "beat": "ending",
+    "shift": "muted crimson #D53742 table, cream page, plum shadows"
+   }
+  ],
+  "turning_point_luma": "the turning_point beat is the BRIGHTEST and least saturated beat (pale sand); the darkest frame is the era turn at conflict start ('But by the [NEW ERA]', navy #020427). Do not test 'turn is darkest' on the turning_point beat."
+ },
+ "transitions": {
+  "types": [
+   {
+    "type": "hard cut",
+    "count": 9
+   },
+   {
+    "type": "vertical push",
+    "count": 1
+   },
+   {
+    "type": "split-panel wipe",
+    "count": 1
+   },
+   {
+    "type": "crane-up reveal",
+    "count": 1
+   },
+   {
+    "type": "light-flood match",
+    "count": 1
+   },
+   {
+    "type": "page flip",
+    "count": 1
+   }
+  ],
+  "per_minute": 16.3,
+  "placement": {
+   "vertical push": "setup, era-year shot -> route/map shot",
+   "split-panel wipe": "conflict, cause 1 -> cause 2",
+   "crane-up reveal": "conflict, cause 2 -> cause 3",
+   "light-flood match": "turning point -> resolution (or inside a cause shot)",
+   "page flip": "ending, open book -> closed book with symbol shadow",
+   "hard cut": "every other sentence start"
+  }
+ },
+ "sound": {
+  "music": "light steady instrumental bed about 7 dB under VO, no drops; fades in the 2.6 s outro hold",
+  "bpm_range": [
+   112,
+   118
+  ],
+  "build": "flat music level; build carried by VO pace and colour changes",
+  "sfx": [
+   {
+    "sfx": "whoosh (inferred)",
+    "hits_on": "1.5-1.9 s crest push / sign entry"
+   },
+   {
+    "sfx": "whoosh (inferred)",
+    "hits_on": "22.7 s sun slide-in"
+   },
+   {
+    "sfx": "whoosh (inferred)",
+    "hits_on": "30.3 s light flood"
+   },
+   {
+    "sfx": "tumble/swish (inferred)",
+    "hits_on": "33.9 s hat falls"
+   },
+   {
+    "sfx": "page riffle (inferred)",
+    "hits_on": "44.2-45.0 s book pull-back and flip"
+   }
+  ]
+ },
+ "format": {
+  "ideal_length_s": [
+   45,
+   60
+  ],
+  "aspect_ratio": "9:16",
+  "resolution": [
+   1080,
+   1920
+  ]
+ },
+ "dos": [
+  "Give every sentence its own poster-like shot with one keyword in big type; cut right before the next sentence starts.",
+  "Keep the strict dusk palette (crimson / orange / plum + cream) and flip the background colour each shot.",
+  "Carry one symbol prop through hook, twist and ending and rhyme shapes across shots."
+ ],
+ "donts": [
+  "Don't put full subtitles on screen: 1-3 words per scene only.",
+  "Don't draw faces, outlines or realistic textures beyond fine grain.",
+  "Don't leave the camera dead still or overshoot it; bounce only on hanging or dropping props."
+ ],
+ "source": {
+  "rank": 4,
+  "pin_url": "https://www.pinterest.com/pin/e1_AfqPShwt3brEN5QTfvYLVynzTRwVeETIPKuanozL8C0FFsQza7ty/",
+  "decoded_from": "r04/director/01_DECODE.md",
+  "video_file": "https://v1.pinimg.com/videos/iht/expMp4/22/cb/5a/22cb5aae924c6f6dfb47efe80a91bb0e_720w.mp4",
+  "post_date": "not shown",
+  "views": "not shown",
+  "reactions": "not shown",
+  "saves": "not shown",
+  "comments": "not shown"
+ },
+ "character_rig": {
+  "applies": true,
+  "build": "cut-out layers (flat vector parts on pivots, 2D; no mesh deformation, no cel redraw). Props are separate cut-outs on single pivots.",
+  "measured_on": "ref f583-670 (plum rider on horse, walk/canter), f46-128 (hanging sign), f1011-1060 (hat tumble), f540-582 (spur rowel), f744-830 (cow head + eye), f188-212 (horse rear)",
+  "parts": [
+   {
+    "part": "horse body (barrel)",
+    "pivot": "centre of barrel",
+    "moves": "rotate + translate Y",
+    "range": "bob 35 px@1280 (2.7 % of frame height) peak-to-peak once per cycle; pitch ~±5 deg (est)",
+    "notes": "one solid plum shape with a rounded rump; rider is parented to it"
+   },
+   {
+    "part": "horse neck + head",
+    "pivot": "withers (neck base)",
+    "moves": "rotate",
+    "range": "nose tip swings 72 px@720 horizontally per cycle -> ~±10 deg (est from 200 px neck)",
+    "notes": "angular wedge head, no eye on silhouettes at this scale; nods in phase with the bob"
+   },
+   {
+    "part": "legs (4)",
+    "pivot": "hip/shoulder, then knee/hock",
+    "moves": "rotate (2-segment chain: upper leg + lower leg with small hoof wedge)",
+    "range": "upper leg ±35 deg, lower leg 0-90 deg fold (est from frames f600-617)",
+    "notes": "straight-edged tapered limbs, diagonal pairs opposite phase; no squash"
+   },
+   {
+    "part": "tail",
+    "pivot": "rump",
+    "moves": "rotate + swap (2-3 angled triangle drawings)",
+    "range": "±15 deg (est)",
+    "notes": "separate spiky triangle, flicks once per cycle (tail min-x jumps 34 px@720 every cycle)"
+   },
+   {
+    "part": "rider torso + head + hat",
+    "pivot": "saddle (hip)",
+    "moves": "rotate small",
+    "range": "<±4 deg (est); rides the body bob 1:1",
+    "notes": "rigid silhouette, faceless; hat is part of the head layer"
+   },
+   {
+    "part": "rider arm",
+    "pivot": "shoulder",
+    "moves": "rotate",
+    "range": "±10 deg (est)",
+    "notes": "short block holding reins, hidden mostly behind neck"
+   },
+   {
+    "part": "hanging sign (prop)",
+    "pivot": "two chain tops on the overhead bar",
+    "moves": "rotate (damped pendulum) + bar translate",
+    "range": "enters -21 deg, peaks +5.4 / -7.7 deg, rests -2 deg",
+    "notes": "see typography.hanging_prop_pendulum: period 1.5 s, tau 0.8 s; chains are rigid straight lines"
+   },
+   {
+    "part": "spur rowel (prop)",
+    "pivot": "wheel centre",
+    "moves": "rotate continuous",
+    "range": "~2.5 deg per unique frame (~60 deg/s) counter-clockwise, measured f556-575",
+    "notes": "spins under the hold; secondary motion"
+   },
+   {
+    "part": "hat (symbol prop)",
+    "pivot": "crown centre",
+    "moves": "translate on arc + rotate",
+    "range": "from -36 deg to +8 deg over 25 f while falling ~500 px down-left, ease-out; lands with no bounce",
+    "notes": "navy contact shadow scales up under it as it lands (f1011-1048)"
+   },
+   {
+    "part": "animal eye (cow)",
+    "pivot": "eye centre",
+    "moves": "lid mask slides down (swap/mask)",
+    "range": "open half-disc -> half closed over ~30 f (f800-830)",
+    "notes": "only feature allowed on any figure; single yellow/orange eye"
+   },
+   {
+    "part": "cream horse (era shot)",
+    "pivot": "hind hooves",
+    "moves": "rotate",
+    "range": "rear-up ~45 deg (est) over 12 f (f200-212)",
+    "notes": "exit gesture before the vertical push transition"
+   }
+  ],
+  "pose_method": "in-betweened (smooth tweens between key poses, no held drawings); characters loop cycles, props use procedural physics (pendulum, spin)",
+  "frame_rate": {
+   "unique_fps": 24,
+   "on": "ones (one duplicate every 5th frame in the 30 fps file = 24 fps pulled up; no twos stepping anywhere, incl. walk cycle)"
+  },
+  "cycles": [
+   {
+    "name": "horse walk/canter (in place, world almost static)",
+    "period_frames": "17 f @30 = 0.57 s (~14 f @24), measured by mask self-similarity f596-628",
+    "amplitude": "body bob 35 px@1280 p-p; nose 72 px@720 p-p; horse drifts forward only ~0.3 px/frame"
+   },
+   {
+    "name": "tiny rider gallop on hill crest (hook)",
+    "period_frames": "est 12-16 f @30 (too small to measure; hill push masks it)",
+    "amplitude": "est"
+   },
+   {
+    "name": "spur rowel spin",
+    "period_frames": "~150 f @24 per revolution",
+    "amplitude": "continuous"
+   },
+   {
+    "name": "sparkle twinkle",
+    "period_frames": "~20 f @30 (f716-736)",
+    "amplitude": "scale 0 -> 1 -> 0, 4-point star"
+   },
+   {
+    "name": "blink",
+    "period_frames": "single slow half-blink 30 f (cow f800-830), not a loop",
+    "amplitude": "lid to 50 %"
+   }
+  ],
+  "acting": {
+   "expression_changes": "none on people (faceless); one eye-lid change on an animal per video at most",
+   "hold_frames_before_cut": "characters keep cycling right up to the cut (no freeze); props hold at rest 0.5-1.5 s before the cut",
+   "overshoot_pct": "0 on characters; props only: pendulum first swing back 26 % of entry angle (+5.4 of -21), drop-in text small bounce",
+   "squash_stretch": "none (rigid cut-out parts)"
+  },
+  "secondary": [
+   "tail flick once per cycle",
+   "horse neck nod in phase with body bob",
+   "spur rowel spin",
+   "dust rings expand (plum -> cream outline, f188-204)",
+   "steam puffs from train funnel",
+   "4-point sparkles twinkle",
+   "hat contact shadow grows on landing",
+   "fridge door swing reveals light cone"
+  ],
+  "prop_attach": "props are separate cut-out layers parented to one pivot (sign -> bar, rowel -> boot, hat -> head layer or free when falling); characters ride vehicles/animals by parenting the whole rider group to the mount's body",
+  "rig_recipe": "1) From the Flow character sheet take a SIDE-PROFILE flat silhouette (single plum or cream fill, no outline, no face). 2) Cut into layers: body/barrel, neck+head, 4 x (upper leg, lower leg+hoof), tail, rider torso+head+hat, rider arm. 3) Set pivots: hips/shoulders on the body, knees mid-leg, neck at withers, tail at rump, rider at saddle. Hide joints by overlapping rounded ends in the same fill colour. 4) Key a 4-pose cycle over 14 frames @24 (contact, down, passing, up), diagonal leg pairs opposite, upper leg ±35 deg, lower leg fold up to 90 deg; body bobs 2.7 % of frame height once per cycle with the neck nodding ±10 deg; tail flicks once per cycle. 5) Tween on ones at 24 fps, linear-ish (sine) in the cycle, no holds. 6) Keep the character in place; move the world very slowly (or not at all) and let the camera do the travelling. 7) Props: one pivot each, physics only (damped pendulum tau 0.8 s, constant spin ~60 deg/s, ease-out falls). 8) Animals may get one eye; people never get features."
+ },
+ "camera_rules": {
+  "default": "never dead still: on holds a very slow drift, either push +0.5 % per ~40 f (f150-190) or vertical slide ~0.2 px/frame (f1130-1205); all bigger moves are ease-OUT (fast start, long settle), measured with ECC affine tracking on 180x320 frames",
+  "by_shot_type": [
+   {
+    "shot_type": "era stamp / giant year",
+    "move": "push-in (scale)",
+    "amount": "+12.3 %",
+    "frames": "20 @30 (f132-152)",
+    "curve_lut_2f": [
+     0,
+     0.18,
+     0.43,
+     0.53,
+     0.69,
+     0.8,
+     0.85,
+     0.92,
+     0.95,
+     0.98,
+     1.0
+    ],
+    "anchor": "frame centre, slight lift (-10 px@1280)",
+    "trigger": "right after the year lands on its VO word",
+    "motion_blur": "none (move is slow enough)",
+    "depth_layers": "1 (flat poster)"
+   },
+   {
+    "shot_type": "reveal / object pops (fridge)",
+    "move": "push-in",
+    "amount": "+9.8 %",
+    "frames": "6 @30 (f844-850)",
+    "curve_lut_2f": [
+     0,
+     0.56,
+     0.74,
+     1.0
+    ],
+    "anchor": "the prop",
+    "trigger": "prop pop-in",
+    "motion_blur": "none",
+    "depth_layers": "1"
+   },
+   {
+    "shot_type": "time passing (calendar world)",
+    "move": "tracked dolly/pan left with slight pull-out",
+    "amount": "-570 px@720 (79 % frame width) + scale -17 %",
+    "frames": "104 @30 (f408-512)",
+    "curve_lut_2f": [
+     0,
+     0.07,
+     0.17,
+     0.25,
+     0.29,
+     0.35,
+     0.37,
+     0.42,
+     0.47,
+     0.49,
+     0.52,
+     0.54,
+     0.57,
+     0.6,
+     0.61,
+     0.64,
+     0.65,
+     0.67,
+     0.68,
+     0.69,
+     0.7,
+     0.71,
+     0.72,
+     0.73,
+     0.74,
+     0.74,
+     0.75,
+     0.75,
+     0.76,
+     0.76,
+     0.76,
+     0.77,
+     0.77,
+     0.78,
+     0.78,
+     0.78,
+     0.79,
+     0.79,
+     0.8,
+     0.8,
+     0.81,
+     0.82,
+     0.82,
+     0.83,
+     0.83,
+     0.85,
+     0.87,
+     0.88,
+     0.9,
+     0.91,
+     0.94,
+     0.98,
+     1.0
+    ],
+    "anchor": "scene centre, 3D world with foreground pillars",
+    "trigger": "enters on the previous wipe, months roll on VO",
+    "motion_blur": "yes on the first ~10 f (edge sharpness -25 %)",
+    "depth_layers": "3 (pillars near, calendar grid mid, header far) - parallax"
+   },
+   {
+    "shot_type": "cause reveal (crane-up multiplane)",
+    "move": "crane up + multiplane push: ground plane drops out of frame, mid (arches) scales ~+30 %, near (rider) ~+45 %, sky decor stays",
+    "amount": "est from frames (ECC fails on layers)",
+    "frames": "~16 @30 (f626-642), ease-out",
+    "curve_lut_2f": "est ease-out 0,0.25,0.55,0.75,0.88,0.95,1",
+    "anchor": "rider",
+    "trigger": "VO mid-sentence ('cutting the need') to reveal the cause object above",
+    "motion_blur": "mild (sharpness -17 % at peak)",
+    "depth_layers": "4 (sky+clouds, train/arches, rider, ground)"
+   },
+   {
+    "shot_type": "conflict close-up (sun shrink / pull-back)",
+    "move": "pull-back",
+    "amount": "-38.6 %",
+    "frames": "34 @30 (f744-778)",
+    "curve_lut_2f": [
+     0,
+     0.29,
+     0.37,
+     0.46,
+     0.51,
+     0.62,
+     0.75,
+     0.8,
+     0.87,
+     0.89,
+     0.92,
+     0.95,
+     0.96,
+     0.97,
+     0.98,
+     0.99,
+     1.0,
+     1.0
+    ],
+    "anchor": "drifts right/down (+260 px x) as new foreground (post, cow) enters",
+    "trigger": "foreground object wipes in",
+    "motion_blur": "none",
+    "depth_layers": "3 (sun, wire, post/cow)"
+   },
+   {
+    "shot_type": "twist (lone symbol in sand)",
+    "move": "pull-back + rise",
+    "amount": "-23 %",
+    "frames": "26 @30 (f1060-1086)",
+    "curve_lut_2f": [
+     0,
+     0.17,
+     0.3,
+     0.58,
+     0.77,
+     0.83,
+     0.9,
+     0.93,
+     0.96,
+     0.98,
+     0.99,
+     0.99,
+     1.0,
+     1.0
+    ],
+    "anchor": "the symbol prop",
+    "trigger": "answer text ('Not Exactly.') drops in",
+    "motion_blur": "none",
+    "depth_layers": "2 (dunes, hat)"
+   },
+   {
+    "shot_type": "ending (book page)",
+    "move": "pull-back (expo-out)",
+    "amount": "-46 %",
+    "frames": "26 @30 (f1320-1346)",
+    "curve_lut_2f": [
+     0,
+     0.34,
+     0.56,
+     0.63,
+     0.72,
+     0.79,
+     0.82,
+     0.86,
+     0.88,
+     0.92,
+     0.94,
+     0.95,
+     0.98,
+     1.0
+    ],
+    "anchor": "page centre, drifts +180 px x / +275 px y",
+    "trigger": "cut on the first word of the closing sentence",
+    "motion_blur": "none",
+    "depth_layers": "2 (table, book)"
+   },
+   {
+    "shot_type": "music-only tail hold",
+    "move": "slow pull-back",
+    "amount": "-13.4 %",
+    "frames": "60 @30 (f1471-1531) then still",
+    "curve_lut_2f": [
+     0,
+     0.09,
+     0.24,
+     0.31,
+     0.42,
+     0.52,
+     0.56,
+     0.63,
+     0.66,
+     0.71,
+     0.76,
+     0.78,
+     0.82,
+     0.83,
+     0.86,
+     0.89,
+     0.9,
+     0.92,
+     0.93,
+     0.94,
+     0.96,
+     0.96,
+     0.97,
+     0.98,
+     0.99,
+     0.99,
+     0.99,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "anchor": "closed book",
+    "trigger": "VO ends",
+    "motion_blur": "none",
+    "depth_layers": "2"
+   },
+   {
+    "shot_type": "modern answer (field rise)",
+    "move": "tilt-up / ground plane rises from bottom",
+    "amount": "field rises ~45 % of frame height (est)",
+    "frames": "~26 @30 (f1099-1125) ease-out",
+    "curve_lut_2f": "est ease-out",
+    "anchor": "horizon",
+    "trigger": "hard cut on 'Today'",
+    "motion_blur": "yes first 3 f (sharpness -27 %)",
+    "depth_layers": "3 (sky, field, props)"
+   }
+  ],
+  "transitions_camera": "speed is carried into the next shot as layer movement, not camera whips: vertical push (scene slides down 8 f, next card rises from bottom), panel wipe (leftward energy continues as the calendar dolly-left), light flood, page flip. Hard cuts land on a static-start frame and the new shot begins its ease-out move within 0-4 f.",
+  "shake": "none (frame-to-frame residual <1 px on holds)",
+  "forbidden": [
+   "handheld shake",
+   "whip pans with blur streaks",
+   "rotation/dutch roll of the camera",
+   "ease-in starts (moves never accelerate from rest; all ease-out)",
+   "dead-still holds longer than ~1 s",
+   "orbit/3D camera around a character"
+  ]
+ },
+ "textures_overlays": {
+  "layers": [
+   {
+    "name": "flat colour fills",
+    "type": "grade",
+    "order": "under",
+    "blend": "normal",
+    "opacity": 1.0,
+    "size_or_scale": "whole frame, 4-5 palette colours",
+    "animated": "static",
+    "measured": "strip samples: sky/field constant to ±1 level across the frame"
+   },
+   {
+    "name": "edge colour gradient",
+    "type": "grade",
+    "order": "over",
+    "blend": "normal (gradient fill on the background layer)",
+    "opacity": "0->100 %",
+    "size_or_scale": "bottom ~25 % of frame, orange #EC9A46 -> crimson #E03C42 (sign shot f60: y 960->1248 rgb 236,153,71 -> 224,60,66); pale sand top->mid gradient in twist",
+    "animated": "static",
+    "measured": "vertical RGB strip profiles"
+   },
+   {
+    "name": "soft blurred shadow/shade",
+    "type": "glow",
+    "order": "over",
+    "blend": "multiply (est)",
+    "opacity": "est 40-60 %",
+    "size_or_scale": "large radius (~40-80 px@720) dark plum/navy shading around props (spur, boot)",
+    "animated": "static",
+    "measured": "visual crop f560"
+   },
+   {
+    "name": "long hard drop shadows / extrusions",
+    "type": "border",
+    "order": "under the object",
+    "blend": "normal",
+    "opacity": 1.0,
+    "size_or_scale": "plum offset 2-4 % of object size (year numerals, book, hat shadow)",
+    "animated": "static (shadow grows with landing props)",
+    "measured": "frames f190, f1390"
+   },
+   {
+    "name": "film grain",
+    "type": "grain",
+    "order": "over",
+    "blend": "overlay",
+    "opacity": "very faint: high-pass sd 0.2-0.6 levels (8-bit) on flat areas, at the compression floor",
+    "size_or_scale": "1-2 px",
+    "animated": "per unique frame (est; temporal residual correlation 0.6-0.99, compression-dominated)",
+    "measured": "64x64 flat patches, high-pass sigma 3"
+   },
+   {
+    "name": "dust specks",
+    "type": "dust",
+    "order": "over",
+    "blend": "normal",
+    "opacity": "~70 %, colour orange-brown on sand",
+    "size_or_scale": "2-3 px@720 dots, ~20 per 256x256 px (≈ 280 per frame) in the twist sand shot; sparse (10-50 per frame) elsewhere",
+    "animated": "per frame / on ones (positions re-randomised; consecutive-frame overlap ~0)",
+    "measured": "blackhat blob count on flat areas, f1020-1027"
+   },
+   {
+    "name": "light cone / glow",
+    "type": "light leak",
+    "order": "over",
+    "blend": "screen (est)",
+    "opacity": "cone solid orange #EC9A46, floor light cream #FCD3A9",
+    "size_or_scale": "one shot (fridge) floods to 90 % of frame as a transition",
+    "animated": "door swing f856-872, flood f908-916",
+    "measured": "decode + frames"
+   },
+   {
+    "name": "motion blur",
+    "type": "DOF blur",
+    "order": "over",
+    "blend": "normal",
+    "opacity": "-",
+    "size_or_scale": "directional on moves >20 px/frame only",
+    "animated": "per frame",
+    "measured": "99.5th pct Sobel magnitude drops 17-27 % during fast moves (f410, f634, f1100)"
+   }
+  ],
+  "grade": {
+   "black_point": "navy #020427 (luma ~6); p0.1 luma 6, no pure black elsewhere",
+   "white_point": "cream #FCD3A9 (luma ~218, p99.9 223); no pure white",
+   "saturation": "very high: mean HSV S 0.71 (0.43 twist sand shot - 0.84)",
+   "tint": "warm (red channel dominates, blue max 233); dusk crimson/orange",
+   "contrast_curve": "flat graphic: hard 5-colour posterisation, no midtone curve; contrast comes from plum/navy vs orange/cream"
+  },
+  "per_section": "hook/setup/conflict: flat fills + bottom gradient + faint grain; turn (1900s): navy darkness with soft blurred plum shading; twist: desaturated pale sand gradient + animated dust specks (the only textured shot); ending: muted crimson #D43642 table, flat, long shadows",
+  "forbidden": [
+   "vignette (corners measured equal to centre)",
+   "outlines/strokes on figures",
+   "heavy paper or halftone textures",
+   "scanlines/VHS",
+   "lens flares, bloom halos",
+   "photographic DOF bokeh",
+   "pure white or pure black",
+   "drop-shadow blur on text (text shadows are hard extrusions)"
+  ]
+ }
+}

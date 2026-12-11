@@ -1,0 +1,16 @@
+{
+ "copy": {
+  "tag": "Nice!",
+  "lead": ["You", "made", "a"],
+  "big": "video",
+  "bar_main": "Your edit",
+  "bar_other": "Their edit",
+  "list": ["pacing", "hook", "story", "feeling"],
+  "line": ["let's", "make", "them", "see"],
+  "tag2": "why it",
+  "big2": "works",
+  "brand": "editOS",
+  "brand_tag": "pro"
+ },
+ "colors": { "accent": "#ff5ab4" }
+}

@@ -1,0 +1,33 @@
+{
+ "topic": "The Inspector (wordless): a strict train ticket inspector catches a poor kid without a ticket, notices worn shoes, a hospital appointment slip and a lunch box with one roti, pays the fine himself, ends alone on the platform.",
+ "palette": "r05 silent_twist_short",
+ "vo": "none (palette narration.mode = none); synthetic music+SFX stand-in score",
+ "hook_text_s": 0.5,
+ "turning_point_s": 21.27,
+ "beats": [
+  {"beat":"hook","start_s":0.0,"end_s":3.77,"filled":"A strict ticket inspector strides up to the night carriage door with his ticket punch raised (intent); sleeping moon with z z z; warm windows on blue night."},
+  {"beat":"setup","start_s":3.77,"end_s":11.27,"filled":"He gets in (door swing ease-out), demands a ticket, pose-pops into a triumphant 'caught you' pose (8.80 s); through his eyes (POV pan) the kid's corner is bare: patched hood, torn bag, empty bottle."},
+  {"beat":"conflict","start_s":11.27,"end_s":21.27,"filled":"He opens the orange fine book -> eyeline down -> object 1: worn shoes (hole, flapping sole) -> panic close-up on the bright card (pop 15.77, sweat); object 2: the kid hands over a hospital appointment slip instead of a ticket -> slip insert + comic fly cut-in."},
+  {"beat":"turning_point","start_s":21.27,"end_s":26.2,"filled":"Object 3, the last straw: the lunch box opens on one roti -> axial cut-in x1.97 -> pop (23.70) -> ??? spiral -> first tear (25.30)."},
+  {"beat":"resolution","start_s":26.2,"end_s":28.57,"filled":"Sobbing, he tears a PAID receipt from his own fine book and leaves it with his own coins next to the sleeping kid's lunch box."},
+  {"beat":"ending","start_s":28.57,"end_s":31.3,"filled":"Held wide: the inspector alone on a bench on the empty night platform, train gone; sleeping moon bookend; hard cut to black, no CTA."}
+ ],
+ "shots": [0.0,3.77,9.03,11.27,12.30,13.33,13.96,17.30,19.20,21.27,23.20,26.20,28.57],
+ "shot_list": [
+  "S1 0.00-3.77 night carriage wide, walk-in ~13 fps (hook)",
+  "S2 3.77-9.03 reverse angle interior, door swing, catch pose pop 8.80",
+  "S3 9.03-11.27 POV pan -405 px/66 f linear, scale 0.991 (eyeline)",
+  "S4 11.27-12.30 MCU opens orange fine book",
+  "S5 12.30-13.33 OTS eyeline down to the kid's feet",
+  "S6 13.33-13.96 insert worn shoes (object 1, 0.63 s)",
+  "S7 13.96-17.30 panic CU on #d9d7d6 card, pop 15.77, sweat 23 fps",
+  "S8 17.30-19.20 kid's hand offers the slip, mumble",
+  "S9 19.20-21.27 insert hospital slip (object 2) + fly gag",
+  "S10 21.27-23.20 lunch box opens, one roti (object 3)",
+  "S11 23.20-26.20 axial cut-in x1.97, pop 23.70, ??? spiral 24.2-25.0, first tear 25.30",
+  "S12 26.20-28.57 sorrow card #373132, pays with own money + receipt",
+  "S13 28.57-31.27 alone on night platform; 1 black frame"
+ ],
+ "pose_pops_s": [8.80, 15.77, 23.70],
+ "sfx_s": {"steps":[1.3,1.86,2.39],"door":3.8,"sting":8.5,"reveal":13.45,"scream":[15.28,16.62],"mumble":[17.3,20.6],"huh":21.1,"hah":25.0}
+}

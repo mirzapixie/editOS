@@ -1,0 +1,23 @@
+# lang en p=1.00
+  0.00-  4.68 People became so obsessed with one flower, they started trading houses for it.
+   words: People@0.00 became@0.30 so@0.64 obsessed@1.12 with@1.58 one@1.90 flower,@2.22 they@2.92 started@3.04 trading@3.34 houses@3.62 for@4.12 it.@4.48
+  4.84-  8.94 In 17th century Netherlands, tulip bulbs became incredibly valuable.
+   words: In@4.84 17th@4.94 century@5.86 Netherlands,@5.86 tulip@6.68 bulbs@6.96 became@7.18 incredibly@7.62 valuable.@8.32
+  9.22- 13.10 During tulip mania, rare bulbs were traded at extraordinary prices,
+   words: During@9.22 tulip@9.40 mania,@9.82 rare@10.50 bulbs@10.68 were@11.08 traded@11.28 at@11.58 extraordinary@11.82 prices,@12.42
+ 13.32- 15.34 as people hoped to sell them for even more.
+   words: as@13.32 people@13.42 hoped@13.66 to@13.92 sell@14.12 them@14.32 for@14.52 even@14.70 more.@14.98
+ 15.72- 17.12 Then, confidence collapsed.
+   words: Then,@15.72 confidence@16.24 collapsed.@16.60
+ 17.66- 21.12 Prices fell rapidly, leaving many traders with huge losses.
+   words: Prices@17.66 fell@17.88 rapidly,@18.28 leaving@19.12 many@19.30 traders@19.64 with@20.00 huge@20.26 losses.@20.68
+ 21.50- 24.66 Historians still debate how extreme the mania really was,
+   words: Historians@21.50 still@22.04 debate@22.32 how@22.64 extreme@22.94 the@23.48 mania@23.68 really@23.98 was,@24.26
+ 24.66- 30.20 but the story became a famous example of how speculation can push prices far beyond reality.
+   words: but@24.66 the@24.92 story@25.04 became@25.36 a@25.68 famous@25.88 example@26.20 of@26.70 how@27.04 speculation@27.20 can@27.74 push@28.22 prices@28.50 far@28.92 beyond@29.36 reality.@29.62
+ 30.54- 33.22 It wasn't gold, it wasn't land, it was a flower.
+   words: It@30.54 wasn't@30.56 gold,@30.86 it@31.46 wasn't@31.56 land,@31.90 it@32.50 was@32.62 a@32.74 flower.@32.84
+ 34.16- 35.72 Some editors rewatch this.
+   words: Some@34.16 editors@34.40 rewatch@34.78 this.@35.42
+ 35.96- 38.94 Others open the project file on earnedits.com
+   words: Others@35.96 open@36.16 the@36.62 project@36.72 file@37.08 on@37.44 earnedits@37.76 .com@38.40

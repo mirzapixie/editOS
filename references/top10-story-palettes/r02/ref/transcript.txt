@@ -1,0 +1,21 @@
+# lang en p=1.00
+  0.00-  3.26 What if aging was never the problem, but the fear of it was?
+   words: What@0.00 if@0.24 aging@0.40 was@0.68 never@1.00 the@1.36 problem,@1.54 but@2.12 the@2.26 fear@2.38 of@2.72 it@2.88 was?@3.00
+  3.78-  6.52 For decades, the beauty industry turned wrinkles into flaws
+   words: For@3.78 decades,@3.86 the@4.48 beauty@4.54 industry@4.74 turned@5.18 wrinkles@5.52 into@5.92 flaws@6.16
+  6.52-  8.44 and aging into something to fight.
+   words: and@6.52 aging@7.12 into@7.46 something@7.74 to@8.04 fight.@8.20
+  9.16- 12.22 And once you feared getting older, there was always something to sell you.
+   words: And@9.16 once@9.22 you@9.44 feared@9.62 getting@9.96 older,@10.22 there@10.76 was@10.82 always@10.96 something@11.28 to@11.54 sell@11.76 you.@11.98
+ 12.58- 14.36 Creams, serums, treatments.
+   words: Creams,@12.58 serums,@13.28 treatments.@14.08
+ 14.92- 17.54 Skin care can improve your skin, but it can't stop time.
+   words: Skin@14.92 care@15.02 can@15.28 improve@15.48 your@15.76 skin,@15.94 but@16.50 it@16.62 can't@16.72 stop@17.02 time.@17.16
+ 17.84- 19.32 The industry didn't invent aging.
+   words: The@17.84 industry@17.90 didn't@18.26 invent@18.66 aging.@18.90
+ 19.60- 21.76 It just learned how to profit from your fear of it.
+   words: It@19.60 just@19.66 learned@19.84 how@20.08 to@20.26 profit@20.34 from@20.70 your@21.02 fear@21.16 of@21.44 it.@21.62
+ 21.76- 22.54 Editors.
+   words: Editors.@21.76
+ 22.80- 26.32 Grab the After Effects project file on earnedits.com.
+   words: Grab@22.80 the@22.96 After@23.20 Effects@23.54 project@23.88 file@24.32 on@24.74 earnedits@25.02 .com.@25.76

@@ -1,0 +1,84 @@
+{
+ "file": "test_r10.mp4",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30.0,
+ "duration_s": 68.49,
+ "ideal_length_s": [
+  60,
+  95
+ ],
+ "length_ok": true,
+ "measured_cuts": 16,
+ "declared_shots": 12,
+ "avg_shot_s": 4.03,
+ "palette_avg_shot_s": 7.91,
+ "shot_len_ok": false,
+ "min_shot_s": 0.3,
+ "max_shot_s": 11.67,
+ "beats": [
+  {
+   "beat": "hook",
+   "luma": 167.3,
+   "sat": 0.354,
+   "share_pct": 5.8
+  },
+  {
+   "beat": "setup",
+   "luma": 150.8,
+   "sat": 0.342,
+   "share_pct": 9.0
+  },
+  {
+   "beat": "rising_action_path_A",
+   "luma": 166.3,
+   "sat": 0.492,
+   "share_pct": 20.1
+  },
+  {
+   "beat": "turning_point_path_A_payoff",
+   "luma": 153.4,
+   "sat": 0.557,
+   "share_pct": 4.6
+  },
+  {
+   "beat": "conflict_path_B_fears",
+   "luma": 163.1,
+   "sat": 0.365,
+   "share_pct": 25.9
+  },
+  {
+   "beat": "resolution_path_B_fate",
+   "luma": 153.2,
+   "sat": 0.293,
+   "share_pct": 12.2
+  },
+  {
+   "beat": "ending_moral",
+   "luma": 177.1,
+   "sat": 0.266,
+   "share_pct": 22.4
+  }
+ ],
+ "palette_beat_share_pct": {
+  "hook": 5.3,
+  "setup": 7.2,
+  "rising_action_path_A": 22.1,
+  "turning_point_path_A_payoff": 5.2,
+  "conflict_path_B_fears": 27.3,
+  "resolution_path_B_fate": 13.6,
+  "ending_moral": 19.0
+ },
+ "turn_is_darkest": true,
+ "color_coverage_pct_within_40": {
+  "primary": 20.35,
+  "secondary": 11.47,
+  "accent": 0.12,
+  "background": 16.59,
+  "text": 12.7
+ },
+ "first_cut_s": 4.3,
+ "turning_point_pct": 34.9
+}

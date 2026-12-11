@@ -1,0 +1,36 @@
+{
+ "topic": "Britain's 1840s Railway Mania: railway share prices soared, then crashed in 1846-47; many investors lost fortunes, yet much of the track got built.",
+ "palette": "r06 caricature_diorama_chronicle",
+ "vo_text_file": "vo.txt",
+ "tts": "piper en_US-ryan-high, length-scale 1.12, sentence-silence 0.12",
+ "wpm_speech": 174.5,
+ "hook_text_s": 1.94,
+ "turning_point_s": 16.88,
+ "beats": [
+  {"beat":"hook","start_s":0.0,"end_s":2.80,"vo":"People became so obsessed with one invention,","template_fill":{"object":"invention (the railway)","they ___":"bet their life savings on it"}},
+  {"beat":"setup","start_s":2.80,"end_s":11.56,"vo":"they bet their life savings on it. They started trading their savings for railway shares. In nineteenth century Britain, railway shares became incredibly valuable.","template_fill":{"trading ___":"their savings","era":"XIX century Britain","value":"railway shares"}},
+  {"beat":"conflict","start_s":11.56,"end_s":16.88,"vo":"During Railway Mania, shares traded at crazy prices, as people hoped to sell for even more.","template_fill":{"mania":"Railway","prices":"crazy","hoped to":"sell for even more"}},
+  {"beat":"turning_point","start_s":16.88,"end_s":18.70,"vo":"Then, confidence collapsed."},
+  {"beat":"resolution","start_s":18.70,"end_s":27.10,"vo":"Prices fell for years, leaving many investors with huge losses. Historians still debate how wasteful it really was, since much of the track got built."},
+  {"beat":"ending_cta","start_s":27.10,"end_s":35.20,"vo":"It's a famous example of how hope can push prices far beyond reality. It wasn't the trains, it wasn't the track, it was the hype."}
+ ],
+ "shots": [0.0,2.80,4.44,7.22,9.04,11.56,14.54,16.88,18.70,19.80,22.52,25.32,27.10,31.54,32.72,33.80],
+ "shot_list": [
+  {"t":0.00,"name":"hook hill plate: manic caricature, toy locomotive bursts out, hero leaps","caption":"ONE / INVENTION*","seam_out":"inverted 1-frame flash"},
+  {"t":2.80,"name":"crimson card: grayscale coin sack","caption":"BET THEIR / LIFE SAVINGS*","seam_out":"hard cut"},
+  {"t":4.44,"name":"crimson card: two collage hands swap sack <-> share certificate","caption":"SAVINGS FOR / RAILWAY SHARES*","seam_out":"hard cut"},
+  {"t":7.22,"name":"station street plate: era stamp","caption":"XIX CENTURY / BRITAIN*","seam_out":"hard cut"},
+  {"t":9.04,"name":"share-broker stall plate: certificate, price tag swings in (£££)","caption":"INCREDIBLY* / VALUABLE","seam_out":"white smoke wipe 5 f"},
+  {"t":11.56,"name":"charcoal card: certificate morphs into rising gold bars","caption":"RAILWAY / MANIA*","seam_out":"hard cut"},
+  {"t":14.54,"name":"charcoal: miniature locomotive, gold light beam rises, push-through","caption":"SELL FOR / EVEN MORE*","seam_out":"zoom push-through into beam 12 f (colour match to yellow)"},
+  {"t":16.88,"name":"TURN: flat yellow card, black caps","caption":"CONFIDENCE / COLLAPSED","seam_out":"hard cut"},
+  {"t":18.70,"name":"same stall set (callback), cheap tag £ swings in, desaturated","caption":"PRICES FELL / FOR YEARS*","seam_out":"hard cut"},
+  {"t":19.80,"name":"broken caricature, wilted certificate, lost house with SOLD tag","caption":"HUGE LOSSES*","seam_out":"hard cut"},
+  {"t":22.52,"name":"near-black evidence desk, lamp, magnifier, ledgers","caption":"HOW / WASTEFUL?*","seam_out":"hard cut"},
+  {"t":25.32,"name":"exhibit frame: map of built track","caption":"THE TRACK / GOT BUILT*","seam_out":"hard cut"},
+  {"t":27.10,"name":"hook hill callback, red balloon carries tiny train away","caption":"HOPE BEYOND / REALITY* (180 px)","seam_out":"inverted 1-frame flash"},
+  {"t":31.54,"name":"crimson card: grayscale locomotive","caption":"NOT THE / TRAINS*","seam_out":"inverted 1-frame flash"},
+  {"t":32.72,"name":"crimson card: grayscale rails","caption":"NOT THE / TRACK*","seam_out":"inverted 1-frame flash"},
+  {"t":33.80,"name":"crimson card: giant red locomotive","caption":"THE / HYPE*","seam_out":"end"}
+ ]
+}

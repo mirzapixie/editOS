@@ -1,0 +1,86 @@
+[
+ {
+  "id": "ribbons_typewriter",
+  "prompt": "vintage 1970s electric typewriter, brushed silver and cream metal body, round keys, paper bail, three-quarter front view from slightly above, studio product photo, crisp detail, plain white background, 9:16, no text, no logos, no watermark",
+  "n": 2,
+  "aspect": "9:16"
+ },
+ {
+  "id": "ribbons_stool",
+  "prompt": "plain round wooden bar stool with four legs, warm oak, front view, studio photo, plain white background, 9:16, no text, no logos, no watermark",
+  "n": 2,
+  "aspect": "9:16"
+ },
+ {
+  "id": "ribbons_hill",
+  "prompt": "black and white photo of a soft grassy hill crest filling the lower third, pale overcast sky above, wide, film grain, 9:16, no text, no logos, no watermark",
+  "n": 2,
+  "aspect": "9:16"
+ },
+ {
+  "id": "ribbons_cloud",
+  "prompt": "a single dense dark grey cumulus cloud puff, isolated, black and white photo, plain white background, 9:16, no text, no logos, no watermark",
+  "n": 2,
+  "aspect": "9:16"
+ },
+ {
+  "id": "ribbons_wall",
+  "prompt": "looking straight up a modern office tower facade, repeating window grid converging to the top, monochrome deep red, soft haze, 9:16, no text, no logos, no watermark",
+  "n": 2,
+  "aspect": "9:16"
+ },
+ {
+  "id": "ribbons_hand_give",
+  "prompt": "a man's forearm in a black suit sleeve with white shirt cuff entering from the left edge, open palm facing up, fingers relaxed, side view, studio photo, plain white background, 9:16, no text, no logos, no watermark",
+  "n": 2,
+  "aspect": "9:16"
+ },
+ {
+  "id": "ribbons_hand_hold",
+  "prompt": "a man's hand in a black suit sleeve holding up a vertical yellow and black cylinder spool of typewriter ribbon, fist around the middle, entering from the right, studio photo, plain white background, 9:16, no text, no logos, no watermark",
+  "n": 2,
+  "aspect": "9:16"
+ },
+ {
+  "id": "ribbons_portrait",
+  "prompt": "1980s corporate headshot of a fictional European businessman in his 50s, side-parted brown hair, serious face looking straight into the camera, dark grey suit, white shirt, black tie, chest up, centred, black and white photo with fine grain, plain light grey background, 9:16, no text, no logos, no watermark",
+  "n": 2,
+  "aspect": "9:16"
+ },
+ {
+  "id": "promise_apron",
+  "prompt": "dramatic black and white photo of an airport apron at dusk, long symmetric rows of parked white passenger jets with no livery receding to the horizon, tall floodlight masts, heavy dark storm clouds filling the upper half, wet concrete, film grain, 9:16, no text, no logos, no watermark",
+  "n": 2,
+  "aspect": "9:16"
+ },
+ {
+  "id": "promise_exec",
+  "prompt": "fictional East Asian airline executive in his 50s, grey-streaked hair, thin gold glasses, navy suit, white shirt, patterned tie, smiling and looking off to the right, waist up, three-quarter profile, studio photo, plain white background, 9:16, no text, no logos, no watermark",
+  "n": 2,
+  "aspect": "9:16"
+ },
+ {
+  "id": "promise_engine",
+  "prompt": "front view of a large jet engine nacelle intake, round, fan blades visible, dark metal, studio photo, plain white background, 9:16, no text, no logos, no watermark",
+  "n": 2,
+  "aspect": "9:16"
+ },
+ {
+  "id": "promise_jet",
+  "prompt": "sleek futuristic all-white passenger jet with angular faceted body, exact side view facing left, no livery, no markings, studio photo, plain white background, 9:16, no text, no logos, no watermark",
+  "n": 2,
+  "aspect": "9:16"
+ },
+ {
+  "id": "promise_apron_cool",
+  "prompt": "the same airport apron at night under a cold blue-grey storm sky, rows of parked jets with no livery, floodlights, wet concrete reflecting, desaturated cool tones, film grain, 9:16, no text, no logos, no watermark",
+  "n": 2,
+  "aspect": "9:16"
+ },
+ {
+  "id": "promise_founder",
+  "prompt": "fictional tech founder in his 40s, short dark tousled hair, light stubble, intense neutral stare straight into the camera, black blazer over open white shirt, chest up, centred, dramatic soft light, photo, plain light grey background, 9:16, no text, no logos, no watermark",
+  "n": 2,
+  "aspect": "9:16"
+ }
+]

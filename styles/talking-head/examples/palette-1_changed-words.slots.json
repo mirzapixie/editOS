@@ -1,0 +1,4 @@
+{ "palette": "talking-head-edit-1",
+  "note": "Example: change a few words and the accent colour of palette 1. The voice still says the original words.",
+  "slots": { "copy": { "a_wall1": "AI TWIN", "c_word": "SUBSCRIBERS" },
+             "colors": { "accent": "#12a36b" } } }

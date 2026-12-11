@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Archivo Black';src:url(fonts/ArchivoBlack.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'Montserrat';src:url(fonts/Montserrat800.woff2) format('woff2');font-weight:800}
+@font-face{font-family:'Oswald';src:url(fonts/Oswald.woff2) format('woff2');font-weight:200 700}
+html,body{margin:0;background:#000}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// r03 "Silent Sacrifice Toon" palette test. Every number below comes from r03/palette.json (or PALETTE.md where JSON lacked it; marked MD).
+const FPS=30, DUR=23.833; window.DURATION=DUR;
+const c=document.getElementById('c'); let X=c.getContext('2d');
+window.ready=Promise.all([
+  document.fonts.load("76px 'Archivo Black'"),document.fonts.load("800 25px Montserrat"),
+  document.fonts.load("700 26px Oswald"),document.fonts.load("400 26px Oswald")]);
+// palette colours
+const P={primary:'#706B6B',secondary:'#8EDBEC',accent:'#E39E6C',bg:'#1B2D46',text:'#1E1718',
+ crowd:'#5F5D5E',beige:'#DDB586',glass:'#ABE3F6',boss:'#AA533E',screen:'#5ED0F9',note:'#F6F3C4',
+ wood:'#A4684D',sky2:'#203E5B',train:'#8E5B36',deep:'#0C111B',signText:'#E5EDF2',
+ // hero (MD only)
+ shirt:'#E8ECF0',tie:'#464E78',hair:'#302E2F',skin:'#ECB98C',trous:'#2E2C34',bag:'#772C01'};
+const INK=P.text;
+// shots (frames)
+const S=[0,57,95,170,222,267,311,400,482,523,543,605,687,715];
+// easing (palette: linear / ease-in-out / ease-out, overshoot 0)
+const cl=v=>Math.max(0,Math.min(1,v));
+const lin=v=>cl(v), eio=v=>{v=cl(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2}, eo=v=>1-Math.pow(1-cl(v),3);
+const lerp=(a,b,v)=>a+(b-a)*v;
+function mixHex(a,b,v){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const A=p(a),B=p(b);return 'rgb('+A.map((x,i)=>Math.round(lerp(x,B[i],v))).join(',')+')'}
+function shade(h,k){const p=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)*k);return 'rgb('+p.map(Math.round).join(',')+')'}
+// camera: zoom about a pivot, then offset
+function cam(z,dx=0,dy=0,px=540,py=960){X.translate(px+dx,py+dy);X.scale(z,z);X.translate(-px,-py)}
+function poly(pts,fill,lw=6){X.beginPath();X.moveTo(pts[0],pts[1]);for(let i=2;i<pts.length;i+=2)X.lineTo(pts[i],pts[i+1]);X.closePath();if(fill){X.fillStyle=fill;X.fill()}if(lw){X.lineWidth=lw;X.strokeStyle=INK;X.lineJoin='round';X.stroke()}}
+function rect(x,y,w,h,fill,lw=6,r=0){X.beginPath();X.roundRect?X.roundRect(x,y,w,h,r):X.rect(x,y,w,h);if(fill){X.fillStyle=fill;X.fill()}if(lw){X.lineWidth=lw;X.strokeStyle=INK;X.stroke()}}
+function circ(x,y,r,fill,lw=6){X.beginPath();X.arc(x,y,r,0,Math.PI*2);if(fill){X.fillStyle=fill;X.fill()}if(lw){X.lineWidth=lw;X.strokeStyle=INK;X.stroke()}}
+function ell(x,y,rx,ry,fill,lw=6){X.beginPath();X.ellipse(x,y,rx,ry,0,0,Math.PI*2);if(fill){X.fillStyle=fill;X.fill()}if(lw){X.lineWidth=lw;X.strokeStyle=INK;X.stroke()}}
+function line(x1,y1,x2,y2,lw=6,col=INK){X.beginPath();X.moveTo(x1,y1);X.lineTo(x2,y2);X.lineWidth=lw;X.strokeStyle=col;X.lineCap='round';X.stroke()}
+function vgrad(y0,y1,stops){const g=X.createLinearGradient(0,y0,0,y1);stops.forEach((s,i)=>g.addColorStop(i/(stops.length-1),s));return g}
+function glow(x,y,r,a){const g=X.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(227,158,108,'+a+')');g.addColorStop(1,'rgba(227,158,108,0)');X.fillStyle=g;X.fillRect(x-r,y-r,2*r,2*r)}
+function label(txt){X.save();X.setTransform(1,0,0,1,0,0);X.font="20px sans-serif";X.fillStyle='rgba(255,255,255,.55)';X.fillText('placeholder: '+txt,24,1890);X.restore()}
+
+// ---- hero: nurse mother. origin = feet centre, unit height 1000 (scale s) ----
+// opts: view 'front'|'back', face 'neutral'|'worried'|'bowed'|'frown'|'tired'|'grin'|'masked', props, sway, fist, maskDown(0..1)
+function nurse(x,y,s,o={}){
+  X.save();X.translate(x,y);X.scale(s,s);const L=6/s>12?12:6/Math.max(s,.5);
+  const back=o.view==='back', bow=o.face==='bowed'?40:0, sway=o.sway||0;
+  X.rotate(sway*0.01);
+  // legs
+  rect(-100,-470,85,450,P.trous,L);rect(15,-470,85,450,P.trous,L);
+  X.fillStyle=shade(P.trous,.7);X.fillRect(60,-465,36,440);
+  ell(-58,-12,62,22,'#1d1b20',L);ell(58,-12,62,22,'#1d1b20',L);
+  // bag strap + bag
+  if(!back){line(-110,-800,120,-470,22,P.bag)} else {line(110,-800,-120,-470,22,P.bag)}
+  // torso (uniform)
+  X.save();poly([-125,-820,125,-820,145,-440,-145,-440],P.shirt,L);X.clip();
+  X.fillStyle=shade(P.shirt,.8);X.fillRect(55,-830,100,400);X.restore();poly([-125,-820,125,-820,145,-440,-145,-440],null,L);
+  // belt line
+  line(-140,-470,140,-470,L,INK);
+  if(!back){ // collar trim + lanyard + badge
+    poly([-50,-820,0,-760,50,-820],P.tie,L);line(-45,-810,0,-640,10,P.tie);line(45,-810,0,-640,10,P.tie);rect(-28,-650,56,70,'#ffffff',L,6);
+    X.fillStyle=P.tie;X.fillRect(-18,-640,36,14);
+    // red cross pocket mark
+    X.fillStyle='#c8463c';X.fillRect(70,-700,30,10);X.fillRect(80,-710,10,30);
+  }
+  if(!back){if(o.face!=='bowed')line(!back?110:-110,-800,!back?120:-120,-470,22,P.bag)}
+  rect(back?-175:115,-520,70,95,P.bag,L,8);
+  // arms
+  const armL=o.armL||0, armR=o.armR||0; // raise amounts 0..1
+  X.save();X.translate(-130,-800);X.rotate(0.12-armL*2.2);rect(-30,0,60,330,P.shirt,L,25);circ(0,350,34,P.skin,L);if(o.propL)o.propL();X.restore();
+  X.save();X.translate(130,-800);X.rotate(-0.12+armR*2.2);rect(-30,0,60,330,P.shirt,L,25);
+  if(o.fist){circ(0,350,40,P.skin,L);line(-20,335,20,335,L);line(-20,352,20,352,L)}else circ(0,350,34,P.skin,L);
+  if(o.propR)o.propR();X.restore();
+  // neck + head
+  rect(-28,-860,56,50,P.skin,L);
+  X.save();X.translate(0,-930+bow);
+  if(back){ circ(0,0,100,P.hair,L);circ(0,-95,48,P.hair,L);rect(-60,-120,120,40,'#ffffff',L,10);}
+  else{
+    circ(0,0,100,P.skin,L);
+    // hair cap + bun + nurse cap
+    X.beginPath();X.arc(0,0,100,Math.PI*1.02,Math.PI*1.98);X.lineTo(80,-30);X.quadraticCurveTo(0,-70,-80,-30);X.closePath();X.fillStyle=P.hair;X.fill();X.lineWidth=L;X.strokeStyle=INK;X.stroke();
+    rect(-55,-125,110,38,'#ffffff',L,10);X.fillStyle='#c8463c';X.fillRect(-6,-120,12,28);X.fillRect(-14,-112,28,12);
+    face(o.face||'neutral',o.maskDown);
+  }
+  X.restore();X.restore();
+}
+function face(f,md){
+  const L=6;
+  if(f==='bowed'){line(-50,20,-20,24,L);line(20,24,50,20,L);line(-15,62,15,62,L);return}
+  // eyes
+  if(f==='tired'||f==='grin'||f==='masked'){ // half-closed lids
+    [-40,40].forEach(ex=>{ell(ex,5,16,14,'#fff',4);X.fillStyle=INK;X.beginPath();X.arc(ex,9,7,0,7);X.fill();X.fillStyle=P.skin;X.fillRect(ex-20,-12,40,14);line(ex-18,2,ex+18,2,5)});
+    line(-60,30,-25,34,3,shade(P.skin,.75));line(25,34,60,30,3,shade(P.skin,.75)); // eye bags
+  } else {[-40,40].forEach(ex=>{ell(ex,5,15,18,'#fff',4);X.fillStyle=INK;X.beginPath();X.arc(ex,7,8,0,7);X.fill()})}
+  // brows
+  if(f==='worried'){line(-58,-20,-25,-34,6);line(25,-34,58,-20,6)}
+  else if(f==='frown'){line(-58,-30,-22,-18,7);line(22,-18,58,-30,7)}
+  else if(f==='tired'||f==='masked'){line(-58,-22,-24,-24,5);line(24,-24,58,-22,5)}
+  else if(f==='grin'){line(-58,-26,-24,-30,5);line(24,-30,58,-26,5)}
+  else {line(-58,-26,-24,-26,5);line(24,-26,58,-26,5)}
+  // mouth
+  if(f==='worried'){ell(0,58,16,20,'#5a1e1e',5)}
+  else if(f==='frown'){X.beginPath();X.arc(0,75,26,Math.PI*1.15,Math.PI*1.85);X.lineWidth=6;X.strokeStyle=INK;X.stroke()}
+  else if(f==='grin'){X.beginPath();X.moveTo(-42,48);X.quadraticCurveTo(0,95,42,48);X.closePath();X.fillStyle='#fff';X.fill();X.lineWidth=6;X.strokeStyle=INK;X.stroke();line(-48,44,-38,52,5);line(38,52,48,44,5)}
+  else if(f==='tired'||f==='masked'){line(-18,62,18,62,5)}
+  else line(-16,60,16,60,5);
+  if(md!==undefined && md<1){ // surgical mask (light blue) sliding down with md 0..1
+    const y=lerp(-5,95,md);X.save();X.globalAlpha=1;poly([-88,y+20,88,y+20,72,y+95,-72,y+95],'#cfe6ee',5);line(-80,y+45,80,y+45,3,'#9fbfcc');line(-76,y+68,76,y+68,3,'#9fbfcc');line(-88,y+22,-100,y-10,3,'#9fbfcc');line(88,y+22,100,y-10,3,'#9fbfcc');X.restore();
+  }
+}
+function crowdFig(x,y,s,col){X.save();X.translate(x,y);X.scale(s,s);X.fillStyle=col;X.beginPath();X.arc(0,-930,95,0,7);X.fill();X.beginPath();X.moveTo(-140,-820);X.lineTo(140,-820);X.lineTo(150,0);X.lineTo(-150,0);X.closePath();X.fill();X.restore()}
+function tiffin(){rect(-45,360,90,110,'#b9c0c8',6,10);line(-45,395,45,395,5);line(-45,430,45,430,5);line(-20,355,20,355,8)}
+function umbrella(){rect(-14,330,28,260,'#464E78',6,12);line(0,590,-20,620,8)}
+function charts(n,x,y,lab){for(let i=0;i<n;i++){const yy=y-i*34;rect(x,yy,230,30,'#fbfbf8',4,3);X.fillStyle=INK;X.font="800 25px Montserrat";X.fillText('CHART - '+'ABCDEF'[ (i+lab)%6],x+18,yy+25)}}
+
+// ---------------- shots ----------------
+function bus(t0,dim){ // S1 / S9 (hook mirror)
+  const wall=dim?P.train:P.beige;
+  X.fillStyle=vgrad(0,1920,[shade(wall.length?wall:P.beige,dim?.8:1.05),wall,shade(wall,.85)]);X.fillRect(0,0,1080,1920);
+  // windows
+  const sky=dim?[P.deep,P.sky2]:[P.accent,'#c98d66'];
+  for(let i=0;i<3;i++){rect(40+i*350,330,300,380,vgrad(330,710,sky),8,24)}
+  // grab rail + handles
+  line(0,240,1080,240,14,'#8c8f95');for(let i=0;i<6;i++){line(90+i*180,240,90+i*180,330,6,'#8c8f95');circ(90+i*180,350,20,null,6)}
+  // floor
+  X.fillStyle=shade(wall,.6);X.fillRect(0,1650,1080,270);
+  // crowd (flat grey silhouettes)
+  const n=dim?2:7, cc=dim?shade(P.crowd,.7):P.crowd;
+  const pos=[[150,1780,.95],[930,1790,.95],[300,1560,.75],[790,1560,.75],[60,1520,.7],[1030,1530,.7],[540,1450,.6]];
+  for(let i=pos.length-1;i>=0;i--){if(dim&&i!==2&&i!==5)continue;crowdFig(pos[i][0],pos[i][1],pos[i][2],cc)}
+  nurse(540,1760,dim?1.02:1.0,{view:'front',face:dim?'tired':'neutral',sway:Math.sin(t0*3)*(dim?1.5:1),propL:tiffin,propR:umbrella});
+  if(dim){X.fillStyle='rgba(12,17,27,.28)';X.fillRect(0,0,1080,1920)}
+}
+function hospitalExt(){
+  X.fillStyle=vgrad(0,1920,[P.secondary,P.glass,'#e6f6fb']);X.fillRect(0,0,1080,1920);
+  // building
+  rect(90,420,900,1300,'#d6dde3',8);X.fillStyle='#bcc6ce';X.fillRect(700,424,286,1292);
+  for(let r=0;r<5;r++)for(let k=0;k<4;k++)rect(150+k*210,700+r*190,150,120,vgrad(0,1920,[P.glass,P.secondary]),6,4);
+  // slate sign (Archivo Black 76 px, white on slate)
+  rect(260,480,560,150,'#3d4752',8,10);
+  X.font="76px 'Archivo Black'";X.fillStyle=P.signText;X.textAlign='center';X.fillText('HOSPITAL',540,583);X.textAlign='left';
+  // doors
+  rect(410,1420,260,300,vgrad(1420,1720,[P.glass,'#7fbfd4']),8,4);line(540,1420,540,1720,6);
+  X.fillStyle='#9aa4ab';X.fillRect(0,1716,1080,204);
+  nurse(560,1880,.95,{view:'back'});
+}
+function station(t,opt={}){ // grey ward + cyan glass + nurse station desk
+  X.fillStyle=P.primary;X.fillRect(0,0,1080,1920);
+  // cyan glass partition (palette secondary)
+  rect(60,260,420,560,vgrad(260,820,[P.glass,P.secondary]),8,6);line(270,260,270,820,6);
+  // outside window: sky (night -> pre-dawn during timelapse)
+  const sv=opt.sky??0;
+  rect(600,260,420,560,vgrad(260,820,[mixHex(P.deep,P.bg,sv),mixHex(P.sky2,'#3b5f86',sv)]),8,6);
+  if(sv>0){X.fillStyle=mixHex(P.sky2,P.accent,sv*.6);X.globalAlpha=sv*.7;X.fillRect(604,770,412,46);X.globalAlpha=1}
+  line(810,260,810,820,6);
+  // clock
+  const hr=opt.hour??11;circ(540,170,70,'#f3f3ef',6);
+  const ha=(hr/12)*Math.PI*2-Math.PI/2, ma=(hr%1)*Math.PI*2-Math.PI/2;
+  line(540,170,540+Math.cos(ha)*36,170+Math.sin(ha)*36,7);line(540,170,540+Math.cos(ma)*55,170+Math.sin(ma)*55,4);
+  // desk
+  rect(-20,1300,1120,700,'#cfd3d6',8);X.fillStyle='#b2b7bb';X.fillRect(-14,1300,1108,60);line(-20,1360,1100,1360,6);
+}
+function s3(f){ // nurse station: pile dumped, worried face, push-in 20 f eio at f134-154 (+21.4%)
+  const z=1+0.214*eio((f-39)/20); X.save();cam(z,0,0,540,900); // abs f134-154
+  station(0,{hour:11});
+  nurse(540,1700,.95,{view:'front',face:f<18?'neutral':'worried'});
+  rect(-20,1420,1120,600,'#cfd3d6',8);X.fillStyle='#b2b7bb';X.fillRect(-14,1420,1108,50);
+  // helper arm drops pile (linear, no bounce)
+  const drop=lin((f-5)/10), y=lerp(700,1410,drop);
+  if(f<24){X.save();rect(820,y-260,90,300,'#cfe6ee',6,30);X.restore()}
+  charts(6,300,y-10,0);charts(4,560,f<10?-500:1400,2);
+  X.restore();
+}
+function s4(f){ // over-shoulder: doctor shouts behind DOCTOR nameplate, red-wood room
+  X.fillStyle=vgrad(0,1920,[shade(P.boss,1.1),P.boss,shade(P.boss,.75)]);X.fillRect(0,0,1080,1920);
+  rect(120,300,300,420,shade(P.wood,.85),8,6);for(let i=0;i<4;i++)line(140,380+i*90,400,380+i*90,5);// shelf
+  // doctor
+  X.save();X.translate(640,1350);X.scale(1.05,1.05);
+  poly([-170,-560,170,-560,200,0,-200,0],'#f4f4f2',6);line(0,-560,0,0,5);poly([-50,-560,0,-470,50,-560],'#7aa6b8',5);
+  line(-60,-540,-80,-380,8,'#3a3a3a');line(60,-540,80,-380,8,'#3a3a3a');circ(-80,-370,14,'#888',5);
+  rect(-25,-620,50,70,P.skin,6);circ(0,-700,110,P.skin,6);
+  X.beginPath();X.arc(0,-700,110,Math.PI*1.05,Math.PI*1.95);X.closePath();X.fillStyle='#4a3b33';X.fill();X.stroke();
+  // angry brows, shouting mouth: poses held 4 f
+  line(-70,-735,-25,-715,9);line(25,-715,70,-735,9);circ(-45,-695,9,INK,0);circ(45,-695,9,INK,0);
+  const pose=Math.floor(f/4)%3;ell(0,-635,[34,26,38][pose],[30,18,40][pose],'#5a1e1e',6);
+  // pointing arm
+  X.save();X.translate(170,-520);X.rotate(-0.9-(pose===1?0.08:0));rect(-30,0,60,280,'#f4f4f2',6,25);circ(0,300,32,P.skin,6);X.restore();
+  X.restore();
+  // desk + nameplate (Archivo Black 76)
+  rect(-20,1320,1120,700,P.wood,8);X.fillStyle=shade(P.wood,.8);X.fillRect(-14,1320,1108,50);
+  rect(520,1190,400,130,'#3d4752',8,8);X.font="76px 'Archivo Black'";X.fillStyle=P.signText;X.textAlign='center';X.fillText('DOCTOR',720,1282);X.textAlign='left';
+  // foreground: nurse's back shoulder (over-shoulder), dark, large
+  X.save();X.translate(150,2350);X.scale(1.9,1.9);nurse(0,0,1,{view:'back'});X.restore();
+}
+function s5(f){ // reverse: head bowed, push-in +17.9% + tilt-up 72 px, 51 f ease-out
+  const v=eo(f/51);X.save();cam(1+0.179*v,0,72*v,540,700);
+  X.fillStyle=vgrad(0,1920,[shade(P.boss,1.05),P.boss,shade(P.boss,.7)]);X.fillRect(0,0,1080,1920);
+  rect(700,250,300,420,shade(P.wood,.85),8,6);
+  nurse(540,2100,1.35,{view:'front',face:'bowed'});
+  X.restore();
+}
+function s6(f){ // back at station, frown + clenched fist, slow push +4% linear
+  X.save();cam(1+0.04*lin(f/44),0,0,540,1100);
+  station(0,{hour:1});
+  nurse(540,1950,1.15,{view:'front',face:'frown',fist:true,armR:0.0});
+  rect(-20,1480,1120,600,'#cfd3d6',8);
+  charts(5,120,1440,1);
+  // clenched fist on desk in foreground
+  circ(760,1490,62,P.skin,6);line(725,1470,795,1470,6);line(725,1495,795,1495,6);line(725,1518,790,1518,6);rect(722,1530,96,420,P.shirt,6,20);
+  X.restore();
+}
+// insert: note sharp -> rack focus (10 f) to child's drawing; drift 42 px over 90 f linear
+const OFF=[document.createElement('canvas'),document.createElement('canvas')];OFF.forEach(o=>{o.width=1080;o.height=1920});
+function drawingBG(g){ // locker + child's crayon drawing
+  const S0=X;X=g;
+  X.fillStyle=vgrad(0,1920,['#8a9aa6',P.primary]);X.fillRect(0,0,1080,1920);
+  rect(80,120,920,1250,'#9aa9b4',8,6);line(540,120,540,1370,6);
+  rect(220,260,640,820,'#ffffff',6,4);
+  // crayon drawing: sun, mom in white with red cross cap, small kid, heart, "MY MOM"
+  X.lineWidth=10;X.strokeStyle='#f2b51c';X.beginPath();X.arc(760,370,55,0,7);X.stroke();for(let i=0;i<8;i++){const a=i*Math.PI/4;line(760+Math.cos(a)*75,370+Math.sin(a)*75,760+Math.cos(a)*105,370+Math.sin(a)*105,8,'#f2b51c')}
+  X.lineWidth=9;X.strokeStyle='#3a6fd8';X.beginPath();X.arc(430,560,60,0,7);X.stroke();X.strokeStyle='#d8433a';line(395,490,465,490,9,'#d8433a');line(430,470,430,505,9,'#d8433a');
+  poly([370,620,490,620,520,880,340,880],null,0);X.lineWidth=9;X.strokeStyle='#3a6fd8';X.stroke();
+  line(390,880,390,980,9,'#3a6fd8');line(470,880,470,980,9,'#3a6fd8');line(510,700,600,780,9,'#3a6fd8');
+  X.strokeStyle='#2c9a4a';X.beginPath();X.arc(640,700,42,0,7);X.stroke();poly([605,745,675,745,690,900,590,900],null,0);X.stroke();line(615,900,615,970,9,'#2c9a4a');line(665,900,665,970,9,'#2c9a4a');line(605,780,600,780,9,'#2c9a4a');
+  X.fillStyle='#e0464f';X.beginPath();X.moveTo(540,640);X.bezierCurveTo(500,600,480,650,540,690);X.bezierCurveTo(600,650,580,600,540,640);X.fill();
+  X.font="700 72px Oswald";X.fillStyle='#e0464f';X.fillText('MY MOM',400,1050);
+  X.fillStyle=shade(P.primary,.8);X.fillRect(0,1370,1080,600);
+  X=S0;
+}
+function noteFG(g){
+  const S0=X;X=g;X.clearRect(0,0,1080,1920);
+  // cyan monitor corner (palette turn colour) bottom-left, note taped on it
+  rect(-60,1050,760,700,'#2b3440',10,20);rect(-20,1090,680,520,vgrad(1090,1610,[P.screen,'#3ab3e0']),6,6);
+  X.save();X.translate(560,1180);X.rotate(-0.04);
+  rect(-30,-20,460,420,P.note,6,4);X.fillStyle='rgba(220,220,200,.8)';X.fillRect(160,-40,120,40);
+  X.fillStyle=INK;X.font="700 46px Oswald";X.fillText('IMPORTANT',10,50);line(10,62,250,62,4);
+  X.font="400 34px Oswald";['-> SCHOOL FEE (DEC 10)','-> RENT (DEC 1)','-> BOOKS + UNIFORM','-> EXAM FEE (RS 12,000)'].forEach((s,i)=>X.fillText(s,10,120+i*62));
+  X.restore();
+  X=S0;
+}
+function s7(f){
+  const fr=lin((f-48)/10); // rack focus starts at 11.97 s (f359 abs = 48 in shot)
+  const d=42*lin(f/89);
+  drawingBG(OFF[0].getContext('2d'));noteFG(OFF[1].getContext('2d'));
+  X.save();X.filter=`blur(${lerp(14,0,fr).toFixed(1)}px)`;X.drawImage(OFF[0],-d*.5,0);X.restore();
+  X.save();X.filter=`blur(${lerp(0,16,fr).toFixed(1)}px)`;X.drawImage(OFF[1],-d,0);X.restore();X.filter='none';
+}
+function s8(f){ // time-lapse: 14 f hold, truck right 311 px 64 f eio; clock 11->5; window night -> pre-dawn
+  const v=eio((f-14)/64), p=lin(f/81);
+  X.save();X.translate(-311*v,0);
+  // wide set 1400 px
+  X.fillStyle=P.primary;X.fillRect(-100,0,1600,1920);
+  rect(40,260,380,560,vgrad(260,820,[P.glass,P.secondary]),8,6);
+  rect(980,260,420,560,vgrad(260,820,[mixHex(P.deep,P.bg,p),mixHex(P.sky2,'#3b5f86',p)]),8,6);
+  X.fillStyle=mixHex(P.sky2,P.accent,.6);X.globalAlpha=p*.7;X.fillRect(984,770,412,46);X.globalAlpha=1;line(1190,260,1190,820,6);
+  const hr=11+6*p;circ(690,190,70,'#f3f3ef',6);const ha=(hr/12)*Math.PI*2-Math.PI/2,ma=(hr%1)*Math.PI*2-Math.PI/2;
+  line(690,190,690+Math.cos(ha)*36,190+Math.sin(ha)*36,7);line(690,190,690+Math.cos(ma)*55,190+Math.sin(ma)*55,4);
+  nurse(560+300*v,1620,.8,{view:'front',face:'tired'});
+  rect(-100,1350,1600,700,'#cfd3d6',8);
+  const done=Math.round(8*p);
+  X.fillStyle=INK;charts(8-done,120,1300,0);charts(done,1030,1300,3);
+  // tray labels by position only (no overlay type)
+  X.restore();
+}
+function s10(f){ // cut-in half-closed eyes on the bus
+  X.save();cam(1,-12*lin(f/20),0);
+  X.fillStyle=P.train;X.fillRect(-40,0,1160,1920);
+  rect(-40,200,700,700,vgrad(200,900,[P.deep,P.sky2]),8,10);
+  X.save();X.translate(560,1150);X.scale(3.2,3.2);circ(0,0,100,P.skin,6/3.2);
+  X.beginPath();X.arc(0,0,100,Math.PI*1.02,Math.PI*1.98);X.lineTo(80,-30);X.quadraticCurveTo(0,-70,-80,-30);X.closePath();X.fillStyle=P.hair;X.fill();
+  face('tired');X.restore();
+  X.fillStyle='rgba(12,17,27,.3)';X.fillRect(0,0,1080,1920);X.restore();
+}
+function homeExt(){ // pre-dawn navy, warm windows only warmth
+  X.fillStyle=vgrad(0,1920,[P.deep,P.bg,'#2d4a6b']);X.fillRect(0,0,1080,1920);
+  for(let i=0;i<18;i++){X.fillStyle='rgba(229,237,242,.5)';X.fillRect((i*137)%1080,(i*251)%600+40,3,3)}
+  // house: brick wall navy-shaded
+  rect(80,560,920,1200,'#2a3550',8);for(let r=0;r<20;r++)line(84,600+r*58,996,600+r*58,2,'#222c44');
+  poly([40,580,540,260,1040,580],'#1a2236',8);
+  [[160,800],[700,800]].forEach(([x,y])=>{rect(x,y,220,240,vgrad(y,y+240,['#f3c08f',P.accent]),8,4);line(x+110,y,x+110,y+240,6);line(x,y+120,x+220,y+120,6);
+    glow(x+110,y+120,240,.35)});
+  rect(420,1180,240,520,'#3b2a22',8,6);circ(625,1450,10,'#c9a24c',4);
+  // porch light warm
+  glow(540,1140,260,.4);circ(540,1140,22,'#f7d6a8',5);
+  X.fillStyle='#141c2c';X.fillRect(0,1700,1080,220);
+}
+function s11(f){ // back view walk to door, pull-back -9.7% 60 f linear
+  const z=1.097-0.097*lin(f/60);X.save();cam(z,0,0,540,1300);homeExt();
+  const w=lin(f/61);nurse(540,lerp(1900,1800,w),lerp(.7,.62,w),{view:'back',sway:Math.sin(f*.5)*1.2});X.restore();
+}
+function s12(f){ // front view at door: mask pulled down -> forced grin; pull-back -26.6% 51 f ease-out, then hold
+  const z=1.266-0.266*eo(f/51);X.save();cam(z,0,0,540,780);
+  X.fillStyle=vgrad(0,1920,[P.deep,P.bg,'#2d4a6b']);X.fillRect(0,0,1080,1920);
+  rect(80,140,920,1700,'#2a3550',8);for(let r=0;r<30;r++)line(84,180+r*58,996,180+r*58,2,'#222c44');
+  glow(540,300,700,.45);
+  const md=lin((f-8)/16), fc=f<20?'masked':'grin';
+  nurse(540,2350,1.6,{view:'front',face:fc,maskDown:md});
+  if(f<24){const hy=862+(lerp(-5,95,md)+55)*1.6, hx=540+60*1.6;X.save();X.translate(hx,hy);X.rotate(-0.35);rect(-48,20,96,700,P.shirt,6,40);circ(0,0,54,P.skin,6);line(-30,-20,30,-20,5);X.restore();}
+  X.restore();
+}
+function s13(f){ // back to the door; it opens a crack of warm light, kid silhouette
+  X.fillStyle=vgrad(0,1920,[P.deep,P.bg]);X.fillRect(0,0,1080,1920);
+  rect(200,300,680,1400,'#2a3550',8);
+  const o=lin(f/14);rect(330,420,420,1280,'#ffd9a8',6);X.fillStyle=P.accent;X.fillRect(333,423,414,1274);
+  rect(330+lerp(0,170,o),420,lerp(420,250,o),1280,'#3b2a22',6,4);
+  if(o>.3){X.save();X.globalAlpha=lin((o-.3)/.4);X.fillStyle='#2a1c18';X.beginPath();X.arc(400,1330,50,0,7);X.fill();X.fillRect(360,1380,80,320);X.restore()}
+  nurse(620,2250,1.5,{view:'back'});
+}
+// fades: dip 1 out f82-89, black to f95, in f95-102 ; dip 2 out f164-170, black f170-174, in f174-181 (linear)
+function black(f){
+  if(f>=82&&f<89)return (f-82)/7; if(f>=89&&f<95)return 1; if(f>=95&&f<102)return 1-(f-95)/7;
+  if(f>=164&&f<170)return (f-164)/6; if(f>=170&&f<174)return 1; if(f>=174&&f<181)return 1-(f-174)/7; return 0;
+}
+window.renderFrame=function(t){
+  const F=Math.round(t*FPS);X.setTransform(1,0,0,1,0,0);X.filter='none';X.clearRect(0,0,1080,1920);
+  let i=0;while(i<S.length-2&&F>=S[i+1])i++;const f=F-S[i];
+  const LAB=['crowd/bus BG + nurse','hospital exterior','ward + chart pile','doctor office','nurse bowed','station, fist','fee note + child drawing','time-lapse ward','bus at dawn (dim)','eyes CU','home at pre-dawn','mask -> smile CU','door, kid'];
+  switch(i){
+    case 0:{X.save();cam(1+0.081*lin(f/57));bus(t,false);X.restore();break}
+    case 1:hospitalExt();break;
+    case 2:s3(f);break; case 3:s4(f);break; case 4:s5(f);break; case 5:s6(f);break; case 6:s7(f);break;
+    case 7:s8(f);break;
+    case 8:{X.save();cam(1+0.04*lin(f/41));bus(t,true);X.restore();break}
+    case 9:s10(f);break; case 10:s11(f);break; case 11:s12(f);break; case 12:s13(f);break;
+  }
+  X.setTransform(1,0,0,1,0,0);const b=black(F);if(b>0){X.fillStyle=`rgba(0,0,0,${b})`;X.fillRect(0,0,1080,1920)}
+  label(LAB[i]);
+};
+</script></body></html>

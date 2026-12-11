@@ -1,0 +1,596 @@
+{
+ "note": "Cut-out motion graphics beat library. house = the beat's range on its source clock (s); hits = named moves on that clock. A film is any ordered set of beats; the composer warps each beat onto the VO so every hit lands on its tagged word.",
+ "beats": [
+  {
+   "id": "r_s1",
+   "engine": "retro",
+   "page": "retro/film.html",
+   "start_cue": "s1",
+   "house": [
+    0,
+    1.3
+   ],
+   "hits": {},
+   "cue_names": [
+    "s1"
+   ],
+   "role": [
+    "hook"
+   ],
+   "world": "grid-desk",
+   "wow": "tablet on a grid desk, push-in 1→1.38, rigged twin in the screen, speech bubble pops",
+   "slots": {
+    "s1_bubble": "speech bubble, 2–4 words"
+   },
+   "img": {},
+   "example": "{s1}This editor has",
+   "own_exit": false
+  },
+  {
+   "id": "r_s2",
+   "engine": "retro",
+   "page": "retro/film.html",
+   "start_cue": "s2",
+   "house": [
+    1.3,
+    3.66
+   ],
+   "hits": {
+    "s2_slam": 2.36,
+    "s2_write": 2.95
+   },
+   "cue_names": [
+    "s2",
+    "s2_slam",
+    "s2_write"
+   ],
+   "role": [
+    "number",
+    "hook"
+   ],
+   "world": "paper-rings",
+   "wow": "paper-cut rings burst from the twin, zoom kick, base card then red card SLAMS the last digits, yellow handwriting writes on",
+   "slots": {
+    "s2_number": "exactly 3 digits",
+    "s2_hand": "handwritten unit, 2–4 words"
+   },
+   "img": {},
+   "example": "{s2}381 hours {s2_slam}of {s2_write}raw footage.",
+   "own_exit": false
+  },
+  {
+   "id": "r_s3",
+   "engine": "retro",
+   "page": "retro/film.html",
+   "start_cue": "s3",
+   "house": [
+    3.66,
+    7.39
+   ],
+   "hits": {
+    "s3_slide": 5.22,
+    "s3_stack": 5.53,
+    "s3_card": 6.6
+   },
+   "cue_names": [
+    "s3",
+    "s3_slide",
+    "s3_stack",
+    "s3_card"
+   ],
+   "role": [
+    "compare"
+   ],
+   "world": "striped-table",
+   "wow": "prop fan swings in, slides off, striped table, grunge word stack, map card slides in on a spring",
+   "slots": {
+    "s3_stack": "4 short lines (list of strings)",
+    "s3_card": "card label, 1–2 words"
+   },
+   "img": {
+    "fan": "prop that swings in (any cut-out)"
+   },
+   "example": "That's more {s3_slide}footage {s3_stack}than a whole film {s3_card}studio shoots.",
+   "own_exit": false
+  },
+  {
+   "id": "r_s4",
+   "engine": "retro",
+   "page": "retro/film.html",
+   "start_cue": "s4",
+   "house": [
+    7.39,
+    9.8
+   ],
+   "hits": {
+    "s4_hero": 7.86,
+    "s4_count1": 8.7,
+    "s4_count2": 8.95,
+    "s4_count3": 9.2,
+    "s4_years": 9.45
+   },
+   "cue_names": [
+    "s4",
+    "s4_hero",
+    "s4_count1",
+    "s4_count2",
+    "s4_count3",
+    "s4_years"
+   ],
+   "role": [
+    "twist"
+   ],
+   "world": "portrait-poster",
+   "wow": "parallax portrait with nodding head, yellow poster type per word, counter cards one/two/three cut on the beat",
+   "slots": {
+    "s4_line1": "2–4 words",
+    "s4_line2": "1–2 words",
+    "s4_n": "1, 2 or 3",
+    "s4_years": "2 words"
+   },
+   "img": {},
+   "example": "{s4}But he's not {s4_hero}posting it. {s4_count1}For {s4_count2}nearly three {s4_years}years,",
+   "own_exit": false
+  },
+  {
+   "id": "r_s5",
+   "engine": "retro",
+   "page": "retro/film.html",
+   "start_cue": "s5",
+   "house": [
+    9.8,
+    14.06
+   ],
+   "hits": {
+    "s5_word": 10.26,
+    "s5_board": 11.26,
+    "s5_boardA": 11.86,
+    "s5_lens": 12.44,
+    "s5_num": 12.86
+   },
+   "cue_names": [
+    "s5",
+    "s5_word",
+    "s5_board",
+    "s5_boardA",
+    "s5_lens",
+    "s5_num"
+   ],
+   "role": [
+    "action"
+   ],
+   "world": "studio-chalkboard",
+   "wow": "twin WALKS in with bob and sway, discs fly, chalkboard drops on its pin and swings, magnifier lens wipe, red number",
+   "slots": {
+    "s5_pre": "2 words",
+    "s5_word": "1 word (verb-ing)",
+    "s5_lens": "2 words",
+    "s5_num": "number, 1–3 digits"
+   },
+   "img": {},
+   "example": "{s5}he's been {s5_word}studying, {s5_board}even as {s5_boardA}short-form views {s5_lens}went up {s5_num}80%.",
+   "own_exit": false
+  },
+  {
+   "id": "r_s6",
+   "engine": "retro",
+   "page": "retro/film.html",
+   "start_cue": "s6",
+   "house": [
+    14.06,
+    19.21
+   ],
+   "hits": {
+    "s6_grab": 14.3,
+    "s6_rest": 15.78,
+    "s6_why": 16.86,
+    "s6_because": 17.58,
+    "s6_before": 18.37
+   },
+   "cue_names": [
+    "s6",
+    "s6_grab",
+    "s6_rest",
+    "s6_why",
+    "s6_because",
+    "s6_before"
+   ],
+   "role": [
+    "contrast"
+   ],
+   "world": "felt-mat-hands",
+   "wow": "two hands grab prints and leave, calm hand lands and presses, lens wipe onto the palm sticker, grey→white type",
+   "slots": {
+    "s6_sticker": "1 word",
+    "s6_line1": "3 words",
+    "s6_line2": "2 words"
+   },
+   "img": {},
+   "example": "{s6}So {s6_grab}while everyone else is posting, he's {s6_rest}waiting. {s6_why}Why? {s6_because}Because he's done {s6_before}this before.",
+   "own_exit": false
+  },
+  {
+   "id": "r_s7",
+   "engine": "retro",
+   "page": "retro/film.html",
+   "start_cue": "s7",
+   "house": [
+    19.21,
+    21.89
+   ],
+   "hits": {
+    "s7_year1": 19.4,
+    "s7_and": 20.29,
+    "s7_year2": 20.53,
+    "s7_hero": 21.03
+   },
+   "cue_names": [
+    "s7",
+    "s7_year1",
+    "s7_and",
+    "s7_year2",
+    "s7_hero"
+   ],
+   "role": [
+    "proof"
+   ],
+   "world": "damask-frame",
+   "wow": "serif In/And with years in green boxes rising, damask wall + gilt frame, word wipe",
+   "slots": {
+    "s7_year1": "4 digits",
+    "s7_year2": "4 digits",
+    "s7_a": "1 word",
+    "s7_b": "1 word"
+   },
+   "img": {},
+   "example": "{s7}In {s7_year1}2016 {s7_and}and {s7_year2}2020, he {s7_hero}waited,",
+   "own_exit": false
+  },
+  {
+   "id": "r_s8",
+   "engine": "retro",
+   "page": "retro/film.html",
+   "start_cue": "s8",
+   "house": [
+    21.89,
+    28.33
+   ],
+   "hits": {
+    "s8_word2": 22.2,
+    "s8_word3": 22.45,
+    "s8_when": 22.72,
+    "s8_line2": 23.19,
+    "s8_hot": 23.55,
+    "s8_now": 24.43,
+    "s8_topic": 24.99,
+    "s8_digits": 25.85,
+    "s8_flip": 26.4,
+    "s8_percent": 26.92
+   },
+   "cue_names": [
+    "s8",
+    "s8_word2",
+    "s8_word3",
+    "s8_when",
+    "s8_line2",
+    "s8_hot",
+    "s8_now",
+    "s8_topic",
+    "s8_digits",
+    "s8_flip",
+    "s8_percent"
+   ],
+   "role": [
+    "number",
+    "payoff"
+   ],
+   "world": "dark-pixel",
+   "wow": "film-strip ring zoom-out, pixel words, red flicker, red pixel digit boxes drop on springs and flip, stamp + head sticker",
+   "slots": {
+    "s8_w1": "1 word",
+    "s8_w2": "1 word",
+    "s8_w3": "1 word",
+    "s8_when": "1 word",
+    "s8_line2": "1 word",
+    "s8_hot": "1 word",
+    "s8_topic": "1–2 words",
+    "s8_num": "3 digits",
+    "s8_unit": "1 word"
+   },
+   "img": {
+    "stamp": "stamp/sticker (cut-out)"
+   },
+   "example": "{s8}then {s8_word2}posted {s8_word3}big {s8_when}when the {s8_line2}trends {s8_hot}exploded. {s8_now}And now, {s8_topic}short-form is at {s8_digits}two hundred and {s8_flip}thirty {s8_percent}percent of long-form.",
+   "own_exit": false
+  },
+  {
+   "id": "r_s9",
+   "engine": "retro",
+   "page": "retro/film.html",
+   "start_cue": "s9",
+   "house": [
+    28.33,
+    36.38
+   ],
+   "hits": {
+    "s9_w2": 28.5,
+    "s9_w3": 28.9,
+    "s9_sit1": 29.68,
+    "s9_sit2": 30.0,
+    "s9_sit3": 30.4,
+    "s9_wait": 31.22,
+    "s9_q": 32.03,
+    "s9_hands": 33.39,
+    "s9_card": 34.91,
+    "s9_card2": 35.25,
+    "s9_card3": 35.41
+   },
+   "cue_names": [
+    "s9",
+    "s9_w2",
+    "s9_w3",
+    "s9_sit1",
+    "s9_sit2",
+    "s9_sit3",
+    "s9_wait",
+    "s9_q",
+    "s9_hands",
+    "s9_card",
+    "s9_card2",
+    "s9_card3"
+   ],
+   "role": [
+    "tension"
+   ],
+   "world": "red-lid",
+   "wow": "red stacking yellow words, head-lid lifts and a drive stack rises, glitch word, clipboard handwriting, hands + falling discs, yellow card slam with shake",
+   "slots": {
+    "s9_high": "3 words (list)",
+    "s9_sit": "3 short lines (list)",
+    "s9_wait": "1 word",
+    "s9_hand": "4 words",
+    "s9_card1": "3 words",
+    "s9_card2": "1 word",
+    "s9_card3": "1 word"
+   },
+   "img": {
+    "drives": "stack that rises out of the head (cut-out)"
+   },
+   "example": "{s9}That's {s9_w2}very {s9_w3}high. {s9_sit1}So he's {s9_sit2}sitting {s9_sit3}on footage, {s9_wait}waiting. {s9_q}The real question is, {s9_hands}does the trend fade first, {s9_card}or does he {s9_card2}start {s9_card3}editing?",
+   "own_exit": false
+  },
+  {
+   "id": "r_s10",
+   "engine": "retro",
+   "page": "retro/film.html",
+   "start_cue": "s10",
+   "house": [
+    36.38,
+    41.5
+   ],
+   "hits": {
+    "s10_line": 37.12,
+    "s10_phone": 37.95,
+    "s10_logo": 38.13
+   },
+   "cue_names": [
+    "s10",
+    "s10_line",
+    "s10_phone",
+    "s10_logo"
+   ],
+   "role": [
+    "cta"
+   ],
+   "world": "sky",
+   "wow": "sky, floating props, EDITORS, phone flies in on a spring, editOS mark pops (brand layers), tagline",
+   "slots": {},
+   "img": {},
+   "example": "{s10}Editors, {s10_line}edit it all on {s10_phone-0.18}{s10_logo}edit O S.",
+   "own_exit": false
+  },
+  {
+   "id": "st_poster",
+   "page": "story/s123.html",
+   "house": [
+    0.0,
+    2.067
+   ],
+   "hits": {},
+   "role": [
+    "hook",
+    "open"
+   ],
+   "world": "poster-statue",
+   "wow": "statue card + giant poster word with paragraphs, slow settle, blur-out",
+   "slots": {
+    "STORYTELLING": "poster word, 1 word (≤13 letters)",
+    "para_tr": "8 short lines",
+    "para_bl": "8 short lines"
+   },
+   "img": {
+    "statue": "statue / hero cut-out, standing or sitting"
+   },
+   "example": "{st_poster}Editing is storytelling.",
+   "engine": "story",
+   "start_cue": "st_poster",
+   "cue_names": [
+    "st_poster"
+   ],
+   "own_exit": true
+  },
+  {
+   "id": "st_decision",
+   "page": "story/s45.html",
+   "house": [
+    6.517,
+    8.917
+   ],
+   "hits": {
+    "cut": 6.85,
+    "decision": 7.8
+   },
+   "role": [
+    "statement",
+    "contrast"
+   ],
+   "world": "ball-walk",
+   "wow": "suit-man twin walks in (WebGL mesh rig, foot lock), \"every / CUT\" slam, \"is a\" floats, big word typed letter by letter, push-in + blur exit",
+   "slots": {
+    "every": "1 word",
+    "cut": "1 word (hit)",
+    "is": "1 word",
+    "a": "1 word",
+    "Decision": "1 word, 8 letters best"
+   },
+   "img": {},
+   "example": "{st_decision}every {st_decision.cut}cut is a {st_decision.decision}decision.",
+   "engine": "story",
+   "start_cue": "st_decision",
+   "cue_names": [
+    "st_decision",
+    "st_decision.cut",
+    "st_decision.decision"
+   ],
+   "own_exit": true,
+   "note": "s45.html plays a rig-view pass first; the clean pass is page time 4.45 + film time"
+  },
+  {
+   "id": "st_tvman",
+   "page": "story/s678.html",
+   "house": [
+    4.467,
+    6.8
+   ],
+   "hits": {
+    "frame": 4.85,
+    "story": 5.9
+   },
+   "role": [
+    "statement",
+    "twist"
+   ],
+   "world": "fog-viewfinder",
+   "wow": "object-head man rises out of white fog, viewfinder brackets, typed paragraph, \"Said Out Loud\", hard cut to \"tells a Story\"",
+   "slots": {
+    "every": "1 word",
+    "frame": "1 word (hit)",
+    "Said": "1 word",
+    "Out": "1 word",
+    "Loud": "1 word",
+    "tells": "1 word",
+    "a": "1 word",
+    "Story": "1 word (hit)",
+    "para": "paragraph"
+   },
+   "img": {
+    "tvman": "standing man with an object for a head (cut-out)"
+   },
+   "example": "{st_tvman}every {st_tvman.frame}frame tells a {st_tvman.story}story.",
+   "engine": "story",
+   "start_cue": "st_tvman",
+   "cue_names": [
+    "st_tvman",
+    "st_tvman.frame",
+    "st_tvman.story"
+   ],
+   "own_exit": false
+  },
+  {
+   "id": "st_walker",
+   "page": "story/s910.html",
+   "house": [
+    7.0,
+    9.2
+   ],
+   "hits": {
+    "word": 6.87,
+    "skill": 8.4
+   },
+   "role": [
+    "action",
+    "statement"
+   ],
+   "world": "doodle-walker",
+   "wow": "object walks in on yellow paper-strip doodle legs and waves, words slide in one by one, serif hit word, blur exit",
+   "slots": {
+    "Editing": "1 word",
+    "is": "1 word",
+    "more": "1 word",
+    "than": "1 word",
+    "a": "1 word",
+    "SKILL": "1 word (hit, ≤6 letters)"
+   },
+   "img": {
+    "computer": "object that grows doodle legs (cut-out)"
+   },
+   "example": "{st_walker}{st_walker.word}Editing is more than a {st_walker.skill}skill.",
+   "engine": "story",
+   "start_cue": "st_walker",
+   "cue_names": [
+    "st_walker",
+    "st_walker.word",
+    "st_walker.skill"
+   ],
+   "own_exit": true
+  },
+  {
+   "id": "st_feeling",
+   "page": "story/s910.html",
+   "house": [
+    9.3,
+    10.667
+   ],
+   "hits": {
+    "feeling": 9.7
+   },
+   "role": [
+    "feeling"
+   ],
+   "world": "heart-paper",
+   "wow": "heart cut-out tumbles in and settles, \"Its a feeling\" knock-out type with underline draw",
+   "slots": {
+    "Its": "1 word",
+    "a": "1 word",
+    "feeling": "1 word (hit, ≈7 letters)"
+   },
+   "img": {
+    "heart": "emotional object (cut-out)"
+   },
+   "example": "{st_feeling}It's a {st_feeling.feeling}feeling.",
+   "engine": "story",
+   "start_cue": "st_feeling",
+   "cue_names": [
+    "st_feeling",
+    "st_feeling.feeling"
+   ],
+   "own_exit": false
+  },
+  {
+   "id": "st_cta",
+   "page": "story/cta.html",
+   "house": [
+    10.667,
+    13.2
+   ],
+   "hits": {
+    "logo": 10.83
+   },
+   "role": [
+    "cta"
+   ],
+   "world": "brand-cta",
+   "wow": "editOS brand CTA (kit brand layers)",
+   "slots": {},
+   "img": {},
+   "example": "{st_cta}Edited on {st_cta.logo}edit O S.",
+   "engine": "story",
+   "start_cue": "st_cta",
+   "cue_names": [
+    "st_cta",
+    "st_cta.logo"
+   ],
+   "own_exit": false
+  }
+ ]
+}

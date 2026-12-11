@@ -1,0 +1,182 @@
+{
+ "palette": "r04 sunset-poster-history",
+ "topic": "What happened to milkmen? Doorstep delivery's rise in the 1950s, the fridge/supermarket/car fall, and today's comeback with vans and apps.",
+ "style_prefix": "Flat geometric vector poster illustration for a 2D explainer: flat colour fills, no outlines, long hard drop shadows and extrusions in plum, soft edge colour gradient on the background, hard 5-colour posterised look, fine film grain, very high saturation, warm dusk mood. Palette only: crimson #E12D45, orange #EC9747, cream #FCD3A9, plum #4B173D, muted crimson #D53742, navy #020427, pale sand #F9D1A4 -> #E7A054. No pure white or pure black. People are faceless single-fill silhouettes (no features). A few small cream/orange triangle sparkles in skies and fields (3-8). Medium-low detail, one strong prop per scene. No text, no logos, no brand marks, no real people.",
+ "assets": [
+  {
+   "id": "r04_a01",
+   "kind": "character_sheet",
+   "prompt": "Character sheet of ONE faceless 1950s milkman silhouette, single plum #4B173D fill, no outline, no facial features: full side profile walking, side profile standing, front view, back view; peaked cap, short jacket, trousers, carrying a wire crate of cream glass milk bottles in the near hand. Same proportions in every view. Plain flat light grey #E0E0E0 background.",
+   "size": "2880x1920",
+   "ref_ids": [],
+   "shots": [
+    "s01",
+    "s05",
+    "s10"
+   ],
+   "rig_use": "Proportion and costume lock for the silhouette; side profile is the rig source.",
+   "priority": 1
+  },
+  {
+   "id": "r04_a02",
+   "kind": "pose",
+   "prompt": "The same milkman silhouette from the sheet in exact side profile, separated into rig parts laid out apart on one sheet with rounded overlapping joint ends: head+cap, torso, near upper arm, near forearm+hand holding the crate, far arm, 2 x upper leg, 2 x lower leg+shoe, and the wire crate with bottles as its own piece. Plain flat light grey #E0E0E0 background.",
+   "size": "2160x1920",
+   "ref_ids": [
+    "r04_a01"
+   ],
+   "shots": [
+    "s05"
+   ],
+   "rig_use": "Cut-out rig: pivots at hips, knees, shoulder, elbow; 4-pose walk cycle over 14 f @24 (contact, down, passing, up), upper leg +-35 deg, lower leg fold up to 90 deg, body bob 2.7 % of frame height per cycle; crate parented to the hand; character stays in place while the street layers dolly left.",
+   "priority": 1
+  },
+  {
+   "id": "r04_a03",
+   "kind": "plate",
+   "prompt": "Dusk poster landscape: crimson #E12D45 sky with a large orange #EC9747 sun low on the horizon, a smooth plum #4B173D hill in the lower third with an empty crest in the centre (milkman cut-out is placed there later), cream sparkles in the sky, long hard shadows.",
+   "size": "1350x2400",
+   "ref_ids": [],
+   "shots": [
+    "s01"
+   ],
+   "rig_use": "Push into the crest (+12 %, ease-out); milkman silhouette from r04_a01 composited small on the crest.",
+   "priority": 1
+  },
+  {
+   "id": "r04_a04",
+   "kind": "cutout",
+   "prompt": "A hanging wooden shop sign, crimson #E12D45 board on two short chains, a cream #FCD3A9 milk-bottle icon on the left and one serif word painted in cream reading exactly: MILK. Flat vector, no outline, long plum drop shadow. Plain flat light grey #E0E0E0 background.",
+   "size": "1080x1080",
+   "ref_ids": [],
+   "shots": [
+    "s02"
+   ],
+   "rig_use": "Single pivot at the chain hook: swings in as a damped pendulum (tau 0.8 s) on an orange field.",
+   "priority": 1
+  },
+  {
+   "id": "r04_a05",
+   "kind": "plate",
+   "prompt": "Top-down flat orange #EC9747 town map: crimson street lines, small plum house blocks in a grid, a larger crimson dairy building with a cream bottle-shaped roof marker at the bottom, empty space along the streets for a dashed route line.",
+   "size": "1080x2700",
+   "ref_ids": [],
+   "shots": [
+    "s04"
+   ],
+   "rig_use": "Vertical push travelling up the map from dairy to houses while the dashed route draws on (route and labels added in edit).",
+   "priority": 1
+  },
+  {
+   "id": "r04_a06",
+   "kind": "plate",
+   "prompt": "Night street in three separate parallax layers stacked vertically on one sheet with gaps: (top) plum #4B173D sky with a cream crescent moon and sparkles, (middle) a row of navy #020427 terraced houses with orange-lit windows and cream milk bottles on the front steps, (bottom) a plum pavement strip. Plain flat light grey #E0E0E0 between layers.",
+   "size": "2400x3840",
+   "ref_ids": [],
+   "shots": [
+    "s05"
+   ],
+   "rig_use": "Split into 3 depth layers; tracked dolly left ~79 % of frame width with -17 % pull, far layer slower; walking milkman held in place on top.",
+   "priority": 1
+  },
+  {
+   "id": "r04_a07",
+   "kind": "cutout",
+   "prompt": "A rounded 1950s cream #FCD3A9 refrigerator with its door swung open, warm orange light glowing out, red-capped cream milk bottles on the shelves inside, a long plum hard shadow. Flat vector, no outline. Plain flat pure green #00FF00 background.",
+   "size": "1080x1440",
+   "ref_ids": [],
+   "shots": [
+    "s07"
+   ],
+   "rig_use": "Door is a separate pivot layer (hinge edge) that swings open, light-flood screen layer over it; push +10 % in 6 f ease-out.",
+   "priority": 1
+  },
+  {
+   "id": "r04_a08",
+   "kind": "plate",
+   "prompt": "Muted crimson #D53742 supermarket wall with long plum shelves full of identical plain cream milk cartons (no labels), and one lone small glass milk bottle standing apart on the bottom shelf.",
+   "size": "1080x1920",
+   "ref_ids": [],
+   "shots": [
+    "s08"
+   ],
+   "rig_use": "Revealed by a split-panel wipe; slow drift; the lone bottle can be a separate layer that slides out.",
+   "priority": 2
+  },
+  {
+   "id": "r04_a09",
+   "kind": "plate",
+   "prompt": "Plum #4B173D night road with a low flat store front glowing orange on the right; a rounded 1960s crimson #E12D45 car on the road with a cream headlight cone, small sparkles in the sky. Ground, store and car each clearly separable.",
+   "size": "1080x2400",
+   "ref_ids": [],
+   "shots": [
+    "s09"
+   ],
+   "rig_use": "Crane-up multiplane reveal +8 %: ground plane drops out, store scales ~+30 %, car ~+45 %, sky stays.",
+   "priority": 1
+  },
+  {
+   "id": "r04_a10",
+   "kind": "cutout",
+   "prompt": "An empty wire milk crate, flat crimson #E12D45 and plum shading, slightly tilted, long hard drop shadow, no outline. Plain flat light grey #E0E0E0 background.",
+   "size": "1080x1080",
+   "ref_ids": [],
+   "shots": [
+    "s10"
+   ],
+   "rig_use": "Drops in ease-out on a crimson field for the verdict line; shadow grows on landing.",
+   "priority": 2
+  },
+  {
+   "id": "r04_a11",
+   "kind": "plate",
+   "prompt": "Pale sand #F9D1A4 to #E7A054 scene, the only desaturated and empty one: a simple doorstep and a closed plain door, nothing else, very calm, faint grain.",
+   "size": "1350x2400",
+   "ref_ids": [],
+   "shots": [
+    "s11"
+   ],
+   "rig_use": "Twist shot: pull-back -23 % with rise; brightest, least-saturated beat; bottle cut-out r04_a12 sits on the step.",
+   "priority": 1
+  },
+  {
+   "id": "r04_a12",
+   "kind": "cutout",
+   "prompt": "A single cream #FCD3A9 glass milk bottle, empty, flat vector with a soft plum shade, no outline. Plain flat pure green #00FF00 background.",
+   "size": "540x1080",
+   "ref_ids": [],
+   "shots": [
+    "s11",
+    "s14"
+   ],
+   "rig_use": "Pivot at base: tips over with an ease-out fall on the empty doorstep; its silhouette reused as the shadow on the book cover.",
+   "priority": 1
+  },
+  {
+   "id": "r04_a13",
+   "kind": "plate",
+   "prompt": "Full-saturation crimson #E12D45 field rising from the bottom under an orange #EC9747 sky, a row of small plum houses on the horizon, sparkles. Plus, separately below it on the same sheet, a modern cream refrigerated delivery van in side view with plain unlettered sides on plain flat light grey #E0E0E0.",
+   "size": "1080x3200",
+   "ref_ids": [],
+   "shots": [
+    "s12"
+   ],
+   "rig_use": "Light-flood match cut in; field rises ~45 % of frame height (tilt-up); van cut-out drives in from the left with ease-out.",
+   "priority": 1
+  },
+  {
+   "id": "r04_a14",
+   "kind": "plate",
+   "prompt": "Muted crimson #D53742 tabletop seen from above with an old hardback book lying open: a cream page on the right showing a simple flat illustration of a milkman silhouette at a doorstep, blank left page; plum hard shadows. Same book also shown closed beside it, plain plum cover.",
+   "size": "2160x1920",
+   "ref_ids": [],
+   "shots": [
+    "s13",
+    "s14"
+   ],
+   "rig_use": "Open book: pull-back -46 % expo-out; page-flip transition to the closed cover with the bottle shadow; final slow pull-back -13.4 % on the 2.6 s hold.",
+   "priority": 2
+  }
+ ],
+ "count": 14
+}

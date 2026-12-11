@@ -1,0 +1,2 @@
+# frame  change  (fps 29.97; > 18.0 = cut/whip/flash)
+f569	47.1	18.99s

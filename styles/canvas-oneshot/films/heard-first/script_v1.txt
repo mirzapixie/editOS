@@ -1,0 +1,21 @@
+# heard-first: "Great edits are heard first" (sound design). Order from shuffle.py: s9a > s10 > s5 > s8 > s2 > s4 > s1 > s6 > s3 > cta
+# [s9a]
+{s9a_q}Every editor wants a cut that hits, {s9a_l2}but most edit with the sound {s9a_last}off.
+# [s10]
+Great edits {s10_v1}listen, {s10_v2}layer, and {s10_v3}land.
+# [s5]
+{s5_hero}Hear every beat. Build the {s5_c1}sound before you build the {s5_c2}picture. {s5_w1}Then {s5_w2}cut.
+# [s8]
+{s8_v1}Cleaner {s8_v2}mixes. {s8_head}Sound {s8_w1}that {s8_w2}makes {s8_w3}people {s8_w4}stop {s8_w5}and {s8_hero}feel.
+# [s2]
+{s2_w1}The {s2_w2}edits {s2_w3}that {s2_hero}hit {s2_w4}aren't {s2_w5}the {s2_hero2}loudest.
+# [s4]
+{s4_title}The best mixers {s4_c1}find {s4_c2}the {s4_c3}silence, {s4_hero}shape {s4_w2}the space.
+# [s1]
+{s1_w1}In {s1_w2}a {s1_w3}feed {s1_w4}full of {s1_hero}static,
+# [s6]
+{s6_hero}great visuals {s6_w1}drown {s6_w2}without {s6_w3}sound.
+# [s3]
+{s3_hero}Hear {s3_w2}the cut.
+# [cta]
+{cta_logo}Edit OS. {cta_a}Big ideas. {cta_b}Built faster.

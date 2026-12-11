@@ -1,0 +1,140 @@
+{
+ "topic": "Who really invented the telephone?",
+ "palette": "r08 evidence-board-whodunit",
+ "vo": {
+  "tts": "piper en_US-ryan-high, length-scale 1.3, sentences joined with 0.6 s gaps",
+  "words": 131,
+  "speech_s": 50.7,
+  "wpm_speech": 155.0,
+  "wpm_total": 133.2,
+  "avg_sentence_words": 9.4
+ },
+ "beats": [
+  {
+   "beat": "hook",
+   "start_s": 0,
+   "end_s": 5.27
+  },
+  {
+   "beat": "setup",
+   "start_s": 5.27,
+   "end_s": 16.78
+  },
+  {
+   "beat": "conflict",
+   "start_s": 16.78,
+   "end_s": 34.68
+  },
+  {
+   "beat": "turning_point",
+   "start_s": 34.68,
+   "end_s": 40.6
+  },
+  {
+   "beat": "resolution",
+   "start_s": 40.6,
+   "end_s": 50.56
+  },
+  {
+   "beat": "ending",
+   "start_s": 50.56,
+   "end_s": 59.0
+  }
+ ],
+ "shots": [
+  0,
+  15.58,
+  30.56,
+  39.4
+ ],
+ "plates": [
+  "A_newsprint",
+  "B_cork_lineup",
+  "C_dark_folder",
+  "D_dossier"
+ ],
+ "turning_point_s": 34.68,
+ "hook_text_s": 0.0,
+ "sentences": [
+  {
+   "beat": "hook",
+   "start_s": 0,
+   "text": "When the telephone changed the world, one question was unavoidable."
+  },
+  {
+   "beat": "setup",
+   "start_s": 5.267,
+   "text": "Who really invented it?"
+  },
+  {
+   "beat": "setup",
+   "start_s": 7.388,
+   "text": "The main suspect was Alexander Graham Bell."
+  },
+  {
+   "beat": "setup",
+   "start_s": 11.181,
+   "text": "He held the 1876 patent and made the famous first call to Watson."
+  },
+  {
+   "beat": "conflict",
+   "start_s": 16.784,
+   "text": "But other names surfaced."
+  },
+  {
+   "beat": "conflict",
+   "start_s": 18.812,
+   "text": "Elisha Gray filed a similar design the very same day."
+  },
+  {
+   "beat": "conflict",
+   "start_s": 22.964,
+   "text": "Antonio Meucci had built talking devices years earlier."
+  },
+  {
+   "beat": "conflict",
+   "start_s": 27.047,
+   "text": "Even Thomas Edison, the light bulb man, made it louder."
+  },
+  {
+   "beat": "conflict",
+   "start_s": 31.711,
+   "text": "But careful: a claim is not proof."
+  },
+  {
+   "beat": "turning_point",
+   "start_s": 34.679,
+   "text": "In 2008, a new look at Bell's notebook found a sketch strikingly like Gray's."
+  },
+  {
+   "beat": "resolution",
+   "start_s": 40.597,
+   "text": "Most historians concluded it was a race, not a lone genius."
+  },
+  {
+   "beat": "resolution",
+   "start_s": 45.098,
+   "text": "And Bell stayed the central candidate, winning in court again and again."
+  },
+  {
+   "beat": "ending",
+   "start_s": 50.562,
+   "text": "Generations later, we know exactly how it works."
+  },
+  {
+   "beat": "ending",
+   "start_s": 54.564,
+   "text": "What's still fascinating is that we still argue over who got there first."
+  }
+ ],
+ "facts_and_caveats": [
+  "Bell: US patent 174,465, filed 14 Feb 1876, granted 7 Mar 1876; first call to Watson 10 Mar 1876.",
+  "Gray: filed a caveat at the US Patent Office the same day (14 Feb 1876).",
+  "Meucci: voice-transmission experiments from the 1850s, patent caveat 1871 (lapsed 1874); honoured by US House Res. 269 (2002).",
+  "Edison: carbon transmitter (1877-78) made the telephone louder; he is not a claimant to the invention itself (the celebrity surprise slot).",
+  "2008: historian Seth Shulman (The Telephone Gambit) pointed to a Bell notebook sketch of 8 Mar 1876 resembling Gray's caveat; this is one contested reading, hence the VO caveat.",
+  "Courts (incl. US Supreme Court, 1888) upheld Bell's patents."
+ ],
+ "bursts": 17,
+ "subtitle_chunks": 42
+}

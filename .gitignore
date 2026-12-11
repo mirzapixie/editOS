@@ -1,0 +1,29 @@
+# local installs (made by install.sh)
+.venv/
+.models/
+.tools/node_modules/
+node_modules/
+bin/ffmpeg
+bin/ffprobe
+# per-machine work
+projects/*
+!projects/.gitkeep
+brand/rulebook.json
+brand/brand_sheet.md
+brand/references/*
+!brand/references/.gitkeep
+library/sfx/*
+library/music/*
+!library/*/.gitkeep
+# renders stay out of main (job branches carry their own media through tools/wip.sh)
+*.mp4
+*.mov
+*.webm
+!styles/talking-head/palettes/*/footage.webm
+!jobs/**/*.mp4
+!jobs/**/*.mov
+!jobs/**/*.webm
+*.onnx
+__pycache__/
+*.pyc
+.DS_Store

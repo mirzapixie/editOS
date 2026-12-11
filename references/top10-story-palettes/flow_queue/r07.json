@@ -1,0 +1,174 @@
+{
+ "palette": "r07 Satellite Zoom Explainer",
+ "topic": "Point Roberts, Washington: a US town reachable by land only through Canada.",
+ "style_prefix": "Clean digital look of a virtual-globe explainer: photographic cloud-free satellite base with crushed blacks and high-contrast S curve, cool teal-navy grade (#0E1F2D deep navy, #2C7380 teal, sea #03344A), warm only in terrain, no film grain; overlays are flat vector shapes with neon glow (coral #FB6442, cyan #60ECFE), pure white glow strokes, yellow data #EBEE24, teal pins #027E96; one pastel interlude (sea #5FD4DB, coral #FD6B6B, periwinkle #7693FE); twist goes all-white ice #DEECF5 with ink #1B2432; high saturation (~0.56); no text, no logos, no real people.",
+ "assets": [
+  {
+   "id": "r07_a01",
+   "kind": "plate",
+   "prompt": "Top-down orthographic satellite photograph, cloud-free, natural colours, of a coastal region: a wide shallow bay with a large forested peninsula tip hanging south from a flat farmland delta, a small city on the east shore, a strait of deep blue-teal water (#03344A) to the west, mountains in the far north-east; realistic terrain relief, fields, roads as thin lines, no labels, no borders, no text, crisp detail at every scale. Coastline must be traced from a public-domain map of Boundary Bay / Point Roberts / Tsawwassen so geography matches.",
+   "size": "4096x4096",
+   "ref_ids": [],
+   "shots": [
+    "s01",
+    "s02",
+    "s04",
+    "s05",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13"
+   ],
+   "rig_use": "World base for the continuous virtual-globe camera: log-zoom dives/pull-outs 0.13-0.6 %/f with 0.1 deg/f roll, anchor on subject at frame centre; neon fills, flag fills, split tints and glow lines are map-locked layers over it; tile-loading blocks on fast pull-outs.",
+   "priority": 1
+  },
+  {
+   "id": "r07_a02",
+   "kind": "plate",
+   "prompt": "Top-down satellite photograph, cloud-free, natural colours, close view of a small peninsula tip: suburban grid of houses with gardens and dark green conifers, a golf course, a marina, sandy beaches, a straight east-west road and a thin cleared line across the neck of the peninsula; dark sea around; no labels, no text. Coastline traced from a public-domain map of Point Roberts.",
+   "size": "3072x3072",
+   "ref_ids": [
+    "r07_a01"
+   ],
+   "shots": [
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s15",
+    "s16",
+    "s17",
+    "s18"
+   ],
+   "rig_use": "Higher-detail tile cross-faded in on the dive (two octaves crossfaded for endless detail); same map-locked overlays; ice matte and snow composited over it at the twist.",
+   "priority": 1
+  },
+  {
+   "id": "r07_a03",
+   "kind": "plate",
+   "prompt": "Aerial drone photograph from about 50 m, looking straight down, of a 6-metre-wide mown grass strip running in a perfectly straight line between two rows of suburban backyards with fences, trees and sheds; on the left the strip meets a pebbly beach and the sea; a small white stone obelisk marker stands at the beach end of the strip; soft overcast daylight, natural colours, no people, no text.",
+   "size": "2160x3840",
+   "ref_ids": [
+    "r07_a02"
+   ],
+   "shots": [
+    "s17",
+    "s18",
+    "s19",
+    "s20"
+   ],
+   "rig_use": "Final dive target: zoom-through from r07_a02 into this plate, then slow drift + roll; navy darkening and pure white strip-edge lines over it; obelisk (r07_a08) can be re-placed as a layer.",
+   "priority": 1
+  },
+  {
+   "id": "r07_a04",
+   "kind": "texture",
+   "prompt": "Seamless tileable texture of the United States flag fabric (stars and stripes), filling the frame, rippling softly with gentle folds and light shading, flat even light, no pole, no border.",
+   "size": "2048x2048",
+   "ref_ids": [],
+   "shots": [
+    "s01",
+    "s07",
+    "s08",
+    "s09"
+   ],
+   "rig_use": "Fill clipped to the US land mask, displacement-warped wave (follows country outline, shaded by terrain via multiply), cross-dissolves to satellite texture.",
+   "priority": 2
+  },
+  {
+   "id": "r07_a05",
+   "kind": "texture",
+   "prompt": "Seamless tileable texture of the Canadian flag fabric (red and white with red maple leaf), filling the frame, rippling softly with gentle folds and light shading, flat even light, no pole, no border.",
+   "size": "2048x2048",
+   "ref_ids": [],
+   "shots": [
+    "s01",
+    "s10",
+    "s11"
+   ],
+   "rig_use": "Fill clipped to the Canada land mask, same displacement wave and dissolve as r07_a04.",
+   "priority": 2
+  },
+  {
+   "id": "r07_a06",
+   "kind": "cutout",
+   "prompt": "Flat vector icon of a yellow school bus seen from a top three-quarter view, bold dark ink outline, simple shading, no lettering, no logos, centred and isolated on a plain flat light grey #E0E0E0 background.",
+   "size": "1080x1080",
+   "ref_ids": [],
+   "shots": [
+    "s13"
+   ],
+   "rig_use": "Cut-out layer map-locked to the road: slides north along the route through the crossing with a slight skew on turns; pop on its VO word, no overshoot.",
+   "priority": 1
+  },
+  {
+   "id": "r07_a07",
+   "kind": "cutout",
+   "prompt": "Flat teal (#027E96) map-pin shape with a simple white silhouette of a uniformed border officer (cap, upper body, raised hand) inside, clean vector, no text, no badge details, centred on a plain flat light grey #E0E0E0 background.",
+   "size": "1080x1080",
+   "ref_ids": [],
+   "shots": [
+    "s13",
+    "s14"
+   ],
+   "rig_use": "Pin drops onto the crossing, then the black caps joke box 'PASSPORT, PLEASE!' (set in Inter 900 in compositing) pops from it.",
+   "priority": 2
+  },
+  {
+   "id": "r07_a08",
+   "kind": "cutout",
+   "prompt": "Small white granite obelisk boundary marker on a low square base, realistic photo, seen from slightly above, soft daylight, isolated on a plain flat pure green #00FF00 background.",
+   "size": "1080x1080",
+   "ref_ids": [],
+   "shots": [
+    "s17",
+    "s18"
+   ],
+   "rig_use": "Placed on the beach end of the strip; white glow outline added; scales with the world camera.",
+   "priority": 2
+  },
+  {
+   "id": "r07_a09",
+   "kind": "cutout",
+   "prompt": "Cute flat cartoon sticker: a closed passport booklet (plain dark blue cover, no emblem, no text) leaning on a tiny house with a green backyard and a white picket fence, thick white die-cut sticker border, slight drop shadow, isolated on a plain flat pure green #00FF00 background.",
+   "size": "1080x1080",
+   "ref_ids": [],
+   "shots": [
+    "s20"
+   ],
+   "rig_use": "Final sticker: small, low in frame (~25 % width, y ~70 %), pops in with a scale ease-out (no overshoot) over the navy close.",
+   "priority": 2
+  },
+  {
+   "id": "r07_a10",
+   "kind": "texture",
+   "prompt": "Full-frame top-down texture of a frozen white sea: pale blue-white ice (#DEECF5) with subtle cracks, soft noise and faint snow drifts, very bright, even light, no objects, no text.",
+   "size": "1080x1920",
+   "ref_ids": [],
+   "shots": [
+    "s15",
+    "s16"
+   ],
+   "rig_use": "Ice noise matte that freezes the sea in from the frame edges over 22 f at the twist; snow particles drift over; red dashed border and ink icons (r07_a11) on top.",
+   "priority": 2
+  },
+  {
+   "id": "r07_a11",
+   "kind": "cutout",
+   "prompt": "Set of three simple flat dark ink (#1B2432) icons, evenly spaced, clean vector, no text: a closed striped road barrier gate, a small car seen from the side, and a shopping bag; on a plain flat light grey #E0E0E0 background.",
+   "size": "1920x1080",
+   "ref_ids": [],
+   "shots": [
+    "s15",
+    "s16"
+   ],
+   "rig_use": "Crop to three layers; ink icons pop on their VO words ('closed', 'drive', 'shops') over the white ice; no overshoot.",
+   "priority": 3
+  }
+ ],
+ "count": 11
+}

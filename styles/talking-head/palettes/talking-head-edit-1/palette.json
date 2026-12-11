@@ -1,0 +1,463 @@
+{
+ "kit": "talking-head-kit",
+ "version": "1.0",
+ "id": "talking-head-edit-1",
+ "name": "Talking head edit palette 1",
+ "tagline": "Violet studio talking head: giant word behind the speaker, word-timed captions, counter card, numbered cards, strike list, 3D object cutaway.",
+ "use": "Talking-head reel cut to the speaker's own words, 59 s, 9:16 (default: the Sarath avatar clip)",
+ "source": "Edit style recreated from the \"after\" half of Instagram reel DfooA2yKahY; v0.2 re-cut to the Sarath avatar clip and his voice (2026-12-06). Accepted for the product by the person on 2026-12-06",
+ "status": "accepted edit (v0.2)",
+ "stage": "stage.html",
+ "format": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frames": 1772,
+  "duration": 59.07,
+  "aspect": "9:16"
+ },
+ "renderArgs": {
+  "final": [
+   false
+  ],
+  "preview": [
+   true
+  ]
+ },
+ "audio": "audio.m4a",
+ "preview": "preview.mp4",
+ "poster": "poster.jpg",
+ "look": {
+  "world": "Speaker cut out of the clip and set on a violet-graded version of their own background; white cards with a violet edge; lavender paper scenes with soft 3D objects",
+  "fonts": [
+   "Anton (stretched tall)",
+   "Outfit"
+  ],
+  "colours": {
+   "accent": "#6a4df5",
+   "paper": "#ddd2ff",
+   "text": "#ffffff"
+  },
+  "motion": "Every element lands on a spoken word. Punch-in on alternate talking shots plus a slow push, big word wipes in behind the speaker with a light edge and swaps on the word, captions wipe in and leave by dropping with a vertical smear, stickers and chips pop on springs, a counter runs up on the stat card, white flash with a lens streak back to the speaker",
+  "sound": "The speaker's voice with designed SFX under it (whoosh on cuts, sub and swish on each big word, pops, counter ticks, risers into each flash). No music."
+ },
+ "sections": [
+  {
+   "id": "a",
+   "name": "Talking shot: AI AVATAR",
+   "from": 0,
+   "to": 81,
+   "job": "Talking shot",
+   "slots": [
+    "a_label",
+    "a_wall1",
+    "a_small1",
+    "a_caps1"
+   ]
+  },
+  {
+   "id": "b",
+   "name": "Talking shot: 4 MONTHS",
+   "from": 82,
+   "to": 143,
+   "job": "Talking shot",
+   "slots": [
+    "b_top",
+    "b_wall1",
+    "b_small1",
+    "b_caps1"
+   ]
+  },
+  {
+   "id": "c",
+   "name": "Counter card: FOLLOWERS",
+   "from": 144,
+   "to": 223,
+   "job": "Counter card",
+   "slots": [
+    "c_small",
+    "c_word",
+    "c_count"
+   ]
+  },
+  {
+   "id": "d",
+   "name": "Talking shot: NO CAMERA",
+   "from": 224,
+   "to": 317,
+   "job": "Talking shot",
+   "slots": [
+    "d_label",
+    "d_wall1",
+    "d_small1",
+    "d_caps1",
+    "d_small2",
+    "d_caps2"
+   ]
+  },
+  {
+   "id": "e",
+   "name": "Talking shot: RESULTS",
+   "from": 318,
+   "to": 497,
+   "job": "Talking shot",
+   "slots": [
+    "e_label",
+    "e_wall1",
+    "e_row1",
+    "e_row2",
+    "e_row3"
+   ]
+  },
+  {
+   "id": "f",
+   "name": "Talking shot: NOT ONE",
+   "from": 498,
+   "to": 566,
+   "job": "Talking shot",
+   "slots": [
+    "f_top",
+    "f_wall1",
+    "f_small1",
+    "f_caps1"
+   ]
+  },
+  {
+   "id": "g",
+   "name": "List scene: YOU DON'T NEED",
+   "from": 567,
+   "to": 688,
+   "job": "List scene",
+   "slots": [
+    "g_head",
+    "g_row1",
+    "g_row2",
+    "g_row3"
+   ]
+  },
+  {
+   "id": "h",
+   "name": "Talking shot: HIGH QUALITY",
+   "from": 689,
+   "to": 827,
+   "job": "Talking shot",
+   "slots": [
+    "h_label",
+    "h_wall1",
+    "h_small1",
+    "h_caps1",
+    "h_small2",
+    "h_caps2"
+   ]
+  },
+  {
+   "id": "i",
+   "name": "Numbered card: LANGUAGE",
+   "from": 828,
+   "to": 877,
+   "job": "Numbered card",
+   "slots": [
+    "i_num",
+    "i_small",
+    "i_word"
+   ]
+  },
+  {
+   "id": "j",
+   "name": "Talking shot: ENGLISH / HINDI / FRENCH / SPANISH",
+   "from": 878,
+   "to": 997,
+   "job": "Talking shot",
+   "slots": [
+    "j_label",
+    "j_wall1",
+    "j_wall2",
+    "j_wall3",
+    "j_wall4",
+    "j_small1",
+    "j_caps1"
+   ]
+  },
+  {
+   "id": "k",
+   "name": "3D object scene",
+   "from": 998,
+   "to": 1112,
+   "job": "3D object scene",
+   "slots": [
+    "k_foot",
+    "k_o1",
+    "k_o1s",
+    "k_o2",
+    "k_o2s"
+   ]
+  },
+  {
+   "id": "l",
+   "name": "Talking shot: CHANGED",
+   "from": 1113,
+   "to": 1225,
+   "job": "Talking shot",
+   "slots": [
+    "l_label",
+    "l_tag",
+    "l_wall1",
+    "l_small1",
+    "l_caps1"
+   ]
+  },
+  {
+   "id": "m",
+   "name": "Numbered card: YOURSELF",
+   "from": 1226,
+   "to": 1300,
+   "job": "Numbered card",
+   "slots": [
+    "m_num",
+    "m_small",
+    "m_word"
+   ]
+  },
+  {
+   "id": "n",
+   "name": "Talking shot: 10 MINUTES",
+   "from": 1301,
+   "to": 1391,
+   "job": "Talking shot",
+   "slots": [
+    "n_top",
+    "n_wall1",
+    "n_small1",
+    "n_caps1"
+   ]
+  },
+  {
+   "id": "o",
+   "name": "Talking shot: WORKSHOP",
+   "from": 1392,
+   "to": 1531,
+   "job": "Talking shot",
+   "slots": [
+    "o_label",
+    "o_wall1",
+    "o_small1",
+    "o_caps1"
+   ]
+  },
+  {
+   "id": "p",
+   "name": "Talking shot: AUTOPILOT",
+   "from": 1532,
+   "to": 1682,
+   "job": "Talking shot",
+   "slots": [
+    "p_top",
+    "p_wall1",
+    "p_small1",
+    "p_caps1",
+    "p_small2",
+    "p_caps2"
+   ]
+  },
+  {
+   "id": "q",
+   "name": "Talking shot: CLONE",
+   "from": 1683,
+   "to": 1772,
+   "job": "Talking shot",
+   "slots": [
+    "q_label",
+    "q_marks",
+    "q_wall1",
+    "q_small1",
+    "q_caps1"
+   ]
+  }
+ ],
+ "slots": {
+  "note": "Every default is placeholder copy guessed during the recreate, unless the label says otherwise. \"copy\" = named text slots, \"text\" = whole lines swapped wherever the film draws them, \"colors\" = hex, \"assets\" = image files.",
+  "labels": {
+   "a_label": "Shot A (0.0 s): small top label",
+   "a_wall1": "Shot A (0.0 s): giant word behind the speaker ",
+   "a_small1": "Shot A (0.0 s): caption 1, small line",
+   "a_caps1": "Shot A (0.0 s): caption 1, caps line",
+   "b_top": "Shot B (2.7 s): top line of the word wall",
+   "b_wall1": "Shot B (2.7 s): giant word behind the speaker ",
+   "b_small1": "Shot B (2.7 s): caption 1, small line",
+   "b_caps1": "Shot B (2.7 s): caption 1, caps line",
+   "c_small": "Shot C (4.8 s): small word",
+   "c_word": "Shot C (4.8 s): big word",
+   "c_count": "Shot C (4.8 s): number counted up to",
+   "d_label": "Shot D (7.5 s): small top label",
+   "d_wall1": "Shot D (7.5 s): giant word behind the speaker ",
+   "d_small1": "Shot D (7.5 s): caption 1, small line",
+   "d_caps1": "Shot D (7.5 s): caption 1, caps line",
+   "d_small2": "Shot D (7.5 s): caption 2, small line",
+   "d_caps2": "Shot D (7.5 s): caption 2, caps line",
+   "e_label": "Shot E (10.6 s): small top label",
+   "e_wall1": "Shot E (10.6 s): giant word behind the speaker ",
+   "e_row1": "Shot E (10.6 s): checklist row 1",
+   "e_row2": "Shot E (10.6 s): checklist row 2",
+   "e_row3": "Shot E (10.6 s): checklist row 3",
+   "f_top": "Shot F (16.6 s): top line of the word wall",
+   "f_wall1": "Shot F (16.6 s): giant word behind the speaker ",
+   "f_small1": "Shot F (16.6 s): caption 1, small line",
+   "f_caps1": "Shot F (16.6 s): caption 1, caps line",
+   "g_head": "Shot G (18.9 s): list heading",
+   "g_row1": "Shot G (18.9 s): list row 1",
+   "g_row2": "Shot G (18.9 s): list row 2",
+   "g_row3": "Shot G (18.9 s): list row 3",
+   "h_label": "Shot H (22.9 s): small top label",
+   "h_wall1": "Shot H (22.9 s): giant word behind the speaker ",
+   "h_small1": "Shot H (22.9 s): caption 1, small line",
+   "h_caps1": "Shot H (22.9 s): caption 1, caps line",
+   "h_small2": "Shot H (22.9 s): caption 2, small line",
+   "h_caps2": "Shot H (22.9 s): caption 2, caps line",
+   "i_num": "Shot I (27.6 s): number",
+   "i_small": "Shot I (27.6 s): small word",
+   "i_word": "Shot I (27.6 s): big word",
+   "j_label": "Shot J (29.3 s): small top label",
+   "j_wall1": "Shot J (29.3 s): giant word behind the speaker 1",
+   "j_wall2": "Shot J (29.3 s): giant word behind the speaker 2",
+   "j_wall3": "Shot J (29.3 s): giant word behind the speaker 3",
+   "j_wall4": "Shot J (29.3 s): giant word behind the speaker 4",
+   "j_small1": "Shot J (29.3 s): caption 1, small line",
+   "j_caps1": "Shot J (29.3 s): caption 1, caps line",
+   "k_foot": "Shot K (33.3 s): bottom line",
+   "k_o1": "Shot K (33.3 s): object 1 label",
+   "k_o1s": "Shot K (33.3 s): object 1 small word",
+   "k_o2": "Shot K (33.3 s): object 2 label",
+   "k_o2s": "Shot K (33.3 s): object 2 small word",
+   "l_label": "Shot L (37.1 s): small top label",
+   "l_tag": "Shot L (37.1 s): small tag",
+   "l_wall1": "Shot L (37.1 s): giant word behind the speaker ",
+   "l_small1": "Shot L (37.1 s): caption 1, small line",
+   "l_caps1": "Shot L (37.1 s): caption 1, caps line",
+   "m_num": "Shot M (40.9 s): number",
+   "m_small": "Shot M (40.9 s): small word",
+   "m_word": "Shot M (40.9 s): big word",
+   "n_top": "Shot N (43.4 s): top line of the word wall",
+   "n_wall1": "Shot N (43.4 s): giant word behind the speaker ",
+   "n_small1": "Shot N (43.4 s): caption 1, small line",
+   "n_caps1": "Shot N (43.4 s): caption 1, caps line",
+   "o_label": "Shot O (46.4 s): small top label",
+   "o_wall1": "Shot O (46.4 s): giant word behind the speaker ",
+   "o_small1": "Shot O (46.4 s): caption 1, small line",
+   "o_caps1": "Shot O (46.4 s): caption 1, caps line",
+   "p_top": "Shot P (51.0 s): top line of the word wall",
+   "p_wall1": "Shot P (51.0 s): giant word behind the speaker ",
+   "p_small1": "Shot P (51.0 s): caption 1, small line",
+   "p_caps1": "Shot P (51.0 s): caption 1, caps line",
+   "p_small2": "Shot P (51.0 s): caption 2, small line",
+   "p_caps2": "Shot P (51.0 s): caption 2, caps line",
+   "q_label": "Shot Q (56.1 s): small top label",
+   "q_marks": "Shot Q (56.1 s): character in the three chips",
+   "q_wall1": "Shot Q (56.1 s): giant word behind the speaker ",
+   "q_small1": "Shot Q (56.1 s): caption 1, small line",
+   "q_caps1": "Shot Q (56.1 s): caption 1, caps line",
+   "accent": "Accent colour (turns the whole violet scheme)",
+   "footage": "Presenter video: packed footage + matte .webm made by tools/matte.py"
+  },
+  "defaults": {
+   "copy": {
+    "a_label": "THIS IS MY",
+    "a_wall1": "AI AVATAR",
+    "a_small1": "and I'm",
+    "a_caps1": "NOT EVEN REAL",
+    "b_top": "POSTING FOR",
+    "b_wall1": "4 MONTHS",
+    "b_small1": "I've been posting",
+    "b_caps1": "CONSISTENTLY",
+    "c_small": "from zero to",
+    "c_word": "FOLLOWERS",
+    "c_count": 38000,
+    "d_label": "WITH",
+    "d_wall1": "NO CAMERA",
+    "d_small1": "without",
+    "d_caps1": "RECORDING MYSELF",
+    "d_small2": "or spending",
+    "d_caps2": "HOURS ON CONTENT",
+    "e_label": "I'VE LANDED",
+    "e_wall1": "RESULTS",
+    "e_row1": "15+ brand deals",
+    "e_row2": "3 lakh in revenue",
+    "e_row3": "400+ on my waitlist",
+    "f_top": "WITHOUT RECORDING",
+    "f_wall1": "NOT ONE",
+    "f_small1": "a single",
+    "f_caps1": "PIECE OF CONTENT",
+    "g_head": "YOU DON'T NEED",
+    "g_row1": "Expensive gear",
+    "g_row2": "A content team",
+    "g_row3": "Expensive setups",
+    "h_label": "YOU CAN NOW CREATE",
+    "h_wall1": "HIGH QUALITY",
+    "h_small1": "in any setup,",
+    "h_caps1": "ANY OUTFIT",
+    "h_small2": "no matter",
+    "h_caps2": "HOW YOU LOOK",
+    "i_num": "A",
+    "i_small": "in any",
+    "i_word": "LANGUAGE",
+    "j_label": "CREATE IN",
+    "j_wall1": "ENGLISH",
+    "j_wall2": "HINDI",
+    "j_wall3": "FRENCH",
+    "j_wall4": "SPANISH",
+    "j_small1": "or any language",
+    "j_caps1": "YOU WANT",
+    "k_foot": "completely using AI",
+    "k_o1": "VISUALS",
+    "k_o1s": "ai",
+    "k_o2": "B-ROLLS",
+    "k_o2s": "cinematic",
+    "l_label": "CONTENT CREATION",
+    "l_tag": "forever.",
+    "l_wall1": "CHANGED",
+    "l_small1": "no more",
+    "l_caps1": "EXCUSES",
+    "m_num": "1",
+    "m_small": "image of",
+    "m_word": "YOURSELF",
+    "n_top": "HIGH QUALITY CONTENT IN",
+    "n_wall1": "10 MINUTES",
+    "n_small1": "just",
+    "n_caps1": "USING AI",
+    "o_label": "I'VE CREATED A",
+    "o_wall1": "WORKSHOP",
+    "o_small1": "the exact steps",
+    "o_caps1": "TOP CREATORS USE",
+    "p_top": "YOUR PRESENCE ON",
+    "p_wall1": "AUTOPILOT",
+    "p_small1": "while you enjoy",
+    "p_caps1": "A VACATION",
+    "p_small2": "or busy with",
+    "p_caps2": "IMPORTANT STUFF",
+    "q_label": "JUST COMMENT",
+    "q_marks": "✓",
+    "q_wall1": "CLONE",
+    "q_small1": "and I'll send",
+    "q_caps1": "THE EXACT WORKFLOW"
+   },
+   "colors": {
+    "accent": "#6a4df5"
+   },
+   "assets": {
+    "footage": "footage.webm"
+   },
+   "text": {}
+  }
+ },
+ "knownGaps": [
+  "The shot list in stage.html is cut to this one clip: times come from its word timings. A new clip needs a new shot list (same pieces, new times) and a new footage file from tools/matte.py.",
+  "Changing a text slot does not move its timing or the soundtrack; the voice still says the original words.",
+  "The cut-out is a soft automatic matte, so hair edges and fast hands are approximate.",
+  "No music bed. SFX are synthesised, placed from the shot list; the reference reel's own sounds could not be separated from its voice and music.",
+  "The 3D picture cube and film strip are drawn shapes, not image slots. Stickers on the words are drawn icons and are not slots yet.",
+  "The live preview in the picker seeks video per frame, so it lags behind on talking shots; the renderer is the reference."
+ ],
+ "final": "final_renders/talking-head-edit-palette-1_sarath.mp4",
+ "changes": [
+  "2026-12-06 (Sarath): glow text write-on on the main words (engine/glow.js); slots {\"glow\": false} for the earlier look"
+ ]
+}

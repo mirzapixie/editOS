@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(fonts/Inter-Variable.ttf);font-weight:100 900}
+@font-face{font-family:Anton;src:url(fonts/Anton-Regular.ttf)}
+body{margin:0;background:#fff}canvas{display:block}</style></head><body><canvas id="m" width="1920" height="1200"></canvas>
+<script>
+const c=document.getElementById('m'),X=c.getContext('2d');
+const P=[['White','#FFFFFF','Main background'],['Ivory','#FBF7EE','Cards, second background'],['Champagne','#F6E7C1','Fine grid, soft tints, shadows'],
+ ['Gold','#FCB318','Hero surfaces: pills, blocks, cards (CTA gold)'],['Amber gold','#E8960C','Gradients, glow, big display words only'],
+ ['Deep gold','#8A5A00','Gold text on white (contrast 5.9 : 1)'],['Warm ink','#1C1408','Body text, text on gold (18 : 1 on white)']];
+function rr(x,y,w,h,r){X.beginPath();X.moveTo(x+r,y);X.arcTo(x+w,y,x+w,y+h,r);X.arcTo(x+w,y+h,x,y+h,r);X.arcTo(x,y+h,x,y,r);X.arcTo(x,y,x+w,y,r);X.closePath()}
+window.draw=async()=>{await document.fonts.load('600 40px Inter');await document.fonts.load('40px Anton');
+ X.fillStyle='#FBF7EE';X.fillRect(0,0,1920,1200);
+ X.fillStyle='#1C1408';X.font='700 54px Inter';X.fillText('EditOS · Gold + White theme',80,110);
+ X.fillStyle='#8A5A00';X.font='500 28px Inter';X.fillText('Proposed palette for approval. Gold from the EditOS CTA, on white.',80,158);
+ P.forEach(([n,h,r],i)=>{const y=220+i*128;X.save();X.shadowColor='rgba(120,80,10,.18)';X.shadowBlur=18;X.shadowOffsetY=6;X.fillStyle=h;rr(80,y,150,104,18);X.fill();X.restore();
+   if(h==='#FFFFFF'||h==='#FBF7EE'){X.strokeStyle='#F6E7C1';X.lineWidth=2;rr(80,y,150,104,18);X.stroke()}
+   X.fillStyle='#1C1408';X.font='700 34px Inter';X.fillText(n,262,y+44);X.fillStyle='#8A5A00';X.font='600 26px Inter';X.fillText(h,262,y+84);X.fillStyle='#5A4A30';X.font='400 26px Inter';X.fillText(r,420,y+84)});
+ // 9:16 mock frame
+ const fx=1240,fy=90,fw=585,fh=1040,k=fw/1080;X.save();X.beginPath();rr(fx,fy,fw,fh,26);X.clip();X.translate(fx,fy);X.scale(k,k);
+ X.fillStyle='#FFFFFF';X.fillRect(0,0,1080,1920);
+ const v=X.createRadialGradient(540,960,500,540,960,1300);v.addColorStop(0,'rgba(251,247,238,0)');v.addColorStop(1,'rgba(246,231,193,.55)');X.fillStyle=v;X.fillRect(0,0,1080,1920);
+ X.lineWidth=2;X.strokeStyle='rgba(200,160,80,.08)';X.beginPath();for(let x=0;x<1080;x+=95){X.moveTo(x,0);X.lineTo(x,1920)}for(let y=0;y<1920;y+=95){X.moveTo(0,y);X.lineTo(1080,y)}X.stroke();
+ X.lineWidth=3;X.strokeStyle='rgba(252,179,24,.18)';X.beginPath();for(let x=40;x<1080;x+=190){X.moveTo(x,0);X.lineTo(x,1920)}for(let y=60;y<1920;y+=190){X.moveTo(0,y);X.lineTo(1080,y)}X.stroke();
+ X.fillStyle='rgba(232,150,12,.30)';for(let x=40;x<1080;x+=190)for(let y=60;y<1920;y+=190){X.beginPath();X.arc(x,y,3,0,7);X.fill()}
+ X.font='600 74px Inter';X.letterSpacing='-2px';X.fillStyle='#1C1408';X.fillText('Edits that make',120,420);X.fillStyle='#8A5A00';X.fillText('people stop',120,510);
+ X.save();X.shadowColor='rgba(150,95,0,.30)';X.shadowBlur=30;X.shadowOffsetY=12;X.fillStyle='#FCB318';rr(120,620,470,130,65);X.fill();X.restore();X.fillStyle='#1C1408';X.font='600 64px Inter';X.textAlign='center';X.fillText('Great Editors',355,707);X.textAlign='left';
+ X.save();X.shadowColor='rgba(120,80,10,.18)';X.shadowBlur=40;X.shadowOffsetY=16;X.fillStyle='#FBF7EE';rr(120,860,840,420,30);X.fill();X.restore();X.strokeStyle='#F6E7C1';X.lineWidth=3;rr(120,860,840,420,30);X.stroke();
+ X.fillStyle='#F6E7C1';rr(170,920,330,300,20);X.fill();X.fillStyle='rgba(28,20,8,.18)';for(let i=0;i<4;i++){rr(540,950+i*62,360-(i==3?120:0),26,13);X.fill()}
+ X.fillStyle='#8A5A00';X.font='italic 600 40px Inter';X.textAlign='center';X.fillText('photo',335,1083);X.textAlign='left';
+ const g=X.createLinearGradient(0,1400,0,1700);g.addColorStop(0,'#FCB318');g.addColorStop(1,'#E8960C');X.fillStyle=g;X.font='330px Anton';X.letterSpacing='4px';X.fillText('STAY',110,1720);
+ X.restore();X.strokeStyle='#E8D6A8';X.lineWidth=2;rr(fx,fy,fw,fh,26);X.stroke();
+ X.fillStyle='#8A5A00';X.font='600 24px Inter';X.fillText('Sample 9:16 frame',fx,fy+fh+40)};
+</script></body></html>

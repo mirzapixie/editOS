@@ -1,0 +1,27 @@
+# lang en p=1.00
+  0.00-  4.20 The zipper was invented in 1851. Nobody cared for 70 years.
+   words: The@0.00 zipper@0.18 was@0.36 invented@0.64 in@0.96 1851.@1.20 Nobody@2.54 cared@2.92 for@3.24 70@3.48 years.@3.80
+  5.00-  7.82 Elias Howe patented it, then ignored it.
+   words: Elias@5.00 Howe@5.52 patented@5.82 it,@6.24 then@6.98 ignored@7.24 it.@7.58
+  8.66- 12.82 Another inventor improved it in 1893 at the Chicago World's Fair.
+   words: Another@8.66 inventor@8.94 improved@9.40 it@9.84 in@10.00 1893@10.16 at@10.98 the@11.62 Chicago@11.72 World's@12.06 Fair.@12.62
+ 13.54- 14.66 Still nobody cared.
+   words: Still@13.54 nobody@13.98 cared.@14.26
+ 15.50- 19.12 Then World War I hit. The military needed faster gear.
+   words: Then@15.50 World@15.82 War@16.10 I@16.38 hit.@16.68 The@17.48 military@17.60 needed@17.92 faster@18.36 gear.@18.76
+ 19.66- 23.10 Zippers went on uniforms. Suddenly, people noticed.
+   words: Zippers@19.66 went@20.08 on@20.38 uniforms.@20.54 Suddenly,@21.56 people@22.44 noticed.@22.68
+ 23.62- 25.18 With the moment that changed everything?
+   words: With@23.62 the@23.74 moment@23.86 that@24.16 changed@24.40 everything?@24.72
+ 25.18- 30.18 A rubber boot company called BF Goodrich put one on their boots in 1923
+   words: A@25.18 rubber@26.06 boot@26.32 company@26.62 called@27.10 BF@27.44 Goodrich@28.06 put@28.50 one@28.88 on@29.06 their@29.22 boots@29.36 in@29.66 1923@29.88
+ 30.94- 33.30 and named it after the sound it made.
+   words: and@30.94 named@31.58 it@31.90 after@32.10 the@32.36 sound@32.54 it@32.86 made.@33.00
+ 33.84- 34.38 Zip.
+   words: Zip.@33.84
+ 34.68- 35.10 Editor.
+   words: Editor.@34.68
+ 35.58- 38.88 Get the After Effects project file on earnedits.com.
+   words: Get@35.58 the@35.72 After@35.88 Effects@36.14 project@36.48 file@36.90 on@37.32 earnedits@37.62 .com.@38.18
+ 39.14- 39.96 Download now.
+   words: Download@39.14 now.@39.48

@@ -1,0 +1,19 @@
+{
+ "topic": "The supermarket shopping cart (Sylvan Goldman, Humpty Dumpty stores, Oklahoma City, 1937)",
+ "palette": "r01 archive_collage_origin_story",
+ "vo": {"tts": "piper en_US-ryan-high, length-scale 1.2, sentence-silence 0.3, loudnorm -16 LUFS", "file": "vo.wav", "word_times": "words.json"},
+ "beats": [
+  {"beat":"hook","start_s":0.0,"end_s":3.66,"text":"The shopping cart was invented in 1937.","template":"The [object] was invented in [year]."},
+  {"beat":"setup","start_s":3.66,"end_s":9.48,"text":"Nobody wanted it. Sylvan Goldman built it from a folding chair and two baskets.","template":"Nobody cared for [N] years. [Person 1] [got/patented] it, then [dropped] it.","adapted":"no N-year gap and no 'dropped it' in this history; kept refrain + person + what he did"},
+  {"beat":"conflict","start_s":9.48,"end_s":16.56,"text":"He rolled them into his stores. Men felt silly, and women saw a baby carriage. Still nobody cared.","template":"Another [maker] improved it in [year] at [public event]. Still nobody cared.","adapted":"no second maker; the rejection by shoppers is the conflict"},
+  {"beat":"turning_point","start_s":16.56,"end_s":22.74,"text":"Then Goldman hired fake shoppers to push carts around the store. Real shoppers copied them.","template":"Then [outside event] hit. [Big buyer] needed [benefit]. [Object] went on [first real use].","adapted":"turn is an inside trick, not an outside event"},
+  {"beat":"resolution","start_s":22.74,"end_s":30.94,"text":"Suddenly, people noticed. But the moment that changed everything? Shoppers with carts bought more, so every store wanted one.","template":"Suddenly, people noticed. But the moment that changed everything? A [type of company] put one on [their product] in [year]..."},
+  {"beat":"ending","start_s":30.94,"end_s":35.54,"text":"Goldman called it a folding basket carrier. Everyone else? Cart.","template":"...and named it after [the reason]. [One-word name].","hero_word":"CART (red stamp at 34.68, VO 'Cart' at 34.88)"},
+  {"beat":"cta","start_s":35.54,"end_s":40.5,"text":"More origin stories on our page. Follow now.","template":"[Your offer] on [your site]. [Verb] now."}
+ ],
+ "shots": [0.0,3.66,4.80,9.48,11.44,15.04,16.56,17.90,20.68,22.74,24.64,27.04,30.94,35.54],
+ "shot_notes": ["hook workbench push+tilt, year written","nobody wanted it (dark olive)","Goldman portrait (defocus in, 0.32 s before name)","store dossier, accent push x1.73 on date + red circle","sepia crowd, line-art baby carriage","punchline 'still nobody cared.'","burnt-paper wipe -> darkest card FAKE SHOPPERS","whip pan -> dark aisle, full carts","real shoppers","LIGHT FLIP 'suddenly' push+roll","defocus -> cream wall, section caps","hero cart drop, pull-back x0.70->x0.82, receipt","wood board, patent badge, CART stamp","dissolve -> book CTA"],
+ "turning_point_s": 16.56,
+ "hook_text_s": 1.96,
+ "facts_note": "Goldman + mechanic Fred Young built the cart from a folding chair, wheels and two wire baskets; introduced June 1937 at Humpty Dumpty stores, Oklahoma City; men found it unmanly, women said they'd pushed enough baby carriages; Goldman hired models to push carts; patent 'folding basket carrier'."
+}

@@ -1,0 +1,3 @@
+# lang jw p=0.19
+  2.14-  3.54 chanting
+   words: chanting@2.14

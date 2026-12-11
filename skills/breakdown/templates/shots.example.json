@@ -1,0 +1,6 @@
+[
+ {"name": "A presenter", "a": 0, "b": 61, "anchor": 30, "fill": {"1": [0.86, 75, 110]}},
+ {"name": "B card", "a": 62, "b": 107, "anchor": 81},
+ {"name": "C green world", "a": 103, "b": 181, "anchor": 140},
+ {"name": "D room", "a": 182, "b": 242, "anchor": 242}
+]

@@ -1,0 +1,1043 @@
+[
+{
+"w": "This",
+"raw": "This",
+"t": 0.25,
+"e": 0.571,
+"line": 0,
+"cues": [
+"s1"
+]
+},
+{
+"w": "editor",
+"raw": "editor",
+"t": 0.571,
+"e": 0.882,
+"line": 0,
+"cues": []
+},
+{
+"w": "has",
+"raw": "has",
+"t": 0.882,
+"e": 1.268,
+"line": 0,
+"cues": []
+},
+{
+"w": "five",
+"raw": "five",
+"t": 1.408,
+"e": 1.921,
+"line": 1,
+"cues": [
+"s2"
+]
+},
+{
+"w": "hundred",
+"raw": "hundred",
+"t": 1.921,
+"e": 2.373,
+"line": 1,
+"cues": []
+},
+{
+"w": "and",
+"raw": "and",
+"t": 2.373,
+"e": 2.601,
+"line": 1,
+"cues": []
+},
+{
+"w": "twelve",
+"raw": "twelve",
+"t": 2.601,
+"e": 2.841,
+"line": 1,
+"cues": [
+"s2_slam"
+]
+},
+{
+"w": "saved",
+"raw": "saved",
+"t": 2.841,
+"e": 3.122,
+"line": 1,
+"cues": [
+"s2_write"
+]
+},
+{
+"w": "hooks",
+"raw": "hooks",
+"t": 3.122,
+"e": 3.411,
+"line": 1,
+"cues": []
+},
+{
+"w": "in",
+"raw": "in",
+"t": 3.411,
+"e": 3.558,
+"line": 1,
+"cues": []
+},
+{
+"w": "his",
+"raw": "his",
+"t": 3.558,
+"e": 3.912,
+"line": 1,
+"cues": []
+},
+{
+"w": "notes",
+"raw": "notes.",
+"t": 3.912,
+"e": 4.396,
+"line": 1,
+"cues": [
+"s3"
+]
+},
+{
+"w": "That's",
+"raw": "That's",
+"t": 4.716,
+"e": 5.108,
+"line": 2,
+"cues": []
+},
+{
+"w": "more",
+"raw": "more",
+"t": 5.108,
+"e": 5.38,
+"line": 2,
+"cues": []
+},
+{
+"w": "hooks",
+"raw": "hooks",
+"t": 5.38,
+"e": 5.652,
+"line": 2,
+"cues": [
+"s3_slide"
+]
+},
+{
+"w": "than",
+"raw": "than",
+"t": 5.652,
+"e": 5.83,
+"line": 2,
+"cues": [
+"s3_stack"
+]
+},
+{
+"w": "a",
+"raw": "a",
+"t": 5.83,
+"e": 5.937,
+"line": 2,
+"cues": []
+},
+{
+"w": "whole",
+"raw": "whole",
+"t": 5.937,
+"e": 6.141,
+"line": 2,
+"cues": []
+},
+{
+"w": "ad",
+"raw": "ad",
+"t": 6.141,
+"e": 6.399,
+"line": 2,
+"cues": []
+},
+{
+"w": "agency",
+"raw": "agency",
+"t": 6.399,
+"e": 6.96,
+"line": 2,
+"cues": [
+"s3_card"
+]
+},
+{
+"w": "writes",
+"raw": "writes.",
+"t": 6.96,
+"e": 7.598,
+"line": 2,
+"cues": []
+},
+{
+"w": "But",
+"raw": "But",
+"t": 7.918,
+"e": 8.078,
+"line": 3,
+"cues": [
+"s4"
+]
+},
+{
+"w": "he's",
+"raw": "he's",
+"t": 8.078,
+"e": 8.299,
+"line": 3,
+"cues": []
+},
+{
+"w": "not",
+"raw": "not",
+"t": 8.299,
+"e": 8.429,
+"line": 3,
+"cues": []
+},
+{
+"w": "using",
+"raw": "using",
+"t": 8.429,
+"e": 8.749,
+"line": 3,
+"cues": [
+"s4_hero"
+]
+},
+{
+"w": "them",
+"raw": "them.",
+"t": 8.749,
+"e": 9.026,
+"line": 3,
+"cues": []
+},
+{
+"w": "For",
+"raw": "For",
+"t": 9.346,
+"e": 9.601,
+"line": 4,
+"cues": [
+"s4_count1"
+]
+},
+{
+"w": "nearly",
+"raw": "nearly",
+"t": 9.601,
+"e": 9.907,
+"line": 4,
+"cues": [
+"s4_count2"
+]
+},
+{
+"w": "two",
+"raw": "two",
+"t": 9.907,
+"e": 10.102,
+"line": 4,
+"cues": []
+},
+{
+"w": "years",
+"raw": "years,",
+"t": 10.102,
+"e": 10.428,
+"line": 4,
+"cues": [
+"s4_years"
+]
+},
+{
+"w": "he's",
+"raw": "he's",
+"t": 10.428,
+"e": 10.612,
+"line": 4,
+"cues": [
+"s5"
+]
+},
+{
+"w": "been",
+"raw": "been",
+"t": 10.612,
+"e": 10.724,
+"line": 4,
+"cues": []
+},
+{
+"w": "testing",
+"raw": "testing,",
+"t": 10.724,
+"e": 11.314,
+"line": 4,
+"cues": [
+"s5_word"
+]
+},
+{
+"w": "even",
+"raw": "even",
+"t": 11.454,
+"e": 11.852,
+"line": 5,
+"cues": [
+"s5_board"
+]
+},
+{
+"w": "as",
+"raw": "as",
+"t": 11.852,
+"e": 12.031,
+"line": 5,
+"cues": []
+},
+{
+"w": "reel",
+"raw": "reel",
+"t": 12.031,
+"e": 12.338,
+"line": 5,
+"cues": [
+"s5_boardA"
+]
+},
+{
+"w": "reach",
+"raw": "reach",
+"t": 12.338,
+"e": 12.651,
+"line": 5,
+"cues": []
+},
+{
+"w": "went",
+"raw": "went",
+"t": 12.651,
+"e": 12.753,
+"line": 5,
+"cues": [
+"s5_lens"
+]
+},
+{
+"w": "down",
+"raw": "down",
+"t": 12.753,
+"e": 13.017,
+"line": 5,
+"cues": []
+},
+{
+"w": "sixty",
+"raw": "sixty",
+"t": 13.017,
+"e": 13.401,
+"line": 5,
+"cues": [
+"s5_num"
+]
+},
+{
+"w": "percent",
+"raw": "percent.",
+"t": 13.401,
+"e": 13.866,
+"line": 5,
+"cues": []
+},
+{
+"w": "So",
+"raw": "So",
+"t": 14.186,
+"e": 14.486,
+"line": 6,
+"cues": [
+"s6"
+]
+},
+{
+"w": "while",
+"raw": "while",
+"t": 14.486,
+"e": 14.741,
+"line": 6,
+"cues": [
+"s6_grab"
+]
+},
+{
+"w": "everyone",
+"raw": "everyone",
+"t": 14.741,
+"e": 15.232,
+"line": 6,
+"cues": []
+},
+{
+"w": "else",
+"raw": "else",
+"t": 15.232,
+"e": 15.368,
+"line": 6,
+"cues": []
+},
+{
+"w": "is",
+"raw": "is",
+"t": 15.368,
+"e": 15.629,
+"line": 6,
+"cues": []
+},
+{
+"w": "trending",
+"raw": "trending,",
+"t": 15.629,
+"e": 15.941,
+"line": 6,
+"cues": []
+},
+{
+"w": "he's",
+"raw": "he's",
+"t": 15.941,
+"e": 16.236,
+"line": 6,
+"cues": []
+},
+{
+"w": "testing",
+"raw": "testing.",
+"t": 16.236,
+"e": 16.769,
+"line": 6,
+"cues": [
+"s6_rest"
+]
+},
+{
+"w": "Why",
+"raw": "Why?",
+"t": 17.089,
+"e": 17.481,
+"line": 7,
+"cues": [
+"s6_why"
+]
+},
+{
+"w": "Because",
+"raw": "Because",
+"t": 17.481,
+"e": 17.762,
+"line": 7,
+"cues": [
+"s6_because"
+]
+},
+{
+"w": "he's",
+"raw": "he's",
+"t": 17.762,
+"e": 17.965,
+"line": 7,
+"cues": []
+},
+{
+"w": "seen",
+"raw": "seen",
+"t": 17.965,
+"e": 18.084,
+"line": 7,
+"cues": []
+},
+{
+"w": "this",
+"raw": "this",
+"t": 18.084,
+"e": 18.327,
+"line": 7,
+"cues": [
+"s6_before"
+]
+},
+{
+"w": "before",
+"raw": "before.",
+"t": 18.327,
+"e": 18.807,
+"line": 7,
+"cues": []
+},
+{
+"w": "In",
+"raw": "In",
+"t": 19.127,
+"e": 19.411,
+"line": 8,
+"cues": [
+"s7"
+]
+},
+{
+"w": "twenty",
+"raw": "twenty",
+"t": 19.411,
+"e": 19.847,
+"line": 8,
+"cues": [
+"s7_year1"
+]
+},
+{
+"w": "nineteen",
+"raw": "nineteen",
+"t": 19.847,
+"e": 20.3,
+"line": 8,
+"cues": []
+},
+{
+"w": "and",
+"raw": "and",
+"t": 20.3,
+"e": 20.502,
+"line": 8,
+"cues": [
+"s7_and"
+]
+},
+{
+"w": "twenty",
+"raw": "twenty",
+"t": 20.502,
+"e": 20.865,
+"line": 8,
+"cues": [
+"s7_year2"
+]
+},
+{
+"w": "twenty-two",
+"raw": "twenty-two,",
+"t": 20.865,
+"e": 21.359,
+"line": 8,
+"cues": []
+},
+{
+"w": "he",
+"raw": "he",
+"t": 21.359,
+"e": 21.527,
+"line": 8,
+"cues": []
+},
+{
+"w": "tested",
+"raw": "tested,",
+"t": 21.527,
+"e": 22.11,
+"line": 8,
+"cues": [
+"s7_hero"
+]
+},
+{
+"w": "then",
+"raw": "then",
+"t": 22.25,
+"e": 22.626,
+"line": 9,
+"cues": [
+"s8"
+]
+},
+{
+"w": "went",
+"raw": "went",
+"t": 22.626,
+"e": 22.851,
+"line": 9,
+"cues": [
+"s8_word2"
+]
+},
+{
+"w": "viral",
+"raw": "viral",
+"t": 22.851,
+"e": 23.249,
+"line": 9,
+"cues": [
+"s8_word3"
+]
+},
+{
+"w": "when",
+"raw": "when",
+"t": 23.249,
+"e": 23.385,
+"line": 9,
+"cues": [
+"s8_when"
+]
+},
+{
+"w": "the",
+"raw": "the",
+"t": 23.385,
+"e": 23.544,
+"line": 9,
+"cues": []
+},
+{
+"w": "algorithm",
+"raw": "algorithm",
+"t": 23.544,
+"e": 24.081,
+"line": 9,
+"cues": [
+"s8_line2"
+]
+},
+{
+"w": "flipped",
+"raw": "flipped.",
+"t": 24.081,
+"e": 24.644,
+"line": 9,
+"cues": [
+"s8_hot"
+]
+},
+{
+"w": "And",
+"raw": "And",
+"t": 24.964,
+"e": 25.246,
+"line": 10,
+"cues": [
+"s8_now"
+]
+},
+{
+"w": "now",
+"raw": "now,",
+"t": 25.246,
+"e": 25.464,
+"line": 10,
+"cues": []
+},
+{
+"w": "reels",
+"raw": "reels",
+"t": 25.464,
+"e": 25.971,
+"line": 10,
+"cues": [
+"s8_topic"
+]
+},
+{
+"w": "are",
+"raw": "are",
+"t": 25.971,
+"e": 26.025,
+"line": 10,
+"cues": []
+},
+{
+"w": "at",
+"raw": "at",
+"t": 26.025,
+"e": 26.025,
+"line": 10,
+"cues": []
+},
+{
+"w": "three",
+"raw": "three",
+"t": 26.025,
+"e": 26.343,
+"line": 10,
+"cues": [
+"s8_digits"
+]
+},
+{
+"w": "hundred",
+"raw": "hundred",
+"t": 26.343,
+"e": 26.85,
+"line": 10,
+"cues": []
+},
+{
+"w": "and",
+"raw": "and",
+"t": 26.85,
+"e": 26.976,
+"line": 10,
+"cues": []
+},
+{
+"w": "forty",
+"raw": "forty",
+"t": 26.976,
+"e": 27.403,
+"line": 10,
+"cues": [
+"s8_flip"
+]
+},
+{
+"w": "percent",
+"raw": "percent",
+"t": 27.403,
+"e": 27.855,
+"line": 10,
+"cues": [
+"s8_percent"
+]
+},
+{
+"w": "of",
+"raw": "of",
+"t": 27.855,
+"e": 28.034,
+"line": 10,
+"cues": []
+},
+{
+"w": "normal",
+"raw": "normal",
+"t": 28.034,
+"e": 28.46,
+"line": 10,
+"cues": []
+},
+{
+"w": "reach",
+"raw": "reach.",
+"t": 28.46,
+"e": 28.985,
+"line": 10,
+"cues": []
+},
+{
+"w": "That's",
+"raw": "That's",
+"t": 29.305,
+"e": 29.627,
+"line": 11,
+"cues": [
+"s9"
+]
+},
+{
+"w": "very",
+"raw": "very",
+"t": 29.627,
+"e": 29.906,
+"line": 11,
+"cues": [
+"s9_w2"
+]
+},
+{
+"w": "high",
+"raw": "high.",
+"t": 29.906,
+"e": 30.213,
+"line": 11,
+"cues": [
+"s9_w3"
+]
+},
+{
+"w": "So",
+"raw": "So",
+"t": 30.533,
+"e": 30.835,
+"line": 12,
+"cues": [
+"s9_sit1"
+]
+},
+{
+"w": "he's",
+"raw": "he's",
+"t": 30.835,
+"e": 31.086,
+"line": 12,
+"cues": []
+},
+{
+"w": "sitting",
+"raw": "sitting",
+"t": 31.086,
+"e": 31.257,
+"line": 12,
+"cues": [
+"s9_sit2"
+]
+},
+{
+"w": "on",
+"raw": "on",
+"t": 31.257,
+"e": 31.388,
+"line": 12,
+"cues": [
+"s9_sit3"
+]
+},
+{
+"w": "all",
+"raw": "all",
+"t": 31.388,
+"e": 31.548,
+"line": 12,
+"cues": []
+},
+{
+"w": "those",
+"raw": "those",
+"t": 31.548,
+"e": 31.914,
+"line": 12,
+"cues": []
+},
+{
+"w": "hooks",
+"raw": "hooks,",
+"t": 31.914,
+"e": 32.124,
+"line": 12,
+"cues": []
+},
+{
+"w": "testing",
+"raw": "testing.",
+"t": 32.124,
+"e": 32.629,
+"line": 12,
+"cues": [
+"s9_wait"
+]
+},
+{
+"w": "The",
+"raw": "The",
+"t": 32.949,
+"e": 33.111,
+"line": 13,
+"cues": [
+"s9_q"
+]
+},
+{
+"w": "real",
+"raw": "real",
+"t": 33.111,
+"e": 33.575,
+"line": 13,
+"cues": []
+},
+{
+"w": "question",
+"raw": "question",
+"t": 33.575,
+"e": 34.041,
+"line": 13,
+"cues": []
+},
+{
+"w": "is",
+"raw": "is:",
+"t": 34.041,
+"e": 34.385,
+"line": 13,
+"cues": []
+},
+{
+"w": "does",
+"raw": "does",
+"t": 34.385,
+"e": 34.709,
+"line": 13,
+"cues": [
+"s9_hands"
+]
+},
+{
+"w": "the",
+"raw": "the",
+"t": 34.709,
+"e": 34.749,
+"line": 13,
+"cues": []
+},
+{
+"w": "reach",
+"raw": "reach",
+"t": 34.749,
+"e": 35.127,
+"line": 13,
+"cues": []
+},
+{
+"w": "drop",
+"raw": "drop",
+"t": 35.127,
+"e": 35.517,
+"line": 13,
+"cues": []
+},
+{
+"w": "first",
+"raw": "first,",
+"t": 35.517,
+"e": 35.986,
+"line": 13,
+"cues": []
+},
+{
+"w": "or",
+"raw": "or",
+"t": 35.986,
+"e": 36.143,
+"line": 13,
+"cues": [
+"s9_card"
+]
+},
+{
+"w": "does",
+"raw": "does",
+"t": 36.143,
+"e": 36.439,
+"line": 13,
+"cues": []
+},
+{
+"w": "he",
+"raw": "he",
+"t": 36.439,
+"e": 36.44,
+"line": 13,
+"cues": []
+},
+{
+"w": "start",
+"raw": "start",
+"t": 36.44,
+"e": 36.759,
+"line": 13,
+"cues": [
+"s9_card2"
+]
+},
+{
+"w": "posting",
+"raw": "posting?",
+"t": 36.759,
+"e": 37.324,
+"line": 13,
+"cues": [
+"s9_card3"
+]
+},
+{
+"w": "Editors",
+"raw": "Editors,",
+"t": 37.644,
+"e": 38.207,
+"line": 14,
+"cues": [
+"s10"
+]
+},
+{
+"w": "edit",
+"raw": "edit",
+"t": 38.207,
+"e": 38.469,
+"line": 14,
+"cues": [
+"s10_line"
+]
+},
+{
+"w": "it",
+"raw": "it",
+"t": 38.469,
+"e": 38.561,
+"line": 14,
+"cues": []
+},
+{
+"w": "all",
+"raw": "all",
+"t": 38.561,
+"e": 38.775,
+"line": 14,
+"cues": []
+},
+{
+"w": "on",
+"raw": "on",
+"t": 38.775,
+"e": 39.007,
+"line": 14,
+"cues": []
+},
+{
+"w": "edit",
+"raw": "edit",
+"t": 39.007,
+"e": 39.295,
+"line": 14,
+"cues": [
+"s10_phone-0.18",
+"s10_logo"
+]
+},
+{
+"w": "O",
+"raw": "O",
+"t": 39.295,
+"e": 39.46,
+"line": 14,
+"cues": []
+},
+{
+"w": "S",
+"raw": "S.",
+"t": 39.46,
+"e": 39.834,
+"line": 14,
+"cues": []
+}
+]

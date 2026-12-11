@@ -1,0 +1,27 @@
+# lang es p=0.98
+  0.00-  4.30 Cuando el fraude de Pilddon fue descubierto, apareció una pregunta inevitable.
+   words: Cuando@0.00 el@0.34 fraude@0.56 de@0.82 Pilddon@0.94 fue@1.40 descubierto,@1.68 apareció@2.68 una@3.22 pregunta@3.36 inevitable.@3.66
+  4.94-  5.88 ¿Quién lo había hecho?
+   words: ¿Quién@4.94 lo@5.16 había@5.30 hecho?@5.54
+  6.52-  9.72 El principal sospechoso terminó siendo Charles Dawson.
+   words: El@6.52 principal@6.70 sospechoso@7.12 terminó@7.84 siendo@8.40 Charles@8.72 Dawson.@9.08
+ 10.20- 15.78 Era el arqueólogo aficionado, relacionado con el descubrimiento original y con los dos supuestos yacimientos.
+   words: Era@10.20 el@10.50 arqueólogo@10.68 aficionado,@11.18 relacionado@12.16 con@12.68 el@12.90 descubrimiento@13.00 original@13.64 y@14.12 con@14.38 los@14.50 dos@14.68 supuestos@14.80 yacimientos.@15.26
+ 16.42- 17.96 Pero surgieron otros nombres.
+   words: Pero@16.42 surgieron@16.72 otros@17.26 nombres.@17.52
+ 18.70- 21.78 Artur Smith-Wodwar, Pierre Teilhard de Chardin,
+   words: Artur@18.70 Smith@19.12 -Wodwar,@19.36 Pierre@20.48 Teilhard@20.68 de@21.20 Chardin,@21.40
+ 22.34- 27.18 Martin Hinton, incluso Artur Conan Doyle, creador de Sherlock Holmes.
+   words: Martin@22.34 Hinton,@22.74 incluso@24.00 Artur@24.34 Conan@24.84 Doyle,@25.04 creador@25.94 de@26.28 Sherlock@26.46 Holmes.@26.74
+ 27.82- 32.38 Pero cuidado, que alguien haya sido señalado no demuestra su participación.
+   words: Pero@27.68 cuidado,@28.06 que@29.22 alguien@29.38 haya@29.64 sido@29.90 señalado@30.18 no@30.74 demuestra@31.06 su@31.54 participación.@31.68
+ 32.98- 39.64 En 2016, un nuevo análisis encontró una notable consistencia en las técnicas utilizadas para manipular los restos.
+   words: En@32.98 2016,@33.18 un@34.36 nuevo@34.56 análisis@34.70 encontró@35.20 una@35.76 notable@35.90 consistencia@36.22 en@37.08 las@37.20 técnicas@37.30 utilizadas@37.72 para@38.26 manipular@38.56 los@39.00 restos.@39.22
+ 40.22- 44.86 Los investigadores consideraron que la evidencia apuntaba hacia un único falsificador.
+   words: Los@40.22 investigadores@40.42 consideraron@41.10 que@41.84 la@42.02 evidencia@42.16 apuntaba@42.70 hacia@43.32 un@43.62 único@43.82 falsificador.@44.10
+ 45.32- 47.92 Y Dawson continuó siendo el candidato central.
+   words: Y@45.32 Dawson@45.58 continuó@45.92 siendo@46.50 el@46.80 candidato@47.00 central.@47.50
+ 48.56- 52.64 Más de un siglo después, probablemente sabemos cómo fabricaron el fósil.
+   words: Más@48.56 de@48.82 un@48.96 siglo@49.08 después,@49.32 probablemente@50.30 sabemos@50.86 cómo@51.14 fabricaron@51.54 el@52.10 fósil.@52.30
+ 52.64- 57.30 Lo que sigue siendo fascinante es cómo consiguió convencer durante tanto tiempo.
+   words: Lo@52.64 que@53.38 sigue@53.50 siendo@53.70 fascinante@54.00 es@54.68 cómo@55.02 consiguió@55.24 convencer@55.78 durante@56.28 tanto@56.54 tiempo.@56.92

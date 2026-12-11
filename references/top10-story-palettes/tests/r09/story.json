@@ -1,0 +1,18 @@
+{
+ "topic": "A child who can't sleep before an exam: stares at the ceiling, tries counting, gives up, goes to the window; a firefly lands on the sill and calms him; he smiles. Wordless.",
+ "palette": "r09 papercraft_pantomime",
+ "fills": {"HERO": "paper-craft boy (big curl hair, big eyes)", "WORKPLACE": "bed", "TASK OBJECT": "exam notebook on the nightstand", "TIME CUE": "paper wall clock (second hand ticks) + bedside lamp", "TOOL": "his hand (reaching / counting fingers)", "OTHER PLACE": "window nook lit by a warm street-lamp patch", "COMFORT OBJECT": "paper teddy bear", "VISITOR": "tiny saturated-blue firefly (#2270BF)", "RED PROP": "red flower pot on the sill (#833129)"},
+ "music_grid": "cuts snapped to a 152 BPM eighth grid starting at the music entry 1.4 s (felt pulse 76): k = 0, 9, 13, 21, 29, 33, 42",
+ "beats": [
+  {"beat": "hook", "start_s": 0.0, "end_s": 1.4, "visual": "Wide: boy in bed staring at the ceiling, exam notebook on nightstand, clock on wall; bedside lamp clicks off at 1.0 s, light drops warm tan -> cool grey over 6 f; 3 ticks.", "on_prop_text": "none"},
+  {"beat": "setup", "start_s": 1.4, "end_s": 6.532, "visual": "Closer: eyes dart sideways to the clock, sigh (blanket rises/falls), eyes close; light re-warms in two steps (he tries counting). Insert: hand hovers over the exam notebook, never touches.", "on_prop_text": "none"},
+  {"beat": "conflict", "start_s": 6.532, "end_s": 14.426, "visual": "Frontal stare up + slow blink; low Dutch angle: paper sheep hop across the dark ceiling, eyes follow, 4th sheep stalls; insert on cool sheet: fingers count 1-2-3, then the hand flops down (gives up).", "on_prop_text": "none"},
+  {"beat": "turning_point", "start_s": 14.426, "end_s": 17.979, "visual": "Empty dark window nook with warm lamp patch, pastel sky (ellipsis); boy walks in with teddy and looks out.", "on_prop_text": "none"},
+  {"beat": "resolution", "start_s": 17.979, "end_s": 19.7, "visual": "Reverse from outside: cardboard facade, red pot on sill; blue firefly flies in (on ones) and lands on the sill next to him.", "on_prop_text": "none"},
+  {"beat": "ending", "start_s": 19.7, "end_s": 21.5, "visual": "He turns to the firefly, eyes widen, smiles; hold. No text, no CTA.", "on_prop_text": "none"}
+ ],
+ "shots": [0.0, 1.4, 4.952, 6.532, 9.689, 12.847, 14.426, 17.979],
+ "turning_point_s": 14.426,
+ "hook_text_s": null,
+ "hook_subject_on_screen_s": 0.0
+}

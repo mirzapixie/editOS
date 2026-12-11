@@ -1,0 +1,107 @@
+[
+ {
+  "t": 0.28,
+  "sound": "click",
+  "gain_db": -18,
+  "purpose": "detection frame locks on"
+ },
+ {
+  "t": 1.86,
+  "file": "glitch.wav",
+  "gain_db": -15,
+  "align": "start",
+  "purpose": "image breaks up on 'not even real'"
+ },
+ {
+  "t": 8.05,
+  "sound": "tick.crisp",
+  "gain_db": -19,
+  "purpose": "camera / clock struck out"
+ },
+ {
+  "t": 9.25,
+  "sound": "tick.crisp",
+  "gain_db": -19,
+  "purpose": "camera / clock struck out"
+ },
+ {
+  "t": 10.85,
+  "sound": "land.light",
+  "gain_db": -17,
+  "purpose": "stat tile lands"
+ },
+ {
+  "t": 13.6,
+  "sound": "land.light",
+  "gain_db": -17,
+  "purpose": "stat tile lands"
+ },
+ {
+  "t": 15.0,
+  "sound": "land.light",
+  "gain_db": -17,
+  "purpose": "stat tile lands"
+ },
+ {
+  "t": 17.3,
+  "sound": "hit",
+  "gain_db": -13,
+  "purpose": "the twist: none of it recorded"
+ },
+ {
+  "t": 23.06,
+  "sound": "whoosh.short",
+  "gain_db": -16,
+  "purpose": "slide: results to capability",
+  "align": "peak"
+ },
+ {
+  "t": 29.61,
+  "sound": "pop",
+  "gain_db": -18,
+  "purpose": "language changes"
+ },
+ {
+  "t": 30.32,
+  "sound": "pop",
+  "gain_db": -18,
+  "purpose": "language changes"
+ },
+ {
+  "t": 31.06,
+  "sound": "pop",
+  "gain_db": -18,
+  "purpose": "language changes"
+ },
+ {
+  "t": 31.63,
+  "sound": "pop",
+  "gain_db": -18,
+  "purpose": "language changes"
+ },
+ {
+  "t": 40.98,
+  "sound": "whoosh.short",
+  "gain_db": -16,
+  "purpose": "slide: to the method",
+  "align": "peak"
+ },
+ {
+  "t": 44.0,
+  "sound": "hit",
+  "gain_db": -13,
+  "purpose": "one image becomes content"
+ },
+ {
+  "t": 46.05,
+  "sound": "land",
+  "gain_db": -15,
+  "purpose": "timer reaches 10:00"
+ },
+ {
+  "t": 57.6,
+  "sound": "pop",
+  "gain_db": -17,
+  "purpose": "DM notification"
+ }
+]

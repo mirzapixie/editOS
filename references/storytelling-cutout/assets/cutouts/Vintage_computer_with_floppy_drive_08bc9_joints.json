@@ -1,0 +1,9 @@
+{
+ "image": "Vintage_computer_with_floppy_drive_08bc9_cut.png",
+ "size": [
+  1412,
+  1854
+ ],
+ "joints": {},
+ "note": "auto-marked (MediaPipe Pose); check every point on the _marks.jpg before rigging"
+}

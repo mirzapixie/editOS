@@ -1,0 +1,102 @@
+{
+  "_about": "editOS rulebook TEMPLATE. Step 1 copies this to brand/rulebook.json and fills it from the 3 reference videos + the brand interview. Values here are Sarath's saved house rules; the references override only what they clearly show.",
+  "version": 0,
+  "approved": false,
+  "brand": {
+    "name": "",
+    "handle": "",
+    "language": "ml",
+    "caption_language": "manglish",
+    "audience": "",
+    "tone": ""
+  },
+  "format": {
+    "aspect": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "proxy_height": 640
+  },
+  "pacing": {
+    "avg_shot_s": null,
+    "cuts_per_min": null,
+    "max_pause_s": 0.35,
+    "keep_pause_s": 0.12,
+    "lead_in_s": 0.05,
+    "tail_s": 0.08,
+    "min_segment_s": 0.25,
+    "jump_cut_zoom": 1.0
+  },
+  "cuts": {
+    "remove_fillers": true,
+    "fillers": ["um", "umm", "uh", "uhh", "erm", "hmm", "mm", "ah", "aah", "like um", "you know"],
+    "fillers_ml": ["ഉം", "ആ", "അഹ്"],
+    "retake_detection": true,
+    "retake_match_words": 3,
+    "whisper_model": "small",
+    "whisper_language": null
+  },
+  "audio": {
+    "voice_lufs": -14,
+    "voice_true_peak": -1.5,
+    "voice_chain": "highpass=f=85,equalizer=f=250:t=q:w=1.2:g=-2,equalizer=f=3500:t=q:w=1.0:g=3,highshelf=f=9500:g=2.5,deesser=i=0.4,acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2",
+    "fx_bus_lufs": -22,
+    "fx_true_peak": -4,
+    "duck_db": -6,
+    "duck_only_while_speaking": true,
+    "music_db": -24,
+    "banned": ["Late Night Build", "fs830856"]
+  },
+  "captions": {
+    "on": true,
+    "font": "Inter",
+    "weight": 600,
+    "size_px": 60,
+    "case": "sentence",
+    "words_per_group": 3,
+    "color": "#FFFFFF",
+    "highlight_color": null,
+    "stroke_px": 0,
+    "shadow": "0 4px 18px rgba(0,0,0,.55)",
+    "scrim": "bottom",
+    "y_pct": 72,
+    "animation": "word-by-word cut-on",
+    "punch_font": "Playfair Display Italic"
+  },
+  "colors": {
+    "palette": [],
+    "background": null,
+    "accent": null,
+    "text": "#FFFFFF",
+    "grade": null
+  },
+  "typography": {
+    "headline": "",
+    "body": "Inter",
+    "accent": ""
+  },
+  "transitions": {
+    "default": "hard cut",
+    "allowed": [],
+    "rules": ["every seam through an element of the outgoing scene; never a flash", "camera never fully static"]
+  },
+  "motion_graphics": {
+    "engine": "hyperframes",
+    "callouts": [],
+    "broll_rule": "every B-roll shows what the words say",
+    "kinetic_captions": ""
+  },
+  "sound_design": {
+    "sfx_source": "earshot (rendered from code) or library/sfx",
+    "whoosh_on_transitions": true,
+    "riser_before_reveals": true,
+    "music": null
+  },
+  "export": {
+    "codec": "libx264",
+    "crf": 18,
+    "preset": "slow",
+    "audio_bitrate": "192k",
+    "target": "Instagram 1080p (no 4K unless asked)"
+  }
+}

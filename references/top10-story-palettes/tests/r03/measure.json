@@ -1,0 +1,77 @@
+{
+ "file": "test_r03.mp4",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30.0,
+ "duration_s": 23.83,
+ "ideal_length_s": [
+  20,
+  30
+ ],
+ "length_ok": true,
+ "measured_cuts": 14,
+ "declared_shots": 13,
+ "avg_shot_s": 1.59,
+ "palette_avg_shot_s": 1.83,
+ "shot_len_ok": true,
+ "min_shot_s": 0.37,
+ "max_shot_s": 2.97,
+ "beats": [
+  {
+   "beat": "hook",
+   "luma": 131.5,
+   "sat": 0.261,
+   "share_pct": 8.0
+  },
+  {
+   "beat": "setup",
+   "luma": 133.8,
+   "sat": 0.169,
+   "share_pct": 15.8
+  },
+  {
+   "beat": "conflict",
+   "luma": 121.2,
+   "sat": 0.346,
+   "share_pct": 19.7
+  },
+  {
+   "beat": "turning_point",
+   "luma": 161.8,
+   "sat": 0.195,
+   "share_pct": 12.4
+  },
+  {
+   "beat": "resolution",
+   "luma": 94.4,
+   "sat": 0.324,
+   "share_pct": 28.7
+  },
+  {
+   "beat": "ending",
+   "luma": 87.7,
+   "sat": 0.319,
+   "share_pct": 15.4
+  }
+ ],
+ "palette_beat_share_pct": {
+  "hook": 8.0,
+  "setup": 15.8,
+  "conflict": 19.7,
+  "turning_point": 12.6,
+  "resolution": 28.4,
+  "ending": 15.5
+ },
+ "turn_is_darkest": false,
+ "color_coverage_pct_within_40": {
+  "primary": 18.53,
+  "secondary": 3.47,
+  "accent": 2.46,
+  "background": 19.75,
+  "text": 13.15
+ },
+ "first_cut_s": 1.9,
+ "turning_point_pct": 43.5
+}

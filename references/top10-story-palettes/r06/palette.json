@@ -1,0 +1,847 @@
+{
+  "id": "caricature_diorama_chronicle",
+  "name": "Caricature Diorama Chronicle",
+  "description": "A rise-and-fall history told in ~34 s: a big-headed 3D caricature in a tilt-shift miniature world, cut against flat textured colour cards with symbolic grayscale props, fast confident VO and bold wide caps (white + one yellow hero word).",
+  "best_use_case": "Craze / bubble / obsession stories that rose and collapsed: economic manias, fads, booms and busts, any historical episode with a clear peak, a fall and a one-line moral.",
+  "story_structure": [
+    {
+      "beat": "hook",
+      "start_s": 0.0,
+      "end_s": 2.94,
+      "share_pct": 9,
+      "template": "People became so obsessed with one ___, they ___. (caricature hero reacts, object appears, hero leaps out; caption 'ONE ___')",
+      "decoded_sections": [
+        1
+      ]
+    },
+    {
+      "beat": "setup",
+      "start_s": 2.94,
+      "end_s": 9.12,
+      "share_pct": 18,
+      "template": "They started trading ___ for it. / In ___ century ___, / ___ became incredibly valuable. (swap card, era stamp, price tag on object)",
+      "decoded_sections": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "beat": "conflict",
+      "start_s": 9.12,
+      "end_s": 15.63,
+      "share_pct": 19,
+      "template": "During ___ mania, ___ were traded at ___ prices, as people hoped to ___ even more. (object becomes rising bars; world blooms; push-through a light beam)",
+      "decoded_sections": [
+        5,
+        6
+      ]
+    },
+    {
+      "beat": "turning_point",
+      "start_s": 15.63,
+      "end_s": 17.5,
+      "share_pct": 5,
+      "template": "Then, ___ collapsed. (flat yellow card, black caps only)",
+      "decoded_sections": [
+        7
+      ]
+    },
+    {
+      "beat": "resolution",
+      "start_s": 17.5,
+      "end_s": 26.94,
+      "share_pct": 28,
+      "template": "Prices fell ___, leaving many ___ with huge ___. / Historians still debate how ___ the ___ really was, (same set with cheap tags; hero loses the ___ with SOLD tag; dark evidence desk; exhibit)",
+      "decoded_sections": [
+        8,
+        9
+      ]
+    },
+    {
+      "beat": "ending_cta",
+      "start_s": 26.94,
+      "end_s": 34.13,
+      "share_pct": 21,
+      "template": "...a famous example of how ___ can push ___ far beyond ___. It wasn't ___, it wasn't ___, it was a ___. (hook-location callback with floating metaphor; one flash-cut card per triplet item; own CTA optional after, <=5 s)",
+      "decoded_sections": [
+        10
+      ]
+    }
+  ],
+  "hook_template": {
+    "visual": "Full-bleed miniature diorama, big-head caricature hero centre, arms spread, manic face; push +12% in 0.75 s; the obsession object bursts onto the hero at 0.75-1.0 s; hero leaps up out of frame with motion blur at 1.75-2.25 s leaving the object alone centre; 1-frame inverted flash cut.",
+    "text_or_voice": "VO opens instantly with the absurd claim 'People became so obsessed with one ___...'; caption 'ONE ___' (white heavy wide caps, ~100 px, centre) dissolves in on the noun.",
+    "duration_s": 2.9,
+    "camera_note": "Hook push = +12% ease-out in the first 0.75 s, then accelerate to ~+35% total into the flash cut (this is the same move as motion.camera_moves[0]; the two numbers are stages, not alternatives).",
+    "cut_note": "The hook sentence (~13 words) is longer than 2.9 s at 171 WPM: cut out of the hook mid-sentence on the second clause ('they ___'), which opens the first setup card."
+  },
+  "narration": {
+    "mode": "voice-over + key-word captions (2-5 words per card, not full subtitles)",
+    "tone": "confident, calm explainer storyteller with a light wry edge",
+    "wpm": 171,
+    "avg_sentence_words": 12.6,
+    "language_register": "plain spoken English, one textbook term per sentence; turn is a 3-word sentence; closer is a 'not X, not Y, it was Z' triplet"
+  },
+  "animation_style": {
+    "dimension": "2.5D (generated 3D-render stills/plates animated with camera moves, pops, morphs, short character actions; intercut with flat 2D collage cards)",
+    "look": "realistic textured 3D tilt-shift diorama with warm painterly light, heavy vignette and autumn foliage framing, alternating with textured flat colour cards (crimson paper, charcoal, yellow) carrying grayscale photo-collage or embossed props",
+    "detail_level": "high on plates, minimal on cards (one prop + one caption)",
+    "frame_rate": {
+      "fps": 16,
+      "unique_fps": 15.0
+    },
+    "card_texture": "crimson/charcoal cards carry paper grain plus a faint same-colour embossed silhouette of a related object (e.g. a house) behind the grayscale prop"
+  },
+  "protagonist": {
+    "treatment": "one recurring big-head (~1/3 body height) period-costume caricature 'everyman', shown only at the hook (manic) and the fall (broken, wilted object, lost house); the object itself carries the middle",
+    "notes": "no dialogue; face does the acting; before/after pairing of the two appearances",
+    "framing": "medium close-up, knees/waist up, hero fills ~70% of frame height, head ~35-40% of frame width, centred; in the fall he stands foreground-left with the lost house behind, then exits frame to reveal the house + SOLD tag"
+  },
+  "scene_rhythm": {
+    "avg_scene_s": 2.13,
+    "min_scene_s": 0.94,
+    "max_scene_s": 3.44,
+    "connection": "hard cuts on the first word of the next idea; colour/object match cuts (object->object, beam->yellow card); location callbacks (value set returns in fall, hook location returns in moral); closing triplet ~1 s per card with inverted flashes",
+    "shot_count": 16
+  },
+  "motion": {
+    "easing": [
+      "ease-out on shot entry",
+      "ease-in/accelerating push into the seam (speed-ramp exit)",
+      "pendulum swing with 1-2 overshoot swings on tags",
+      "sequential grow for bars"
+    ],
+    "speed": "a new visual event every 0.5-1.0 s; elements enter in 4-8 frames at 16 fps",
+    "overshoot_pct": 30,
+    "camera_moves": [
+      {
+        "type": "push-in (with hero leap)",
+        "amount": "+35%",
+        "frames": 30,
+        "curve": "ease-in (accelerating)"
+      },
+      {
+        "type": "pull-out then return (breathe)",
+        "amount": "-11% then +7%",
+        "frames": 28,
+        "curve": "ease-out then ease-in"
+      },
+      {
+        "type": "push-in",
+        "amount": "+31%",
+        "frames": 37,
+        "curve": "ease-out then accelerating into cut"
+      },
+      {
+        "type": "push-in then push-through into light beam",
+        "amount": "+28% then +148%",
+        "frames": 34,
+        "curve": "ease-out (24 f) then ease-in (10 f)"
+      },
+      {
+        "type": "push-in",
+        "amount": "+25%",
+        "frames": 14,
+        "curve": "accelerating"
+      },
+      {
+        "type": "push-in then pull-back",
+        "amount": "+30% then -15%",
+        "frames": 52,
+        "curve": "ease-in-out"
+      },
+      {
+        "type": "breathe",
+        "amount": "-5% then +8%",
+        "frames": 30,
+        "curve": "ease-out then ease-in"
+      },
+      {
+        "type": "push-in with settle",
+        "amount": "+35% peak, settles to +24%",
+        "frames": 53,
+        "curve": "ease-out with overshoot"
+      },
+      {
+        "type": "push-in",
+        "amount": "+10%",
+        "frames": 24,
+        "curve": "ease-out"
+      }
+    ]
+  },
+  "typography": {
+    "fonts": [
+      {
+        "role": "caption body line",
+        "family": "Archivo Black",
+        "weight": 900,
+        "case": "upper",
+        "size_px": 100
+      },
+      {
+        "role": "hero word / line (yellow)",
+        "family": "Archivo Black",
+        "weight": 900,
+        "case": "upper",
+        "size_px": 130
+      },
+      {
+        "role": "single moral word",
+        "family": "Archivo Black",
+        "weight": 900,
+        "case": "upper",
+        "size_px": 180
+      },
+      {
+        "role": "turn card (black on yellow)",
+        "family": "Archivo Black",
+        "weight": 900,
+        "case": "upper",
+        "size_px": 130
+      }
+    ],
+    "in_anim": "noisy disintegrate-in dissolve over 4-6 frames, line 2 enters 4-8 frames after line 1; alt: outline stroke -> fill with brief scanline glitch",
+    "out_anim": "disintegrate-out or straight cut; on plates text is locked into the 3D scene and tracks the camera",
+    "highlight": "one hero word/line per card in yellow #E6A527, rest white #EEEEEE, soft drop shadow; on the yellow card all text near-black #291C0C",
+    "max_width_pct": 75,
+    "position": {
+      "card_with_prop_y_pct": [
+        14,
+        20
+      ],
+      "plate_y_pct": [
+        14,
+        50
+      ],
+      "plain_card_y_pct": [
+        42,
+        50
+      ],
+      "note": "on plates the caption sits in clear sky/upper area (y 14-20%) when the set fills the lower half (stall), else centre (42-50%); long hero words shrink to max_width_pct rather than wrap"
+    }
+  },
+  "colors": {
+    "primary": "#83221E",
+    "secondary": "#4F3429",
+    "accent": "#EEA70F",
+    "background": "#141313",
+    "text": "#EEEEEE",
+    "arc": [
+      {
+        "beat": "hook",
+        "shift": "warm autumn naturalism, umber #4F3429 + sky #969DA9"
+      },
+      {
+        "beat": "setup",
+        "shift": "crimson card #83221E then warm plates"
+      },
+      {
+        "beat": "conflict",
+        "shift": "charcoal #141313 with glowing gold #EEA70F"
+      },
+      {
+        "beat": "turning_point",
+        "shift": "full-frame yellow #EEA70F, vignette to #412E07"
+      },
+      {
+        "beat": "resolution",
+        "shift": "warm daylight again, then near-black desk #12100E"
+      },
+      {
+        "beat": "ending_cta",
+        "shift": "sky + red balloon, then crimson cards with grayscale props, final big red flower"
+      }
+    ],
+    "extra": {
+      "primary_dark": "#4D0E0E",
+      "sky": "#969DA9",
+      "text_yellow": "#E6A527",
+      "ink_on_yellow": "#291C0C",
+      "desk": "#12100E",
+      "yellow_vignette_corner": "#412E07",
+      "vignette": "corners ~25% of centre luminance on every shot"
+    },
+    "turn_luma": "the turn card is the BRIGHTEST, most saturated frame (full yellow), not the darkest; the darkest beats are the rise (charcoal) and the historian desk"
+  },
+  "transitions": {
+    "types": [
+      {
+        "type": "hard cut",
+        "count": 9
+      },
+      {
+        "type": "inverted-colour 1-frame flash cut",
+        "count": 4
+      },
+      {
+        "type": "white smoke/cloud wipe (5 f)",
+        "count": 1
+      },
+      {
+        "type": "zoom push-through into light beam (12 f)",
+        "count": 1
+      },
+      {
+        "type": "in-frame motion-blur whip (not a cut)",
+        "count": 1
+      }
+    ],
+    "per_minute": 26.4
+  },
+  "sound": {
+    "music": "continuous cinematic documentary/trailer bed with pulsing low end under the VO",
+    "bpm_range": [
+      115,
+      125
+    ],
+    "build": "full and bass-heavy through the rise (VO-gap level ~-16 dB RMS, 0-17 s), thins after the collapse, nearly drops out before the closer (-25...-28 dB, bass gone, 30-34 s) so the triplet lands almost dry",
+    "sfx": [
+      {
+        "sfx": "impact/whoosh hook hit",
+        "hits_on": "0.12 s"
+      },
+      {
+        "sfx": "whoosh on cut",
+        "hits_on": "6.69 s cut to stall"
+      },
+      {
+        "sfx": "tag swing tick",
+        "hits_on": "8.64 s, ~18.5 s, ~20.6 s (SOLD!)"
+      },
+      {
+        "sfx": "smoke whoosh",
+        "hits_on": "9.26 s"
+      },
+      {
+        "sfx": "impact on cut",
+        "hits_on": "13.51 s globe, 24.92 s exhibit, 27.00 s balloon"
+      },
+      {
+        "sfx": "flash hits on triplet",
+        "hits_on": "30.35 s, 31.67 s, 32.37 s"
+      }
+    ]
+  },
+  "format": {
+    "ideal_length_s": [
+      30,
+      40
+    ],
+    "aspect_ratio": "9:16",
+    "resolution": [
+      1080,
+      1920
+    ]
+  },
+  "dos": [
+    "Bookend: open and close on the same location/object, and revisit one set (e.g. the stall) in the fall so the price drop is visible.",
+    "One symbol card per idea: one prop, one caption, one yellow hero word; cut on the idea's first word.",
+    "Mark the turn with a full-frame flat colour card and a 3-word line; pull the music down before the closing triplet."
+  ],
+  "donts": [
+    "Don't caption every word: 2-5 key words per card, max 2 lines.",
+    "Don't hold a static frame: every shot pushes or breathes, and the push accelerates into the cut.",
+    "Don't add a second character or dialogue: the object carries the middle, the caricature only reacts at peak and fall."
+  ],
+  "source": {
+    "rank": 6,
+    "pin_url": "https://www.pinterest.com/pin/e1_AfqPShyQvLlqcJpVSpeblHRzYGebL971BqUVMix4ca5_jBG7s4aj4w/",
+    "decoded_from": "r06/director/01_DECODE.md",
+    "video_file": "https://v1.pinimg.com/videos/iht/expMp4/45/41/d3/4541d39842e1b75097c46797b233cac5_720w.mp4",
+    "post_date": "not shown",
+    "views": "not shown",
+    "reactions": "not shown",
+    "saves": "not shown",
+    "comments": "not shown"
+  },
+  "character_rig": {
+    "applies": true,
+    "build": "image-to-video",
+    "build_note": "No puppet rig. The hero is a generated 3D-render caricature still animated by image-to-video: continuous on-ones motion with real motion blur and parallax against the plate, no layer seams, no part swaps. Card props (grayscale collage cut-outs) are 2D layers with transform pops. Measured: residual after removing camera zoom stays high only where the hero moves (hook leap resid 19/255, whip 34/255, static plates 1.6-2.6).",
+    "parts": [
+      {
+        "part": "head",
+        "pivot": "neck base (whole-body i2v, not separable)",
+        "moves": "translate/rotate (i2v)",
+        "range": "hook idle f0-10: x -17 px, y -24 px @720 (template track) while camera +12 %; fall f308-321: drifts up-left 34 px x / 183 px y in 13 f as he looks down at the prop",
+        "notes": "head with hair = 30-35 % of frame width (medium close-up), face centred at x 50 %, y 31-34 % in the hook"
+      },
+      {
+        "part": "hair",
+        "pivot": "scalp",
+        "moves": "follow-through (i2v)",
+        "range": "wild strands lag 2-4 f on the leap and on the fall drift",
+        "notes": "secondary only, never key-animated"
+      },
+      {
+        "part": "arms + hands",
+        "pivot": "shoulders",
+        "moves": "rotate (i2v)",
+        "range": "hook: arms spread, fingers flex/splay (small, est +-10 deg); fall: forearm raises the prop then swings it at the lens over 6 f (f322-328)",
+        "notes": "hands are the main acting part after the face"
+      },
+      {
+        "part": "eyes / lids",
+        "pivot": "-",
+        "moves": "none measured",
+        "range": "no blink in 46 f hook or 16 f fall (est)",
+        "notes": "eyes stay wide (manic) or downcast (sad); expression is fixed per shot"
+      },
+      {
+        "part": "mouth",
+        "pivot": "-",
+        "moves": "held",
+        "range": "open manic grin held f0-26; closed down-turned in the fall",
+        "notes": "no lip sync; the hero never speaks"
+      },
+      {
+        "part": "whole body",
+        "pivot": "feet",
+        "moves": "translate (leap)",
+        "range": "leap up and out of top of frame f26-36 (10 f), ease-in, ~70-100 px/f @720 at exit (est from contact sheet)",
+        "notes": "no anticipation crouch measured"
+      },
+      {
+        "part": "prop on hero (object of obsession)",
+        "pivot": "head top / hand",
+        "moves": "morph-in / swing",
+        "range": "tulip crown bursts out of the hair f12-16 (4 f) and holds; wilted tulip whipped at camera f322-328 (6 f) revealing next plate",
+        "notes": "object is the true protagonist; it stays when the hero leaves"
+      },
+      {
+        "part": "card props (2D cut-outs)",
+        "pivot": "centre",
+        "moves": "scale+rotate pop, then slow drift",
+        "range": "coin sack / land island: in 2 f from ~85 % scale and -6 deg to 100 %/0 deg, then +4 % push and back (measured f487-502); hands slide in from frame edge 6-8 f",
+        "notes": "grayscale, soft drop shadow, never squash"
+      },
+      {
+        "part": "tags",
+        "pivot": "string top",
+        "moves": "rotate (pendulum)",
+        "range": "SOLD tag swings in at ~-60 deg, 1-2 overshoot swings +-20 deg, settles in ~12 f (f328-340, est)",
+        "notes": "tick SFX on landing"
+      }
+    ],
+    "pose_method": "in-betweened (continuous i2v performance), one action per shot",
+    "frame_rate": {
+      "unique_fps": 16,
+      "on": "ones",
+      "measured": "1 near-duplicate frame of 546 (mean abs diff <0.3); holds still carry camera motion"
+    },
+    "cycles": [
+      {
+        "name": "idle (hook)",
+        "period_frames": "none - single 12 f sway, not a loop",
+        "amplitude": "head 17-24 px @720"
+      },
+      {
+        "name": "blink",
+        "period_frames": "none observed",
+        "amplitude": 0
+      },
+      {
+        "name": "walk/talk",
+        "period_frames": "none",
+        "amplitude": 0
+      }
+    ],
+    "acting": {
+      "expression_changes": "0 inside a shot; 2 states across the film (manic hook, broken fall)",
+      "hold_frames_before_cut": "hook: hero holds pose f16-26 (10 f) before the leap; fall: 6 f whip then 15 f of the empty mansion before cut",
+      "overshoot_pct": "tags ~33 % back-swing (est); prop pops ~0 %",
+      "squash_stretch": "none (realistic 3D); motion blur instead: sharpness drops 63 % during the leap (Laplacian var 35->13) and 94 % on the whip (70->4)"
+    },
+    "secondary": [
+      "hair follow-through on leap and fall drift",
+      "coat tails/fabric (i2v)",
+      "autumn leaves at frame top drift slightly (parallax)"
+    ],
+    "prop_attach": "props are part of the i2v source image (in hand / on head) so the generator carries them; tags and captions are 2D layers locked to the plate (tracked with the camera zoom)",
+    "rig_recipe": "1) From the Flow character sheet, render 2 stills of the NEW caricature (big head 30-35 % frame width, medium close-up, centred, period costume) in the hook pose (arms spread, manic) and the fall pose (slumped, holding the wilted object) on the matching diorama plate. 2) Run image-to-video at 16 fps (or generate at 24 and drop to 16 on ones), 2-3 s each, prompt ONE action: hook = 'object bursts out of his hair, he holds, then leaps straight up out of frame with motion blur'; fall = 'he looks down sadly at the object, then swings it toward the lens'. 3) Keep the camera still in the i2v prompt; add the push in the edit (camera_rules). 4) No lip sync, no blinks needed, no dialogue. 5) Cut the hook at the frame the feet leave the top edge; keep the empty plate + object 10 f for the caption. 6) Card props: grayscale cut-out, pop in 2 f (85 %->100 %, -6->0 deg) with a soft drop shadow."
+  },
+  "camera_rules": {
+    "default": "Digital zoom on the plate (similarity fit: no rotation >1 deg, pan <15 px @720, low parallax residual). Every shot zooms; entry is expo ease-out (~47 % of the move done in the first 2 f). Two shapes only: PUSH (ends accelerating into the cut) or BREATHE (zoom to a peak at ~40-50 % of shot, hold, then reverse ease-in, returning 60-80 % before the cut). Anchor = subject of interest (centre or the prop), measured 52-74 % frame height.",
+    "by_shot_type": [
+      {
+        "shot_type": "hook plate with hero",
+        "move": "push in",
+        "amount": "+23 % f0-24 then +37 % total incl. leap",
+        "frames": 46,
+        "curve_lut_2f": [
+          0,
+          0.16,
+          0.26,
+          0.32,
+          0.4,
+          0.46,
+          0.56,
+          0.7,
+          0.86,
+          0.94,
+          0.97,
+          0.99,
+          1.0
+        ],
+        "anchor": "hero face, y~52 %",
+        "trigger": "VO starts f0; leap on 'flower' area",
+        "motion_blur": "from subject only (leap)",
+        "depth_layers": "leaves top (blurred FG), hero, town (tilt-shift)"
+      },
+      {
+        "shot_type": "set / value plate (stall)",
+        "move": "push in, accelerating into seam",
+        "amount": "+39 %",
+        "frames": 41,
+        "curve_lut_2f": [
+          0,
+          0.1,
+          0.16,
+          0.2,
+          0.23,
+          0.24,
+          0.26,
+          0.28,
+          0.3,
+          0.33,
+          0.4,
+          0.43,
+          0.47,
+          0.5,
+          0.51,
+          0.53,
+          0.56,
+          0.62,
+          0.68,
+          0.78,
+          1.0
+        ],
+        "anchor": "price tag, y~74 %",
+        "trigger": "cut on first word of idea; final 4 f ramp into smoke wipe",
+        "motion_blur": "none",
+        "depth_layers": "awning FG, stall, gable BG"
+      },
+      {
+        "shot_type": "setting plate (street) / exhibit / proof card",
+        "move": "breathe (pull-out or push, hold, return)",
+        "amount": "street -8.6 % peak; exhibit -9.2 %; proof card +9.5 %; balloon +11 %",
+        "frames": "29-55",
+        "curve_lut_2f": [
+          0,
+          0.48,
+          0.72,
+          0.83,
+          0.9,
+          0.95,
+          0.98,
+          1.0,
+          1.0,
+          1.0,
+          0.98,
+          0.95,
+          0.87,
+          0.73,
+          0.42
+        ],
+        "anchor": "centre",
+        "trigger": "peak on caption landing; return into cut",
+        "motion_blur": "none",
+        "depth_layers": "one-point perspective street; desk FG"
+      },
+      {
+        "shot_type": "evidence desk (dark)",
+        "move": "slow push, then pull back",
+        "amount": "+31 % peak, ends +17 %",
+        "frames": 54,
+        "curve_lut_2f": [
+          0,
+          0.19,
+          0.27,
+          0.33,
+          0.36,
+          0.39,
+          0.41,
+          0.42,
+          0.43,
+          0.45,
+          0.51,
+          0.58,
+          0.66,
+          0.74,
+          0.81,
+          0.87,
+          0.91,
+          0.95,
+          0.97,
+          0.99,
+          1.0,
+          1.0,
+          0.98,
+          0.93,
+          0.84,
+          0.72,
+          0.55
+        ],
+        "anchor": "centre, y~53 %",
+        "trigger": "second push on caption stack",
+        "motion_blur": "none",
+        "depth_layers": "black smoke vignette over"
+      },
+      {
+        "shot_type": "rise / globe (greed peak)",
+        "move": "push ease-out then push-through",
+        "amount": "+30 % in 26 f, then zoom-through into beam (decode +148 % in 10-12 f)",
+        "frames": 38,
+        "curve_lut_2f": [
+          0,
+          0.15,
+          0.25,
+          0.33,
+          0.41,
+          0.51,
+          0.65,
+          0.78,
+          0.87,
+          0.92,
+          0.96,
+          0.98,
+          1.0
+        ],
+        "anchor": "beam / object top",
+        "trigger": "flash + beam f227, push-through ends on 'Then' card",
+        "motion_blur": "radial (est)",
+        "depth_layers": "starfield, globe, beam"
+      },
+      {
+        "shot_type": "turn card (flat yellow)",
+        "move": "delayed push",
+        "amount": "+20.5 %",
+        "frames": 30,
+        "curve_lut_2f": [
+          0,
+          0.02,
+          0.02,
+          0.09,
+          0.27,
+          0.52,
+          0.72,
+          0.82,
+          0.89,
+          0.94,
+          0.98,
+          0.99,
+          0.99,
+          1.0,
+          1.0
+        ],
+        "anchor": "text",
+        "trigger": "push starts with 'CONFIDENCE' (f257)",
+        "motion_blur": "none",
+        "depth_layers": "flat"
+      },
+      {
+        "shot_type": "fall plate (callback set)",
+        "move": "hold then ease-in push",
+        "amount": "+9.5 %",
+        "frames": 25,
+        "curve_lut_2f": [
+          0,
+          0,
+          0,
+          0,
+          0.01,
+          0.01,
+          0.02,
+          0.05,
+          0.12,
+          0.21,
+          0.38,
+          0.6,
+          1.0
+        ],
+        "anchor": "centre",
+        "trigger": "push only in last 8 f into the cut",
+        "motion_blur": "none",
+        "depth_layers": "awning, captions behind awning"
+      },
+      {
+        "shot_type": "fall hero / mansion",
+        "move": "slow push + subject whip",
+        "amount": "bg +4 % f306-318, mansion +11.6 % linear-accelerating f328-343",
+        "frames": 38,
+        "curve_lut_2f": [
+          0,
+          0.16,
+          0.27,
+          0.36,
+          0.43,
+          0.52,
+          0.64,
+          0.83,
+          1.0
+        ],
+        "anchor": "house door",
+        "trigger": "whip on 'losses', SOLD tag",
+        "motion_blur": "subject whip only",
+        "depth_layers": "hero FG, house BG"
+      },
+      {
+        "shot_type": "triplet / closer card",
+        "move": "push ease-out",
+        "amount": "+4 % (prop cards, then back) / +10.2 % (final flower)",
+        "frames": "15-26",
+        "curve_lut_2f": [
+          0,
+          0.37,
+          0.55,
+          0.68,
+          0.77,
+          0.84,
+          0.88,
+          0.92,
+          0.95,
+          0.97,
+          0.98,
+          0.99,
+          1.0
+        ],
+        "anchor": "centre",
+        "trigger": "each list word, after 1-f invert flash",
+        "motion_blur": "none",
+        "depth_layers": "flat card + prop"
+      }
+    ],
+    "transitions_camera": "Speed is carried into seams: PUSH shots ramp (last 4-8 f hold 20-40 % of the move) into hard cut, smoke wipe or push-through; the next shot starts fast (expo-out) so motion feels continuous. No whip pans between shots; the only whip is a subject (prop) whip in-frame. Breathe shots return toward start before a hard cut.",
+    "shake": "none (rotation <1 deg, jitter not measurable above fit noise)",
+    "forbidden": [
+      "pans/tracking moves (>15 px)",
+      "camera roll",
+      "handheld shake",
+      "dolly with parallax beyond i2v",
+      "static locked frames",
+      "pull-out as an exit (except breathe return)"
+    ]
+  },
+  "textures_overlays": {
+    "layers": [
+      {
+        "name": "tilt-shift DOF",
+        "type": "DOF blur",
+        "order": "under",
+        "blend": "normal",
+        "opacity": 1.0,
+        "size_or_scale": "sharp band at 30-70 % height; top 10 % = 20-25 % of band sharpness, bottom 10 % = 30-50 %",
+        "animated": "static (baked in plate)",
+        "measured": "mean |Laplacian| per 10 % horizontal band on f80/f100/f420"
+      },
+      {
+        "name": "heavy vignette",
+        "type": "vignette",
+        "order": "over",
+        "blend": "multiply",
+        "opacity": "corner/centre luma 0.19-0.23 on cards and hook plate, 0.29 yellow card, 0.10 final card, 0.71 stall (lightest)",
+        "size_or_scale": "falloff starts at r=0.5 rmax, near-linear to corner",
+        "animated": "static, scales with camera",
+        "measured": "radial luma deciles f40/f60/f263/f290/f495/f540"
+      },
+      {
+        "name": "black smoke vignette",
+        "type": "vignette",
+        "order": "over",
+        "blend": "multiply",
+        "opacity": "corner/centre 0.07-0.09",
+        "size_or_scale": "organic ink-smoke edges eating 25-35 % of frame",
+        "animated": "slow drift per frame (est)",
+        "measured": "radial luma f360; visual"
+      },
+      {
+        "name": "crimson paper card",
+        "type": "paper",
+        "order": "under",
+        "blend": "normal",
+        "opacity": 1.0,
+        "size_or_scale": "mottle 2-12 px, std 1.0/255; faint embossed silhouette of the topic (house) behind prop",
+        "animated": "static (frame-to-frame high-pass corr 0.94-0.97)",
+        "measured": "high/low-pass std on flat patch f60, f495"
+      },
+      {
+        "name": "charcoal chalk card",
+        "type": "paper",
+        "order": "under",
+        "blend": "normal",
+        "opacity": 1.0,
+        "size_or_scale": "low-freq smudge std 4.7/255, dusty chalk-board look",
+        "animated": "fine noise per frame (hp corr -0.07, std 1.0/255 - subtle)",
+        "measured": "f170 patch"
+      },
+      {
+        "name": "glow/bloom on gold accents",
+        "type": "glow",
+        "order": "over",
+        "blend": "screen/add",
+        "opacity": "est 0.6",
+        "size_or_scale": "halo ~20-40 px @720 around bars/tulip/beam",
+        "animated": "static, beam grows",
+        "measured": "visual f180-230"
+      },
+      {
+        "name": "white smoke wipe",
+        "type": "light leak",
+        "order": "over",
+        "blend": "screen",
+        "opacity": "peak 23 % of pixels >200 luma at f147",
+        "size_or_scale": "full frame",
+        "animated": "5 f in-out (f146-151)",
+        "measured": "luma per frame"
+      },
+      {
+        "name": "invert flash",
+        "type": "grade",
+        "order": "over",
+        "blend": "difference (partial)",
+        "opacity": "partial: crimson -> cyan (rgb ~94,165,166), corr with true invert 0.25-0.39",
+        "size_or_scale": "1 frame",
+        "animated": "1 f",
+        "measured": "f46, f486, f502, f519"
+      },
+      {
+        "name": "glitch scanline",
+        "type": "scanlines",
+        "order": "over",
+        "blend": "add",
+        "opacity": "est 0.5",
+        "size_or_scale": "one horizontal band ~5 % height",
+        "animated": "1-2 f once (f180)",
+        "measured": "visual"
+      },
+      {
+        "name": "prop drop shadow",
+        "type": "glow",
+        "order": "under",
+        "blend": "multiply",
+        "opacity": "est 0.5",
+        "size_or_scale": "soft, offset down ~8 px @720",
+        "animated": "static",
+        "measured": "visual f487-517"
+      }
+    ],
+    "grade": {
+      "black_point": "Y p0.5 = 13 median (4-25 range); deepest on desk",
+      "white_point": "Y p99.5 = 199 median; 226-235 on daylight plates, 103-112 on crimson cards (no whites)",
+      "saturation": "HSV S median 0.43; plates 0.31-0.46, crimson cards 0.67-0.84, yellow card 0.91, charcoal 0.16",
+      "tint": "warm: plates R>G>B (e.g. 106/83/71), shadows umber",
+      "contrast_curve": "soft S, lifted-black free; mids low (median Y 24-92) - a dark, moody film"
+    },
+    "per_section": "Hook/setting/value: tilt-shift + warm vignette 0.2. Proof/name/triplet: crimson paper + vignette 0.19 + prop shadow. Rise: charcoal chalk + gold glow + 1 glitch. Turn: flat yellow + vignette 0.29. Fall: same plates, desaturated, vignette lighter (0.71). Reframe: black smoke vignette 0.08. Seams: white smoke (once), invert flash (hook exit + each triplet item).",
+    "forbidden": [
+      "film grain overlay (hp noise <=1/255, not measurable)",
+      "light leaks in colour",
+      "halftone/doodles/tape/stickers",
+      "scanlines as a persistent layer",
+      "borders/letterbox",
+      "clean flat cards without texture/vignette"
+    ]
+  }
+}

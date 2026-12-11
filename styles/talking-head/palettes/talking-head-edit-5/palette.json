@@ -1,0 +1,222 @@
+{
+ "kit": "talking-head-kit",
+ "version": "1.0",
+ "id": "talking-head-edit-5",
+ "name": "Talking head edit palette 5",
+ "tagline": "Room mode: the presenter stays in their own room; pixel-bitmap words, lime tags and brackets, a scrambling big word that resolves, a light streak into a comparison of two bars, a rolodex question list, a lime pixel burst, a word that drops in letter by letter, a brand card.",
+ "use": "8.9 s 'congrats, but...' hook reel: praise line, comparison (yours vs theirs), question with a stepping list, promise line, brand card. 9:16 (default: the Sarath avatar clip).",
+ "source": "Recreated frame for frame from Instagram reel DfZivEts0Fz (8.87 s, 266 frames). Camera measured per frame on the reference (ECC fit: scale + pan, tools/th5_camera.py), element positions, sizes and colours measured on its pixels. Presenter: the Sarath avatar blue-room clip in his own room; the room is extended with a clean plate (tools/th5_plate.py) so the camera can pull out to 0.56x.",
+ "status": "v1, for review",
+ "stage": "stage.html",
+ "format": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frames": 266,
+  "duration": 8.87,
+  "aspect": "9:16"
+ },
+ "renderArgs": {
+  "final": [],
+  "preview": []
+ },
+ "audio": "audio.m4a",
+ "preview": "preview.mp4",
+ "poster": "poster.jpg",
+ "final": "final_renders/talking-head-edit-palette-5_sarath.mp4",
+ "look": {
+  "world": "Room mode (default): Sarath's own clip, big (head about 300 px wide at camera 1.0), the words above his head and behind it (matte in front). The room is extended outward from a clean plate of the same room, blurred and darkened toward the edges; the top of the room is darkened for the white type. Studio mode (footage_mode 'studio') cuts him out on a white seamless with dark type like the reference.",
+  "fonts": [
+   "Space Grotesk 300 (big words) / 400 (small type), drawn as a low-resolution bitmap (pixel steps 3 to 14 px)"
+  ],
+  "colours": {
+   "lime (accent)": "#dbfd00",
+   "pale bar": "#f5fca7",
+   "type (room)": "#f4f4f4",
+   "type (studio)": "#343434",
+   "grey word": "#a3a3a3",
+   "tag text": "#1d2108",
+   "studio background": "#fdfdfd"
+  },
+  "motion": "Measured camera per frame: two push-ins at the open (0.86 to 0.91, cut to 0.72, to 1.0 by f20), pull-out to 0.56x from f44 to f80, whip pan left f80-100 with motion blur, the question card slides in from the right, whip tilt down to the presenter f119-140, slow drift and pull-out to 0.85x by f208, blur zoom to the brand card which settles from 1.78x to 1.0 with a long ease-out. Element moves: tag flies in from 2.5x with blur, big word scrambles then resolves left to right, light streak whips up into an orb, bars pop from 0.6x and 0.3x, list steps with a smear, pixel burst expands, letters drop in with a back-ease.",
+  "textures": "Lime glow ring and radial light leak behind the bars, glowing lime pixels, motion blur on whips, blur zoom on the last cut, fine grain + lens vignette. Face mosaic optional (slot face_mosaic).",
+  "sound": "The reference reel's own soundtrack, copied as is (SFX only: whooshes, clicks and glitches on every word, cut and pop). Same sounds, same timing (correlation 0.999 at 0 ms)."
+ },
+ "sections": [
+  {
+   "id": "s1",
+   "name": "Tag flies in, big word scrambles, 'You built a' types; two push-ins",
+   "from": 0,
+   "to": 17,
+   "job": "Stop the scroll",
+   "slots": [
+    "tag",
+    "lead",
+    "big"
+   ]
+  },
+  {
+   "id": "s2",
+   "name": "Big word resolves with lime period, brackets, hold",
+   "from": 18,
+   "to": 43,
+   "job": "Praise / hook",
+   "slots": [
+    "big"
+   ]
+  },
+  {
+   "id": "s3",
+   "name": "Pull-out starts",
+   "from": 44,
+   "to": 53,
+   "job": "Set up the twist",
+   "slots": []
+  },
+  {
+   "id": "s4",
+   "name": "Light streak to orb; 'But', the two bars and the glow ring; pull-out to 0.6x",
+   "from": 54,
+   "to": 71,
+   "job": "Twist",
+   "slots": [
+    "but",
+    "bar_main",
+    "bar_other"
+   ]
+  },
+  {
+   "id": "s5",
+   "name": "Hold on the comparison, whip pan left",
+   "from": 72,
+   "to": 95,
+   "job": "Tension",
+   "slots": []
+  },
+  {
+   "id": "s6",
+   "name": "Question card: '?', typed question, list steps to the last item",
+   "from": 96,
+   "to": 118,
+   "job": "The problem",
+   "slots": [
+    "question",
+    "list"
+   ]
+  },
+  {
+   "id": "s7",
+   "name": "Whip tilt down to the presenter",
+   "from": 119,
+   "to": 135,
+   "job": "Turn",
+   "slots": []
+  },
+  {
+   "id": "s8",
+   "name": "Lime pixel burst with glow, line types word by word",
+   "from": 136,
+   "to": 165,
+   "job": "Promise",
+   "slots": [
+    "line"
+   ]
+  },
+  {
+   "id": "s9",
+   "name": "'why it' tag pops, big word drops in letter by letter, slow pull-out",
+   "from": 166,
+   "to": 208,
+   "job": "Payoff",
+   "slots": [
+    "tag2",
+    "big2"
+   ]
+  },
+  {
+   "id": "s10",
+   "name": "Blur zoom to the brand card, settles",
+   "from": 209,
+   "to": 265,
+   "job": "Brand / close",
+   "slots": [
+    "brand",
+    "brand_tag"
+   ]
+  }
+ ],
+ "slots": {
+  "note": "Words are the reference copy except the brand. \"copy\" = text slots, \"colors\" = hex, \"assets\" = files.",
+  "labels": {
+   "tag": "Lime tag (section 1)",
+   "lead": "Small line above the big word, one entry per word (3)",
+   "big": "Big word that scrambles and resolves (sections 1-2)",
+   "but": "Big grey word (section 4)",
+   "bar_main": "Lime bar, filled heart (yours)",
+   "bar_other": "Pale bar, outline heart (theirs)",
+   "question": "Question line (section 6)",
+   "list": "List that steps one by one (4 entries)",
+   "line": "Typed line (section 8), one entry per word (4)",
+   "tag2": "Lime tag (section 9)",
+   "big2": "Big word, drops in letter by letter (section 9)",
+   "brand": "Brand name (end card)",
+   "brand_tag": "Lime tag on the end card",
+   "accent": "Accent: turns the lime (tags, bars, brackets, glow, pixels) by the same hue step",
+   "footage": "Presenter footage, packed (clip left, matte right), 188 frames: 0-102 for sections 1-5, 103-187 for sections 7-9",
+   "room_plate": "Clean, extended plate of the presenter's room (tools/th5_plate.py)",
+   "footage_mode": "'room' = the presenter's own room (default), 'studio' = cut out on a white seamless like the reference",
+   "room_offset": "How far the clip sits below the top of the world (room units): words above the head",
+   "face_mosaic": "1 = pixel mosaic over the face like the reference"
+  },
+  "defaults": {
+   "copy": {
+    "tag": "Congrats!",
+    "lead": [
+     "You",
+     "built",
+     "a"
+    ],
+    "big": "product",
+    "but": "But",
+    "bar_main": "Your's",
+    "bar_other": "Competitor's",
+    "question": "does anyone understand it's",
+    "list": [
+     "value",
+     "difference",
+     "advantage",
+     "uniqueness"
+    ],
+    "line": [
+     "let's",
+     "show",
+     "the",
+     "world"
+    ],
+    "tag2": "why it",
+    "big2": "matters",
+    "brand": "editOS",
+    "brand_tag": "works",
+    "footage_mode": "room",
+    "room_offset": 200,
+    "face_mosaic": 0
+   },
+   "colors": {
+    "accent": "#dbfd00"
+   },
+   "assets": {
+    "footage": "footage.webm",
+    "room_plate": "room_plate.jpg"
+   }
+  }
+ },
+ "knownGaps": [
+  "The reference presenter is full body, seated on the floor of a white studio. By Sarath's choice he stays in his own room (room mode), big, at his desk; his gestures are his own (open hands, a raised hand), not the reference's thumbs-up and knee moves.",
+  "The room beyond the clip's edges is a clean plate of the same room, stretched and blurred; at the widest pull-out (0.56x) the edges read as a soft dark vignette, not real room.",
+  "The reference has a pixel mosaic on the face. It is off by default so the avatar is visible (face_mosaic: 1 turns it on).",
+  "The end card shows 'editOS works' (Sarath 2026-12-06) instead of the reference creator's name.",
+  "Fonts: Space Grotesk drawn as a bitmap, close to but not the same as the reference pixel grotesk.",
+  "Words do not move the timing; long words get wider. The soundtrack is the reference SFX, so a voice-over would need its own cut.",
+  "Studio mode: the cut-out is waist-up (desk clip), so the body fades out at the bottom instead of the reference's full seated body."
+ ]
+}

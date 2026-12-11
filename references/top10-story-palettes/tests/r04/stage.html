@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'EBG';src:url(fonts/ebg800.woff2) format('woff2');font-weight:800;}
+@font-face{font-family:'InterW';src:url(fonts/inter.woff2) format('woff2');font-weight:100 900;}
+html,body{margin:0;background:#000}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// r04 palette test: "What happened to milkmen?" built ONLY from r04/palette.json values.
+// Fonts: EB Garamond 800 + Inter (variable) woff2 fetched from fonts.gstatic.com.
+const W=1080,H=1920, cv=document.getElementById('c'), x=cv.getContext('2d');
+window.DURATION=49.8;
+const C={crimson:'#E12D45',orange:'#EC9747',cream:'#FCD3A9',plum:'#4B173D',navy:'#020427',muted:'#D53742',sand1:'#F9D1A4',sand2:'#E7A054'};
+const SERIF="'EBG', 'EB Garamond', serif", SANS="'InterW', Inter, sans-serif";
+const F=1/24; // palette frame counts read as 24 fps animation frames (unique_fps 24)
+window.ready=Promise.all([document.fonts.load(`800 100px ${SERIF}`),document.fonts.load(`800 100px ${SANS}`),document.fonts.load(`600 100px ${SANS}`)]);
+
+// ---------- easing ----------
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const eOut=p=>1-Math.pow(1-cl(p),3);
+const eInOut=p=>{p=cl(p);return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2};
+const expoOut=p=>{p=cl(p);return p>=1?1:(1-Math.pow(2,-8*p))/(1-Math.pow(2,-8))}; // ~50% at 0.12, ~90% at 0.42
+const lerp=(a,b,p)=>a+(b-a)*p;
+function pend(u){ // hanging sign: enters at -21deg, rests at -2deg, period 1.5 s, damped
+  if(u<0) return -21; return -2+(-19)*Math.exp(-u/0.8)*Math.cos(2*Math.PI*u/1.5);
+}
+// ---------- noise / grain ----------
+const gr=document.createElement('canvas'); gr.width=gr.height=256; {const g=gr.getContext('2d'),d=g.createImageData(256,256);let s=12345;
+ for(let i=0;i<d.data.length;i+=4){s=(s*1103515245+12345)&0x7fffffff;const v=s%255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255;} g.putImageData(d,0,0);}
+function grain(fi){x.save();x.globalAlpha=0.06;x.globalCompositeOperation='overlay';const ox=(fi*73)%256,oy=(fi*151)%256;
+ for(let yy=-oy;yy<H;yy+=256)for(let xx=-ox;xx<W;xx+=256)x.drawImage(gr,xx,yy);x.restore();
+ // soft colour gradient toward one edge (bottom)
+ const g=x.createLinearGradient(0,H*0.55,0,H);g.addColorStop(0,'rgba(2,4,39,0)');g.addColorStop(1,'rgba(2,4,39,0.18)');x.fillStyle=g;x.fillRect(0,0,W,H);}
+// ---------- drawing helpers ----------
+function rect(c,a,b,w,h){x.fillStyle=c;x.fillRect(a,b,w,h);}
+function circ(c,a,b,r){x.fillStyle=c;x.beginPath();x.arc(a,b,r,0,Math.PI*2);x.fill();}
+function poly(c,pts){x.fillStyle=c;x.beginPath();x.moveTo(pts[0],pts[1]);for(let i=2;i<pts.length;i+=2)x.lineTo(pts[i],pts[i+1]);x.closePath();x.fill();}
+function shadowPoly(c,pts,dx,dy){ // long hard drop shadow: extrude polygon along (dx,dy)
+  for(let k=1;k<=24;k++){const q=pts.map((v,i)=>v+(i%2?dy:dx)*k/24);poly(c,q);} }
+function ph(label,a,b){x.save();x.font=`600 22px ${SANS}`;x.fillStyle='rgba(252,211,169,0.75)';x.textAlign='left';x.fillText('placeholder: '+label,a,b);x.restore();}
+function bottle(a,b,s,c,glint){ // flat milk bottle, base at (a,b)
+  x.save();x.translate(a,b);x.scale(s,s);x.fillStyle=c;x.beginPath();
+  x.moveTo(-40,0);x.lineTo(40,0);x.lineTo(40,-120);x.quadraticCurveTo(40,-150,20,-170);x.lineTo(18,-200);x.lineTo(-18,-200);x.lineTo(-20,-170);x.quadraticCurveTo(-40,-150,-40,-120);x.closePath();x.fill();
+  x.fillStyle=glint||'rgba(255,255,255,0.0)';x.fillRect(-20,-205,40,12);x.restore();}
+function milkman(a,b,s,c,walk){ // faceless silhouette w/ cap + crate
+  x.save();x.translate(a,b);x.scale(s,s);x.fillStyle=c;const sw=Math.sin(walk||0)*14;
+  x.fillRect(-14+sw*0.6,-90,14,90);x.fillRect(2-sw*0.6,-90,14,90); // legs
+  x.beginPath();x.moveTo(-24,-90);x.lineTo(26,-90);x.lineTo(22,-190);x.lineTo(-20,-190);x.closePath();x.fill(); // body
+  circ(c,1,-215,24); x.fillRect(-28,-238,56,10); x.fillRect(-10,-246,34,12);// head + cap brim
+  x.fillRect(24,-150,60,44); // crate
+  for(let i=0;i<3;i++){x.fillRect(30+i*18,-172,10,24);} x.restore();}
+function house(a,b,w,h,c,roof){rect(c,a,b-h,w,h);poly(roof||c,[a-10,b-h,a+w/2,b-h-w*0.45,a+w+10,b-h]);}
+function fitFont(txt,fam,wt,max,maxW){x.font=`${wt} ${max}px ${fam}`;const m=x.measureText(txt).width;return Math.min(max,max*maxW/m);}
+// hero word: serif caps fitted to ~90% width, fade 40->100% in 4 f, cut-in on VO word
+function hero(txt,cx,cy,t0,u,col,max=170){ if(u<t0) return; const p=cl((u-t0)/(4*F));
+  const sz=fitFont(txt,SERIF,800,max,W*0.9);x.save();x.font=`800 ${sz}px ${SERIF}`;x.textAlign='center';x.textBaseline='alphabetic';x.globalAlpha=0.4+0.6*p;x.fillStyle=col;x.fillText(txt,cx,cy);x.restore();}
+// word-by-word fade + 12 px rise, one word every 4 f
+function words(txt,cx,cy,t0,u,col,size=45,wt=600,fam=SANS){ if(u<t0) return; x.save();x.font=`${wt} ${size}px ${fam}`;x.textBaseline='alphabetic';
+  const ws=txt.split(' '),sp=x.measureText(' ').width,widths=ws.map(w=>x.measureText(w).width);let tot=widths.reduce((a,b)=>a+b,0)+sp*(ws.length-1);let px=cx-tot/2;
+  ws.forEach((w,i)=>{const p=eOut((u-t0-i*4*F)/(4*F));x.globalAlpha=p;x.fillStyle=col;x.fillText(w,px,cy+12*(1-p));px+=widths[i]+sp;});x.restore();}
+// giant year: Inter 800 400 px, plum extruded shadow, wipe up per digit pair (8 f each)
+function year(txt,cx,cy,t0,u,col,ext){ if(u<t0) return; x.save();const ysz=fitFont(txt,SANS,800,400,W*0.86);x.font=`800 ${ysz}px ${SANS}`;x.textAlign='left';const tw=x.measureText(txt).width;
+  const pairs=[txt.slice(0,2),txt.slice(2)];let px=cx-tw/2;
+  pairs.forEach((pr,i)=>{const p=eOut((u-t0-i*8*F)/(8*F));const w=x.measureText(pr).width;x.save();x.beginPath();x.rect(px-10,cy-ysz*0.82,w+80,ysz*1.05);x.clip();
+    const off=(1-p)*ysz*1.05; for(let k=18;k>=1;k--){x.fillStyle=ext;x.fillText(pr,px+k*1.6,cy+off+k*1.6);} x.fillStyle=col;x.fillText(pr,px,cy+off);x.restore();px+=w;});x.restore();}
+// label rolls up from a mask
+function label(txt,cx,cy,t0,u,col,size=45){ if(u<t0) return; const p=eOut((u-t0)/(6*F));x.save();x.font=`600 ${size}px ${SANS}`;x.textAlign='center';
+  x.beginPath();x.rect(0,cy-size*1.1,W,size*1.4);x.clip();x.fillStyle=col;x.fillText(txt,cx,cy+size*1.3*(1-p));x.restore();}
+// stacked list: letter-by-letter (1 letter / 2 f) with tracking-in, stair-stepped indent
+function listItem(txt,lx,cy,t0,u,col,size=45){ if(u<t0) return; x.save();x.font=`700 ${size}px ${SANS}`;x.fillStyle=col;let px=lx;
+  for(let i=0;i<txt.length;i++){const p=cl((u-t0-i*2*F)/(2*F));if(p<=0)break;const tr=(1-eOut((u-t0)/(20*F)))*14;x.globalAlpha=p;x.fillText(txt[i],px,cy);px+=x.measureText(txt[i]).width+tr;}x.restore();}
+// camera: scale about a focus point + offset
+function cam(s,fx,fy,dx=0,dy=0){x.translate(fx+dx,fy+dy);x.scale(s,s);x.translate(-fx,-fy);}
+const drift=(u,d,amt=0.03)=>1+amt*cl(u/d); // slow settle drift 2-5 % on holds, linear
+
+// ---------- scenes (times = VO word times from faster-whisper, cuts 0.1 s before sentence starts) ----------
+const S=[];
+// 1 HOOK dusk poster 0-1.08
+S.push({a:0,b:1.08,draw(u,d){ const push=1+0.09*eInOut((u-0.75)/(8*F));x.save();cam(drift(u,d,0.02)*push,560,1290);
+  rect(C.crimson,0,0,W,H); circ(C.orange,540,1330,330);
+  x.fillStyle=C.plum;x.beginPath();x.moveTo(0,1420);x.quadraticCurveTo(540,1180,1080,1420);x.lineTo(1080,H);x.lineTo(0,H);x.fill();
+  milkman(560,1295,0.55,C.plum,0); bottle(610,1296,0.12,C.plum);
+  x.restore(); words('What happened to',540,560,0,u,C.plum,50); hero('MILKMEN',540,760,0.58,u,C.cream); ph('dusk hill + silhouette plate',30,1890);}});
+// 2 symbol prop: hanging sign 1.08-4.10
+S.push({a:1.08,b:4.10,draw(u,d){x.save();cam(drift(u,d),540,900);rect(C.orange,0,0,W,H);
+  rect(C.plum,140,250,800,26); const ang=pend(u-0.0)*Math.PI/180; x.save();x.translate(540,276);x.rotate(ang);
+  // long hard shadow first
+  x.save();x.translate(60,70);x.globalAlpha=1;rect('rgba(75,23,61,0.55)',-260,180,520,600);x.restore();
+  rect(C.plum,-200,0,10,190);rect(C.plum,190,0,10,190); rect(C.crimson,-260,180,520,600);
+  bottle(0,640,1.45,C.cream); x.font=`800 120px ${SERIF}`;x.textAlign='center';x.fillStyle=C.plum;x.fillText('MILK',0,330); x.restore();
+  x.restore(); label('Where did they go?',540,1290,3.4-1.08,u,C.plum,45); ph('hanging sign prop (cut-out)',30,1890);}});
+// 3 year 1950s 4.10-7.62 (crimson)
+function sc3(u,d){x.save();cam((1+0.09*eInOut(u/(8*F)))*drift(u,d),540,900);rect(C.crimson,0,0,W,H);
+  for(let i=0;i<7;i++) bottle(120+i*140,1560,0.7,C.plum); rect(C.plum,0,1560,W,400);
+  year('1950s',540,1000,4.32-4.10,u,C.cream,C.plum); x.restore(); words('Doorstep Delivery',540,1240,5.78-4.10,u,C.cream,60,700); }
+S.push({a:4.10,b:7.62,draw:sc3});
+// 4 map 7.62-11.38 (orange) ; enters by vertical push
+function sc4(u,d){x.save();cam(drift(u,d),540,960);rect(C.orange,0,0,W,H);
+  // streets grid (thin crimson lines)
+  x.strokeStyle=C.crimson;x.lineWidth=3;for(let i=0;i<8;i++){x.beginPath();x.moveTo(0,300+i*200);x.lineTo(W,300+i*200);x.stroke();}
+  for(let i=0;i<6;i++){x.beginPath();x.moveTo(90+i*200,0);x.lineTo(90+i*200,H);x.stroke();}
+  rect(C.crimson,140,420,260,200); poly(C.crimson,[120,420,270,330,420,420]); // dairy
+  const hs=[[700,1120],[880,1320],[640,1520],[860,1720]]; hs.forEach(([a,b])=>{rect('rgba(2,4,39,0.35)',a+18,b-110,120,120);house(a,b,120,110,C.plum,C.plum);});
+  // dashed route draws on (linear)
+  const pts=[[270,620],[270,1000],[760,1000],[760,1120]], p=cl((u-0.3)/2.2);
+  x.save();x.setLineDash([26,18]);x.strokeStyle=C.cream;x.lineWidth=12;x.beginPath();let L=0;const segs=[];for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);segs.push(l);L+=l;}
+  let rem=L*p;x.moveTo(...pts[0]);let tip=pts[0];for(let i=1;i<pts.length&&rem>0;i++){const f=Math.min(1,rem/segs[i-1]);tip=[lerp(pts[i-1][0],pts[i][0],f),lerp(pts[i-1][1],pts[i][1],f)];x.lineTo(...tip);rem-=segs[i-1];}x.stroke();x.restore();
+  bottle(tip[0],tip[1]+10,0.35,C.cream); x.restore();
+  label('Dairy',270,300,9.62-7.62,u,C.plum,45); label('Front Step',780,1240,10.38-7.62,u,C.plum,45);
+  hero('EVERY DAY',540,1860-40,10.62-7.62,u,C.crimson,150); ph('top-down town map plate',30,40);}
+S.push({a:7.62,b:11.38,draw:sc4,enter:{type:'vpush',from:sc3,fromA:4.10,dur:10*F}});
+// 5 night route 11.38-15.66 (plum) dolly-left
+S.push({a:11.38,b:15.66,draw(u,d){rect(C.plum,0,0,W,H); circ(C.cream,820,330,70); circ(C.plum,850,310,62);
+  const dx=-0.9*W*eOut(u/(108*F)); x.save();x.translate(dx*0.5,0);for(let i=0;i<9;i++) house(-100+i*260,1250,200,260+((i*37)%90),'#2b0d25','#2b0d25');x.restore();
+  x.save();x.translate(dx,0);rect(C.navy,-200,1250,3*W,800);for(let i=0;i<6;i++){bottle(260+i*380,1330,0.3,C.cream);} x.restore();
+  milkman(470,1300,1.0,C.navy,u*9); // linear walk in place, world moves
+  words('4:00 AM',540,520,13.56-11.38,u,C.orange,60,700); hero('BEFORE DAWN',540,780,14.9-11.38,u,C.cream); ph('night street parallax plates',30,1890);}});
+// 6 1960s 15.66-18.30 navy + crimson
+S.push({a:15.66,b:18.30,draw(u,d){x.save();cam((1+0.09*eInOut(u/(8*F)))*drift(u,d),540,900);rect(C.navy,0,0,W,H); circ(C.crimson,540,1700,520); rect(C.navy,0,1700,W,300);
+  year('1960s',540,1000,16.12-15.66,u,C.orange,C.crimson); x.restore(); words('Things Changed',540,1240,17.52-15.66,u,C.cream,60,700);}});
+// 7 fridge 18.30-22.94 orange, light flood + push +10% / 6 f
+function sc7(u,d){const open=eOut((u-0.7)/(10*F)); x.save();cam((1+0.10*eOut((u-0.7)/(6*F)))*drift(u,d),540,1100);rect(C.orange,0,0,W,H);x.translate(0,-80);
+  shadowPoly('rgba(75,23,61,0.5)',[290,600,790,600,790,1600,290,1600],140,120);
+  rect(C.cream,290,600,500,1000); rect(C.cream,300,610,480,980);
+  // interior light
+  rect('#fff1d6',300,610,480*open,980); [[380,900],[500,900],[620,900]].forEach(([a,b])=>open>0.3&&bottle(a,b,0.5,C.crimson)); rect(C.plum,300,1000,480*open,10);
+  // door swings (perspective card)
+  x.save();x.fillStyle=C.cream;x.beginPath();const dw=480*(1-open)+60*open;x.moveTo(300,610);x.lineTo(300+dw,610-60*open);x.lineTo(300+dw,1590+60*open);x.lineTo(300,1590);x.fill();x.restore();
+  rect(C.plum,300+480*(1-open)+40*open-40,900,14,180*(1-open)+10); x.restore();
+  hero('REFRIGERATORS',540,420,18.52-18.30,u,C.crimson); words('Cold for Days',540,1830,19.8-18.30,u,C.plum,60,700); ph('fridge prop (cut-out)',30,1890);}
+S.push({a:18.30,b:22.94,draw:sc7});
+// 8 supermarket 22.94-27.94 muted crimson, split-panel wipe in
+function sc8(u,d){x.save();cam(drift(u,d),540,1000);rect(C.muted,0,0,W,H);
+  for(let r=0;r<3;r++){rect(C.plum,80,760+r*300,920,26);for(let i=0;i<7;i++){const a=120+i*125,b=760+r*300; rect(C.cream,a,b-170,90,170);poly(C.cream,[a,b-170,a+45,b-210,a+90,b-170]);rect(C.crimson,a,b-110,90,40);}}
+  const fall=eOut((u-1.2)/(16*F)); x.save();x.globalAlpha=1-0.6*fall;bottle(540,1680+60*fall,0.8,C.navy);x.restore();
+  x.restore(); hero('SUPERMARKETS',540,480,23.52-22.94,u,C.cream);
+  if(u>26.46-22.94){x.save();x.translate(820,1600);x.rotate(-0.12);rect(C.orange,-120,-60,240,100);x.restore();label('Cheaper',820,1607,26.46-22.94,u,C.plum,45);} ph('shelf of cartons plate',30,1890);}
+S.push({a:22.94,b:27.94,draw:sc8,enter:{type:'split',from:sc7,fromA:18.30,dur:10*F}});
+// 9 cars 27.94-31.22 plum night, crane-up reveal +8%
+function sc9(u,d){x.save();cam(drift(u,d),540,1100);rect(C.plum,0,0,W,H); circ(C.orange,540,700,220);
+  rect(C.navy,0,1300,W,620); rect(C.crimson,0,1290,W,14);
+  rect('#2b0d25',620,900,380,400); label('Store',810,1000,0.3,u,C.cream,45); rect(C.orange,680,1080,260,180);
+  const cx=-300+eOut(u/(20*F))*620+u*30; // ease-out in, then linear travel
+  poly('rgba(252,211,169,0.35)',[cx+300,1380,cx+760,1300,cx+760,1520]);
+  x.save();x.translate(cx,1460); rect(C.crimson,0,-120,320,90); poly(C.crimson,[50,-120,90,-200,240,-200,280,-120]); rect(C.navy,100,-185,60,55);rect(C.navy,170,-185,60,55);
+  circ(C.navy,70,-30,40);circ(C.navy,250,-30,40);circ(C.orange,70,-30,14);circ(C.orange,250,-30,14);x.restore();
+  x.restore(); hero('CARS',540,420,28.1-27.94,u,C.cream); ph('car + store cut-outs',30,1890);}
+S.push({a:27.94,b:31.22,draw:sc9,enter:{type:'crane',from:sc8,fromA:22.94,dur:10*F}});
+// 10 verdict 31.22-32.16 crimson
+S.push({a:31.22,b:32.16,draw(u,d){x.save();cam(drift(u,d,0.04),540,1200);rect(C.crimson,0,0,W,H);
+  shadowPoly('rgba(75,23,61,0.6)',[340,1240,740,1240,740,1480,340,1480],150,110); rect(C.plum,340,1240,400,240); rect(C.crimson,370,1270,340,60);
+  x.restore(); hero('NO MILKMEN',540,860,0.1,u,C.cream);}});
+// 11 twist 32.16-35.00 pale sand, lonely bottle tips; "Not Exactly." drops w/ bounce
+function sc11(u,d){x.save();cam(drift(u,d,0.02),540,1300);const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,C.sand1);g.addColorStop(1,C.sand2);x.fillStyle=g;x.fillRect(0,0,W,H);
+  rect('rgba(75,23,61,0.18)',0,1420,W,500); rect('rgba(75,23,61,0.28)',300,1400,480,40); // empty step
+  const tip=eOut((u-(33.1-32.16))/(10*F)); x.save();x.translate(560,1400);x.rotate(tip*Math.PI/2*0.98);
+  bottle(0,0,0.9,C.plum);x.restore(); x.restore();
+  words('Did They Disappear?',540,560,32.62-32.16,u,C.plum,60,700);
+  const t0=34.1-32.16; if(u>=t0){const k=u-t0;const y=900-Math.max(0,260*(1-k/0.25))+ (k>0.25?-22*Math.exp(-(k-0.25)/0.12)*Math.abs(Math.sin((k-0.25)*Math.PI/0.25)):0);
+    x.save();x.font=`800 ${fitFont('NOT EXACTLY.',SERIF,800,170,W*0.9)}px ${SERIF}`;x.textAlign='center';x.fillStyle=C.plum;x.globalAlpha=cl(k/(4*F));x.fillText('NOT EXACTLY.',540,y);x.restore();}
+  ph('empty doorstep plate + bottle cut-out',30,1890);}
+S.push({a:32.16,b:35.00,draw:sc11});
+// 12 today 35.00-42.04 crimson field + orange sky, light-flood in
+function sc12(u,d){x.save();cam(drift(u,d),540,1100);rect(C.orange,0,0,W,1150);circ(C.cream,820,900,140);rect(C.crimson,0,1150,W,800);
+  for(let i=0;i<5;i++) house(80+i*200,1150,140,140+((i*53)%60),C.plum,C.plum);
+  const vx=-500+eOut((u-0.4)/(16*F))*760; x.save();x.translate(vx,1480);rect('rgba(75,23,61,0.5)',40,-10,420,50);
+  rect(C.cream,0,-260,300,240);rect(C.cream,300,-180,130,160);rect(C.plum,330,-160,70,60);bottle(150,-80,0.6,C.crimson);circ(C.navy,90,-20,42);circ(C.navy,350,-20,42);x.restore();
+  x.restore(); hero('TODAY',540,330,0.1,u,C.cream);
+  listItem('Apps',140,560,37.8-35,u,C.plum); listItem('Online Orders',220,640,38.48-35,u,C.plum); listItem('Refrigerated Vans',300,720,39.36-35,u,C.plum);
+  ph('modern street plate + van cut-out',30,1890);}
+S.push({a:35.00,b:42.04,draw:sc12,enter:{type:'flood',from:sc11,fromA:32.16,dur:8*F}});
+// 13 book 42.04-43.90 muted crimson table, pull-back -45% expo-out (30 f)
+function sc13(u,d){const s=1.45-0.45*expoOut(u/(30*F)); x.save();cam(s,540,1000);rect(C.muted,0,0,W,H);
+  rect('rgba(75,23,61,0.5)',200,560,820,1000); rect(C.cream,140,500,800,1000); rect(C.plum,536,500,8,1000);
+  x.strokeStyle='rgba(75,23,61,0.35)';x.lineWidth=2;for(let i=0;i<14;i++){x.beginPath();x.moveTo(580,620+i*56);x.lineTo(900,620+i*56);x.stroke();}
+  milkman(340,1200,0.9,C.plum,0); x.restore(); hero('HISTORY',540,300,43.22-42.04,u,C.cream); ph('book + page art',30,1890);}
+S.push({a:42.04,b:43.90,draw:sc13});
+// 14 closed book + bottle shadow 43.90-49.80 (page flip in, 2.6 s hold)
+function sc14(u,d){x.save();cam(drift(u,d,0.03),540,1000);rect(C.muted,0,0,W,H);
+  rect('rgba(75,23,61,0.5)',200,560,820,1000); rect(C.plum,140,500,800,1000); rect(C.crimson,180,540,720,920);
+  // bottle shadow lying across the cover (symbol stays)
+  x.save();x.globalAlpha=0.55;x.translate(540,1300);x.transform(1,0,-0.6,0.6,0,0);bottle(0,0,2.2,C.navy);x.restore();
+  x.restore(); hero('STILL HERE',540,330,44.62-43.90,u,C.cream); ph('closed book prop',30,1890);}
+S.push({a:43.90,b:49.80,draw:sc14,enter:{type:'flip',from:sc13,fromA:42.04,dur:10*F}});
+
+function renderFrame(t){
+  const fi=Math.floor(t*24+1e-6); t=fi/24; // animated on ones at 24 fps inside a 30 fps file
+  x.setTransform(1,0,0,1,0,0); x.globalAlpha=1; x.globalCompositeOperation='source-over';
+  let sc=S[S.length-1]; for(const s of S){ if(t>=s.a&&t<s.b){sc=s;break;} }
+  const u=t-sc.a,d=sc.b-sc.a, en=sc.enter;
+  if(en&&u<en.dur){ const p=eInOut(u/en.dur), pu=t-en.fromA;
+    if(en.type==='vpush'){x.save();x.translate(0,-H*p);en.from(pu,9);x.restore();x.save();x.translate(0,H*(1-p));sc.draw(u,d);x.restore();}
+    else if(en.type==='split'){sc.draw(u,d);x.save();x.beginPath();x.rect(0,0,W,H/2);x.clip();x.translate(-W*p,0);en.from(pu,9);x.restore();x.save();x.beginPath();x.rect(0,H/2,W,H/2);x.clip();x.translate(W*p,0);en.from(pu,9);x.restore();}
+    else if(en.type==='crane'){x.save();x.translate(0,H*p);en.from(pu,9);x.restore();x.save();x.translate(0,-H*(1-p));cam(1.08-0.08*p,540,960);sc.draw(u,d);x.restore();}
+    else if(en.type==='flood'){ if(p<0.5){en.from(pu,9);x.save();circ(C.cream,560,1300,Math.max(1,2400*eOut(p*2)));x.restore();} else {sc.draw(u,d);x.save();x.globalAlpha=1-(p-0.5)*2;rect(C.cream,0,0,W,H);x.restore();} }
+    else if(en.type==='flip'){ sc.draw(u,d); // page (cream) swings from right edge over the spine
+      x.save();x.beginPath();x.rect(0,0,W,H);x.clip();x.save();x.translate(540,0);x.scale(Math.cos(Math.PI*p),1);x.translate(-540,0); if(p<0.5){en.from(pu,9);}x.restore();x.restore();}
+  } else sc.draw(u,d);
+  grain(fi);
+}
+window.renderFrame=renderFrame;
+</script></body></html>

@@ -1,0 +1,381 @@
+{
+ "topic": "Two Birds: one practises flying daily despite falling; the other waits for a perfect calm day and is left behind when the flock migrates.",
+ "palette": "r10 typed_flat_fable (9:16 adaptation)",
+ "duration_s": 68.488,
+ "beats": [
+  {
+   "beat": "hook",
+   "start_s": 0.0,
+   "end_s": 4.0
+  },
+  {
+   "beat": "setup",
+   "start_s": 4.0,
+   "end_s": 10.167
+  },
+  {
+   "beat": "rising_action_path_A",
+   "start_s": 10.167,
+   "end_s": 23.914
+  },
+  {
+   "beat": "turning_point_path_A_payoff",
+   "start_s": 23.914,
+   "end_s": 27.081
+  },
+  {
+   "beat": "conflict_path_B_fears",
+   "start_s": 27.081,
+   "end_s": 44.821
+  },
+  {
+   "beat": "resolution_path_B_fate",
+   "start_s": 44.821,
+   "end_s": 53.155
+  },
+  {
+   "beat": "ending_moral",
+   "start_s": 53.155,
+   "end_s": 68.488
+  }
+ ],
+ "shots": [
+  0.0,
+  10.167,
+  15.407,
+  23.914,
+  27.081,
+  32.536,
+  37.314,
+  44.821,
+  47.855,
+  53.155,
+  58.088,
+  63.055
+ ],
+ "shot_list": [
+  {
+   "i": 0,
+   "plate": "strata",
+   "beat": "hook",
+   "start_s": 0.0,
+   "end_s": 4.0,
+   "events": [
+    "title_flip",
+    "title_slide_out@3.67"
+   ],
+   "jump": false,
+   "same_plate": false
+  },
+  {
+   "i": 1,
+   "plate": "strata",
+   "beat": "setup",
+   "start_s": 4.0,
+   "end_s": 10.167,
+   "events": [],
+   "jump": false,
+   "same_plate": true
+  },
+  {
+   "i": 2,
+   "plate": "strata_punch",
+   "beat": "rising_action_path_A",
+   "start_s": 10.167,
+   "end_s": 15.407,
+   "events": [
+    "punch_in_A",
+    "B_slide_off_14f"
+   ],
+   "jump": false,
+   "same_plate": false
+  },
+  {
+   "i": 3,
+   "plate": "warm",
+   "beat": "rising_action_path_A",
+   "start_s": 15.407,
+   "end_s": 23.914,
+   "events": [
+    "A_hops_and_falls_loop",
+    "1f_clear_between_cards"
+   ],
+   "jump": false,
+   "same_plate": false
+  },
+  {
+   "i": 4,
+   "plate": "warm",
+   "beat": "turning_point_path_A_payoff",
+   "start_s": 23.914,
+   "end_s": 27.081,
+   "events": [
+    "A_fade_12f",
+    "A_pop_flying_1f"
+   ],
+   "jump": true,
+   "same_plate": false
+  },
+  {
+   "i": 5,
+   "plate": "strata",
+   "beat": "conflict_path_B_fears",
+   "start_s": 27.081,
+   "end_s": 32.536,
+   "events": [
+    "plate_callback_start"
+   ],
+   "jump": false,
+   "same_plate": false
+  },
+  {
+   "i": 6,
+   "plate": "storm",
+   "beat": "conflict_path_B_fears",
+   "start_s": 32.536,
+   "end_s": 37.314,
+   "events": [
+    "darken_27pct_1f@0.6",
+    "lightning_2f@1.0"
+   ],
+   "jump": false,
+   "same_plate": false
+  },
+  {
+   "i": 7,
+   "plate": "soil",
+   "beat": "conflict_path_B_fears",
+   "start_s": 37.314,
+   "end_s": 44.821,
+   "events": [
+    "ground_drop_4f_between_cards"
+   ],
+   "jump": false,
+   "same_plate": false
+  },
+  {
+   "i": 8,
+   "plate": "strata_alone",
+   "beat": "resolution_path_B_fate",
+   "start_s": 44.821,
+   "end_s": 47.855,
+   "events": [
+    "plate_callback_start"
+   ],
+   "jump": false,
+   "same_plate": false
+  },
+  {
+   "i": 9,
+   "plate": "forest",
+   "beat": "resolution_path_B_fate",
+   "start_s": 47.855,
+   "end_s": 53.155,
+   "events": [
+    "flock_leaves"
+   ],
+   "jump": false,
+   "same_plate": false
+  },
+  {
+   "i": 10,
+   "plate": "card",
+   "beat": "ending_moral",
+   "start_s": 53.155,
+   "end_s": 58.088,
+   "events": [
+    "moral_flip_overshoot14"
+   ],
+   "jump": false,
+   "same_plate": false
+  },
+  {
+   "i": 11,
+   "plate": "warm_fly",
+   "beat": "ending_moral",
+   "start_s": 58.088,
+   "end_s": 63.055,
+   "events": [
+    "plate_callback_warm"
+   ],
+   "jump": false,
+   "same_plate": false
+  },
+  {
+   "i": 12,
+   "plate": "forest_alone",
+   "beat": "ending_moral",
+   "start_s": 63.055,
+   "end_s": 68.488,
+   "events": [
+    "plate_callback_fate"
+   ],
+   "jump": false,
+   "same_plate": false
+  }
+ ],
+ "cards": [
+  {
+   "shot": 0,
+   "role": "title",
+   "text": "Two Birds",
+   "start_s": 0.0,
+   "type_s": 0,
+   "cps": null,
+   "end_s": 4.0
+  },
+  {
+   "shot": 1,
+   "role": "narrator",
+   "text": "Two little birds lived side by side in the tall meadow grass.",
+   "start_s": 4.3,
+   "type_s": 4.067,
+   "cps": 15.0,
+   "end_s": 10.167
+  },
+  {
+   "shot": 2,
+   "role": "header",
+   "text": "The first bird said,",
+   "start_s": 10.467,
+   "type_s": 0,
+   "cps": null,
+   "persist": true,
+   "end_s": 15.407
+  },
+  {
+   "shot": 2,
+   "role": "dialogue",
+   "text": "“Winter is coming! I want to fly! I want to fly every single day…”",
+   "start_s": 11.25,
+   "type_s": 2.357,
+   "cps": 28.0,
+   "end_s": 15.407
+  },
+  {
+   "shot": 3,
+   "role": "dialogue",
+   "text": "“I want to fly like the wild geese, to follow the sun far to the south…”",
+   "start_s": 15.707,
+   "type_s": 2.571,
+   "cps": 28.0,
+   "end_s": 20.079
+  },
+  {
+   "shot": 3,
+   "role": "dialogue",
+   "text": "“Even if I fall, I want to feel the wind under my wings!”",
+   "start_s": 20.079,
+   "type_s": 2.036,
+   "cps": 28.0,
+   "end_s": 23.914
+  },
+  {
+   "shot": 4,
+   "role": "narrator",
+   "text": "And so she flew…",
+   "start_s": 24.214,
+   "type_s": 1.067,
+   "cps": 15.0,
+   "end_s": 27.081
+  },
+  {
+   "shot": 5,
+   "role": "header",
+   "text": "On the other hand…",
+   "start_s": 27.381,
+   "type_s": 0,
+   "cps": null,
+   "persist": true,
+   "end_s": 32.536
+  },
+  {
+   "shot": 5,
+   "role": "dialogue",
+   "text": "The second bird said, “Hmmm… If I jump, I don't know where I will land.”",
+   "start_s": 28.164,
+   "type_s": 2.571,
+   "cps": 28.0,
+   "end_s": 32.536
+  },
+  {
+   "shot": 6,
+   "role": "dialogue",
+   "text": "“If I fly today, the storm may catch me… what if the wind breaks my wings?”",
+   "start_s": 32.836,
+   "type_s": 2.679,
+   "cps": 28.0,
+   "end_s": 37.314
+  },
+  {
+   "shot": 7,
+   "role": "dialogue",
+   "text": "“And if I fall, the cat may find me.”",
+   "start_s": 37.614,
+   "type_s": 1.321,
+   "cps": 28.0,
+   "end_s": 40.736
+  },
+  {
+   "shot": 7,
+   "role": "dialogue",
+   "text": "“No, it is much better for me to wait until a perfect calm day.”",
+   "start_s": 40.736,
+   "type_s": 2.286,
+   "cps": 28.0,
+   "end_s": 44.821
+  },
+  {
+   "shot": 8,
+   "role": "narrator",
+   "text": "So she waited…",
+   "start_s": 45.121,
+   "type_s": 0.933,
+   "cps": 15.0,
+   "end_s": 47.855
+  },
+  {
+   "shot": 9,
+   "role": "narrator",
+   "text": "Then, one day… the flock flew south without her.",
+   "start_s": 48.155,
+   "type_s": 3.2,
+   "cps": 15.0,
+   "end_s": 53.155
+  },
+  {
+   "shot": 10,
+   "role": "moral_title",
+   "text": "The Moral of the Story",
+   "start_s": 53.455,
+   "type_s": 0,
+   "cps": null,
+   "end_s": 58.088
+  },
+  {
+   "shot": 11,
+   "role": "narrator",
+   "text": "Those of us who practise will learn to fly…",
+   "start_s": 58.388,
+   "type_s": 2.867,
+   "cps": 15.0,
+   "end_s": 63.055
+  },
+  {
+   "shot": 12,
+   "role": "narrator",
+   "text": "Those of us who refuse to try will be left behind…",
+   "start_s": 63.355,
+   "type_s": 3.333,
+   "cps": 15.0,
+   "end_s": 68.488
+  }
+ ],
+ "turning_point_s": 23.914,
+ "hook_text_s": 0.0,
+ "words": 160,
+ "wpm_effective": 140.2,
+ "sentences_note": "sentences split on . ! ? and ellipsis",
+ "transitions": 12,
+ "transitions_per_min": 10.51
+}

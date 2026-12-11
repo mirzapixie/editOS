@@ -1,0 +1,203 @@
+{
+ "palette": "r09 Papercraft Pantomime",
+ "topic": "A child who can't sleep before an exam finds calm when a firefly lands on his window sill (wordless).",
+ "style_prefix": "3D papercraft / cardboard stop-motion look: faceted folded-paper characters with crease lines, paper-curl hair, rolled-paper limbs, corrugated-cardboard sets, visible paper grain and cut edges, soft cast shadows and raking light, shallow depth of field on inserts, gentle vignette, soft filmic contrast with no clipped highlights, warm amber/kraft grade (kraft #967554, dark #4A3413, grey night #635850, paper white #CDBBB3); only saturated hues are the visitor blue #2270BF and the red prop #833129; no text, no logos, no real people.",
+ "assets": [
+  {
+   "id": "r09_a01",
+   "kind": "character_sheet",
+   "prompt": "Character turnaround sheet of one invented papercraft boy, about 9 years old, built like a handmade stop-motion puppet: oversized paper-curl hair in dark brown (#5E3726), big glossy round eyes with heavy paper lids, prominent small paper nose, faceted folded-paper face with visible crease lines, warm skin paper (#D59E76) with soft blush decals, rolled-paper arms, folded-paper hands with three-segment fingers, olive-brown striped pyjamas (#4A3413); front, three-quarter and profile views plus two face close-ups (worried wide-eyed; small closed-mouth smile); same scale, soft even studio light, plain flat light grey #E0E0E0 background, no text.",
+   "size": "1920x1080",
+   "ref_ids": [],
+   "shots": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s06",
+    "s07",
+    "s08"
+   ],
+   "rig_use": "Identity reference for every pose. Character moves via image-to-video from each pose still (true 3D bone rig in the reference, posed pose-to-pose on twos): pupil darts in 2 f then hold, slow blinks, head weight, no lip sync.",
+   "priority": 1
+  },
+  {
+   "id": "r09_a02",
+   "kind": "plate",
+   "prompt": "Corrugated-cardboard miniature child's bedroom at night: a small bed with a paper quilt, a nightstand with a closed paper exam notebook and a little paper bedside lamp switched on, a round paper wall clock with hands, kraft-paper walls (#967554), visible paper grain and cut edges, soft warm lamp light with soft cast shadows, gentle vignette, empty bed (no character).",
+   "size": "1200x2130",
+   "ref_ids": [],
+   "shots": [
+    "s01",
+    "s02"
+   ],
+   "rig_use": "Set plate for the hook/setup; camera slow linear push-in +7..+13 % with slight drift up; lamp-off version made by i2v or a dim grade to cool grey #635850 over 6 f; clock second hand as a separate ticking layer.",
+   "priority": 1
+  },
+  {
+   "id": "r09_a03",
+   "kind": "pose",
+   "prompt": "Wide shot: the papercraft boy from the reference sheet lying in the cardboard bed under the paper quilt, head on pillow, eyes wide open staring at the ceiling, worried; exam notebook on the nightstand, lamp on, wall clock visible; same set as the bedroom plate, warm tan light.",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r09_a01",
+    "r09_a02"
+   ],
+   "shots": [
+    "s01"
+   ],
+   "rig_use": "Image-to-video start frame: lamp clicks off at 1.0 s, light drops warm tan -> cool grey over 6 f; character on twos, camera push on ones.",
+   "priority": 1
+  },
+  {
+   "id": "r09_a04",
+   "kind": "pose",
+   "prompt": "Closer shot of the papercraft boy from the reference sheet in bed, head and shoulders on the pillow, eyes darted sideways toward the paper wall clock at frame edge, quilt pulled to his chest, cool grey night light (#635850) with a faint warm rim.",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r09_a01",
+    "r09_a02"
+   ],
+   "shots": [
+    "s02"
+   ],
+   "rig_use": "Image-to-video: eye dart in 2 f, sigh (quilt rises/falls), eyes close; light re-warms in two steps to #A47D5A.",
+   "priority": 1
+  },
+  {
+   "id": "r09_a05",
+   "kind": "pose",
+   "prompt": "Macro insert with shallow depth of field: one folded-paper hand of the papercraft boy (pyjama sleeve, three-segment paper fingers) hovering just above a closed paper exam notebook on the nightstand, not touching it, warm paper-white light (#CDBBB3), soft shadow, blurred lamp behind.",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r09_a01"
+   ],
+   "shots": [
+    "s03"
+   ],
+   "rig_use": "Image-to-video: hand hovers, fingers twitch, withdraws; never touches the notebook.",
+   "priority": 2
+  },
+  {
+   "id": "r09_a06",
+   "kind": "pose",
+   "prompt": "Frontal shot from above: the papercraft boy from the reference sheet on his pillow staring straight up past the camera, eyes rolled up to the lid edge, warm saturated kraft light, soft shadows, shallow depth of field.",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r09_a01"
+   ],
+   "shots": [
+    "s04"
+   ],
+   "rig_use": "Image-to-video: slow blink, tiny head roll; camera slow push-in, no roll.",
+   "priority": 1
+  },
+  {
+   "id": "r09_a07",
+   "kind": "plate",
+   "prompt": "Low-angle Dutch-tilted view of a dark brown corrugated-cardboard bedroom ceiling (#492D19) seen from the pillow, faint paper grain, a soft pool of light at one edge, empty space across the middle for small figures to cross.",
+   "size": "1080x1920",
+   "ref_ids": [],
+   "shots": [
+    "s05"
+   ],
+   "rig_use": "Background for the sheep hop; slow push; sheep layers (r09_a08) animate across it.",
+   "priority": 2
+  },
+  {
+   "id": "r09_a08",
+   "kind": "cutout",
+   "prompt": "One tiny paper-cut sheep with a fluffy white curled-paper body, black paper face and four black paper legs, side view, papercraft stop-motion look, soft light, isolated on a plain flat pure green #00FF00 background.",
+   "size": "1080x1080",
+   "ref_ids": [],
+   "shots": [
+    "s05"
+   ],
+   "rig_use": "Cut-out duplicated 4x: hop arcs across the ceiling on twos with leg swaps; the 4th sheep stalls mid-arc.",
+   "priority": 2
+  },
+  {
+   "id": "r09_a09",
+   "kind": "pose",
+   "prompt": "Insert on a cool blue-white sheet (#D4D5E3), low saturation, slightly raised blacks: the papercraft boy's folded-paper hand resting on the sheet with one finger raised as if counting, shallow depth of field.",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r09_a01"
+   ],
+   "shots": [
+    "s06"
+   ],
+   "rig_use": "Image-to-video: fingers count 1-2-3, then the wrist flops ~70 deg in 8 f (gives up).",
+   "priority": 2
+  },
+  {
+   "id": "r09_a10",
+   "kind": "plate",
+   "prompt": "Dark papercraft room corner with a side-on cardboard window, chiaroscuro: deep shadow (#170902) and a warm street-lamp patch of light (#C08D67) on the kraft wall, pastel moonlit sky (#89B6D6) outside, an empty window sill, no character.",
+   "size": "1080x1920",
+   "ref_ids": [],
+   "shots": [
+    "s07"
+   ],
+   "rig_use": "Turn plate: holds empty (the ellipsis) with a slow push, then the boy walks in (r09_a11).",
+   "priority": 1
+  },
+  {
+   "id": "r09_a11",
+   "kind": "pose",
+   "prompt": "The papercraft boy from the reference sheet standing at the side-on window in the dark room, upper body only, hugging a small paper teddy bear, leaning slightly toward the glass and looking out, warm lamp patch on the wall behind, pastel night sky outside.",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r09_a01",
+    "r09_a10",
+    "r09_a12"
+   ],
+   "shots": [
+    "s07"
+   ],
+   "rig_use": "Image-to-video: walks in from frame edge (upper body only), stops, lean 5-10 deg, head lifts; on twos.",
+   "priority": 1
+  },
+  {
+   "id": "r09_a12",
+   "kind": "cutout",
+   "prompt": "Small soft paper teddy bear in muted tan kraft paper with folded-paper ears and stitched paper seams, papercraft stop-motion look, isolated on a plain flat light grey #E0E0E0 background.",
+   "size": "1080x1080",
+   "ref_ids": [],
+   "shots": [
+    "s07",
+    "s08"
+   ],
+   "rig_use": "Comfort-object reference for poses; can be a held layer.",
+   "priority": 3
+  },
+  {
+   "id": "r09_a13",
+   "kind": "pose",
+   "prompt": "Reverse shot from outside at night: a warm corrugated-cardboard house facade (#A68A75 with dark trim #4B4449), one lit window with the papercraft boy from the reference sheet behind the glass holding his teddy, a red paper flower pot (#833129) on the sill beside an empty spot, deep focus, neutral-warm night light.",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r09_a01",
+    "r09_a12"
+   ],
+   "shots": [
+    "s08"
+   ],
+   "rig_use": "Image-to-video for resolution + ending: firefly (r09_a14) lands on the sill; boy turns to it, eyes widen, small smile; hold.",
+   "priority": 1
+  },
+  {
+   "id": "r09_a14",
+   "kind": "cutout",
+   "prompt": "A tiny papercraft firefly with folded translucent paper wings and a softly glowing saturated blue (#2270BF) tail, three-quarter view, isolated on a plain flat pure green #00FF00 background.",
+   "size": "1080x1080",
+   "ref_ids": [],
+   "shots": [
+    "s08"
+   ],
+   "rig_use": "Flies in on ones (only fast action on ones) with a 2-3 frame wing-flutter cycle and a screen-blend glow; lands on the sill; the only saturated blue in the film.",
+   "priority": 1
+  }
+ ],
+ "count": 14
+}

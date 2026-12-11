@@ -1,0 +1,488 @@
+[
+ {
+  "id": "a",
+  "kind": "th",
+  "a": 0,
+  "b": 2.72,
+  "z": 1,
+  "label": [
+   "THIS IS MY",
+   0
+  ],
+  "walls": [
+   [
+    "AI AVATAR",
+    0.5
+   ]
+  ],
+  "stick": [
+   "spark",
+   0.95,
+   840,
+   430
+  ],
+  "caps": [
+   [
+    "and I'm",
+    1.1,
+    "NOT EVEN REAL",
+    1.82,
+    2.55
+   ]
+  ]
+ },
+ {
+  "id": "b",
+  "kind": "th",
+  "a": 2.72,
+  "b": 4.8,
+  "z": 1.13,
+  "top": [
+   "POSTING FOR",
+   2.9
+  ],
+  "walls": [
+   [
+    "4 MONTHS",
+    4.2
+   ]
+  ],
+  "caps": [
+   [
+    "I've been posting",
+    2.8,
+    "CONSISTENTLY",
+    3.2,
+    4.5
+   ]
+  ]
+ },
+ {
+  "id": "c",
+  "kind": "stat",
+  "a": 4.8,
+  "b": 7.45,
+  "small": [
+   "from zero to",
+   5.6
+  ],
+  "count": [
+   38000,
+   5.9,
+   6.95
+  ],
+  "word": [
+   "FOLLOWERS",
+   7
+  ]
+ },
+ {
+  "id": "d",
+  "kind": "th",
+  "a": 7.45,
+  "b": 10.6,
+  "z": 1,
+  "flare": 1,
+  "label": [
+   "WITH",
+   7.5
+  ],
+  "walls": [
+   [
+    "NO CAMERA",
+    7.75
+   ]
+  ],
+  "stick": [
+   "clap",
+   8.2,
+   250,
+   560
+  ],
+  "caps": [
+   [
+    "without",
+    7.54,
+    "RECORDING MYSELF",
+    8.1,
+    8.75
+   ],
+   [
+    "or spending",
+    8.84,
+    "HOURS ON CONTENT",
+    9.32,
+    10.45
+   ]
+  ]
+ },
+ {
+  "id": "e",
+  "kind": "th",
+  "a": 10.6,
+  "b": 16.6,
+  "z": 1.1,
+  "label": [
+   "I'VE LANDED",
+   10.68
+  ],
+  "walls": [
+   [
+    "RESULTS",
+    10.75,
+    16.2
+   ]
+  ],
+  "stick": [
+   "star",
+   11.4,
+   850,
+   470
+  ],
+  "list": [
+   [
+    "15+ brand deals",
+    11.32
+   ],
+   [
+    "3 lakh in revenue",
+    13.24
+   ],
+   [
+    "400+ on my waitlist",
+    14.86
+   ]
+  ]
+ },
+ {
+  "id": "f",
+  "kind": "th",
+  "a": 16.6,
+  "b": 18.9,
+  "z": 1,
+  "top": [
+   "WITHOUT RECORDING",
+   16.64
+  ],
+  "walls": [
+   [
+    "NOT ONE",
+    17.5
+   ]
+  ],
+  "caps": [
+   [
+    "a single",
+    17.54,
+    "PIECE OF CONTENT",
+    18.06,
+    18.8
+   ]
+  ]
+ },
+ {
+  "id": "g",
+  "kind": "list",
+  "a": 18.9,
+  "b": 22.95,
+  "head": [
+   "YOU DON'T NEED",
+   18.96
+  ],
+  "rows": [
+   [
+    "Expensive gear",
+    19.44
+   ],
+   [
+    "A content team",
+    20.38
+   ],
+   [
+    "Expensive setups",
+    21.06
+   ]
+  ],
+  "strike": 1
+ },
+ {
+  "id": "h",
+  "kind": "th",
+  "a": 22.95,
+  "b": 27.6,
+  "z": 1,
+  "label": [
+   "YOU CAN NOW CREATE",
+   23
+  ],
+  "walls": [
+   [
+    "HIGH QUALITY",
+    23.5
+   ]
+  ],
+  "stick": [
+   "bulb",
+   24,
+   830,
+   330
+  ],
+  "caps": [
+   [
+    "in any setup,",
+    24.4,
+    "ANY OUTFIT",
+    25.42,
+    25.85
+   ],
+   [
+    "no matter",
+    25.9,
+    "HOW YOU LOOK",
+    26.28,
+    27.5
+   ]
+  ]
+ },
+ {
+  "id": "i",
+  "kind": "card",
+  "a": 27.6,
+  "b": 29.25,
+  "num": "A",
+  "small": "in any",
+  "word": "LANGUAGE",
+  "icon": "spark"
+ },
+ {
+  "id": "j",
+  "kind": "th",
+  "a": 29.25,
+  "b": 33.25,
+  "z": 1.13,
+  "flare": 1,
+  "label": [
+   "CREATE IN",
+   29.25
+  ],
+  "walls": [
+   [
+    "ENGLISH",
+    29.3,
+    30.3
+   ],
+   [
+    "HINDI",
+    30.34,
+    31.02
+   ],
+   [
+    "FRENCH",
+    31.06,
+    31.64
+   ],
+   [
+    "SPANISH",
+    31.68
+   ]
+  ],
+  "caps": [
+   [
+    "or any language",
+    32,
+    "YOU WANT",
+    32.88,
+    33.2
+   ]
+  ]
+ },
+ {
+  "id": "k",
+  "kind": "objects",
+  "a": 33.25,
+  "b": 37.1,
+  "o1": [
+   "VISUALS",
+   "ai",
+   33.66
+  ],
+  "o2": [
+   "B-ROLLS",
+   "cinematic",
+   34.28
+  ],
+  "foot": [
+   "completely using AI",
+   35.62
+  ]
+ },
+ {
+  "id": "l",
+  "kind": "th",
+  "a": 37.1,
+  "b": 40.85,
+  "z": 1,
+  "label": [
+   "CONTENT CREATION",
+   37.18
+  ],
+  "walls": [
+   [
+    "CHANGED",
+    38.2
+   ]
+  ],
+  "tag": [
+   "forever.",
+   38.72
+  ],
+  "stick": [
+   "pin",
+   38.5,
+   800,
+   430
+  ],
+  "caps": [
+   [
+    "no more",
+    39.38,
+    "EXCUSES",
+    39.98,
+    40.75
+   ]
+  ]
+ },
+ {
+  "id": "m",
+  "kind": "card",
+  "a": 40.85,
+  "b": 43.35,
+  "num": "1",
+  "small": "image of",
+  "word": "YOURSELF",
+  "icon": "eyes"
+ },
+ {
+  "id": "n",
+  "kind": "th",
+  "a": 43.35,
+  "b": 46.4,
+  "z": 1.1,
+  "flare": 1,
+  "top": [
+   "HIGH QUALITY CONTENT IN",
+   43.74
+  ],
+  "walls": [
+   [
+    "10 MINUTES",
+    45.1
+   ]
+  ],
+  "caps": [
+   [
+    "just",
+    45,
+    "USING AI",
+    45.6,
+    46.3
+   ]
+  ]
+ },
+ {
+  "id": "o",
+  "kind": "th",
+  "a": 46.4,
+  "b": 51.05,
+  "z": 1,
+  "label": [
+   "I'VE CREATED A",
+   46.76
+  ],
+  "walls": [
+   [
+    "WORKSHOP",
+    47.5
+   ]
+  ],
+  "stick": [
+   "wheel",
+   47.9,
+   840,
+   520
+  ],
+  "caps": [
+   [
+    "the exact steps",
+    48.38,
+    "TOP CREATORS USE",
+    49.9,
+    50.9
+   ]
+  ]
+ },
+ {
+  "id": "p",
+  "kind": "th",
+  "a": 51.05,
+  "b": 56.1,
+  "z": 1.13,
+  "top": [
+   "YOUR PRESENCE ON",
+   52.3
+  ],
+  "walls": [
+   [
+    "AUTOPILOT",
+    53.1
+   ]
+  ],
+  "caps": [
+   [
+    "while you enjoy",
+    53.74,
+    "A VACATION",
+    54.26,
+    55
+   ],
+   [
+    "or busy with",
+    54.9,
+    "IMPORTANT STUFF",
+    55.5,
+    56
+   ]
+  ]
+ },
+ {
+  "id": "q",
+  "kind": "th",
+  "a": 56.1,
+  "b": 59.1,
+  "z": 1,
+  "punch": 56.5,
+  "label": [
+   "JUST COMMENT",
+   56.14
+  ],
+  "walls": [
+   [
+    "CLONE",
+    56.55
+   ]
+  ],
+  "marks": [
+   "✓",
+   57.3
+  ],
+  "caps": [
+   [
+    "and I'll send",
+    57.24,
+    "THE EXACT WORKFLOW",
+    57.7,
+    99
+   ]
+  ]
+ }
+]

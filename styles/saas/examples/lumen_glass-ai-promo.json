@@ -1,0 +1,62 @@
+{
+ "palette": "glass-ai-promo",
+ "note": "Made-up brand (\"Lumen\") used only to test that the slots work.",
+ "slots": {
+  "copy": {
+   "big": "Plan",
+   "l1": "Plan the way",
+   "l2": "you think",
+   "s4": [
+    "With",
+    "Lumen",
+    "by",
+    "your",
+    "side"
+   ],
+   "ask": "Ask Lumen",
+   "bubble": [
+    "Turn my launch notes into",
+    "a week of posts, emails",
+    "and a landing page,",
+    "ready by Friday."
+   ],
+   "gen": "Create",
+   "cloud": "launch ready plans",
+   "boost": "Reach",
+   "typed": "launch...",
+   "cards": [
+    [
+     "Notes in.",
+     "Plans out."
+    ],
+    [
+     "Posts for",
+     "every day"
+    ],
+    [
+     "Emails that",
+     "get opened"
+    ],
+    [
+     "Pages that",
+     "convert"
+    ],
+    [
+     "Calendars that",
+     "fill themselves"
+    ],
+    [
+     "Launch faster",
+     "with Lumen"
+    ]
+   ]
+  },
+  "colors": {
+   "accent": "#0a9d6e"
+  },
+  "assets": {
+   "logo_mark": "test_mark.png",
+   "logo_lockup": "test_lockup_dark.png"
+  }
+ }
+}

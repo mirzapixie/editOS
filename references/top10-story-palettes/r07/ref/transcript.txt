@@ -1,0 +1,29 @@
+# lang en p=1.00
+  0.00-  4.58 Not all Americans know that the U.S. and Russia are actually much closer to each other,
+   words: Not@0.00 all@0.30 Americans@0.70 know@1.12 that@1.46 the@1.60 U@1.74 .S.@1.94 and@2.14 Russia@2.24 are@2.50 actually@2.80 much@3.22 closer@3.54 to@4.02 each@4.20 other,@4.36
+  4.76-  9.88 just two miles apart. And more than that, they are even connected. Sometimes. And here is why.
+   words: just@4.76 two@4.92 miles@5.18 apart.@5.44 And@6.08 more@6.28 than@6.50 that,@6.68 they@7.20 are@7.34 even@7.44 connected.@7.64 Sometimes.@8.54 And@9.30 here@9.36 is@9.52 why.@9.66
+ 10.42- 13.92 The countries are separated by the Bering Strait. And if we look closer here,
+   words: The@10.42 countries@10.50 are@10.82 separated@11.02 by@11.44 the@11.66 Bering@11.82 Strait.@12.06 And@12.76 if@12.86 we@12.98 look@13.08 closer@13.24 here,@13.64
+ 14.28- 17.82 we can see two tiny Diomedi islands which are 2.4 miles apart,
+   words: we@14.28 can@14.38 see@14.52 two@14.70 tiny@15.00 Diomedi@15.30 islands@15.86 which@16.12 are@16.40 2@16.54 .4@16.74 miles@17.22 apart,@17.42
+ 18.14- 20.76 and divide the mainland of the U.S. and the mainland of Russia.
+   words: and@18.14 divide@18.34 the@18.58 mainland@18.80 of@19.02 the@19.28 U@19.40 .S.@19.58 and@19.80 the@19.96 mainland@20.06 of@20.28 Russia.@20.50
+ 21.36- 26.20 Little Diomedi belongs to the USA, and it is home to one of the most isolated towns
+   words: Little@21.36 Diomedi@21.60 belongs@22.18 to@22.40 the@22.68 USA,@22.78 and@23.78 it@23.90 is@24.00 home@24.12 to@24.40 one@24.58 of@24.70 the@24.80 most@24.94 isolated@25.18 towns@25.74
+ 26.20- 30.08 in the USA called Diomedi, with a population of 82 people.
+   words: in@26.20 the@26.38 USA@26.48 called@26.86 Diomedi,@27.18 with@28.08 a@28.28 population@28.38 of@28.78 82@29.14 people.@29.54
+ 30.76- 35.36 Big Diomedi belongs to Russia, and it is uninhabited. Only military personnel are present.
+   words: Big@30.76 Diomedi@30.94 belongs@31.50 to@31.76 Russia,@32.02 and@32.50 it@32.54 is@32.64 uninhabited.@32.78 Only@33.76 military@34.00 personnel@34.40 are@34.84 present.@35.06
+ 35.94- 40.72 Therefore, Diomedi is the closest American town to Russia, separated by two miles of water.
+   words: Therefore,@35.94 Diomedi@36.32 is@36.84 the@36.96 closest@37.08 American@37.52 town@37.86 to@38.28 Russia,@38.44 separated@39.10 by@39.46 two@39.76 miles@40.00 of@40.32 water.@40.48
+ 41.10- 45.26 And the point is that in the winter, the water freezes and creates an ice bridge between the
+   words: And@41.10 the@41.22 point@41.32 is@41.56 that@41.76 in@41.88 the@42.04 winter,@42.14 the@42.56 water@42.62 freezes@42.86 and@43.48 creates@43.86 an@44.10 ice@44.28 bridge@44.52 between@44.78 the@45.08
+ 45.26- 48.74 two countries, and thus making it possible to cross the border by land.
+   words: two@45.26 countries,@45.42 and@46.18 thus@46.34 making@46.54 it@46.84 possible@46.98 to@47.34 cross@47.56 the@47.76 border@47.96 by@48.18 land.@48.42
+ 49.22- 52.64 Interesting that there is an international date line between these two islands.
+   words: Interesting@49.22 that@49.54 there@49.90 is@50.04 an@50.16 international@50.30 date@50.82 line@51.22 between@51.46 these@51.76 two@52.06 islands.@52.22
+ 52.64- 57.26 The difference between them is 21 hours. And if you cross the border from the U.S. side,
+   words: The@52.64 difference@53.18 between@53.46 them@53.78 is@54.00 21@54.16 hours.@54.62 And@55.34 if@55.42 you@55.54 cross@55.66 the@55.88 border@56.08 from@56.32 the@56.52 U@56.64 .S.@56.80 side,@57.08
+ 57.54- 59.88 you will be in the future and become a kind of time traveler.
+   words: you@57.54 will@57.60 be@57.72 in@57.86 the@57.96 future@58.04 and@58.34 become@58.54 a@58.78 kind@58.92 of@59.06 time@59.18 traveler.@59.50

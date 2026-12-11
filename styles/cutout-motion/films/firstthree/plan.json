@@ -1,0 +1,14 @@
+{
+ "title": "The first three seconds",
+ "seed": 12,
+ "plan": [
+  "r_s1",
+  "r_s8",
+  "st_decision",
+  "r_s4",
+  "st_walker",
+  "st_feeling",
+  "r_s10"
+ ],
+ "likeness": 21.5
+}

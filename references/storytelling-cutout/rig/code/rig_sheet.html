@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"></head>
+<body style="margin:0"><canvas id="m" width="1800" height="1150"></canvas>
+<script src="img/test_char/joints.js"></script><script src="rig/rig.js"></script>
+<script>
+'use strict';
+// Joint map: each plate at rest, its mesh, the bone each vertex follows (colour), the blend zones across joints
+// (where the colours mix = where it bends smoothly), and the marked joints.
+const CV = document.getElementById('m'), X = CV.getContext('2d');
+const load = src => new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => j(new Error(src)); i.src = src });
+const COL = [[255, 80, 70], [60, 170, 255], [90, 210, 110], [250, 200, 40]];
+async function sheet() {
+  X.fillStyle = '#E9E7E2'; X.fillRect(0, 0, CV.width, CV.height);
+  X.font = '700 40px Inter, sans-serif'; X.fillStyle = '#151515'; X.fillText('Cut-out rig · joint map', 60, 76);
+  X.font = '500 24px Inter, sans-serif'; X.fillStyle = '#555';
+  X.fillText('Yellow = marked joints. Colours = which bone moves each part of the mesh. Where colours mix, the plate bends smoothly (no cut).', 60, 118);
+  X.fillText('Round caps at shoulder and hip sit on the joint, so turning the limb never shows a seam. Far arm and leg reuse the same plates, darker.', 60, 152);
+  const plates = {
+    torso: { chain: ['pelvis', 'chest', 'neck', 'head'], blend: [70, 16], at: [80, 220] },
+    arm: { chain: ['shoulder', 'elbow', 'wrist', 'hand'], blend: [26, 12], at: [620, 300] },
+    leg: { chain: ['hip', 'knee', 'ankle', 'toe'], blend: [30, 10], at: [960, 230] },
+  };
+  for (const [name, d] of Object.entries(plates)) {
+    const img = await load(`img/test_char/${name}.png`), jm = JOINTS[name].joints, S = 1.55;
+    const joints = {}; d.chain.forEach((n, i) => joints[n] = { p: jm[n], parent: i ? d.chain[i - 1] : null });
+    const sk = Rig.skeleton(joints);
+    const mesh = Rig.buildPart(sk, { plate: { img, alpha: Rig.alphaOf(img) }, off: [0, 0], chain: d.chain, blend: d.blend }, 7);
+    X.save(); X.translate(d.at[0], d.at[1]); X.scale(S, S);
+    X.drawImage(img, 0, 0);
+    // weight colours
+    const I = mesh.idx, R = mesh.rest;
+    for (let k = 0; k < I.length; k += 3) {
+      let c = [0, 0, 0];
+      for (let q = 0; q < 3; q++) { const v = I[k + q], w = mesh.w1[v], a = COL[mesh.j0[v]], b = COL[mesh.j1[v]]; for (let z = 0; z < 3; z++) c[z] += (a[z] * (1 - w) + b[z] * w) / 3 }
+      X.fillStyle = `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},.42)`; X.beginPath();
+      X.moveTo(R[I[k] * 2], R[I[k] * 2 + 1]); X.lineTo(R[I[k + 1] * 2], R[I[k + 1] * 2 + 1]); X.lineTo(R[I[k + 2] * 2], R[I[k + 2] * 2 + 1]); X.closePath(); X.fill();
+    }
+    X.lineWidth = 0.6 / S * 1.5; X.strokeStyle = 'rgba(255,255,255,.35)'; X.beginPath();
+    for (let k = 0; k < I.length; k += 3) { X.moveTo(R[I[k] * 2], R[I[k] * 2 + 1]); X.lineTo(R[I[k + 1] * 2], R[I[k + 1] * 2 + 1]); X.lineTo(R[I[k + 2] * 2], R[I[k + 2] * 2 + 1]); X.closePath() }
+    X.stroke();
+    // bones + joints
+    X.lineWidth = 3 / S; X.strokeStyle = '#FFD600'; X.beginPath(); d.chain.forEach((n, i) => i ? X.lineTo(...jm[n]) : X.moveTo(...jm[n])); X.stroke();
+    X.restore();
+    X.font = '600 22px Inter, sans-serif'; X.textBaseline = 'middle';
+    d.chain.forEach(n => { const x = d.at[0] + jm[n][0] * S, y = d.at[1] + jm[n][1] * S;
+      X.fillStyle = '#FFD600'; X.strokeStyle = '#111'; X.lineWidth = 3; X.beginPath(); X.arc(x, y, 11, 0, 7); X.fill(); X.stroke();
+      X.strokeStyle = 'rgba(255,255,255,.95)'; X.lineWidth = 6; X.fillStyle = '#111'; X.strokeText(n, x + 18, y); X.fillText(n, x + 18, y) });
+    X.font = '700 26px Inter, sans-serif'; X.fillStyle = '#151515'; X.textBaseline = 'alphabetic';
+    X.fillText(name.toUpperCase() + (name === 'torso' ? ' + HEAD' : ' (near + far)'), d.at[0], d.at[1] - 26);
+  }
+  return CV.toDataURL('image/jpeg', .92);
+}
+</script></body></html>

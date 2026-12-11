@@ -1,0 +1,150 @@
+{
+ "title": "Sound is half the picture",
+ "fps": 30,
+ "end": 22.515,
+ "vo": "vo/vo.wav",
+ "theme": "paper-red",
+ "lut": "/tmp/cm/themes/paper-red.cube",
+ "seams": [
+  {
+   "t": 2.21,
+   "kind": "push",
+   "dir": null,
+   "skipOut": false
+  },
+  {
+   "t": 7.122,
+   "kind": "push",
+   "dir": null,
+   "skipOut": false
+  },
+  {
+   "t": 8.809,
+   "kind": "push",
+   "dir": null,
+   "skipOut": true
+  },
+  {
+   "t": 10.717,
+   "kind": "push",
+   "dir": null,
+   "skipOut": false
+  },
+  {
+   "t": 15.595,
+   "kind": "slide",
+   "dir": "x",
+   "skipOut": false
+  },
+  {
+   "t": 17.395,
+   "kind": "push",
+   "dir": null,
+   "skipOut": false
+  }
+ ],
+ "beats": [
+  {
+   "id": "r_s2",
+   "engine": "retro",
+   "page": "retro/film.html",
+   "query": "?spec=file%3A///tmp/cm/films/heard/spec_r_s2.js",
+   "f0": 0.0,
+   "f1": 2.21
+  },
+  {
+   "id": "r_s8",
+   "engine": "retro",
+   "page": "retro/film.html",
+   "query": "?spec=file%3A///tmp/cm/films/heard/spec_r_s8.js",
+   "f0": 2.21,
+   "f1": 7.122
+  },
+  {
+   "id": "st_walker",
+   "engine": "story",
+   "page": "story/s910.html",
+   "query": "?slots=%7B%22text%22%3A%20%7B%22Editing%22%3A%20%22Sound%22%2C%20%22a%22%3A%20%22an%22%2C%20%22SKILL%22%3A%20%22EFFECT%22%7D%2C%20%22img%22%3A%20%7B%22computer%22%3A%20%22../../films/heard/img/boombox.png%22%7D%7D",
+   "f0": 7.122,
+   "f1": 8.809,
+   "anchors": [
+    [
+     7.0,
+     7.122
+    ],
+    [
+     8.4,
+     8.174
+    ],
+    [
+     9.2,
+     8.809
+    ]
+   ]
+  },
+  {
+   "id": "st_tvman",
+   "engine": "story",
+   "page": "story/s678.html",
+   "query": "?slots=%7B%22text%22%3A%20%7B%22frame%22%3A%20%22footstep%22%2C%20%22Said%22%3A%20%22Heard%22%2C%20%22Out%22%3A%20%22Not%22%2C%20%22Loud%22%3A%20%22Seen%22%7D%2C%20%22para%22%3A%20%22Sound%20is%20the%20quiet%20half%20of%20every%20edit.%20A%20door%20that%20closes%20too%20softly%2C%20a%20breath%20held%20a%20beat%20too%20long%2C%20rain%20that%20starts%20before%20the%20picture%20shows%20it.%20Room%20tone%20glues%20the%20cuts%2C%20foley%20puts%20weight%20in%20every%20step%2C%20music%20tells%20you%20how%20to%20feel%20before%20the%20actor%20does.%20Mute%20a%20scene%20and%20it%20falls%20apart%3B%20layer%20it%20right%20and%20nobody%20notices%2C%20they%20just%20believe%20it.%22%2C%20%22img%22%3A%20%7B%22tvman%22%3A%20%22../../films/heard/img/speaker_man.png%22%7D%7D",
+   "f0": 8.809,
+   "f1": 10.717,
+   "anchors": [
+    [
+     4.467,
+     8.809
+    ],
+    [
+     4.85,
+     9.279
+    ],
+    [
+     5.9,
+     10.052
+    ],
+    [
+     6.8,
+     10.717
+    ]
+   ]
+  },
+  {
+   "id": "r_s5",
+   "engine": "retro",
+   "page": "retro/film.html",
+   "query": "?spec=file%3A///tmp/cm/films/heard/spec_r_s5.js",
+   "f0": 10.717,
+   "f1": 15.595
+  },
+  {
+   "id": "st_feeling",
+   "engine": "story",
+   "page": "story/s910.html",
+   "query": "?slots=%7B%22text%22%3A%20%7B%7D%2C%20%22img%22%3A%20%7B%7D%7D",
+   "f0": 15.595,
+   "f1": 17.395,
+   "anchors": [
+    [
+     9.3,
+     15.595
+    ],
+    [
+     9.7,
+     16.745
+    ],
+    [
+     10.667,
+     17.395
+    ]
+   ]
+  },
+  {
+   "id": "r_s10",
+   "engine": "retro",
+   "page": "retro/film.html",
+   "query": "?spec=file%3A///tmp/cm/films/heard/spec_r_s10.js",
+   "f0": 17.395,
+   "f1": 22.515
+  }
+ ]
+}

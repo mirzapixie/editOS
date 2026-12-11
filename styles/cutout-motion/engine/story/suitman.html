@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="m" width="1080" height="1920"></canvas>
+<script src="rig/rig.js"></script><script src="rig/multi.js"></script><script src="rig/suitwalk.js"></script><script src="rig/suitref.js"></script>
+<script>
+'use strict';
+// Suit man v3 (2026-12-05): same rig as v2, motion copied from the reference (rig/suitref.js): one-step fast slide,
+// hard brake into the stride, camera pull-out 1.32 → 1. v2 notes below.
+// Suit man v2 (2026-12-05) — one photo plate → THREE meshes (legA far, legB near, body), FK phase-table walk,
+// phase easing that lands exactly in the photo's stride on the VO word CUT, sole-hull foot lock, lean / nod /
+// chest-rock / breathing springs. Rig-view pass, then clean pass. See HANDOFF.md.
+const W = 1080, H = 1920, CV = document.getElementById('m'), X = CV.getContext('2d');
+const PASS = 4.45;   // clean pass ends on the hard cut at "Every FRAME"
+const O = { s: 0.456, Xe: 600, Ye: 995, cut: 2.40, refCut: 2.62, exit: 4.38, T0: -0.3, T1: PASS + 0.3, ballX: 600, ballY: 914, ballR: 330 };
+window.WIRE = window.WIRE || 'rgba(255,255,255,.11)';
+let SK, MESH, GLR, BG, PL, _acc = null, PLAN;
+const load = src => new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => j(new Error(src)); i.src = src });
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const { JP, HULL, LANE } = SuitWalk;
+const phi = t => PLAN.phi(t);
+
+// ---- meshes ----
+function polyDist(C, x, y) {
+  let best = 1e9;
+  for (let k = 0; k < C.length - 1; k++) { const ax = C[k][0], ay = C[k][1], bx = C[k + 1][0] - ax, by = C[k + 1][1] - ay, L2 = bx * bx + by * by;
+    const t = clamp(((x - ax) * bx + (y - ay) * by) / L2, 0, 1); best = Math.min(best, Math.hypot(x - ax - bx * t, y - ay - by * t)) }
+  return best;
+}
+const CA = ['hipA', 'kneeA', 'ankleA', 'toeA'].map(j => JP[j]), CB = ['hipB', 'kneeB', 'ankleB', 'toeB'].map(j => JP[j]);
+// lower edge of the right sleeve / jacket (traced on the plate): diagonal from the shirt cuff to the sleeve corner, then flat
+const hemR = x => x < 615 ? 1160 : x < 675 ? 1125 + (x - 615) * 63 / 60 : 1190;
+const bodyMask = (x, y) => y < 1140 || (x < 368 && y < 1142) || (x > 545 && x < 620 && y < 1180) || (x >= 612 && y < hemR(x));
+// legs: trouser only — no hand, shirt cuff, sleeve buttons or sleeve corner (they would slide out from under the body)
+const legClean = (x, y) => !(x > 545 && x < 622 && y < 1158) && !(x >= 622 && y < hemR(x) - 26) && !(x > 668 && y < 1196) && !(x < 366 && y < 1120);
+// The photo's occlusion edge between the thighs (high-pass + shadow check, 2026-12-05): thigh A is IN FRONT of thigh B.
+// Edge E runs from the notch in the right silhouette (605,1320) to the apex of the V between the legs (520,1575);
+// below the apex the legs are apart (split at x = 520). B's thigh above the notch is hidden behind A.
+const E0 = [605, 1320], E1 = [520, 1575], EN = (() => { const dx = E1[0] - E0[0], dy = E1[1] - E0[1], l = Math.hypot(dx, dy); return [dy / l, -dx / l] })();
+const sideE = (x, y) => y > E1[1] ? x - E1[0] : (x - E0[0]) * EN[0] + (y - E0[1]) * EN[1];   // > 0 = B side
+const legAMask = (x, y) => y > 1100 && legClean(x, y) && !(y > 1316 && sideE(x, y) > 0);
+const segDist = (a, b, x, y) => { const vx = b[0] - a[0], vy = b[1] - a[1], t = clamp(((x - a[0]) * vx + (y - a[1]) * vy) / (vx * vx + vy * vy), 0, 1); return Math.hypot(x - a[0] - vx * t, y - a[1] - vy * t) };
+// B's thigh hidden behind A: a thigh-shaped band around hipB→kneeB (so when B swings forward its front edge reads as a thigh)
+const hiddenB = (x, y) => segDist(JP.hipB, JP.kneeB, x, y) < 100 || segDist(JP.kneeB, JP.ankleB, x, y) < 88;   // shin part meets B's real front edge at the V
+const legBMask = (x, y) => y > 1100 && legClean(x, y) && ((y > 1316 && sideE(x, y) > (y < 1555 ? -10 : 0)) || hiddenB(x, y));
+// pixel-exact mask canvas (soft 1 px edge) + a dilated cell test so the mesh covers the mask
+function maskCanvas(fn) {
+  const c = document.createElement('canvas'); c.width = PL.img.width; c.height = PL.img.height; const x = c.getContext('2d'), d = x.createImageData(c.width, c.height);
+  for (let y = 0; y < c.height; y++) for (let X = 0; X < c.width; X++) if (fn(X + .5, y + .5)) d.data[(y * c.width + X) * 4 + 3] = 255;
+  x.putImageData(d, 0, 0); const o = document.createElement('canvas'); o.width = c.width; o.height = c.height; const ox = o.getContext('2d');
+  ox.filter = 'blur(0.7px)'; ox.drawImage(c, 0, 0); return o;
+}
+const dil = (fn, r) => (x, y) => { for (const dx of [-r, 0, r]) for (const dy of [-r, 0, r]) if (fn(x + dx, y + dy)) return true; return false };
+
+// edge colour decontamination: semi-transparent edge pixels take the colour of the opaque cloth next to them, so the
+// photo's light matte fringe never shows as a light line when a leg passes over the other leg
+function decontaminate(img) {
+  // the photo's rim is 1–2 px of opaque-but-light pixels (old background) — over the light backdrop it is invisible, over the
+  // other (dark) leg it reads as a light line. On the legs (y > 1100) every pixel within 2 px of the silhouette takes the
+  // average colour of the cloth further in.
+  const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d'); x.drawImage(img, 0, 0);
+  const d = x.getImageData(0, 0, c.width, c.height), a = d.data, W = c.width, H = c.height, src = new Uint8ClampedArray(a);
+  const edge = new Uint8Array(W * H);
+  for (let y = 1100; y < H; y++) for (let X = 0; X < W; X++) { if (!src[(y * W + X) * 4 + 3]) continue;
+    for (let dy = -2; dy <= 2 && !edge[y * W + X]; dy++) for (let dx = -2; dx <= 2; dx++) { const yy = y + dy, xx = X + dx;
+      if (yy < 0 || xx < 0 || yy >= H || xx >= W || src[(yy * W + xx) * 4 + 3] < 250) { edge[y * W + X] = 1; break } } }
+  for (let y = 1100; y < H; y++) for (let X = 0; X < W; X++) { if (!edge[y * W + X]) continue; const i = (y * W + X) * 4;
+    let r = 0, g = 0, b = 0, n = 0;
+    for (let dy = -5; dy <= 5; dy++) for (let dx = -5; dx <= 5; dx++) { const yy = y + dy, xx = X + dx; if (yy < 0 || xx < 0 || yy >= H || xx >= W) continue;
+      const k = yy * W + xx; if (src[k * 4 + 3] >= 250 && !edge[k]) { r += src[k * 4]; g += src[k * 4 + 1]; b += src[k * 4 + 2]; n++ } }
+    if (n) { a[i] = r / n; a[i + 1] = g / n; a[i + 2] = b / n } }
+  x.putImageData(d, 0, 0); return c;
+}
+async function init() {
+  const img = await load('img/suit/suit.png');
+  PL = { img: decontaminate(img), orig: img, alpha: Rig.alphaOf(img) };
+  SK = SuitWalk.SK;
+  const legR = L => ({ name: 'leg' + L, chain: ['hip' + L, 'knee' + L, 'ankle' + L, 'toe' + L], blend: [50, 22], plane: true, split: ['bis', 'in'],
+    root: { bone: 'pelvis', width: 170, from: 0 } });
+  const mk = (regions, fn) => { const m = RigMulti.build(SK, PL, regions, 9, dil(fn, 9)); m.mask = maskCanvas(fn); return m };
+  // draw order: far leg B, near leg A (in front at the thighs in the photo), then the body
+  MESH = [mk([legR('B')], legBMask), mk([legR('A')], legAMask),
+    mk([{ name: 'body', chain: ['pelvis', 'chest', 'neck', 'head'], blend: [110, 34] }], bodyMask)];
+  GLR = Rig.gl(W, H);
+  PLAN = SuitRef.makePlan(O);
+  BG = document.createElement('canvas'); BG.width = W; BG.height = H; const b = BG.getContext('2d');
+  const g = b.createRadialGradient(540, 820, 100, 540, 960, 1250); g.addColorStop(0, '#E4E3E0'); g.addColorStop(1, '#9C9B98'); b.fillStyle = g; b.fillRect(0, 0, W, H);
+  // yellow ball (stand-in for the section 3-5 backdrop)
+  const cx = O.ballX, cy = O.ballY, R = O.ballR; b.save(); b.shadowColor = 'rgba(0,0,0,.35)'; b.shadowBlur = 60; b.shadowOffsetX = 24; b.shadowOffsetY = 30;
+  const yg = b.createRadialGradient(cx - 110, cy - 130, 30, cx, cy, R); yg.addColorStop(0, '#F6F77A'); yg.addColorStop(.7, '#E3E63A'); yg.addColorStop(1, '#C9CC22');
+  b.fillStyle = yg; b.beginPath(); b.arc(cx, cy, R, 0, 7); b.fill(); b.restore();
+  return 2 * PASS;
+}
+
+const camApply = (ctx, tl) => { const c = PLAN.cam(tl); ctx.setTransform(c.S, 0, 0, c.S, c.ax * (1 - c.S), c.ay * (1 - c.S)) };
+function frame(ctx, tl) {
+  const P = PLAN.pose(tl), sol = Rig.solve(SK, P); for (const m of MESH) RigMulti.skin(m, sol); GLR.draw(MESH);
+  ctx.save(); camApply(ctx, tl);
+  ctx.drawImage(BG, 0, 0);
+  // soft ground shadow: a broad body shadow + a contact shadow under each foot on its own lane (darker as it touches)
+  const ell = (cx, cy, rx, ry, a) => { const g = ctx.createRadialGradient(cx, cy, 2, cx, cy, rx); g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(1, ry / rx); ctx.translate(-cx, -cy); ctx.fillStyle = g; ctx.fillRect(cx - rx, cy - rx, 2 * rx, 2 * rx); ctx.restore() };
+  const laneY = L => O.Ye + (LANE[L] - 1080) * O.s, foot = {};
+  for (const L of ['A', 'B']) { const lo = SuitWalk.lowest(sol, L), q = SuitWalk.HULL[L], S = sol.S['ankle' + L];
+    const a = Rig.ap(S, q[0][0], q[0][1]), b = Rig.ap(S, q[q.length - 1][0], q[q.length - 1][1]); foot[L] = { x: (a[0] + b[0]) / 2, w: Math.abs(b[0] - a[0]), gap: Math.max(0, laneY(L) - lo.p[1]) } }
+  const sk = PLAN.shadowK(tl);
+  ell((foot.A.x + foot.B.x) / 2 + 20, (laneY('A') + laneY('B')) / 2 + 24, 330, 40, 0.22 * sk);
+  for (const L of ['A', 'B']) { const f = foot[L], k = Math.exp(-f.gap / 40); ell(f.x + 6, laneY(L) + 4, f.w * 0.62 * (1.15 - 0.15 * k), 13, 0.42 * k * sk) }
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.28)'; ctx.shadowBlur = 26; ctx.shadowOffsetX = 14; ctx.shadowOffsetY = 12; ctx.drawImage(GLR.canvas, 0, 0); ctx.restore();
+  ctx.restore();
+  return sol;
+}
+let _ex = null;
+function renderAt(t, opt = {}) {
+  const rig = t < PASS, tl0 = rig ? t : t - PASS;
+  const tl = opt.twos === false ? tl0 : Math.floor(tl0 * 15 + 1e-6) / 15;          // animated on twos like the reference
+  // motion blur scaled to speed: a full-frame (1/30 s) shutter, more samples when he is fast, sharp once landed
+  const fast = PLAN.speed(tl) > 60, n = opt.mb === false || !fast ? 1 : 12, sh = 1 / 30;
+  for (let i = 0; i < n; i++) {
+    const ts = n > 1 ? tl + (i / (n - 1) - 0.5) * sh : tl;
+    X.save(); X.globalAlpha = 1 / (i + 1);
+    if (i === 0) frame(X, ts); else { if (!_acc) { _acc = document.createElement('canvas'); _acc.width = W; _acc.height = H } frame(_acc.getContext('2d'), ts); X.drawImage(_acc, 0, 0) }
+    X.restore();
+  }
+  if (rig && opt.overlay !== false) { const sol = Rig.solve(SK, PLAN.pose(tl)); for (const m of MESH) RigMulti.skin(m, sol); X.save(); camApply(X, tl); Rig.drawRigOverlay(X, MESH, sol, SK, { labels: true, wireColor: window.WIRE }); X.restore() }
+  // 2-frame zoom-blur exit before the hard cut at "Every FRAME"
+  if (tl0 >= O.exit) { const k = Math.min(1, (tl0 - O.exit) / (PASS - O.exit) + 0.5);
+    if (!_ex) { _ex = document.createElement('canvas'); _ex.width = W; _ex.height = H } const e = _ex.getContext('2d'); e.clearRect(0, 0, W, H); e.drawImage(CV, 0, 0);
+    for (let i = 1; i <= 10; i++) { const z = 1 + 0.28 * k * i / 10; X.save(); X.globalAlpha = 1 / (i + 1); X.setTransform(z, 0, 0, z, 540 * (1 - z), 960 * (1 - z)); X.drawImage(_ex, 0, 0); X.restore() } }
+  if (opt.label !== false) { X.save(); X.font = '700 34px Inter, sans-serif'; X.fillStyle = 'rgba(20,20,20,.8)';
+    X.fillText(rig ? 'RIG VIEW  ·  joints marked on the photo' : 'FINAL  ·  reference-timed slide-in + pull-out', 60, 110); X.restore() }
+}
+</script></body></html>

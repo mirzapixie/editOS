@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="m" width="1080" height="1920"></canvas>
+<script src="rig/rig.js"></script><script src="rig/multi.js"></script>
+<script>
+'use strict';
+// Suit man (our Flow character) — one photo, one continuous mesh, joints marked on the photo.
+// Walks in from the right and lands in the exact stride of the photo, then breathes and sways (held stride).
+const W = 1080, H = 1920, CV = document.getElementById('m'), X = CV.getContext('2d');
+const PASS = 3.6;
+let SK, MESH, GLR, BG, PL, _acc = null, PLAN;
+const load = src => new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => j(new Error(src)); i.src = src });
+const smooth = Rig.smooth, lerp = (a, b, u) => a + (b - a) * u, D2R = Math.PI / 180;
+const rot = (th, x, y) => [x * Math.cos(th) - y * Math.sin(th), x * Math.sin(th) + y * Math.cos(th)];
+
+// ---- marked joints (plate px, from MediaPipe + hand fixes: hips re-paired to their own legs) ----
+const JP = {
+  pelvis: [500, 1080], chest: [537, 700], neck: [542, 392], head: [509, 30],
+  hipA: [432, 1118], kneeA: [440, 1559], ankleA: [276, 2038], toeA: [17, 2113],
+  hipB: [573, 1118], kneeB: [583, 1507], ankleB: [781, 1914], toeB: [624, 2057],
+};
+const FOOT = { A: { heel: [315, 2138], toe: [17, 2113] }, B: { heel: [856, 1984], toe: [624, 2057] } };
+function skeleton() {
+  const par = { pelvis: null, chest: 'pelvis', neck: 'chest', head: 'neck', hipA: 'pelvis', kneeA: 'hipA', ankleA: 'kneeA', toeA: 'ankleA',
+    hipB: 'pelvis', kneeB: 'hipB', ankleB: 'kneeB', toeB: 'ankleB' };
+  const J = {}; for (const k in JP) J[k] = { p: JP[k], parent: par[k] }; return Rig.skeleton(J);
+}
+
+// ---- walk into the photo's stride (walking left) ----
+function makePlan(o) {
+  const s = o.s, P0 = JP.pelvis, legs = {};
+  for (const L of ['A', 'B']) {
+    const f = FOOT[L], a = JP['ankle' + L], heelLow = f.heel[1] >= f.toe[1];
+    const piv = heelLow ? f.heel : f.toe, ang = Math.atan2(f.toe[1] - f.heel[1], f.toe[0] - f.heel[0]);
+    let thf = Math.PI - ang; while (thf > Math.PI) thf -= 2 * Math.PI; while (thf < -Math.PI) thf += 2 * Math.PI;
+    const R = (p) => { const r = rot(thf, p[0] - piv[0], p[1] - piv[1]); return [piv[0] + r[0], piv[1] + r[1]] };
+    const hf = R(f.heel), tf = R(f.toe), af = R(a);
+    const hip = JP['hip' + L], knee = JP['knee' + L];
+    legs[L] = { thf, lane: piv[1], heelF: hf, toeF: tf, ankF: af,
+      L1: Math.hypot(knee[0] - hip[0], knee[1] - hip[1]) * s, L2: Math.hypot(a[0] - knee[0], a[1] - knee[1]) * s,
+      restThigh: Math.atan2(knee[1] - hip[1], knee[0] - hip[0]), restShin: Math.atan2(a[1] - knee[1], a[0] - knee[0]),
+      bend: Math.sign((knee[0] - hip[0]) * (a[1] - hip[1]) - (knee[1] - hip[1]) * (a[0] - hip[0])) || 1 };
+  }
+  const wx = px => o.Xe + (px - P0[0]) * s, wy = py => o.Ye + (py - P0[1]) * s;
+  // final plants: heel x of the flat foot, final extra rotation (so the held pose equals the photo)
+  const finA = wx(legs.A.heelF[0]), finB = wx(legs.B.heelF[0]);
+  const Sw = finB - finA, v = Sw / o.Ts, tL = o.tL, Ts = o.Ts;            // step length (world px), speed
+  const steps = { A: [], B: [] };
+  for (let k = 0; k < 8; k++) {
+    steps.A.unshift({ t: tL - 2 * k * Ts, x: finA + 2 * k * Sw, strike: 14 * D2R, final: k === 0, hold: k === 0 ? -legs.A.thf : 0, holdPivot: 'heel' });
+    steps.B.unshift({ t: tL - (2 * k + 1) * Ts, x: finB + 2 * k * Sw, strike: 14 * D2R, final: k === 0, hold: k === 0 ? -legs.B.thf : 0, holdPivot: 'toe' });
+  }
+  const t1 = tL - 0.5 * Ts, tE = tL + 0.4 * Ts, xs = t => o.Xe + v * (tL - t) * 1.0 + 0 ;
+  const px = t => { if (t <= t1) return xs(t); if (t >= tE) return o.Xe; const D = tE - t1, u = (t - t1) / D, p0 = xs(t1), m0 = -v * D, p1 = o.Xe;
+    return (2 * u ** 3 - 3 * u * u + 1) * p0 + (u ** 3 - 2 * u * u + u) * m0 + (-2 * u ** 3 + 3 * u * u) * p1 };
+  const walkAmt = t => 1 - smooth(t1, tE + 0.1, t);
+  function foot(L, t) {
+    const g = legs[L], C = steps[L]; let k = 0; for (let i = 0; i < C.length; i++) if (C[i].t <= t) k = i;
+    const c = C[k], nx = C[k + 1], lift = nx ? nx.t - 0.78 * Ts : Infinity, laneW = wy(g.lane);
+    const flatAt = (x) => { const h = [x, laneW]; return { heel: h, toe: [x + (g.toeF[0] - g.heelF[0]) * s, laneW], ank: [x + (g.ankF[0] - g.heelF[0]) * s, laneW + (g.ankF[1] - g.heelF[1]) * s] } };
+    const pose = (x, th, pv) => { const F = flatAt(x), p = pv === 'heel' ? F.heel : F.toe, r = rot(th, F.ank[0] - p[0], F.ank[1] - p[1]); return { A: [p[0] + r[0], p[1] + r[1]], th: g.thf + th } };
+    if (t < lift) {
+      const dt = t - c.t, roll = 0.18 * Ts;
+      let th = 0, pv = 'heel';
+      if (dt < roll) th = c.strike * (1 - smooth(0, 1, dt / roll));
+      if (c.final) { const u = smooth(c.t + roll * 0.6, c.t + roll * 0.6 + 0.35 * Ts + (L === 'B' ? 0.6 * Ts : 0), t); if (c.hold) { th = lerp(th, c.hold, u); pv = c.holdPivot } }
+      else if (nx) { const h0 = lift - 0.42 * Ts; if (t > h0) { th = -28 * D2R * Math.pow((t - h0) / (0.42 * Ts), 1.5); pv = 'toe' } }
+      const P = pose(c.x, th, pv); P.planted = true; return P;
+    }
+    const u = (t - lift) / (nx.t - lift), e = u - Math.sin(2 * Math.PI * u) / (2 * Math.PI);
+    const a = pose(c.x, -28 * D2R, 'toe'), b = pose(nx.x, nx.strike, 'heel');
+    const lh = 34 * s * 2.2;
+    return { A: [lerp(a.A[0], b.A[0], e), lerp(a.A[1], b.A[1], e) - lh * Math.pow(Math.sin(Math.PI * u), 0.9)], th: lerp(a.th, b.th, smooth(0, 0.9, u)), planted: false };
+  }
+  // springs: lean (inertia on the stop), chainsaw-head nod
+  const T0 = -1, dt = 1 / 240, N = Math.ceil((o.tMax - T0) / dt) + 2, lean = new Float32Array(N), nod = new Float32Array(N);
+  let sl = { x: 0, v: 0 }, sn = { x: 0, v: 0 };
+  const acc = t => (px(t + .01) - 2 * px(t) + px(t - .01)) / 1e-4;
+  for (let i = 0; i < N; i++) {
+    const t = T0 + i * dt, w = walkAmt(t);
+    const tg = -0.05 * w + Math.max(-0.08, Math.min(0.08, 0.00004 * acc(t)));   // walking left: lean left = negative
+    let a = 64 * (tg - sl.x) - 2 * 0.3 * 8 * sl.v; sl.v += a * dt; sl.x += sl.v * dt; lean[i] = sl.x;
+    const bobv = Math.sin(2 * Math.PI * (t - tL) / Ts) * w;
+    a = 144 * (0.02 * bobv - sn.x) - 2 * 0.4 * 12 * sn.v; sn.v += a * dt; sn.x += sn.v * dt; nod[i] = sn.x;
+  }
+  const smp = (A, t) => { const f = (t - T0) / dt, i = Math.max(0, Math.min(N - 2, Math.floor(f))), u = Math.min(1, Math.max(0, f - i)); return A[i] * (1 - u) + A[i + 1] * u };
+  function pose(t) {
+    const w = walkAmt(t), x = px(t), ln = smp(lean, t), br = Math.sin(2 * Math.PI * t / 3.0);
+    const bob = 7 * s * (1 + Math.cos(2 * Math.PI * (t - tL) / Ts - 0.4)) * w;          // down after each contact
+    const sway = (1 - w) * (3 * s * Math.sin(2 * Math.PI * Math.max(0, t - tE) / 2.6));
+    let Y = o.Ye + bob;
+    const fA = foot('A', t), fB = foot('B', t);
+    for (const [L, f] of [['A', fA], ['B', fB]]) if (f.planted) {             // never over-stretch a planted leg
+      const g = legs[L], hx = x + (JP['hip' + L][0] - P0[0]) * s, hoy = (JP['hip' + L][1] - P0[1]) * s;
+      const dx = f.A[0] - hx, hm = Math.sqrt(Math.max(0, ((g.L1 + g.L2) * 0.997) ** 2 - dx * dx)); Y = Math.max(Y, f.A[1] - hm - hoy);
+    }
+    const P = { root: { x: x + sway, y: Y, s }, j: {} };
+    P.j.pelvis = { r: ln };
+    P.j.chest = { r: 0.012 * Math.sin(2 * Math.PI * (t - tL) / (2 * Ts)) * w + 0.006 * br * (1 - w) };
+    P.j.neck = { r: -0.6 * ln + smp(nod, t) + 0.01 * Math.sin(2 * Math.PI * t / 4.1) * (1 - w) };
+    for (const [L, f] of [['A', fA], ['B', fB]]) {
+      const g = legs[L], hip = JP['hip' + L], r0 = rot(ln, (hip[0] - P0[0]) * s, (hip[1] - P0[1]) * s), Hh = [x + sway + r0[0], Y + r0[1]];
+      const k = Rig.ik2(Hh, f.A, g.L1, g.L2, g.bend);
+      const thW = k.thigh - g.restThigh, shW = k.shin - g.restShin;
+      P.j['hip' + L] = { r: thW - ln }; P.j['knee' + L] = { r: shW - thW }; P.j['ankle' + L] = { r: f.th - shW };
+    }
+    return P;
+  }
+  return { pose, tL, tE, steps, legs, foot, px };
+}
+
+async function init() {
+  const img = await load('img/suit/suit.png');
+  PL = { img, alpha: Rig.alphaOf(img) };
+  SK = skeleton();
+  const legMask = (x, y) => y > 1135 && !(x > 525 && x < 625 && y < 1165);
+  MESH = [RigMulti.build(SK, PL, [
+    { name: 'body', chain: ['pelvis', 'chest', 'neck', 'head'], blend: [110, 34], mask: (x, y) => !legMask(x, y) || y < 1180 && (x < 330 || x > 640), z: 3 },
+    { name: 'legA', chain: ['hipA', 'kneeA', 'ankleA', 'toeA'], blend: [50, 22], root: { bone: 'pelvis', width: 150 }, mask: legMask, z: 1 },
+    { name: 'legB', chain: ['hipB', 'kneeB', 'ankleB', 'toeB'], blend: [50, 22], root: { bone: 'pelvis', width: 150 }, mask: legMask, z: 2 },
+  ], 9)];
+  GLR = Rig.gl(W, H);
+  PLAN = makePlan({ s: 0.53, Xe: 560, Ye: 1105, Ts: 0.34, tL: 1.55, tMax: PASS + 0.5 });
+  BG = document.createElement('canvas'); BG.width = W; BG.height = H; const b = BG.getContext('2d');
+  const g = b.createRadialGradient(540, 820, 100, 540, 960, 1250); g.addColorStop(0, '#E4E3E0'); g.addColorStop(1, '#9C9B98'); b.fillStyle = g; b.fillRect(0, 0, W, H);
+  // yellow ball (stand-in for section 3-5 backdrop)
+  const cx = 600, cy = 1080, R = 330; b.save(); b.shadowColor = 'rgba(0,0,0,.35)'; b.shadowBlur = 60; b.shadowOffsetX = 24; b.shadowOffsetY = 30;
+  const yg = b.createRadialGradient(cx - 110, cy - 130, 30, cx, cy, R); yg.addColorStop(0, '#F6F77A'); yg.addColorStop(.7, '#E3E63A'); yg.addColorStop(1, '#C9CC22');
+  b.fillStyle = yg; b.beginPath(); b.arc(cx, cy, R, 0, 7); b.fill(); b.restore();
+  return 2 * PASS;
+}
+
+function frame(ctx, tl) {
+  const P = PLAN.pose(tl), sol = Rig.solve(SK, P); RigMulti.skin(MESH[0], sol); GLR.draw(MESH);
+  ctx.drawImage(BG, 0, 0);
+  const fl = (P.root.x), gy = 1105 + (2138 - 1080) * 0.53 + 6;
+  const sg = ctx.createRadialGradient(fl, gy, 4, fl, gy, 330); sg.addColorStop(0, 'rgba(0,0,0,.30)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.save(); ctx.translate(fl, gy); ctx.scale(1, .13); ctx.translate(-fl, -gy); ctx.fillStyle = sg; ctx.fillRect(fl - 340, gy - 340, 680, 680); ctx.restore();
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.28)'; ctx.shadowBlur = 26; ctx.shadowOffsetX = 14; ctx.shadowOffsetY = 12; ctx.drawImage(GLR.canvas, 0, 0); ctx.restore();
+  return sol;
+}
+function renderAt(t, opt = {}) {
+  const rig = t < PASS, tl = rig ? t : t - PASS, n = opt.mb !== false ? 6 : 1, sh = 0.5 / 30;
+  for (let i = 0; i < n; i++) {
+    const ts = n > 1 ? tl + (i / (n - 1) - 0.5) * sh : tl;
+    X.save(); X.globalAlpha = 1 / (i + 1);
+    if (i === 0) frame(X, ts); else { if (!_acc) { _acc = document.createElement('canvas'); _acc.width = W; _acc.height = H } frame(_acc.getContext('2d'), ts); X.drawImage(_acc, 0, 0) }
+    X.restore();
+  }
+  if (rig) { const sol = Rig.solve(SK, PLAN.pose(tl)); RigMulti.skin(MESH[0], sol); Rig.drawRigOverlay(X, MESH, sol, SK, { labels: true, wireColor: 'rgba(255,60,60,.35)' }) }
+  X.save(); X.font = '700 34px Inter, sans-serif'; X.fillStyle = 'rgba(20,20,20,.8)';
+  X.fillText(rig ? 'RIG VIEW  ·  joints marked on the photo' : 'FINAL  ·  walk-in into the held stride', 60, 110); X.restore();
+}
+</script></body></html>

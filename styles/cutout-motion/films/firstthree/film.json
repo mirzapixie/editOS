@@ -1,0 +1,62 @@
+{
+ "title": "The first three seconds",
+ "seed": 12,
+ "theme": "paper-red",
+ "roles": [
+  "hook",
+  "number",
+  "statement",
+  "twist",
+  "action",
+  "feeling",
+  "cta"
+ ],
+ "tail": 1.0,
+ "slots": {
+  "r_s1": {
+   "s1_bubble": "STAY?"
+  },
+  "r_s8": {
+   "s8_w1": "THEY",
+   "s8_w2": "JUDGE",
+   "s8_w3": "YOUR",
+   "s8_when": "VIDEO",
+   "s8_line2": "IN",
+   "s8_hot": "SECONDS",
+   "s8_topic": "YOUR HOOK",
+   "s8_num": "100",
+   "s8_unit": "PERCENT"
+  },
+  "st_decision": {
+   "cut": "frame",
+   "Decision": "Promise"
+  },
+  "r_s4": {
+   "s4_line1": [
+    "SO",
+    "DON'T"
+   ],
+   "s4_line2": [
+    "WARM",
+    "UP"
+   ],
+   "s4_n": 3,
+   "s4_years": "THE PAYOFF"
+  },
+  "st_walker": {
+   "Editing": "Time",
+   "SKILL": "CLOCK"
+  },
+  "st_feeling": {
+   "feeling": "habit"
+  }
+ },
+ "img": {
+  "st_walker": {
+   "computer": "img/stopwatch.png"
+  },
+  "st_feeling": {
+   "heart": "img/hourglass.png"
+  }
+ }
+}

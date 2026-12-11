@@ -1,0 +1,16 @@
+# "The hook collector" — kit test idea (fresh topic, same 10 beats)
+{s1}This editor has
+{s2}five hundred and {s2_slam}twelve {s2_write}saved hooks in his {s3}notes.
+That's more {s3_slide}hooks {s3_stack}than a whole ad {s3_card}agency writes.
+{s4}But he's not {s4_hero}using them.
+{s4_count1}For {s4_count2}nearly two {s4_years}years, {s5}he's been {s5_word}testing,
+{s5_board}even as {s5_boardA}reel reach {s5_lens}went down {s5_num}sixty percent.
+{s6}So {s6_grab}while everyone else is trending, he's {s6_rest}testing.
+{s6_why}Why? {s6_because}Because he's seen {s6_before}this before.
+{s7}In {s7_year1}twenty nineteen {s7_and}and {s7_year2}twenty twenty-two, he {s7_hero}tested,
+{s8}then {s8_word2}went {s8_word3}viral {s8_when}when the {s8_line2}algorithm {s8_hot}flipped.
+{s8_now}And now, {s8_topic}reels are at {s8_digits}three hundred and {s8_flip}forty {s8_percent}percent of normal reach.
+{s9}That's {s9_w2}very {s9_w3}high.
+{s9_sit1}So he's {s9_sit2}sitting {s9_sit3}on all those hooks, {s9_wait}testing.
+{s9_q}The real question is: {s9_hands}does the reach drop first, {s9_card}or does he {s9_card2}start {s9_card3}posting?
+{s10}Editors, {s10_line}edit it all on {s10_phone-0.18}{s10_logo}edit O S.

@@ -1,0 +1,7 @@
+{
+  "name": "editos",
+  "version": "1.0.0",
+  "description": "editOS editing engine: raw-footage pipeline (edos + Preview Studio), every style and palette (talking head 1-8, SaaS, cut-out motion, split canvas, soft UI captions, retro collage, canvas one-shot, story palettes A/B/C, documentary) and the reference breakdown / recreate method.",
+  "author": { "name": "Sarath" },
+  "keywords": ["video", "editing", "reels", "motion graphics", "talking head"]
+}

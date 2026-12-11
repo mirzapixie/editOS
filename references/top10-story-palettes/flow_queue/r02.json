@@ -1,0 +1,201 @@
+{
+ "palette": "r02 crimson_collage_essay",
+ "topic": "What if laziness was never the problem, but burnout was? How hustle culture sells a fix for exhaustion.",
+ "style_prefix": "High-detail print collage still for a 2.5D kinetic-typography essay: hex/dot halftone photography and black-ink stipple engraving on cream paper, deckle paper edges, fine grain, chalk-scratch texture, heavy multiply vignette, dark mid-tones (median luma ~48) with soft lifted blacks and highlights rolled off at ~220, never clipped. Palette: dark crimson #430506, background #200000 / #160809, lit centre #752021, grey #808080, halftone light #bcbab8, accent pink-red #d74f5e, text off-white #dcd5d5, engraving ink #111111 on paper #dfdbd3, warm lamp amber #c19060, heart pink #ae7671. Centred single hero subject, sparse surroundings. No text, no logos, no brand marks, no real people.",
+ "assets": [
+  {
+   "id": "r02_a01",
+   "kind": "character_sheet",
+   "prompt": "Character sheet of ONE invented adult (early 30s, androgynous neutral features, short dark hair, tired but calm), not resembling any real person: front neutral head-and-shoulders, three-quarter left, three-quarter right, all with the eye line at the same height, same lighting from upper left. Black-and-white photo look. Plain flat light grey #E0E0E0 background.",
+   "size": "2160x1920",
+   "ref_ids": [],
+   "shots": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S10",
+    "S11"
+   ],
+   "rig_use": "Identity reference for every face asset; heads are rigid stills, eyes aligned so swaps and splits register.",
+   "priority": 1
+  },
+  {
+   "id": "r02_a02",
+   "kind": "pose",
+   "prompt": "The same person from the character sheet, front, neutral, centred, eye line one third from the top, rendered as a black-and-white hex-dot halftone print with muted crimson tint in the shadows. Plain flat light grey #E0E0E0 background.",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r02_a01"
+   ],
+   "shots": [
+    "S1",
+    "S3"
+   ],
+   "rig_use": "Rigid hero layer; push-in x1.33 accelerating over 28 f at 18 unique fps; S3 re-used near-greyscale with red dotted surgical lines drawn on.",
+   "priority": 1
+  },
+  {
+   "id": "r02_a03",
+   "kind": "pose",
+   "prompt": "The same person from the character sheet, front, neutral, as a black-ink stipple and line engraving on cream paper #dfdbd3, eye line one third from top. Plain flat light grey #E0E0E0 background.",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r02_a01"
+   ],
+   "shots": [
+    "S2"
+   ],
+   "rig_use": "Rides in on a deckle paper ribbon, push x1.29 drifting up-left; right half swapped for the skull on 'BUT'.",
+   "priority": 1
+  },
+  {
+   "id": "r02_a04",
+   "kind": "cutout",
+   "prompt": "An anatomical human skull, front view, black-ink stipple engraving on cream paper #dfdbd3, matching the size and eye-socket height of a front portrait with eye line one third from the top. Plain flat light grey #E0E0E0 background.",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r02_a03"
+   ],
+   "shots": [
+    "S2"
+   ],
+   "rig_use": "Aligned on the eyes with r02_a03; split on a vertical seam through the nose and the right half swapped in on the turn word.",
+   "priority": 1
+  },
+  {
+   "id": "r02_a05",
+   "kind": "pose",
+   "prompt": "Four head variants for a swap montage: the same framing and eye line as the character sheet, front, neutral, but four different invented adults of varied ages and backgrounds, each black-and-white halftone, laid out in a 2x2 grid with equal cells. Plain flat light grey #E0E0E0 background.",
+   "size": "2160x3840",
+   "ref_ids": [
+    "r02_a01"
+   ],
+   "shots": [
+    "S4"
+   ],
+   "rig_use": "Cut into four layers, cycled every 4 f; pull x0.75 (12 f), push x1.11 (24 f), then heads slide up 4-25 px/f.",
+   "priority": 2
+  },
+  {
+   "id": "r02_a06",
+   "kind": "cutout",
+   "prompt": "A rumpled white pillow seen from above with a head-shaped dent, black-and-white halftone print. Plain flat pure green #00FF00 background.",
+   "size": "1080x1080",
+   "ref_ids": [],
+   "shots": [
+    "S5"
+   ],
+   "rig_use": "Hero prop on saturated crimson; pops in, slow push; 'REST' pops, 'FIGHT' with RGB-split glitch copies.",
+   "priority": 2
+  },
+  {
+   "id": "r02_a07",
+   "kind": "cutout",
+   "prompt": "A vintage twin-bell alarm clock, front view, black-ink engraving style on cream paper tone. Plain flat pure green #00FF00 background.",
+   "size": "1080x1080",
+   "ref_ids": [],
+   "shots": [
+    "S6"
+   ],
+   "rig_use": "Rise 322 px + push x1.20; crash zoom x2.27 at the end held 2 f; 1-frame invert flash on entry.",
+   "priority": 2
+  },
+  {
+   "id": "r02_a08",
+   "kind": "cutout",
+   "prompt": "A blank cream paper price tag on a loose string, slightly curled, halftone print, no writing on it. Plain flat pure green #00FF00 background.",
+   "size": "1080x1080",
+   "ref_ids": [],
+   "shots": [
+    "S7"
+   ],
+   "rig_use": "Crash-zoom cut in; pull x0.74 as copper coins burst out, then push x1.20.",
+   "priority": 2
+  },
+  {
+   "id": "r02_a09",
+   "kind": "cutout",
+   "prompt": "Three unbranded products in one row with gaps between them, black-ink engraving style: a spiral-bound paper planner, a plain pill bottle with a blank label, and a smartphone whose screen shows a grid of plain coloured squares (no logos). Plain flat pure green #00FF00 background.",
+   "size": "2160x1080",
+   "ref_ids": [],
+   "shots": [
+    "S8",
+    "S9"
+   ],
+   "rig_use": "Cut into three layers that slide in as a collage after a torn-paper wipe; phone becomes hero with push x1.28, +1.9 deg roll.",
+   "priority": 2
+  },
+  {
+   "id": "r02_a10",
+   "kind": "pose",
+   "prompt": "The same person from the character sheet, front, natural colour skin tones under soft warm light, eyes open, neutral, eye line one third from top, subtle halftone grain. Plain flat light grey #E0E0E0 background.",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r02_a01"
+   ],
+   "shots": [
+    "S10"
+   ],
+   "rig_use": "Collage pops x1.66, face push x1.55, hold 12 f, pull x0.62 with centre dropping 470->746 px into a furry iris close.",
+   "priority": 1
+  },
+  {
+   "id": "r02_a11",
+   "kind": "pose",
+   "prompt": "The same person from the character sheet, three-quarter view, seated under a vintage desk lamp with an amber light cone #c19060, dark crimson surroundings, halftone print; first frame of an ageing morph (dark hair).",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r02_a01"
+   ],
+   "shots": [
+    "S11"
+   ],
+   "rig_use": "IMAGE-TO-VIDEO: from this still, hair turns grey and eyes grow tired over ~16 f, then expression sinks ~14 f; no blink, no lip-sync. Layer drifts diagonally down-left x2.16, (-660,-162) px.",
+   "priority": 1
+  },
+  {
+   "id": "r02_a12",
+   "kind": "cutout",
+   "prompt": "An anatomical human heart, cracked, with ember light glowing pink #ae7671 from inside the cracks, fine stipple engraving with a soft bloom. Plain flat pure green #00FF00 background.",
+   "size": "1080x1080",
+   "ref_ids": [],
+   "shots": [
+    "S12"
+   ],
+   "rig_use": "Push x2.19 over 16 f ease-out onto the heart; flash hit on 'burnout'; glow layer on screen blend.",
+   "priority": 1
+  },
+  {
+   "id": "r02_a13",
+   "kind": "texture",
+   "prompt": "Dark crimson paper texture filling the frame: #430506 with a lit centre #752021 falling to #200000 at the edges, low-frequency mottle, fine grain, faint chalk scratches, heavy vignette.",
+   "size": "1440x2560",
+   "ref_ids": [],
+   "shots": [
+    "S1",
+    "S5",
+    "S7",
+    "S8",
+    "S12",
+    "S13",
+    "S14"
+   ],
+   "rig_use": "Base field under every shot, plate larger than frame for the push/pull moves; changes per shot only by grade.",
+   "priority": 1
+  },
+  {
+   "id": "r02_a14",
+   "kind": "plate",
+   "prompt": "Macro of red and pink liquid with rising bubbles, dark crimson background, glossy highlights, shallow focus.",
+   "size": "1080x1920",
+   "ref_ids": [],
+   "shots": [
+    "S9"
+   ],
+   "rig_use": "IMAGE-TO-VIDEO: 2-frame (or ~0.1 s) liquid interstitial between planner and phone; still works as a 2-frame swap if video is unavailable.",
+   "priority": 3
+  }
+ ],
+ "count": 14
+}

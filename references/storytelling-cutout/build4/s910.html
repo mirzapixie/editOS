@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!-- s910.html — sections 9–10 (film frame 204 → 320): "Editing" slides in, the computer walks in on yellow doodle legs
+     ("is more than a SKILL", camera pans then pushes in about a point right of frame, blur-out) (S9); the anatomical heart floats in
+     and settles, "Its a feeling" with the tapered underline (S10). Words are retimed to the VO; motion follows the reference.
+     World (S9) = the reference framing on f240 (ref px 720×1280, canvas ×1.5). renderAt(t) takes FILM time. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:S45;src:url(fonts/FreeSansBold.ttf)}
+@font-face{font-family:SERF;src:url(fonts/FreeSerif.ttf)}
+html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="m" width="1080" height="1920"></canvas>
+<script>
+'use strict';
+const W = 1080, H = 1920, CV = document.getElementById('m'), X = CV.getContext('2d'), KC = 1.5, DEG = Math.PI / 180;
+const lin = (K, t) => { if (t <= K[0][0]) return K[0][1]; for (let i = 0; i < K.length - 1; i++) if (t <= K[i + 1][0]) { const u = (t - K[i][0]) / (K[i + 1][0] - K[i][0]); return K[i][1] + (K[i + 1][1] - K[i][1]) * u } return K[K.length - 1][1] };
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), easeOut = u => 1 - Math.pow(1 - clamp(u), 3), easeIO = u => { u = clamp(u); return u * u * (3 - 2 * u) };
+const G0 = 204, G1 = 320;
+// ───────── TIME MAP film frame g (on twos) → reference frame τ ─────────
+const TMAP = [[204, 214], [212, 222], [252, 248], [268, 264], [276, 270], [282, 272], [319, 309], [330, 309]];
+const stepG = t => Math.floor(Math.floor(t * 30 + 1e-6) / 2) * 2;
+const tauOfFilm = t => lin(TMAP, stepG(t));
+// ───────── S9 ─────────
+// camera (world → screen): pan left (f222 → f240), then push in about a point right of frame (measured on the word sizes)
+const CAM9 = [[214, 1, 300, 48], [222, 1, 213, 34], [230, 1, 112, 18], [240, 1, 0, 0], [246, 1.09, -104, -62], [254, 1.30, -348, -207], [260, 1.38, -441, -262], [264, 1.45, -522, -310], [270, 1.56, -650, -386]];
+const cam9 = tau => [1, 2, 3].map(j => lin(CAM9.map(r => [r[0], r[j]]), tau));
+// computer (twin, 1390×1509 img px, k 0.34): top-left in world; walks in from bottom right, lands by f240
+const COMP = { k: 0.34, tl: [[212, 540, 1120], [214, 400, 972], [216, 281, 832], [218, 171, 712], [220, 81, 632], [222, 10, 580], [226, 13, 512], [230, 16, 472], [236, 18, 446], [240, 19, 439], [270, 19, 424]] };   // monitor's left edge on the reference's (our keyboard sticks out further left)
+const LIMB = { col: 'rgb(244,196,60)', w: 38 };   // img px
+// words: world px at f240; on = FILM frame (VO): Editing 6.87 s, is 7.77, more 8.00, than 8.20, a 8.30, SKILL 8.40
+const WORDS9 = [
+  { w: 'Editing', s: 114, tr: -3, x: 80, y: 342, on: 206, dur: 6, from: 640 },
+  { w: 'is', s: 82, tr: -3, x: 300, y: 442, on: 233, dur: 3, from: 90 },
+  { w: 'more', s: 82, tr: -3, x: 300 + 110.4 * 0.82 - 6, y: 442, on: 240, dur: 3, from: 90 },
+  { w: 'than', s: 50, tr: -2, x: 543, y: 608, on: 246, dur: 3, from: 70 },
+  { w: 'a', s: 28, tr: 0, x: 647, y: 649, on: 249, dur: 2, from: 40 },
+  { w: 'SKILL', s: 57, tr: 0, x: 670, y: 704, on: 252, dur: 3, from: 50, serif: true, xs: 0.68 } ];
+const BLUR9 = [[214, 3], [216, 1.5], [218, 0], [264, 0], [265, 4], [266, 8], [267, 10], [268, 12], [269, 15], [270, 22]];
+// ───────── S10 ─────────
+// heart (1412×2078 img px): centre (screen ref px), scale, rotation°, blur, alpha
+const HEART = [[270, 300, 820, 0.27, -30, 12, 0], [272, 300, 805, 0.265, -28, 10, 0.32], [274, 292, 785, 0.255, -25, 7.5, 0.55], [276, 288, 770, 0.245, -22, 5, 0.75],
+  [278, 316, 716, 0.212, -13, 2.4, 0.92], [280, 328, 692, 0.196, -8, 0.9, 1], [282, 336, 678, 0.186, -5.5, 0, 1], [288, 360, 650, 0.181, -2, 0, 1], [300, 378, 632, 0.178, -0.4, 0, 1], [309, 385, 626, 0.177, 0, 0, 1]];
+const TXT10 = { s: 63, tr: -2.5, y: 648, drift: [[274, -50], [282, 0], [296, 18], [309, 27]],
+  its: { x: 130, a: [[272, 0], [274, 0.35], [276, 0.55], [278, 0.8], [280, 1]], blur: [[272, 6], [276, 3], [280, 0]] },
+  a: { x: 284, on: 280 }, feeling: { x: 360, rev: [[280, 0], [282, 0.45], [284, 0.8], [286, 1]] },
+  line: { x0: 352, x1: 615, y: 655, w: 6.5, draw: [[279, 0], [280, 0.25], [282, 0.75], [284, 1]] } };
+let IMG = {}, VIG, ACC, TMP;
+const load = src => new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => j(new Error(src)); i.src = src });
+async function init() {
+  IMG.comp = await load('img/s910/computer.png'); IMG.heart = await load('img/s910/heart.png');
+  await document.fonts.load('100px S45'); await document.fonts.load('60px SERF');
+  VIG = document.createElement('canvas'); VIG.width = W; VIG.height = H; const v = VIG.getContext('2d'), d = v.createImageData(W, H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const r = Math.hypot(x / KC - 374.7, y / KC - 642.5) / 490, L = Math.max(141, Math.min(252, 263.4 - 85.5 * Math.pow(r, 1.162))) / 252 * 255, i = (y * W + x) * 4;
+    d.data[i] = d.data[i + 1] = d.data[i + 2] = L; d.data[i + 3] = 255 }
+  v.putImageData(d, 0, 0);
+  ACC = document.createElement('canvas'); ACC.width = W; ACC.height = H; TMP = document.createElement('canvas'); TMP.width = W; TMP.height = H;
+  return (G1 - G0) / 30;
+}
+function word(ctx, w, s, tr, x, y, fam = 'S45') { ctx.font = `${s}px ${fam}`; let cx = x; for (const ch of w) { ctx.fillText(ch, cx, y); cx += ctx.measureText(ch).width + tr } }
+const wordW = (ctx, w, s, tr, fam = 'S45') => { ctx.font = `${s}px ${fam}`; let L = 0; for (const ch of w) L += ctx.measureText(ch).width + tr; return L - tr };
+// doodle limb: polyline of [x,y] (img px), flat paper strip with a soft shadow
+function limb(ctx, pts) { ctx.save(); ctx.lineWidth = LIMB.w; ctx.lineCap = 'butt'; ctx.lineJoin = 'miter'; ctx.miterLimit = 3; ctx.strokeStyle = LIMB.col;
+  ctx.shadowColor = 'rgba(0,0,0,0.28)'; ctx.shadowBlur = 14; ctx.shadowOffsetX = 8; ctx.shadowOffsetY = 8;
+  ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.restore() }
+const fk = (o, segs) => { const pts = [o]; let a = 0, p = o; for (const [L, da] of segs) { a += da; p = [p[0] + L * Math.cos(a * DEG), p[1] + L * Math.sin(a * DEG)]; pts.push(p) } return pts };
+function computer(ctx, tau) {
+  const tl = [1, 2].map(j => lin(COMP.tl.map(r => [r[0], r[j]]), tau)), k = COMP.k;
+  // walk phase from the distance travelled; settles into a stance once it has landed
+  const moving = clamp((240 - tau) / 10), ph = (tau - 214) / 7 * 2 * Math.PI, sw = Math.sin(ph) * moving, bob = Math.abs(Math.sin(ph)) * moving * 10;
+  ctx.save(); ctx.translate(tl[0], tl[1] - bob * k); ctx.scale(k, k);
+  // legs behind the base (left side), arms behind the monitor (right, raised)
+  // legs drawn over the left of the base (as in the reference), zigzag thigh → shin → foot
+  const legA = fk([430, 820], [[300, 150 + 24 * sw], [300, -62 - 16 * Math.max(0, sw)], [95, 30]]), legB = fk([560, 880], [[290, 128 - 24 * sw], [290, -52 - 16 * Math.max(0, -sw)], [95, 34]]);
+  const wv = Math.sin(tau / 5.5 * Math.PI) * 7;
+  const armA = fk([1290, 330], [[230, -62 + wv], [200, -78 - wv]]), armB = fk([1030, 60], [[180, -100 - wv * 0.6], [170, -70 + wv]]);
+  const hand = (p, a) => { limb(ctx, [[p[0] + 70 * Math.cos((a - 32) * DEG), p[1] + 70 * Math.sin((a - 32) * DEG)], p, [p[0] + 70 * Math.cos((a + 32) * DEG), p[1] + 70 * Math.sin((a + 32) * DEG)]]) };
+  limb(ctx, armA); hand(armA[2], -90 - 50 + wv); limb(ctx, armB); hand(armB[2], -90 - 60 + wv);
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.42)'; ctx.shadowBlur = 50; ctx.shadowOffsetX = 26; ctx.shadowOffsetY = 34; ctx.drawImage(IMG.comp, 0, 0); ctx.restore();
+  limb(ctx, legB); limb(ctx, legA); ctx.restore();
+}
+function words9(ctx, g) {
+  ctx.fillStyle = 'rgb(38,38,38)';
+  for (const T of WORDS9) { if (g < T.on) continue; const u = clamp((g - T.on) / T.dur), dx = (1 - easeOut(u)) * T.from; ctx.save(); ctx.globalAlpha = u < 0.01 ? 0.5 : 0.55 + 0.45 * clamp(u * 1.5);
+    if (T.serif) { ctx.translate(T.x + dx, T.y); ctx.scale(T.xs, 1); word(ctx, T.w, T.s, T.tr, 0, 0, 'SERF') } else word(ctx, T.w, T.s, T.tr, T.x + dx, T.y);
+    ctx.restore() }
+}
+function scene9(ctx, tau, g) {
+  const [s, tx, ty] = cam9(tau); ctx.save(); ctx.setTransform(KC * s, 0, 0, KC * s, KC * tx, KC * ty); words9(ctx, g); computer(ctx, tau); ctx.restore();
+}
+function scene10(ctx, tau) {
+  const P = [1, 2, 3, 4, 5, 6].map(j => lin(HEART.map(r => [r[0], r[j]]), tau)), [cx, cy, sc, rot, bl, al] = P;
+  const dr = lin(TXT10.drift, tau);
+  ctx.save(); ctx.setTransform(KC, 0, 0, KC, 0, 0);
+  // "Its" (fades in blurred), the heart, then "a" + "feeling" in front of it with a white knock-out edge, and the tapered underline
+  const ia = lin(TXT10.its.a, tau); if (ia > 0.01) { ctx.save(); const ib = lin(TXT10.its.blur, tau); if (ib > 0.05) ctx.filter = `blur(${(ib * KC).toFixed(2)}px)`; ctx.globalAlpha = ia; ctx.fillStyle = 'rgb(36,36,36)'; word(ctx, 'Its', TXT10.s, TXT10.tr, TXT10.its.x + dr, TXT10.y); ctx.restore() }
+  if (al > 0.01) { ctx.save(); ctx.globalAlpha = al; if (bl > 0.05) ctx.filter = `blur(${(bl * KC).toFixed(2)}px)`; ctx.translate(cx, cy); ctx.rotate(rot * DEG); ctx.scale(sc, sc);
+    ctx.shadowColor = 'rgba(0,0,0,0.18)'; ctx.shadowBlur = 30; ctx.shadowOffsetX = 10; ctx.shadowOffsetY = 14; ctx.drawImage(IMG.heart, -IMG.heart.width / 2, -IMG.heart.height / 2); ctx.restore() }
+  const L = TXT10.line, ld = lin(L.draw, tau);
+  if (ld > 0.005) { const x0 = L.x0 + dr, x1 = x0 + (L.x1 - L.x0) * ld; ctx.save(); ctx.fillStyle = 'rgb(20,20,20)'; ctx.beginPath(); ctx.moveTo(x0, L.y - L.w * 0.35); ctx.lineTo(x1, L.y + L.w * 0.15 * (1 - ld)); ctx.lineTo(x0, L.y + L.w * 0.65); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x0, L.y - L.w * 0.35); ctx.quadraticCurveTo(x0 + (x1 - x0) * 0.55, L.y - L.w * 0.25, x1, L.y + 0.5); ctx.quadraticCurveTo(x0 + (x1 - x0) * 0.55, L.y + L.w * 0.7, x0, L.y + L.w * 0.65); ctx.fill(); ctx.restore() }
+  const fw = wordW(ctx, 'feeling', TXT10.s, TXT10.tr), fr = lin(TXT10.feeling.rev, tau);
+  const knock = (w, x, a = 1) => { ctx.save(); ctx.globalAlpha = a; ctx.font = `${TXT10.s}px S45`; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(255,255,255,0.92)'; ctx.lineWidth = 7; let c = x; for (const ch of w) { ctx.strokeText(ch, c, TXT10.y); c += ctx.measureText(ch).width + TXT10.tr }
+    ctx.fillStyle = 'rgb(30,30,30)'; word(ctx, w, TXT10.s, TXT10.tr, x, TXT10.y); ctx.restore() };
+  if (tau >= TXT10.a.on) knock('a', TXT10.a.x + dr, clamp((tau - TXT10.a.on + 1) / 2));
+  if (fr > 0.005) { ctx.save(); ctx.beginPath(); ctx.rect(TXT10.feeling.x + dr - 10, TXT10.y - 90, (fw + 20) * fr, 140); ctx.clip(); knock('feeling', TXT10.feeling.x + dr, 0.55 + 0.45 * fr); ctx.restore() }
+  ctx.restore();
+}
+function scene(ctx, tau, g) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#fcfcfc'; ctx.fillRect(0, 0, W, H);
+  if (tau < 270) scene9(ctx, tau, g); else if (tau >= 271.5) scene10(ctx, tau);
+}
+function renderAt(t, opt = {}) {
+  const g = stepG(t), tau = lin(TMAP, g);
+  // motion blur while the computer walks in / "Editing" slides (horizontal streaks like the reference)
+  const fast = tau >= 214 && tau <= 226, n = opt.mb === false || !fast ? 1 : 8;
+  for (let i = 0; i < n; i++) { const d = n > 1 ? (i / (n - 1) - 0.5) : 0, ts = tau + d * 1.2, gs = g + d * 1.4; const c = i === 0 ? X : ACC.getContext('2d'); scene(c, ts, gs);
+    if (i > 0) { X.save(); X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1 / (i + 1); X.drawImage(ACC, 0, 0); X.restore() } }
+  const bl = (tau < 270 ? lin(BLUR9, tau) : 0) * KC;
+  if (bl > 0.15) { const tx = TMP.getContext('2d'); tx.setTransform(1, 0, 0, 1, 0, 0); tx.filter = 'none'; tx.clearRect(0, 0, W, H); tx.drawImage(CV, 0, 0);
+    X.save(); X.setTransform(1, 0, 0, 1, 0, 0); X.filter = `blur(${bl.toFixed(2)}px)`; X.drawImage(TMP, 0, 0); X.restore() }
+  X.save(); X.setTransform(1, 0, 0, 1, 0, 0); X.globalCompositeOperation = 'multiply'; X.drawImage(VIG, 0, 0); X.restore();
+  if (opt.label) { X.save(); X.font = '700 34px Inter, sans-serif'; X.fillStyle = 'rgba(20,20,20,.8)'; X.fillText(`sections 9–10 · ref f${tau.toFixed(1)}`, 60, 110); X.restore() }
+}
+window.renderAt = renderAt; window.init = init; window.tauOfFilm = tauOfFilm;
+</script></body></html>

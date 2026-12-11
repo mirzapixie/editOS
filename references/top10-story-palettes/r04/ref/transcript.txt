@@ -1,0 +1,23 @@
+# lang en p=1.00
+  0.00-  3.96 What happened to cowboys? Once a symbol of the American West, where did they go?
+   words: What@0.00 happened@0.28 to@0.52 cowboys?@0.66 Once@1.48 a@1.72 symbol@1.90 of@2.02 the@2.20 American@2.34 West,@2.60 where@3.32 did@3.46 they@3.60 go?@3.72
+  4.44-  9.46 In the late 1800s cattle drives were booming. Ranchers needed to move thousands of cows from
+   words: In@4.44 the@4.56 late@4.68 1800s@4.80 cattle@5.54 drives@5.80 were@6.18 booming.@6.38 Ranchers@7.32 needed@7.62 to@7.80 move@7.98 thousands@8.14 of@8.64 cows@8.94 from@9.18
+  9.46- 14.24 Texas to railroads in Kansas. And cowboys were the ones who got it done. Spending months on
+   words: Texas@9.46 to@9.80 railroads@10.12 in@10.56 Kansas.@10.72 And@11.62 cowboys@11.74 were@12.10 the@12.28 ones@12.34 who@12.56 got@12.74 it@12.90 done.@13.00 Spending@13.58 months@13.84 on@14.04
+ 14.24- 19.18 horseback driving cattle over hundreds of miles. But by the early 1900s things changed.
+   words: horseback@14.24 driving@14.72 cattle@15.12 over@15.48 hundreds@15.80 of@16.26 miles.@16.50 But@17.26 by@17.38 the@17.52 early@17.62 1900s@17.82 things@18.62 changed.@18.74
+ 19.58- 23.58 Railroads expanded, cutting the need for long cattle drives. Not to mention the introduction
+   words: Railroads@19.58 expanded,@19.94 cutting@20.76 the@20.94 need@21.12 for@21.28 long@21.46 cattle@21.66 drives.@21.90 Not@22.44 to@22.64 mention@22.80 the@23.02 introduction@23.24
+ 23.58- 27.50 of barbed wire fencing made traveling with a herd across open country a thing of the past.
+   words: of@23.58 barbed@23.82 wire@24.06 fencing@24.20 made@24.54 traveling@24.78 with@25.12 a@25.36 herd@25.44 across@25.62 open@25.80 country@26.22 a@26.56 thing@26.90 of@27.04 the@27.14 past.@27.20
+ 27.50- 31.88 And refrigerated train cars meant meat could be processed in one place and shipped anywhere.
+   words: And@27.50 refrigerated@28.16 train@28.64 cars@28.88 meant@29.16 meat@29.44 could@29.70 be@29.86 processed@29.98 in@30.32 one@30.56 place@30.70 and@30.96 shipped@31.18 anywhere.@31.44
+ 32.36- 38.00 No cowboys needed. So, did cowboys disappear? Well, not exactly. Today, modern ranchers and
+   words: No@32.36 cowboys@32.48 needed.@32.84 So,@33.78 did@34.16 cowboys@34.26 disappear?@34.64 Well,@35.38 not@35.66 exactly.@35.84 Today,@36.78 modern@37.26 ranchers@37.50 and@37.90
+ 38.00- 42.14 farmhands still raise, herd, and care for cattle, but with trucks, ATVs, and drones,
+   words: farmhands@38.00 still@38.42 raise,@38.72 herd,@39.36 and@39.74 care@39.78 for@39.98 cattle,@40.14 but@40.64 with@40.74 trucks,@40.88 ATVs,@41.38 and@41.88 drones,@41.94
+ 42.44- 46.90 instead of horses and lassos. The Wild West may be history, but cowboys, they're still here,
+   words: instead@42.44 of@42.64 horses@42.80 and@42.98 lassos.@43.22 The@44.00 Wild@44.08 West@44.28 may@44.54 be@44.76 history,@44.84 but@45.44 cowboys,@45.60 they're@46.36 still@46.48 here,@46.66
+ 47.18- 49.04 just not the way Hollywood remembers them.
+   words: just@47.18 not@47.32 the@47.58 way@47.74 Hollywood@47.90 remembers@48.32 them.@48.74

@@ -1,0 +1,484 @@
+[
+{
+"w": "Every",
+"raw": "Every",
+"t": 0.25,
+"e": 0.624,
+"line": 0,
+"cues": [
+"s1"
+]
+},
+{
+"w": "viewer",
+"raw": "viewer",
+"t": 0.624,
+"e": 0.972,
+"line": 0,
+"cues": []
+},
+{
+"w": "decides",
+"raw": "decides",
+"t": 0.972,
+"e": 1.459,
+"line": 0,
+"cues": []
+},
+{
+"w": "fast",
+"raw": "fast.",
+"t": 1.459,
+"e": 1.883,
+"line": 0,
+"cues": []
+},
+{
+"w": "They",
+"raw": "They",
+"t": 2.203,
+"e": 2.481,
+"line": 1,
+"cues": [
+"s8"
+]
+},
+{
+"w": "judge",
+"raw": "judge",
+"t": 2.481,
+"e": 2.796,
+"line": 1,
+"cues": [
+"s8_word2"
+]
+},
+{
+"w": "your",
+"raw": "your",
+"t": 2.796,
+"e": 2.931,
+"line": 1,
+"cues": [
+"s8_word3"
+]
+},
+{
+"w": "video",
+"raw": "video",
+"t": 2.931,
+"e": 3.313,
+"line": 1,
+"cues": [
+"s8_when"
+]
+},
+{
+"w": "in",
+"raw": "in",
+"t": 3.313,
+"e": 3.572,
+"line": 1,
+"cues": [
+"s8_line2"
+]
+},
+{
+"w": "seconds",
+"raw": "seconds.",
+"t": 3.572,
+"e": 4.014,
+"line": 1,
+"cues": [
+"s8_hot"
+]
+},
+{
+"w": "So",
+"raw": "So",
+"t": 4.014,
+"e": 4.43,
+"line": 1,
+"cues": [
+"s8_now"
+]
+},
+{
+"w": "your",
+"raw": "your",
+"t": 4.43,
+"e": 4.7,
+"line": 1,
+"cues": []
+},
+{
+"w": "hook",
+"raw": "hook",
+"t": 4.7,
+"e": 4.856,
+"line": 1,
+"cues": [
+"s8_topic"
+]
+},
+{
+"w": "does",
+"raw": "does",
+"t": 4.856,
+"e": 5.228,
+"line": 1,
+"cues": []
+},
+{
+"w": "one",
+"raw": "one",
+"t": 5.228,
+"e": 5.318,
+"line": 1,
+"cues": [
+"s8_digits"
+]
+},
+{
+"w": "hundred",
+"raw": "hundred",
+"t": 5.318,
+"e": 5.84,
+"line": 1,
+"cues": [
+"s8_flip"
+]
+},
+{
+"w": "percent",
+"raw": "percent",
+"t": 5.84,
+"e": 6.152,
+"line": 1,
+"cues": [
+"s8_percent"
+]
+},
+{
+"w": "of",
+"raw": "of",
+"t": 6.152,
+"e": 6.281,
+"line": 1,
+"cues": []
+},
+{
+"w": "the",
+"raw": "the",
+"t": 6.281,
+"e": 6.357,
+"line": 1,
+"cues": []
+},
+{
+"w": "work",
+"raw": "work.",
+"t": 6.357,
+"e": 6.823,
+"line": 1,
+"cues": []
+},
+{
+"w": "Every",
+"raw": "Every",
+"t": 7.143,
+"e": 7.549,
+"line": 2,
+"cues": [
+"st_decision"
+]
+},
+{
+"w": "frame",
+"raw": "frame",
+"t": 7.549,
+"e": 7.829,
+"line": 2,
+"cues": [
+"st_decision.cut"
+]
+},
+{
+"w": "is",
+"raw": "is",
+"t": 7.829,
+"e": 8.007,
+"line": 2,
+"cues": []
+},
+{
+"w": "a",
+"raw": "a",
+"t": 8.007,
+"e": 8.1,
+"line": 2,
+"cues": []
+},
+{
+"w": "promise",
+"raw": "promise.",
+"t": 8.1,
+"e": 8.633,
+"line": 2,
+"cues": [
+"st_decision.decision"
+]
+},
+{
+"w": "So",
+"raw": "So",
+"t": 8.953,
+"e": 9.225,
+"line": 3,
+"cues": [
+"s4"
+]
+},
+{
+"w": "don't",
+"raw": "don't",
+"t": 9.225,
+"e": 9.587,
+"line": 3,
+"cues": []
+},
+{
+"w": "warm",
+"raw": "warm",
+"t": 9.587,
+"e": 9.881,
+"line": 3,
+"cues": [
+"s4_hero"
+]
+},
+{
+"w": "up",
+"raw": "up.",
+"t": 9.881,
+"e": 10.106,
+"line": 3,
+"cues": []
+},
+{
+"w": "One",
+"raw": "One,",
+"t": 10.106,
+"e": 10.431,
+"line": 3,
+"cues": [
+"s4_count1"
+]
+},
+{
+"w": "two",
+"raw": "two,",
+"t": 10.431,
+"e": 10.678,
+"line": 3,
+"cues": [
+"s4_count2"
+]
+},
+{
+"w": "three",
+"raw": "three,",
+"t": 10.678,
+"e": 10.989,
+"line": 3,
+"cues": [
+"s4_count3"
+]
+},
+{
+"w": "payoff",
+"raw": "payoff.",
+"t": 10.989,
+"e": 11.445,
+"line": 3,
+"cues": [
+"s4_years"
+]
+},
+{
+"w": "Time",
+"raw": "Time",
+"t": 11.765,
+"e": 12.149,
+"line": 4,
+"cues": [
+"st_walker",
+"st_walker.word"
+]
+},
+{
+"w": "is",
+"raw": "is",
+"t": 12.149,
+"e": 12.298,
+"line": 4,
+"cues": []
+},
+{
+"w": "more",
+"raw": "more",
+"t": 12.298,
+"e": 12.463,
+"line": 4,
+"cues": []
+},
+{
+"w": "than",
+"raw": "than",
+"t": 12.463,
+"e": 12.641,
+"line": 4,
+"cues": []
+},
+{
+"w": "a",
+"raw": "a",
+"t": 12.641,
+"e": 12.649,
+"line": 4,
+"cues": []
+},
+{
+"w": "clock",
+"raw": "clock.",
+"t": 12.649,
+"e": 13.052,
+"line": 4,
+"cues": [
+"st_walker.skill"
+]
+},
+{
+"w": "Hook",
+"raw": "Hook",
+"t": 13.372,
+"e": 13.639,
+"line": 5,
+"cues": [
+"st_feeling"
+]
+},
+{
+"w": "them",
+"raw": "them",
+"t": 13.639,
+"e": 13.969,
+"line": 5,
+"cues": []
+},
+{
+"w": "early",
+"raw": "early.",
+"t": 13.969,
+"e": 14.275,
+"line": 5,
+"cues": []
+},
+{
+"w": "It's",
+"raw": "It's",
+"t": 14.275,
+"e": 14.434,
+"line": 5,
+"cues": []
+},
+{
+"w": "a",
+"raw": "a",
+"t": 14.434,
+"e": 14.587,
+"line": 5,
+"cues": []
+},
+{
+"w": "habit",
+"raw": "habit.",
+"t": 14.587,
+"e": 14.939,
+"line": 5,
+"cues": [
+"st_feeling.feeling"
+]
+},
+{
+"w": "Editors",
+"raw": "Editors,",
+"t": 15.259,
+"e": 15.823,
+"line": 6,
+"cues": [
+"s10"
+]
+},
+{
+"w": "edit",
+"raw": "edit",
+"t": 15.823,
+"e": 16.085,
+"line": 6,
+"cues": [
+"s10_line"
+]
+},
+{
+"w": "it",
+"raw": "it",
+"t": 16.085,
+"e": 16.176,
+"line": 6,
+"cues": []
+},
+{
+"w": "all",
+"raw": "all",
+"t": 16.176,
+"e": 16.391,
+"line": 6,
+"cues": []
+},
+{
+"w": "on",
+"raw": "on",
+"t": 16.391,
+"e": 16.623,
+"line": 6,
+"cues": []
+},
+{
+"w": "edit",
+"raw": "edit",
+"t": 16.623,
+"e": 16.911,
+"line": 6,
+"cues": [
+"s10_phone-0.18",
+"s10_logo"
+]
+},
+{
+"w": "O",
+"raw": "O",
+"t": 16.911,
+"e": 17.075,
+"line": 6,
+"cues": []
+},
+{
+"w": "S",
+"raw": "S.",
+"t": 17.075,
+"e": 17.449,
+"line": 6,
+"cues": []
+}
+]

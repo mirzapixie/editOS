@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Editing Director blueprint",
+  "description": "One file that holds a decoded reference and the mapping of a new script onto it. A build script or an editor can generate a new video from it.",
+  "type": "object",
+  "required": ["meta", "world", "curves", "elements", "sections"],
+  "properties": {
+    "meta": {"type": "object", "properties": {
+      "job": {"type": "string"}, "reference": {"type": "string"}, "size": {"type": "array"}, "fps": {"type": "number"},
+      "unique_fps": {"type": "number"}, "ref_duration": {"type": "number"}, "vo": {"type": "string"}, "our_duration": {"type": "number"}}},
+    "world": {"type": "object", "description": "background, grid, textures, palette {role: hex}, fonts {role: family/weight}"},
+    "curves": {"type": "object", "description": "name -> 2-frame progress LUT [0..1] measured on the reference", "additionalProperties": {"type": "array", "items": {"type": "number"}}},
+    "elements": {"type": "object", "description": "name -> recipe (layers, size, font, colours, glow, entry, exit, engine function)"},
+    "broll": {"type": "array", "items": {"type": "object", "properties": {
+      "slot": {"type": "string"}, "section": {"type": "string"}, "ref_shows": {"type": "string"}, "job": {"type": "string"},
+      "shape": {"type": "string"}, "treatment": {"type": "string"}, "brief": {"type": "string"}, "search": {"type": "array"}, "file": {"type": "string"}}}},
+    "sections": {"type": "array", "items": {"type": "object", "required": ["id", "ref_frames", "our_time", "shots"], "properties": {
+      "id": {"type": "string"}, "name": {"type": "string"}, "state": {"type": "string"},
+      "ref_frames": {"type": "array"}, "ref_words": {"type": "string"}, "our_time": {"type": "array"}, "our_words": {"type": "string"},
+      "story_job": {"type": "string"},
+      "shots": {"type": "array", "items": {"type": "object", "properties": {
+        "id": {"type": "string"}, "ref_frames": {"type": "array"}, "enter": {"type": "string"}, "exit": {"type": "string"},
+        "camera": {"type": "object", "description": "zoom_pct, pan [x,y], curve name, frames"},
+        "beats": {"type": "array", "items": {"type": "object", "properties": {
+          "ref_f": {"type": "integer"}, "our_t": {"type": "number"}, "element": {"type": "string"}, "text": {"type": "string"},
+          "anim": {"type": "string"}, "frames": {"type": "integer"}, "curve": {"type": "string"}, "cause": {"type": "string"}}}}}}},
+      "check_pairs": {"type": "array"}}}}
+  }
+}

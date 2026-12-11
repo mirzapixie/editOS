@@ -1,0 +1,20 @@
+s4     0.00 ->   3.40  (3.40s, house 3.33s)  cues: s4_title 0.25, s4_c1 1.23, s4_c2 1.50, s4_c3 1.68, s4_hero 2.19, s4_w2 2.46
+s6     3.40 ->   6.06  (2.67s, house 2.60s)  cues: s6_hero 3.76, s6_w1 4.43, s6_w2 4.68, s6_w3 5.04
+s9a    6.06 ->   9.93  (3.86s, house 3.70s)  cues: s9a_q 6.12, s9a_l2 8.26, s9a_last 9.67
+s7     9.93 ->  13.53  (3.60s, house 3.33s)  cues: s7_hero 10.15, s7_w2 10.89, s7_w3 11.32, s7_btn 11.50, s7_w4 12.26, s7_w5 12.47, s7_hero2 12.87
+s2    13.53 ->  15.98  (2.45s, house 2.81s)  cues: s2_w1 13.67, s2_w2 13.93, s2_w3 14.23, s2_hero 14.47, s2_w4 14.67, s2_w5 14.91, s2_hero2 15.00
+s5    15.98 ->  20.40  (4.42s, house 5.07s)  cues: s5_hero 16.03, s5_c1 17.76, s5_c2 19.08, s5_w1 19.81, s5_w2 20.23
+s10   20.40 ->  23.78  (3.38s, house 2.87s)  cues: s10_v1 21.72, s10_v2 22.29, s10_v3 22.94
+s3    23.78 ->  25.79  (2.01s, house 2.15s)  cues: s3_hero 24.61, s3_w2 24.93
+s1    25.79 ->  27.75  (1.97s, house 1.97s)  cues: s1_w1 25.81, s1_w2 26.04, s1_w3 26.21, s1_w4 26.39, s1_hero 26.71
+cta   27.75 ->  31.10  (3.35s, house 3.65s)  cues: cta_logo 27.91, cta_a 29.09, cta_b 30.04
+  pause +0.36s in the VO before "Every" (s9a)
+  pause -0.16s (VO silence cut) before "The" (s7)
+  pause +0.22s in the VO before "It's" (s7, inside the block)
+  pause +0.16s in the VO before "Hear" (s5)
+  pause +0.23s in the VO before "Then" (s5, inside the block)
+  pause +0.21s in the VO before "layer" (s10, inside the block)
+  pause +0.95s in the VO before "Hear" (s3)
+  pause +0.02s in the VO before "In" (s1)
+  pause +0.37s in the VO before "Big" (cta, inside the block)
+end 31.10s

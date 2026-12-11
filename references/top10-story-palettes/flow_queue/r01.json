@@ -1,0 +1,214 @@
+{
+ "palette": "r01 archive_collage_origin_story",
+ "topic": "The shopping cart (1937): an invented 1930s grocer builds a cart from a folding chair; nobody wants it until he hires shoppers to push it.",
+ "style_prefix": "Photo-real archival collage for a 2.5D cut-out documentary: aged paper, wood grain, plaster and stains with torn and burnt edges, warm amber/sepia grade (R-B about +45, lifted blacks, rolled-off highlights, never pure white or pure black), soft oval vignette, shallow depth of field. Palette: aged paper #E2C9A8, sepia brown #725A41, dark olive #303625, ink #0F0000, brick red accent #963628, stamp red #970A13. Colourised-archival look for people, high-detail photo-real props, 1930s period. No text, no logos, no brand marks, no real people.",
+ "assets": [
+  {
+   "id": "r01_a01",
+   "kind": "character_sheet",
+   "prompt": "Character sheet of ONE recurring arm-and-hand: a man's right forearm and hand in a rolled cream 1930s shirt sleeve with a brown wool waistcoat cuff edge, same skin tone and sleeve in every view; three poses side by side: open flat palm, pinch/grip curled, holding a black fountain pen. Arm cut off cleanly at the elbow. Plain flat light grey #E0E0E0 background, even soft light, no shadow on background.",
+   "size": "2160x1920",
+   "ref_ids": [],
+   "shots": [
+    "shHook",
+    "shStamp",
+    "shCTA"
+   ],
+   "rig_use": "Reference for all hand poses; arm pivoted at an off-screen elbow, 2-3 pose swaps at contact.",
+   "priority": 1
+  },
+  {
+   "id": "r01_a02",
+   "kind": "pose",
+   "prompt": "The same arm and hand from the character sheet, gripping a horizontal chrome wire cart handle bar (bar included, cut at the hand edges), seen from above, slight motion toward camera. Plain flat light grey #E0E0E0 background.",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r01_a01"
+   ],
+   "shots": [
+    "shHook"
+   ],
+   "rig_use": "Enters from the bottom edge, translate along the push in 4-6 f with motion blur on 12 fps, then holds; handle parented to hand.",
+   "priority": 1
+  },
+  {
+   "id": "r01_a03",
+   "kind": "pose",
+   "prompt": "The same arm and hand from the character sheet, holding a black fountain pen in writing position, nib down, seen from above. Plain flat light grey #E0E0E0 background.",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r01_a01"
+   ],
+   "shots": [
+    "shHook"
+   ],
+   "rig_use": "Pivot at off-screen elbow, translate +-15 px x / +65 px y along the stroke while the year '1937' is revealed on twos (~6 f per digit); pen parented to hand.",
+   "priority": 1
+  },
+  {
+   "id": "r01_a04",
+   "kind": "pose",
+   "prompt": "The same arm and hand from the character sheet, open palm flat, pressing down as if slamming a paper onto a desk, seen from above, slight motion blur on fingers. Plain flat light grey #E0E0E0 background.",
+   "size": "1080x1920",
+   "ref_ids": [
+    "r01_a01"
+   ],
+   "shots": [
+    "shHired",
+    "shStamp"
+   ],
+   "rig_use": "Rotate in 25-30 deg from bottom-left shoulder in 6 f with blur, swap to flat palm, hold 14-20 f; camera answers with pull x0.95->x0.81 then re-push.",
+   "priority": 2
+  },
+  {
+   "id": "r01_a05",
+   "kind": "plate",
+   "prompt": "Top-down view of an aged wood workbench under warm amber lamp light: the front corner of an early 1930s wire shopping basket on a small folding metal frame at the top of frame, and lower right a blank cream paper luggage tag tied with string, room for handwriting on the tag. Stains, scattered screws, shallow focus falloff at edges.",
+   "size": "1620x2880",
+   "ref_ids": [],
+   "shots": [
+    "shHook"
+   ],
+   "rig_use": "Camera push x1.00->x1.25 with tilt down ty -685 px, tx +380 px over 73 f, landing on the tag; hand cut-outs layered above.",
+   "priority": 1
+  },
+  {
+   "id": "r01_a06",
+   "kind": "plate",
+   "prompt": "Dark olive-brown 1930s office desk in low light, a closed ledger and an empty wire basket on it, deep shadows, luma very low, a single faint warm lamp edge.",
+   "size": "1440x2560",
+   "ref_ids": [],
+   "shots": [
+    "shNobody"
+   ],
+   "rig_use": "Snap push x1.00->x1.35 in 27 f, settle x1.30, slow drift; refrain 'nobody wanted it' typed over it.",
+   "priority": 2
+  },
+  {
+   "id": "r01_a07",
+   "kind": "cutout",
+   "prompt": "Colourised archival-style waist-up portrait of an invented 1930s grocery store owner: a middle-aged man in a dark three-piece suit, white shirt, plain tie, neat hair, calm confident look toward camera, sepia-warm colourisation, soft photographic grain. A generic invented face, not resembling any real person. Plain flat pure green #00FF00 background.",
+   "size": "1080x1920",
+   "ref_ids": [],
+   "shots": [
+    "shGoldman"
+   ],
+   "rig_use": "Single rigid layer on its own depth plane, 2-4 px soft edge + contact shadow, parallaxes ~2x the plate; no blink/talk/breath; cut-paper name chip pops from blur on the portrait plane; push x1.00->x1.27 then pull to x1.04.",
+   "priority": 1
+  },
+  {
+   "id": "r01_a08",
+   "kind": "cutout",
+   "prompt": "An early folding shopping cart prop: a folding wooden-and-metal chair frame fitted with two stacked wire baskets and four small wheels, 1937 workshop build, photo-real, three-quarter view. Plain flat light grey #E0E0E0 background.",
+   "size": "1080x1080",
+   "ref_ids": [],
+   "shots": [
+    "shGoldman",
+    "shStore"
+   ],
+   "rig_use": "Rigid prop layer, drop-in from 125% with blur, no bounce; DOF racks sharp as it lands.",
+   "priority": 1
+  },
+  {
+   "id": "r01_a09",
+   "kind": "plate",
+   "prompt": "Sepia period-photo look of an invented small 1930s neighbourhood grocery storefront in an American city street, awning, crates of produce outside, blank signboard with no lettering, a few blurred passers-by, aged print with creases.",
+   "size": "1440x2560",
+   "ref_ids": [],
+   "shots": [
+    "shStore"
+   ],
+   "rig_use": "Accent push x1.04->x1.72 (26 f ease-in-out, motion blur) onto a date area where a red circle strokes on.",
+   "priority": 2
+  },
+  {
+   "id": "r01_a10",
+   "kind": "plate",
+   "prompt": "Sepia still photo of 1930s shoppers inside a grocery aisle, men in hats and coats, women in cloche hats carrying hand baskets, shelves of plain unlabelled tins, nobody using a cart, aged photograph texture.",
+   "size": "1460x2600",
+   "ref_ids": [],
+   "shots": [
+    "shCrowd",
+    "shStill"
+   ],
+   "rig_use": "Snap pull x1.00->x0.74 (30 f) then slow ease-back push to x0.86 (66 f); line-art baby carriage and punchline 'still nobody cared.' overlaid.",
+   "priority": 1
+  },
+  {
+   "id": "r01_a11",
+   "kind": "plate",
+   "prompt": "The darkest shot: a dim 1930s grocery aisle at dusk, olive and brown shadows, two well-dressed shoppers seen from behind pushing full wire carts loaded with groceries, a hanging lamp with a warm glow at the top of frame, deep vignette, overall very dark (luma ~32).",
+   "size": "1920x1920",
+   "ref_ids": [],
+   "shots": [
+    "shHired",
+    "shAisle",
+    "shCopied"
+   ],
+   "rig_use": "Whip pan in (content moves left 91/202/126/73/50 px per unique frame); lamp glow pulses +-8% over 24 f via a screen layer; ease-out pull + slight roll -9 deg.",
+   "priority": 1
+  },
+  {
+   "id": "r01_a12",
+   "kind": "plate",
+   "prompt": "Bright aged newspaper page filling the frame, cream paper with rust-brown ink line-art illustration of a hand pushing a wire shopping cart, columns of illegible greyed blurred print (no readable words), folds and foxing.",
+   "size": "2880x2400",
+   "ref_ids": [],
+   "shots": [
+    "shSuddenly"
+   ],
+   "rig_use": "Light flip: long push x1.00->x1.62 (75 f) with lateral track tx -1300 px, then roll 0->-26 deg (63 f) while scale relaxes to x1.48.",
+   "priority": 1
+  },
+  {
+   "id": "r01_a13",
+   "kind": "cutout",
+   "prompt": "A 1940s-style nested metal shopping cart full of groceries (paper bags, bread, plain unlabelled tins, apples, milk bottles), photo-real, three-quarter front view. Plain flat light grey #E0E0E0 background.",
+   "size": "1080x1440",
+   "ref_ids": [],
+   "shots": [
+    "shHero"
+   ],
+   "rig_use": "Hero drop from 125% with motion blur onto the cream wall; camera pull x1.01->x0.70 (33 f) then back-swing to x0.81; no bounce.",
+   "priority": 1
+  },
+  {
+   "id": "r01_a14",
+   "kind": "plate",
+   "prompt": "Plain cream plaster wall with soft warm light and faint stains, empty centre for a hero object and labels, slight vignette.",
+   "size": "1440x2560",
+   "ref_ids": [],
+   "shots": [
+    "shMoment",
+    "shHero"
+   ],
+   "rig_use": "Background for defocus-in and hero drop; small push x1.00->x1.06 while labels type.",
+   "priority": 2
+  },
+  {
+   "id": "r01_a15",
+   "kind": "plate",
+   "prompt": "Brown wood board seen straight on, an aged cream patent-style technical drawing of a folding basket carrier pinned to it (line drawing only, no readable text), brass pins, room below for a stamp.",
+   "size": "1440x2560",
+   "ref_ids": [],
+   "shots": [
+    "shStamp"
+   ],
+   "rig_use": "Pull x1.00->x0.81 (33 f), re-push to x0.93, slam hand lands, red 'CART' stamp drawn in Alfa Slab One in post, stamp pull x0.92->x0.73 (24 f).",
+   "priority": 2
+  },
+  {
+   "id": "r01_a16",
+   "kind": "plate",
+   "prompt": "Top-down: an old leather-bound book lying open on an aged wood desk, warm lamp light, blank yellowed pages, a fountain pen beside it.",
+   "size": "1440x2560",
+   "ref_ids": [],
+   "shots": [
+    "shCTA"
+   ],
+   "rig_use": "Dissolve in (24 f double exposure); push x1.05->x1.25 on page turn, hold 57 f, pull to x0.88.",
+   "priority": 3
+  }
+ ],
+ "count": 16
+}

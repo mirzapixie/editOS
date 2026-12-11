@@ -1,0 +1,667 @@
+{
+ "source": "pin3 (pin 333759022407812162)",
+ "components": [
+  {
+   "id": "W_GLOW_FIELD",
+   "category": "World / looks",
+   "what": "Black world, one moving light source with a white-hot core, drifting bokeh dust",
+   "knobs": [
+    "colour",
+    "source path",
+    "radius",
+    "strength",
+    "dust count"
+   ],
+   "ref": "whole film",
+   "state": "built"
+  },
+  {
+   "id": "W_HUE_SHIFT_ACT",
+   "category": "World / looks",
+   "what": "Whole film changes accent colour at the story turn (problem colour \u2192 product colour)",
+   "knobs": [
+    "from",
+    "to",
+    "frame"
+   ],
+   "ref": "f150\u2013192",
+   "state": "built"
+  },
+  {
+   "id": "W_LIGHT_FLOOR",
+   "category": "World / looks",
+   "what": "Soft glowing floor/horizon blob under the type",
+   "knobs": [
+    "colour",
+    "height",
+    "pulse"
+   ],
+   "ref": "f480\u20131110",
+   "state": "built"
+  },
+  {
+   "id": "W_LENS_VIGNETTE",
+   "category": "World / looks",
+   "what": "Screen-space vignette multiply so all scenes share one lens",
+   "knobs": [
+    "strength"
+   ],
+   "ref": "all",
+   "state": "built"
+  },
+  {
+   "id": "L_CENTER_TITLE",
+   "category": "Layouts",
+   "what": "One line, centred, semibold, soft bloom",
+   "knobs": [
+    "text",
+    "hero-word colour",
+    "size"
+   ],
+   "ref": "most beats",
+   "state": "built"
+  },
+  {
+   "id": "L_TITLE_OVER_RULER",
+   "category": "Layouts",
+   "what": "Title upper-third, ruler/timeline lower fifth",
+   "knobs": [
+    "labels",
+    "title"
+   ],
+   "ref": "f0\u201395",
+   "state": "built"
+  },
+  {
+   "id": "L_DIAL_FACE",
+   "category": "Layouts",
+   "what": "Giant dial, centre below frame, only the top arc visible, text on the face",
+   "knobs": [
+    "radius",
+    "centre",
+    "ticks"
+   ],
+   "ref": "f96\u2013191",
+   "state": "built"
+  },
+  {
+   "id": "L_HERO_3D_OBJECT",
+   "category": "Layouts",
+   "what": "Glass 3D object centre-left, words in opposite corners",
+   "knobs": [
+    "object",
+    "words"
+   ],
+   "ref": "f260\u2013391",
+   "state": "built"
+  },
+  {
+   "id": "L_TILTED_UI_CARD",
+   "category": "Layouts",
+   "what": "Product screenshot as a 3D-tilted card, wordmark above",
+   "knobs": [
+    "screenshot",
+    "tilt",
+    "depth"
+   ],
+   "ref": "f392\u2013476, f904\u2013967",
+   "state": "built"
+  },
+  {
+   "id": "L_WORD_IN_BRACKETS",
+   "category": "Layouts",
+   "what": "Phrase inside four corner brackets",
+   "knobs": [
+    "text",
+    "bracket size"
+   ],
+   "ref": "f740\u2013760",
+   "state": "built"
+  },
+  {
+   "id": "L_INLINE_TOGGLE",
+   "category": "Layouts",
+   "what": "A UI toggle sits inside the sentence as a word",
+   "knobs": [
+    "off/on labels"
+   ],
+   "ref": "f800\u2013839",
+   "state": "built"
+  },
+  {
+   "id": "L_END_CARD_CTA",
+   "category": "Layouts",
+   "what": "Wordmark centre + pill button under it + cursor",
+   "knobs": [
+    "brand layers",
+    "CTA text"
+   ],
+   "ref": "f1160\u20131234",
+   "state": "built"
+  },
+  {
+   "id": "CAM_TRAIL_FOLLOW",
+   "category": "Camera moves",
+   "what": "Camera lags a moving dot, dot drifts from 0.36 W to 0.95 W of frame",
+   "knobs": [
+    "lag LUT"
+   ],
+   "ref": "f0\u201395",
+   "state": "built (by eye)"
+  },
+  {
+   "id": "CAM_SLOW_PUSH",
+   "category": "Camera moves",
+   "what": "Gentle 1.00\u21921.06 push on a hold",
+   "knobs": [
+    "amount",
+    "frames"
+   ],
+   "ref": "f196\u2013209",
+   "state": "built"
+  },
+  {
+   "id": "CAM_ORBIT_3D",
+   "category": "Camera moves",
+   "what": "Slow orbit around the hero object",
+   "knobs": [
+    "yaw/pitch",
+    "frames"
+   ],
+   "ref": "f260\u2013391",
+   "state": "built"
+  },
+  {
+   "id": "CAM_PUSH_TO_BLOOM",
+   "category": "Camera moves",
+   "what": "Fast push into a bright area that blows out to white",
+   "knobs": [
+    "frames",
+    "bloom"
+   ],
+   "ref": "f380\u2013392",
+   "state": "built"
+  },
+  {
+   "id": "CAM_RACK_FOCUS",
+   "category": "Camera moves",
+   "what": "Blur \u2192 sharp (and reverse) to swap shots",
+   "knobs": [
+    "blur px",
+    "frames"
+   ],
+   "ref": "f392\u2013420, f1060\u20131072",
+   "state": "built"
+  },
+  {
+   "id": "CAM_TYPE_PAN",
+   "category": "Camera moves",
+   "what": "Giant type slides past the lens with bokeh in front",
+   "knobs": [
+    "speed",
+    "depth"
+   ],
+   "ref": "f992\u20131035",
+   "state": "built"
+  },
+  {
+   "id": "TR_RADAR_WIPE",
+   "category": "Transitions",
+   "what": "A clock hand sweeps and reveals the next scene/text behind it",
+   "knobs": [
+    "angle keys",
+    "hand look"
+   ],
+   "ref": "f96\u2013104, f126\u2013156",
+   "state": "built"
+  },
+  {
+   "id": "TR_REWIND_FLICKER",
+   "category": "Transitions",
+   "what": "Hand snaps back, old text and old colour flash for ~4 f, then forward again",
+   "knobs": [
+    "frames"
+   ],
+   "ref": "f168\u2013176",
+   "state": "built"
+  },
+  {
+   "id": "TR_FLASH_IN",
+   "category": "Transitions",
+   "what": "Colour bloom flash, new text arrives blurred and 1.15\u00d7 then settles",
+   "knobs": [
+    "colour",
+    "blur",
+    "frames"
+   ],
+   "ref": "f192\u2013197",
+   "state": "built"
+  },
+  {
+   "id": "TR_PIXEL_GLITCH",
+   "category": "Transitions",
+   "what": "Black/white mosaic grid with RGB split for 8 f, text in difference blend",
+   "knobs": [
+    "cell size",
+    "density",
+    "frames"
+   ],
+   "ref": "f210\u2013217",
+   "state": "built"
+  },
+  {
+   "id": "TR_WHITE_POP",
+   "category": "Transitions",
+   "what": "4 white frames with chromatic split, 2 black smeared frames",
+   "knobs": [
+    "frames"
+   ],
+   "ref": "f218\u2013223",
+   "state": "built"
+  },
+  {
+   "id": "TR_BLOOM_DISSOLVE",
+   "category": "Transitions",
+   "what": "Scene dissolves into blown-out bloom, next scene racks in",
+   "knobs": [
+    "frames"
+   ],
+   "ref": "f386\u2013412, f1060\u20131068",
+   "state": "built"
+  },
+  {
+   "id": "TR_PIXEL_DISSOLVE",
+   "category": "Transitions",
+   "what": "Card disintegrates into glowing squares that become the next particles",
+   "knobs": [
+    "direction"
+   ],
+   "ref": "f544\u2013566",
+   "state": "built"
+  },
+  {
+   "id": "TR_DOT_COLLAPSE",
+   "category": "Transitions",
+   "what": "Word collapses to a glowing dot, dot pops into the next word",
+   "knobs": [
+    "frames"
+   ],
+   "ref": "f582\u2013590, f630\u2013656",
+   "state": "built"
+  },
+  {
+   "id": "TXT_WORD_APPEND",
+   "category": "Text animations",
+   "what": "Second word fades/slides in next to the first",
+   "knobs": [
+    "delay"
+   ],
+   "ref": "f0\u20138",
+   "state": "built"
+  },
+  {
+   "id": "TXT_SCATTER_ASSEMBLE",
+   "category": "Text animations",
+   "what": "Letters scattered with connector lines fly into the wordmark",
+   "knobs": [
+    "spread",
+    "curve"
+   ],
+   "ref": "f224\u2013259",
+   "state": "built"
+  },
+  {
+   "id": "TXT_TYPE_ON",
+   "category": "Text animations",
+   "what": "Letters type on with a cursor-like flicker",
+   "knobs": [
+    "speed"
+   ],
+   "ref": "f336\u2013360",
+   "state": "built"
+  },
+  {
+   "id": "TXT_LEADER_LABELS",
+   "category": "Text animations",
+   "what": "Word with hairline leader lines to tiny labels",
+   "knobs": [
+    "label count"
+   ],
+   "ref": "f566\u2013582",
+   "state": "built"
+  },
+  {
+   "id": "TXT_LETTER_SPREAD_TREE",
+   "category": "Text animations",
+   "what": "Letters split apart on a connector tree",
+   "knobs": [
+    "spacing"
+   ],
+   "ref": "f656\u2013700",
+   "state": "built"
+  },
+  {
+   "id": "TXT_DECODE_IN",
+   "category": "Text animations",
+   "what": "Letters resolve from noise one by one",
+   "knobs": [
+    "speed"
+   ],
+   "ref": "f840\u2013872",
+   "state": "built"
+  },
+  {
+   "id": "TXT_COUNTER",
+   "category": "Text animations",
+   "what": "Number counts up inside a gauge",
+   "knobs": [
+    "from",
+    "to"
+   ],
+   "ref": "f760\u2013790",
+   "state": "built"
+  },
+  {
+   "id": "EL_TIMELINE_SCRUB",
+   "category": "Elements",
+   "what": "Ruler with labels, glowing dot and bright trail",
+   "knobs": [
+    "labels",
+    "speed LUT"
+   ],
+   "ref": "f0\u201395",
+   "state": "built"
+  },
+  {
+   "id": "EL_DIAL_SWEEP",
+   "category": "Elements",
+   "what": "Dial with bezel, glowing ticks and a tapered light-blade hand",
+   "knobs": [
+    "angle keys"
+   ],
+   "ref": "f96\u2013191",
+   "state": "built"
+  },
+  {
+   "id": "EL_RING_BURST",
+   "category": "Elements",
+   "what": "Glowing rings/squares pop around the text",
+   "knobs": [
+    "count",
+    "spread"
+   ],
+   "ref": "f203\u2013209",
+   "state": "built"
+  },
+  {
+   "id": "EL_LIGHT_STREAKS",
+   "category": "Elements",
+   "what": "Thin light lines swoosh under the wordmark",
+   "knobs": [
+    "count",
+    "direction"
+   ],
+   "ref": "f228\u2013259",
+   "state": "built"
+  },
+  {
+   "id": "EL_GLASS_BADGE",
+   "category": "Elements",
+   "what": "Glass shield/badge with a word on its side",
+   "knobs": [
+    "shape",
+    "word"
+   ],
+   "ref": "f260\u2013391",
+   "state": "built"
+  },
+  {
+   "id": "EL_GAUGE",
+   "category": "Elements",
+   "what": "Arc gauge with number",
+   "knobs": [
+    "value path"
+   ],
+   "ref": "f700\u2013790",
+   "state": "built"
+  },
+  {
+   "id": "EL_BRACKET_SWOOSH",
+   "category": "Elements",
+   "what": "Bracket wraps a phrase then morphs into a logo mark",
+   "knobs": [
+    "mark"
+   ],
+   "ref": "f872\u2013912",
+   "state": "built"
+  },
+  {
+   "id": "EL_CURSOR_CLICK",
+   "category": "Elements",
+   "what": "Cursor flies in and clicks the CTA, sparkle",
+   "knobs": [
+    "path"
+   ],
+   "ref": "f1184\u20131234",
+   "state": "built"
+  },
+  {
+   "id": "CAM_WIDE_MACRO_WIDE",
+   "category": "3D showcase",
+   "what": "Three-distance showcase of one object in one beat",
+   "knobs": [
+    "frames per phase",
+    "macro scale"
+   ],
+   "ref": "f260-476, f512-566, f896-967",
+   "state": "built"
+  },
+  {
+   "id": "CAM_ARRIVE_FROM_BLUR",
+   "category": "3D showcase",
+   "what": "Object enters oversized and soft, lands sharp while turning",
+   "knobs": [
+    "start scale",
+    "spin",
+    "frames",
+    "spring"
+   ],
+   "ref": "f260-476, f512-566, f896-967",
+   "state": "built"
+  },
+  {
+   "id": "CAM_CARD_PITCH",
+   "category": "3D showcase",
+   "what": "UI slab turning on one axis through the whole hold",
+   "knobs": [
+    "axis",
+    "from",
+    "to",
+    "frames"
+   ],
+   "ref": "f260-476, f512-566, f896-967",
+   "state": "built"
+  },
+  {
+   "id": "CAM_CARD_YAW",
+   "category": "3D showcase",
+   "what": "UI slab turning on one axis through the whole hold",
+   "knobs": [
+    "axis",
+    "from",
+    "to",
+    "frames"
+   ],
+   "ref": "f260-476, f512-566, f896-967",
+   "state": "built"
+  },
+  {
+   "id": "CAM_CARD_ROLL",
+   "category": "3D showcase",
+   "what": "UI slab turning on one axis through the whole hold",
+   "knobs": [
+    "axis",
+    "from",
+    "to",
+    "frames"
+   ],
+   "ref": "f260-476, f512-566, f896-967",
+   "state": "built"
+  },
+  {
+   "id": "TR_DIVE_THROUGH",
+   "category": "3D showcase",
+   "what": "Camera pushes through the object or card into bloom",
+   "knobs": [
+    "frames",
+    "bloom"
+   ],
+   "ref": "f260-476, f512-566, f896-967",
+   "state": "built"
+  },
+  {
+   "id": "EL_ORB_MERGE",
+   "category": "3D showcase",
+   "what": "A second object sinks into the hero and creates its emblem",
+   "knobs": [
+    "drop frames",
+    "squash",
+    "ring count"
+   ],
+   "ref": "f260-476, f512-566, f896-967",
+   "state": "built"
+  },
+  {
+   "id": "EL_FACE_RIPPLE",
+   "category": "3D showcase",
+   "what": "Ring pulses travelling across a face",
+   "knobs": [
+    "count",
+    "period",
+    "scale"
+   ],
+   "ref": "f260-476, f512-566, f896-967",
+   "state": "built"
+  },
+  {
+   "id": "MAT_GLASS",
+   "category": "3D showcase",
+   "what": "The four Mono Punch materials",
+   "knobs": [
+    "tint",
+    "roughness",
+    "emissive"
+   ],
+   "ref": "f260-476, f512-566, f896-967",
+   "state": "built"
+  },
+  {
+   "id": "MAT_GLOSS",
+   "category": "3D showcase",
+   "what": "The four Mono Punch materials",
+   "knobs": [
+    "tint",
+    "roughness",
+    "emissive"
+   ],
+   "ref": "f260-476, f512-566, f896-967",
+   "state": "built"
+  },
+  {
+   "id": "MAT_EMIT",
+   "category": "3D showcase",
+   "what": "The four Mono Punch materials",
+   "knobs": [
+    "tint",
+    "roughness",
+    "emissive"
+   ],
+   "ref": "f260-476, f512-566, f896-967",
+   "state": "built"
+  },
+  {
+   "id": "MAT_CHROME",
+   "category": "3D showcase",
+   "what": "The four Mono Punch materials",
+   "knobs": [
+    "tint",
+    "roughness",
+    "emissive"
+   ],
+   "ref": "f260-476, f512-566, f896-967",
+   "state": "mapped"
+  },
+  {
+   "id": "LGT_STUDIO_3PT",
+   "category": "3D showcase",
+   "what": "Key 2.2, fill .7, accent rim 3.2, room reflections, ACES, bloom",
+   "knobs": [
+    "key side",
+    "rim colour"
+   ],
+   "ref": "f260-476, f512-566, f896-967",
+   "state": "built"
+  },
+  {
+   "id": "FX_DEPTH_OF_FIELD",
+   "category": "3D showcase",
+   "what": "Blur by distance from the focus plane",
+   "knobs": [
+    "focus distance",
+    "strength"
+   ],
+   "ref": "f260-476, f512-566, f896-967",
+   "state": "built"
+  },
+  {
+   "id": "SPR_HEAVY",
+   "category": "3D showcase",
+   "what": "Mono Punch springs (1.1/.6, 1.6/.55, 2.3/.42)",
+   "knobs": [
+    "f",
+    "z"
+   ],
+   "ref": "f260-476, f512-566, f896-967",
+   "state": "built"
+  },
+  {
+   "id": "SPR_MEDIUM",
+   "category": "3D showcase",
+   "what": "Mono Punch springs (1.1/.6, 1.6/.55, 2.3/.42)",
+   "knobs": [
+    "f",
+    "z"
+   ],
+   "ref": "f260-476, f512-566, f896-967",
+   "state": "built"
+  },
+  {
+   "id": "SPR_UI",
+   "category": "3D showcase",
+   "what": "Mono Punch springs (1.1/.6, 1.6/.55, 2.3/.42)",
+   "knobs": [
+    "f",
+    "z"
+   ],
+   "ref": "f260-476, f512-566, f896-967",
+   "state": "built"
+  }
+ ],
+ "curves": [
+  "C_DRIFT",
+  "C_ENTER",
+  "C_EXIT",
+  "C_INOUT",
+  "C_LINEAR",
+  "C_MOVE",
+  "C_OUT3",
+  "C_OUTBACK",
+  "C_SNAP"
+ ],
+ "accepted": {
+  "version": "v0.5",
+  "date": "2026-12-06",
+  "by": "owner",
+  "note": "accepted for the product palette"
+ }
+}

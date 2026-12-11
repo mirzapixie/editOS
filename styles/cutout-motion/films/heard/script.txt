@@ -1,0 +1,9 @@
+# Sound is half the picture: plan seed 11 (r_s2, r_s8, st_walker, st_tvman, r_s5, st_feeling, r_s10)
+{s2}Fifty {s2_slam}percent of a {s2_write}film is sound.
+{s8}Your {s8_word2}eyes {s8_word3}see {s8_when}what's {s8_line2}in {s8_hot}front.
+{s8_now}But {s8_topic}sound comes from {s8_digits}three hundred and {s8_flip}sixty {s8_percent}degrees.
+{st_walker}{st_walker.word}Sound is more than an {st_walker.skill}effect.
+{st_tvman}Every {st_tvman.frame}footstep tells a {st_tvman.story}story.
+{s5}Good editors {s5_word}layer it: {s5_board}room tone, {s5_boardA}foley, {s5_lens}and music, {s5_num}three layers deep.
+{st_feeling}You don't hear it. It's a {st_feeling.feeling}feeling.
+{s10}Editors, {s10_line}edit it all on {s10_phone-0.18}{s10_logo}edit O S.

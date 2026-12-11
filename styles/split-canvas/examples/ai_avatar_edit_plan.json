@@ -1,0 +1,931 @@
+{
+ "mode": "A - reference replication",
+ "source": {
+  "file": "Untitled_Video__1_.mp4",
+  "duration_s": 59.08,
+  "resolution": "1080x1920",
+  "fps": 25,
+  "observations": [
+   "single take, one angle",
+   "nothing cut",
+   "four isolated one-word beats at 29.6-31.7s (language names)"
+  ]
+ },
+ "style_dna": {
+  "style_name": "editOS split-canvas explainer",
+  "identity": "Graphic-led explainer: dark dot-grid canvas above a talking-head card, one evolving hero diagram, hard cuts to the speaker",
+  "typography": {
+   "headline": "heavy grotesk + one phrase in italic serif; second line on a red bar",
+   "captions": "1-3 words, lowercase, heavy grotesk, centred above the speaker card",
+   "stand_ins": "Inter Display / Crimson Text Italic (exact reference faces not identified)"
+  },
+  "composition": {
+   "split": "canvas ~70% top, speaker card bottom, rounded corners",
+   "face": "full-frame speaker on pivot/opinion lines"
+  },
+  "color": {
+   "base": "#090909 dot grid",
+   "accent": "red",
+   "semantic": "yellow = active/variable, green = confirmed",
+   "end_card": "light grid paper"
+  },
+  "motion": {
+   "entries": "short overshoot or slide",
+   "lines": "draw on",
+   "section_change": "fast horizontal slide with blur",
+   "speaker": "hard cuts"
+  },
+  "editing_rhythm": {
+   "canvas_change": "roughly every 0.5-1s inside graphic sections",
+   "hook": "graphic at frame 0, title built by ~1s"
+  },
+  "sound": {
+   "note": "reference audio was never heard; sound choices are this editor's, not the reference's"
+  },
+  "invariants": [
+   "split layout",
+   "two-line title with red bar",
+   "one hero object per video",
+   "red single accent",
+   "short lowercase captions",
+   "light-canvas CTA end card"
+  ],
+  "creative_variables": [
+   "hero object",
+   "speaker framing per beat",
+   "which beats get graphics vs speaker",
+   "transition use",
+   "sound placement"
+  ],
+  "anti_patterns": [
+   "raw screen recordings instead of rebuilt UI",
+   "decorative graphics not tied to the spoken word",
+   "more than one accent colour without meaning",
+   "static canvas held for several seconds in a graphic section"
+  ],
+  "confidence": {
+   "layout": "high (seen in 181 of 199 reels)",
+   "color": "high (red accent in 183 of 199)",
+   "typography_family": "medium",
+   "speaker_cut_cadence": "medium (automated detector over-counts)",
+   "sound": "low (not heard)"
+  },
+  "reference_evidence": [
+   "6 reels read frame by frame",
+   "199 reels sampled automatically with 8 frames each reviewed"
+  ]
+ },
+ "beats": [
+  {
+   "id": "C01",
+   "a": 0.0,
+   "b": 2.75,
+   "role": "hook / revelation",
+   "level": 4,
+   "kind": "hook",
+   "treatment": "full-frame speaker with detection brackets; frame turns red and the image breaks up on 'not even real'",
+   "family": "speaker-augmented",
+   "why": "The claim is about the image itself, so the proof has to happen on the footage, not on a canvas."
+  },
+  {
+   "id": "C02",
+   "a": 2.75,
+   "b": 10.64,
+   "role": "evidence",
+   "level": 3,
+   "kind": "split",
+   "bg": "D",
+   "treatment": "4-month posting calendar filling, follower counter, camera and clock struck out",
+   "family": "data",
+   "why": "'Posting consistently for 4 months' is a count of days, so a calendar; the two 'without' items are cancelled on their words."
+  },
+  {
+   "id": "C03",
+   "a": 10.64,
+   "b": 18.85,
+   "role": "evidence",
+   "level": 3,
+   "kind": "split",
+   "bg": "D",
+   "treatment": "three stat tiles landing on their numbers, red line for the twist",
+   "family": "stat-tiles",
+   "why": "Three separate results read fastest as three numbers; the 'without recording' line is the point, so it alone gets the accent."
+  },
+  {
+   "id": "C04",
+   "a": 18.85,
+   "b": 22.98,
+   "role": "argument",
+   "level": 1,
+   "kind": "face",
+   "z": [
+    1.12,
+    1.12
+   ],
+   "anchor": 0.3,
+   "treatment": "medium shot, static, captions only",
+   "family": "speaker-medium",
+   "why": "A list of things you don't need; showing gear would contradict the line. Stay on him after 16 seconds of graphics."
+  },
+  {
+   "id": "C05",
+   "a": 22.98,
+   "b": 27.63,
+   "role": "explanation",
+   "level": 3,
+   "kind": "split",
+   "bg": "D",
+   "whip": [
+    22.98,
+    -1
+   ],
+   "treatment": "hero introduced: one real still of the speaker fans into colour variants",
+   "family": "hero-image",
+   "why": "Topic turns from results to capability (the only slide before the close). The still is his actual frame, so 'one avatar, many looks' is literal."
+  },
+  {
+   "id": "C06",
+   "a": 27.63,
+   "b": 33.26,
+   "role": "example",
+   "level": 3,
+   "kind": "split",
+   "bg": "D",
+   "treatment": "same still speaks: greeting bubble changes on each language name",
+   "family": "hero-image",
+   "why": "Four single-word beats in the delivery; one change per word, nothing else moving."
+  },
+  {
+   "id": "C07",
+   "a": 33.26,
+   "b": 37.14,
+   "role": "explanation",
+   "level": 2,
+   "kind": "split",
+   "bg": "D",
+   "treatment": "three generation rows completing",
+   "family": "progress",
+   "why": "Three named outputs; shown as placeholders because no real B-roll was supplied."
+  },
+  {
+   "id": "C08",
+   "a": 37.14,
+   "b": 40.9,
+   "role": "emotional emphasis",
+   "level": 0,
+   "kind": "face",
+   "z": [
+    1.0,
+    1.0
+   ],
+   "anchor": 0.5,
+   "treatment": "natural full frame, nothing added, no sound",
+   "family": "speaker-wide",
+   "why": "The thesis line of the video. Left alone so it lands."
+  },
+  {
+   "id": "C09",
+   "a": 40.9,
+   "b": 46.46,
+   "role": "revelation",
+   "level": 4,
+   "kind": "split",
+   "bg": "D",
+   "whip": [
+    40.9,
+    1
+   ],
+   "treatment": "hero pay-off: 1 image → finished content, 10:00 timer",
+   "family": "hero-image",
+   "why": "The method in one picture; the timer makes '10 minutes' concrete."
+  },
+  {
+   "id": "C10",
+   "a": 46.46,
+   "b": 50.85,
+   "role": "context",
+   "level": 2,
+   "kind": "split",
+   "bg": "D",
+   "treatment": "workshop card with unnamed steps filling",
+   "family": "panel",
+   "why": "He names a workshop but not its contents, so steps are numbered, not titled."
+  },
+  {
+   "id": "C11",
+   "a": 50.85,
+   "b": 56.22,
+   "role": "conclusion",
+   "level": 1,
+   "kind": "face",
+   "z": [
+    1.08,
+    1.17
+   ],
+   "anchor": 0.26,
+   "treatment": "medium shot, the only push-in",
+   "family": "speaker-push",
+   "why": "Direct appeal to the viewer before the ask."
+  },
+  {
+   "id": "C12",
+   "a": 56.22,
+   "b": 59.08,
+   "role": "call to action",
+   "level": 3,
+   "kind": "split",
+   "bg": "L",
+   "treatment": "light canvas, document fan, DM notification",
+   "family": "end-card",
+   "why": "Reference end-card convention."
+  }
+ ],
+ "creative_ledger": [
+  {
+   "timestamp": 0.0,
+   "beat_id": "C01",
+   "treatment": "full-frame speaker with detection brackets; frame turns red and the image breaks up on 'not even real'",
+   "treatment_family": "speaker-augmented",
+   "intensity": 4,
+   "purpose": "The claim is about the image itself, so the proof has to happen on the footage, not on a canvas.",
+   "duration": 2.75,
+   "intentional_motif": false
+  },
+  {
+   "timestamp": 2.75,
+   "beat_id": "C02",
+   "treatment": "4-month posting calendar filling, follower counter, camera and clock struck out",
+   "treatment_family": "data",
+   "intensity": 3,
+   "purpose": "'Posting consistently for 4 months' is a count of days, so a calendar; the two 'without' items are cancelled on their words.",
+   "duration": 7.89,
+   "intentional_motif": false
+  },
+  {
+   "timestamp": 10.64,
+   "beat_id": "C03",
+   "treatment": "three stat tiles landing on their numbers, red line for the twist",
+   "treatment_family": "stat-tiles",
+   "intensity": 3,
+   "purpose": "Three separate results read fastest as three numbers; the 'without recording' line is the point, so it alone gets the accent.",
+   "duration": 8.21,
+   "intentional_motif": false
+  },
+  {
+   "timestamp": 18.85,
+   "beat_id": "C04",
+   "treatment": "medium shot, static, captions only",
+   "treatment_family": "speaker-medium",
+   "intensity": 1,
+   "purpose": "A list of things you don't need; showing gear would contradict the line. Stay on him after 16 seconds of graphics.",
+   "duration": 4.13,
+   "intentional_motif": false
+  },
+  {
+   "timestamp": 22.98,
+   "beat_id": "C05",
+   "treatment": "hero introduced: one real still of the speaker fans into colour variants",
+   "treatment_family": "hero-image",
+   "intensity": 3,
+   "purpose": "Topic turns from results to capability (the only slide before the close). The still is his actual frame, so 'one avatar, many looks' is literal.",
+   "duration": 4.65,
+   "intentional_motif": true
+  },
+  {
+   "timestamp": 27.63,
+   "beat_id": "C06",
+   "treatment": "same still speaks: greeting bubble changes on each language name",
+   "treatment_family": "hero-image",
+   "intensity": 3,
+   "purpose": "Four single-word beats in the delivery; one change per word, nothing else moving.",
+   "duration": 5.63,
+   "intentional_motif": true
+  },
+  {
+   "timestamp": 33.26,
+   "beat_id": "C07",
+   "treatment": "three generation rows completing",
+   "treatment_family": "progress",
+   "intensity": 2,
+   "purpose": "Three named outputs; shown as placeholders because no real B-roll was supplied.",
+   "duration": 3.88,
+   "intentional_motif": false
+  },
+  {
+   "timestamp": 37.14,
+   "beat_id": "C08",
+   "treatment": "natural full frame, nothing added, no sound",
+   "treatment_family": "speaker-wide",
+   "intensity": 0,
+   "purpose": "The thesis line of the video. Left alone so it lands.",
+   "duration": 3.76,
+   "intentional_motif": false
+  },
+  {
+   "timestamp": 40.9,
+   "beat_id": "C09",
+   "treatment": "hero pay-off: 1 image → finished content, 10:00 timer",
+   "treatment_family": "hero-image",
+   "intensity": 4,
+   "purpose": "The method in one picture; the timer makes '10 minutes' concrete.",
+   "duration": 5.56,
+   "intentional_motif": true
+  },
+  {
+   "timestamp": 46.46,
+   "beat_id": "C10",
+   "treatment": "workshop card with unnamed steps filling",
+   "treatment_family": "panel",
+   "intensity": 2,
+   "purpose": "He names a workshop but not its contents, so steps are numbered, not titled.",
+   "duration": 4.39,
+   "intentional_motif": false
+  },
+  {
+   "timestamp": 50.85,
+   "beat_id": "C11",
+   "treatment": "medium shot, the only push-in",
+   "treatment_family": "speaker-push",
+   "intensity": 1,
+   "purpose": "Direct appeal to the viewer before the ask.",
+   "duration": 5.37,
+   "intentional_motif": false
+  },
+  {
+   "timestamp": 56.22,
+   "beat_id": "C12",
+   "treatment": "light canvas, document fan, DM notification",
+   "treatment_family": "end-card",
+   "intensity": 3,
+   "purpose": "Reference end-card convention.",
+   "duration": 2.86,
+   "intentional_motif": false
+  }
+ ],
+ "sound_ledger": [
+  {
+   "t": 0.28,
+   "sound": "click",
+   "gain_db": -18,
+   "purpose": "detection frame locks on"
+  },
+  {
+   "t": 1.86,
+   "sound": "glitch",
+   "gain_db": -15,
+   "purpose": "image breaks up on 'not even real'"
+  },
+  {
+   "t": 8.05,
+   "sound": "tick.crisp",
+   "gain_db": -19,
+   "purpose": "camera / clock struck out"
+  },
+  {
+   "t": 9.25,
+   "sound": "tick.crisp",
+   "gain_db": -19,
+   "purpose": "camera / clock struck out"
+  },
+  {
+   "t": 10.85,
+   "sound": "land.light",
+   "gain_db": -17,
+   "purpose": "stat tile lands"
+  },
+  {
+   "t": 13.6,
+   "sound": "land.light",
+   "gain_db": -17,
+   "purpose": "stat tile lands"
+  },
+  {
+   "t": 15.0,
+   "sound": "land.light",
+   "gain_db": -17,
+   "purpose": "stat tile lands"
+  },
+  {
+   "t": 17.3,
+   "sound": "hit",
+   "gain_db": -13,
+   "purpose": "the twist: none of it recorded"
+  },
+  {
+   "t": 23.06,
+   "sound": "whoosh.short",
+   "gain_db": -16,
+   "purpose": "slide: results to capability"
+  },
+  {
+   "t": 29.61,
+   "sound": "pop",
+   "gain_db": -18,
+   "purpose": "language changes"
+  },
+  {
+   "t": 30.32,
+   "sound": "pop",
+   "gain_db": -18,
+   "purpose": "language changes"
+  },
+  {
+   "t": 31.06,
+   "sound": "pop",
+   "gain_db": -18,
+   "purpose": "language changes"
+  },
+  {
+   "t": 31.63,
+   "sound": "pop",
+   "gain_db": -18,
+   "purpose": "language changes"
+  },
+  {
+   "t": 40.98,
+   "sound": "whoosh.short",
+   "gain_db": -16,
+   "purpose": "slide: to the method"
+  },
+  {
+   "t": 44.0,
+   "sound": "hit",
+   "gain_db": -13,
+   "purpose": "one image becomes content"
+  },
+  {
+   "t": 46.05,
+   "sound": "land",
+   "gain_db": -15,
+   "purpose": "timer reaches 10:00"
+  },
+  {
+   "t": 57.6,
+   "sound": "pop",
+   "gain_db": -17,
+   "purpose": "DM notification"
+  }
+ ],
+ "captions": [
+  [
+   0.01,
+   "this is my"
+  ],
+  [
+   0.64,
+   "ai avatar."
+  ],
+  [
+   1.41,
+   "and i'm not"
+  ],
+  [
+   1.95,
+   "even real."
+  ],
+  [
+   2.75,
+   "i've been"
+  ],
+  [
+   3.08,
+   "posting"
+  ],
+  [
+   3.34,
+   "consistently"
+  ],
+  [
+   3.81,
+   "for the past"
+  ],
+  [
+   4.44,
+   "4 months"
+  ],
+  [
+   4.88,
+   "and i grew"
+  ],
+  [
+   5.41,
+   "my account from"
+  ],
+  [
+   6.18,
+   "0 to 38"
+  ],
+  [
+   6.9,
+   "thousand"
+  ],
+  [
+   7.29,
+   "followers"
+  ],
+  [
+   7.72,
+   "without even"
+  ],
+  [
+   8.28,
+   "recording"
+  ],
+  [
+   8.71,
+   "myself"
+  ],
+  [
+   9.01,
+   "or spending"
+  ],
+  [
+   9.53,
+   "hours to create"
+  ],
+  [
+   10.17,
+   "content."
+  ],
+  [
+   10.64,
+   "i've landed"
+  ],
+  [
+   11.14,
+   "more than 15"
+  ],
+  [
+   11.76,
+   "plus brand"
+  ],
+  [
+   12.22,
+   "deals"
+  ],
+  [
+   12.51,
+   "generated more"
+  ],
+  [
+   13.2,
+   "than 3 lakhs"
+  ],
+  [
+   13.77,
+   "in revenue"
+  ],
+  [
+   14.26,
+   "and got more"
+  ],
+  [
+   14.83,
+   "than 400 plus"
+  ],
+  [
+   15.59,
+   "people to join"
+  ],
+  [
+   16.22,
+   "my waitlist"
+  ],
+  [
+   16.78,
+   "without even"
+  ],
+  [
+   17.31,
+   "recording a"
+  ],
+  [
+   17.79,
+   "single piece of"
+  ],
+  [
+   18.49,
+   "content."
+  ],
+  [
+   18.82,
+   "you don't need"
+  ],
+  [
+   19.37,
+   "any expensive"
+  ],
+  [
+   19.94,
+   "gear"
+  ],
+  [
+   20.21,
+   "content team"
+  ],
+  [
+   20.81,
+   "and expensive"
+  ],
+  [
+   21.45,
+   "setups to start"
+  ],
+  [
+   22.26,
+   "creating"
+  ],
+  [
+   22.59,
+   "content."
+  ],
+  [
+   22.98,
+   "you can now"
+  ],
+  [
+   23.48,
+   "create high"
+  ],
+  [
+   23.99,
+   "quality content"
+  ],
+  [
+   24.66,
+   "in any setup"
+  ],
+  [
+   25.21,
+   "and any outfit"
+  ],
+  [
+   26.13,
+   "no matter how"
+  ],
+  [
+   26.63,
+   "you look"
+  ],
+  [
+   26.94,
+   "or where you"
+  ],
+  [
+   27.4,
+   "are."
+  ],
+  [
+   27.63,
+   "you can also"
+  ],
+  [
+   28.15,
+   "create content"
+  ],
+  [
+   28.75,
+   "in any"
+  ],
+  [
+   29.03,
+   "language"
+  ],
+  [
+   29.61,
+   "english"
+  ],
+  [
+   30.32,
+   "hindi"
+  ],
+  [
+   31.06,
+   "french"
+  ],
+  [
+   31.63,
+   "spanish"
+  ],
+  [
+   31.99,
+   "or any language"
+  ],
+  [
+   32.72,
+   "you want."
+  ],
+  [
+   33.26,
+   "you can create"
+  ],
+  [
+   33.86,
+   "visuals"
+  ],
+  [
+   34.22,
+   "cinematic"
+  ],
+  [
+   34.71,
+   "b-rolls"
+  ],
+  [
+   35.29,
+   "and content"
+  ],
+  [
+   36.2,
+   "completely"
+  ],
+  [
+   36.65,
+   "using ai."
+  ],
+  [
+   37.14,
+   "content"
+  ],
+  [
+   37.49,
+   "creation"
+  ],
+  [
+   37.87,
+   "just completely"
+  ],
+  [
+   38.58,
+   "changed forever"
+  ],
+  [
+   39.19,
+   "and you don't"
+  ],
+  [
+   39.73,
+   "need to make"
+  ],
+  [
+   40.24,
+   "excuses now."
+  ],
+  [
+   40.9,
+   "all you need"
+  ],
+  [
+   41.41,
+   "is one image"
+  ],
+  [
+   41.92,
+   "of yourself"
+  ],
+  [
+   42.39,
+   "or any"
+  ],
+  [
+   42.66,
+   "character you"
+  ],
+  [
+   43.21,
+   "want"
+  ],
+  [
+   43.43,
+   "and you can"
+  ],
+  [
+   43.87,
+   "create high"
+  ],
+  [
+   44.3,
+   "quality content"
+  ],
+  [
+   44.89,
+   "in"
+  ],
+  [
+   45.0,
+   "just 10 minutes"
+  ],
+  [
+   45.86,
+   "using ai."
+  ],
+  [
+   46.46,
+   "in fact"
+  ],
+  [
+   46.78,
+   "i've created a"
+  ],
+  [
+   47.35,
+   "complete"
+  ],
+  [
+   47.67,
+   "workshop"
+  ],
+  [
+   47.98,
+   "teaching you"
+  ],
+  [
+   48.42,
+   "the exact steps"
+  ],
+  [
+   48.98,
+   "to create"
+  ],
+  [
+   49.38,
+   "content"
+  ],
+  [
+   49.67,
+   "like the top"
+  ],
+  [
+   50.15,
+   "creators out"
+  ],
+  [
+   50.63,
+   "there."
+  ],
+  [
+   50.89,
+   "if you're"
+  ],
+  [
+   51.25,
+   "seriously"
+  ],
+  [
+   51.62,
+   "trying to build"
+  ],
+  [
+   52.29,
+   "your own"
+  ],
+  [
+   52.67,
+   "presence on"
+  ],
+  [
+   53.18,
+   "autopilot"
+  ],
+  [
+   53.6,
+   "while you enjoy"
+  ],
+  [
+   54.28,
+   "a vacation"
+  ],
+  [
+   54.74,
+   "or busy with"
+  ],
+  [
+   55.25,
+   "other important"
+  ],
+  [
+   55.88,
+   "stuff"
+  ],
+  [
+   56.22,
+   "just comment"
+  ],
+  [
+   56.74,
+   "clone"
+  ],
+  [
+   56.98,
+   "and i'll send"
+  ],
+  [
+   57.55,
+   "the exact"
+  ],
+  [
+   58.03,
+   "workflow i use."
+  ]
+ ]
+}

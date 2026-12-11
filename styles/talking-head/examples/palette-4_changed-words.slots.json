@@ -1,0 +1,5 @@
+{ "palette": "talking-head-edit-4",
+  "slots": { "copy": { "card_small": "Edit your", "card_big": "reels", "counter_to": 3, "counter_unit": "h", "counter_label": "per reel",
+                       "line1": ["Imagine", "editing"], "line2": ["in a single", "evening"], "question": ["Sounds", "impossible?"],
+                       "words": ["That's", "because", "most", "editors", "never", "get", "the", "right", "tools", "to", "start."] },
+             "colors": { "accent": "#e8590c" } } }

@@ -1,0 +1,949 @@
+{
+  "id": "papercraft_pantomime",
+  "name": "Papercraft Pantomime",
+  "description": "A wordless 3D papercraft / stop-motion-look micro-story: one handmade character, one small emotional problem, solved by a tiny visitor from the outside world, told only with poses, light and music.",
+  "best_use_case": "Short emotional 'creative block -> spark' or mood stories without words (procrastination, loneliness, burnout, small joys); 15-25 s vertical reels.",
+  "story_structure": [
+    {
+      "beat": "hook",
+      "start_s": 0.0,
+      "end_s": 1.4,
+      "share_pct": 7,
+      "template": "Wide: [HERO] at [WORKPLACE] facing an empty [TASK OBJECT]; [TIME CUE] on the wall; light drops warm to cool.",
+      "decoded_sections": [
+        1
+      ]
+    },
+    {
+      "beat": "setup",
+      "start_s": 1.4,
+      "end_s": 6.5,
+      "share_pct": 23,
+      "template": "Closer: [HERO] side-eyes, sighs, eyes close; insert: [TOOL] hovers over [TASK OBJECT] but never touches.",
+      "decoded_sections": [
+        2,
+        3
+      ]
+    },
+    {
+      "beat": "conflict",
+      "start_s": 6.5,
+      "end_s": 14.3,
+      "share_pct": 37,
+      "template": "Frontal stare + slow blink; low tilted angle, eyes searching up; insert: one tiny mark, then [TOOL] is laid down.",
+      "decoded_sections": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "beat": "turning_point",
+      "start_s": 14.3,
+      "end_s": 18.2,
+      "share_pct": 18,
+      "template": "Empty sunlit [OTHER PLACE] (ellipsis); [HERO] walks in with [COMFORT OBJECT] and looks out.",
+      "decoded_sections": [
+        7,
+        8
+      ]
+    },
+    {
+      "beat": "resolution",
+      "start_s": 18.2,
+      "end_s": 19.7,
+      "share_pct": 7,
+      "template": "Reverse angle from outside: a small, brightly coloured [VISITOR] arrives and settles near [HERO].",
+      "decoded_sections": [
+        9
+      ]
+    },
+    {
+      "beat": "ending",
+      "start_s": 19.7,
+      "end_s": 21.5,
+      "share_pct": 8,
+      "template": "[HERO] turns to the [VISITOR], eyes widen; hold on the spark. No text, no CTA.",
+      "decoded_sections": [
+        10
+      ]
+    }
+  ],
+  "hook_template": {
+    "visual": "Wide of the stuck character at a desk with a blank sheet, slow linear push +7% over 1.4 s, light dims warm to cool in 6 frames at ~1 s, hard cut on the music entry to a closer shot of the same pose with eyes darting sideways.",
+    "text_or_voice": "none; 2-3 soft tick clicks before the music starts",
+    "duration_s": 3.0
+  },
+  "narration": {
+    "mode": "none (music-only pantomime)",
+    "tone": "quiet, wistful, gently comic; carried by acting holds, blinks, side-eyes",
+    "wpm": 0,
+    "avg_sentence_words": 0,
+    "language_register": "n/a (wordless)"
+  },
+  "animation_style": {
+    "dimension": "3D",
+    "look": "papercraft / cardboard stop-motion look: paper-curl hair, folded-paper hands, rolled-paper limbs, corrugated cardboard sets, paper grain, soft shadows, shallow DOF on inserts",
+    "detail_level": "mid-high on character, simple sets",
+    "frame_rate": {
+      "fps": 30,
+      "unique_fps": 15,
+      "characters_on": "twos, occasional threes",
+      "camera_on": "ones",
+      "fast_actions_on": "ones (visitor flight)",
+      "render_note": "do not render with a global --step 2; quantise character time only"
+    }
+  },
+  "protagonist": {
+    "treatment": "single caricatured handmade adult (long nose, big moustache, oversized hair, big eyes); acting through eyes, head weight and posture, no lip sync",
+    "notes": "The answer arrives as a second tiny, highly saturated character (a bird); it and one red prop are the only saturated hues.",
+    "adaptation": "Hero may be any age (child, adult); keep caricature: oversized paper-curl hair, big eyes, prominent nose; mouth only for the final smile if the story needs it."
+  },
+  "scene_rhythm": {
+    "avg_scene_s": 2.69,
+    "min_scene_s": 1.17,
+    "max_scene_s": 3.87,
+    "connection": "hard cuts on the music pulse, match-on-action via the hand/tool, one in-frame entrance during a continuous push; long character shot alternates with ~1.2 s hand inserts",
+    "shot_list": [
+      {
+        "shot": 1,
+        "beat": "hook",
+        "start_s": 0.0,
+        "size": "wide",
+        "angle": "eye-level frontal",
+        "camera_move": 0
+      },
+      {
+        "shot": 2,
+        "beat": "setup",
+        "start_s": 1.4,
+        "size": "medium close",
+        "angle": "3/4, slight orbit",
+        "camera_move": 1
+      },
+      {
+        "shot": 3,
+        "beat": "setup",
+        "start_s": 5.3,
+        "size": "insert hand+tool",
+        "angle": "high 3/4, shallow DOF",
+        "camera_move": 6
+      },
+      {
+        "shot": 4,
+        "beat": "conflict",
+        "start_s": 6.5,
+        "size": "close-up",
+        "angle": "frontal",
+        "camera_move": 2
+      },
+      {
+        "shot": 5,
+        "beat": "conflict",
+        "start_s": 9.6,
+        "size": "close-up",
+        "angle": "low dutch ~20 deg",
+        "camera_move": 3
+      },
+      {
+        "shot": 6,
+        "beat": "conflict",
+        "start_s": 13.1,
+        "size": "insert hand+tool",
+        "angle": "top-down, cool light",
+        "camera_move": 6
+      },
+      {
+        "shot": 7,
+        "beat": "turning_point",
+        "start_s": 14.3,
+        "size": "medium",
+        "angle": "side-on to window, hero enters in profile, raking sunlight shaft on wall",
+        "camera_move": 4
+      },
+      {
+        "shot": 8,
+        "beat": "resolution+ending",
+        "start_s": 18.2,
+        "size": "wide exterior",
+        "angle": "reverse from outside: stone-cardboard facade, balcony railing, plants; visitor ~20% frame width flutters in front of window",
+        "camera_move": 5
+      }
+    ],
+    "shot_list_note": "Approximate (from beat table + camera_moves order); camera_move = index into motion.camera_moves."
+  },
+  "motion": {
+    "easing": [
+      "linear (camera pushes)",
+      "ease-out (frontal push, 94% of move in first half)",
+      "on-twos character holds with follow-through on hair"
+    ],
+    "speed": "slow: camera 0.1-0.17 % zoom per frame; character head lift ~15 f",
+    "overshoot_pct": 0,
+    "camera_moves": [
+      {
+        "type": "push_in + tilt-up drift",
+        "amount": "+7.1% zoom, pan -39/-68 px (1080 frame)",
+        "frames": 42,
+        "curve": "linear"
+      },
+      {
+        "type": "push_in + orbit arc with roll",
+        "amount": "+12.8% zoom, roll +3.3 deg mid-shot back to 0",
+        "frames": 115,
+        "curve": "ease-in-out"
+      },
+      {
+        "type": "push_in",
+        "amount": "+6.6% zoom",
+        "frames": 93,
+        "curve": "ease-out"
+      },
+      {
+        "type": "low-angle dutch push_in",
+        "amount": "~+15% zoom, ~20 deg tilt (low confidence)",
+        "frames": 103,
+        "curve": "linear"
+      },
+      {
+        "type": "push_in (continuous across hero entrance)",
+        "amount": "+12.3% zoom, pan -117/-119 px (1080 frame)",
+        "frames": 114,
+        "curve": "linear"
+      },
+      {
+        "type": "locked",
+        "amount": "+0.5%",
+        "frames": 100,
+        "curve": "none"
+      },
+      {
+        "type": "handheld roll on inserts",
+        "amount": "-4 to -11 deg drift",
+        "frames": 35,
+        "curve": "organic"
+      }
+    ],
+    "note_superseded": "camera_rules (measured with the character masked out) overrides the roll and ease-out values in motion.camera_moves: roll < 1 deg, pushes linear."
+  },
+  "typography": {
+    "fonts": [],
+    "in_anim": "none (no on-screen text in reference)",
+    "out_anim": "none",
+    "highlight": "none"
+  },
+  "colors": {
+    "primary": "#967554",
+    "secondary": "#4A3413",
+    "accent": "#2270BF",
+    "background": "#635850",
+    "text": "#CDBBB3",
+    "arc": [
+      {
+        "beat": "hook",
+        "shift": "warm tan #967554 dims to cool grey #635850 over 6 f"
+      },
+      {
+        "beat": "setup",
+        "shift": "cool grey, re-warms to #A47D5A in two steps (spark of hope), bright paper insert #CDBBB3"
+      },
+      {
+        "beat": "conflict",
+        "shift": "dark brown low angle #492D19, then cool blue-white insert #D4D5E3"
+      },
+      {
+        "beat": "turning_point",
+        "shift": "chiaroscuro: shadow #170902 with sunlight patch #C08D67, pastel sky #89B6D6 outside"
+      },
+      {
+        "beat": "resolution",
+        "shift": "open warm exterior facade #A68A75/#4B4449 with saturated blue bird #2270BF and red prop #833129"
+      },
+      {
+        "beat": "ending",
+        "shift": "hold the same warm exterior with blue + red pops"
+      }
+    ],
+    "text_note": "no on-screen text in the reference; #CDBBB3 is the blank-page white to use if text is added",
+    "named": {
+      "wall_kraft": "#967554",
+      "desk": "#AA8360",
+      "vest": "#4A3413",
+      "skin": "#D59E76",
+      "hair": "#5E3726",
+      "stuck_grey": "#635850",
+      "rewarm": "#A47D5A",
+      "low_brown": "#492D19",
+      "shadow": "#170902",
+      "sun_patch": "#C08D67",
+      "sky": "#89B6D6",
+      "paper_white": "#CDBBB3",
+      "cool_insert": "#D4D5E3",
+      "facade_warm": "#A68A75",
+      "facade_dark": "#4B4449",
+      "visitor_blue": "#2270BF",
+      "red_prop": "#833129"
+    },
+    "accent_rule": "The visitor's hue may change to suit the story (e.g. firefly glow) but it must be the ONLY saturated hue; the red prop (#833129) is the hero's comfort object (a red mug in the reference) and appears only from the turning point on.",
+    "night_variant": "Arc assumes daylight. For night stories keep the same hexes: sun_patch becomes a street-lamp patch, sky stays pastel #89B6D6 (moonlit), exterior stays warm."
+  },
+  "transitions": {
+    "types": [
+      {
+        "type": "hard cut on beat",
+        "count": 7
+      },
+      {
+        "type": "in-shot lighting shift",
+        "count": 2
+      },
+      {
+        "type": "in-frame entrance/landing",
+        "count": 2
+      }
+    ],
+    "per_minute": 19.5
+  },
+  "sound": {
+    "music": "soft warm low-centroid instrumental, tonal centre around C/G minor (estimated from chroma), steady pulse",
+    "bpm_range": [
+      72,
+      80
+    ],
+    "build": "0-1.2 s near-silence with tick clicks; music enters ~1.2 s; steady pulse to ~16.3 s; opens brighter and loudest on the exterior cut at 18.2 s",
+    "sfx": [
+      {
+        "sfx": "tick-like clicks",
+        "hits_on": "0.07, 0.49, 0.88 s"
+      },
+      {
+        "sfx": "bright flutter / chirp band (bird, estimated from spectrum)",
+        "hits_on": "18.2-21.0 s"
+      }
+    ],
+    "bpm_note": "beat tracker gave 152 (double time) and 76 (half time); felt pulse ~76",
+    "music_entry_s": 1.4,
+    "cut_grid": "Music enters on the first cut (1.4 s; decode measured ~1.2 s). Snap every hard cut to the 152 BPM eighth grid counted from the music entry (felt pulse 76)."
+  },
+  "format": {
+    "ideal_length_s": [
+      15,
+      25
+    ],
+    "aspect_ratio": "9:16",
+    "resolution": [
+      1080,
+      1920
+    ]
+  },
+  "dos": [
+    "Tell it without words: one clear emotion per shot, held 2-4 s.",
+    "Use light as the plot: dim it when the hero is stuck, warm it on the spark.",
+    "Keep the world desaturated kraft/cardboard and save one saturated colour for the thing that changes the story."
+  ],
+  "donts": [
+    "Don't add VO, captions or a CTA; they break the pantomime.",
+    "Don't cut fast: no shot under ~1.1 s, no flashy transitions; cut on the music pulse.",
+    "Don't animate characters on ones or use glossy plastic shading; the handmade stagger and paper texture are the style."
+  ],
+  "source": {
+    "rank": 9,
+    "pin_url": "https://www.pinterest.com/pin/e1_AfqPShzVs51cRqyhrMPuSjY3M4KcItna-jRsjbfbMm3IgLnHOymD/",
+    "decoded_from": "r09/director/01_DECODE.md",
+    "video_file": "https://v1.pinimg.com/videos/iht/expMp4/ab/23/7c/ab237ca7ea519cdbeff1da84350d9bfa_720w.mp4",
+    "post_date": "not shown",
+    "views": "not shown",
+    "reactions": "not shown",
+    "saves": "not shown",
+    "comments": "not shown"
+  },
+  "character_rig": {
+    "applies": true,
+    "build": "3D rig (papercraft-shaded 3D model posed like stop-motion: bone rig on a faceted paper mesh, posed pose-to-pose and rendered with stepped character time)",
+    "parts": [
+      {
+        "part": "head",
+        "pivot": "base of neck (head+face move as one rigid faceted block)",
+        "moves": "rotate + translate",
+        "range": "roll up to 14 deg (head lift f197-215: -13.7 deg over 18 f), tilt into palm ~25 deg est",
+        "notes": "rigid; no squash. Face planes are flat folded facets with visible crease lines"
+      },
+      {
+        "part": "neck",
+        "pivot": "top of torso",
+        "moves": "rotate",
+        "range": "follows head, ~1/3 of head angle est",
+        "notes": "hidden mostly by collar/moustache"
+      },
+      {
+        "part": "torso",
+        "pivot": "hips (seated) / feet (standing)",
+        "moves": "rotate + translate",
+        "range": "lean 5-10 deg est (window lean shot 7)",
+        "notes": "vest is a separate stiff paper shell; moves little"
+      },
+      {
+        "part": "upper/lower arm",
+        "pivot": "shoulder / elbow",
+        "moves": "rotate",
+        "range": "elbow 0-110 deg (cheek-on-fist to flat)",
+        "notes": "rolled-paper tubes, rigid between joints, no bending along length"
+      },
+      {
+        "part": "hand",
+        "pivot": "wrist; each finger 3 hinge segments",
+        "moves": "rotate",
+        "range": "wrist flop ~70 deg in 8 f (f422-429, pencil laid down)",
+        "notes": "folded-paper fingers with visible facets; pencil grip pose held"
+      },
+      {
+        "part": "legs",
+        "pivot": "hip/knee",
+        "moves": "rotate",
+        "range": "barely seen (seated / cropped)",
+        "notes": "walk-in shot shows upper body only; legs never framed"
+      },
+      {
+        "part": "eyes (pupils)",
+        "pivot": "eyeball centre",
+        "moves": "translate (pupil slide)",
+        "range": "full side-eye / roll-up to lid edge",
+        "notes": "glossy 3D eyeballs; darts happen in 2 f, then hold 10-30 f"
+      },
+      {
+        "part": "lids",
+        "pivot": "eyeball centre",
+        "moves": "rotate (lid shell over eyeball)",
+        "range": "open -> half (droop) -> closed",
+        "notes": "slow blink f240-258: close 11 f, closed 3 f, open 5 f (eye-white fraction 0.031 -> 0.004 -> 0.033)"
+      },
+      {
+        "part": "brows",
+        "pivot": "inner end",
+        "moves": "rotate + translate",
+        "range": "~10-15 deg est",
+        "notes": "separate dark paper strips laid on the face; carry the frown"
+      },
+      {
+        "part": "mouth",
+        "pivot": "-",
+        "moves": "none",
+        "range": "0",
+        "notes": "no mouth acting: big moustache strip covers it; moustache tilts with head only"
+      },
+      {
+        "part": "hair",
+        "pivot": "each curl rooted at scalp",
+        "moves": "rotate (secondary, lagging)",
+        "range": "head 13.7 deg -> curls ~6 deg net with +/-1.2 deg wobble",
+        "notes": "paper-strip spiral curls; follow-through settles ~6 f after the head"
+      },
+      {
+        "part": "cheek blush",
+        "pivot": "-",
+        "moves": "none (texture decal)",
+        "range": "0",
+        "notes": "soft pink circles painted on the paper face"
+      },
+      {
+        "part": "props (pencil, mug)",
+        "pivot": "palm",
+        "moves": "parented",
+        "range": "-",
+        "notes": "rigid, no flex"
+      }
+    ],
+    "pose_method": "pose-to-pose holds with sparse in-betweens, stepped on twos/threes (stop-motion stagger)",
+    "frame_rate": {
+      "unique_fps": 13.2,
+      "on": "mixed: twos 73 %, threes 27 % (111 measured pose-change intervals in shots 1,2,4,5,7: 81x2 f, 30x3 f, 0x1 f); walk-in/lean shot 7 strictly on twos (34/34); camera and bird flight on ones"
+    },
+    "cycles": [
+      {
+        "name": "blink (slow, emotional)",
+        "period_frames": "one-off, 18 f (close 11 / hold 3 / open 5)",
+        "amplitude": "full close"
+      },
+      {
+        "name": "lid droop (boredom)",
+        "period_frames": "close over ~4 f (f112-116) then held 28 f",
+        "amplitude": "open -> half/closed"
+      },
+      {
+        "name": "breath / idle",
+        "period_frames": "none measured",
+        "amplitude": "0 - holds are dead still between pose changes (residual < 0.5 % pixels)"
+      },
+      {
+        "name": "head-turn to camera (ending)",
+        "period_frames": "24 f (f605-629)",
+        "amplitude": "profile -> front, ~2.8 deg roll"
+      },
+      {
+        "name": "visitor wing flutter",
+        "period_frames": "on ones, ~4-6 f per beat est",
+        "amplitude": "wings full up/down; loop then land ~f590"
+      }
+    ],
+    "acting": {
+      "expression_changes": "1-2 per shot (side-eye -> lids droop; lift -> stare -> blink -> frown); about 1 per 2.5 s",
+      "hold_frames_before_cut": "median 3 f (measured 1,3,2,14,34,2,1,4 per shot); long-thought shots hold 14-34 f",
+      "overshoot_pct": "~2 % (head lift -14.0 deg peak vs -13.7 settle, f219)",
+      "squash_stretch": "none (rigid paper parts)"
+    },
+    "secondary": [
+      "hair curls follow-through: lag 2-4 f, +/-1.2 deg wobble, settle ~6 f after head stops",
+      "moustache rides on head (no own motion)",
+      "eyes lead the head: pupils move 2-4 f before head turns",
+      "visitor (bird) animated on ones against hero on twos - contrast of life"
+    ],
+    "prop_attach": "props parented to the palm bone (pencil in grip, mug in fist); on release (pencil laid down f422-429) the prop is un-parented and stays on the table",
+    "rig_recipe": "1) From the Flow character sheet (front, 3/4, profile) model a low-poly faceted head block with flat folded planes; add crease lines and soft pink blush decals. 2) Build limbs as rigid rolled-paper tubes (shoulder, elbow, wrist joints only), hands as 3-segment folded-paper fingers. 3) Hair = 8-12 separate paper-strip spiral curls, each with 2 bones and a spring/jiggle (lag 2-4 f, damping so it settles in ~6 f). 4) Eyes = glossy spheres + separate lid shells + brow strips; no mouth rig (cover with moustache/feature). 5) Animate pose-to-pose: key poses, ease in/out, 2 % overshoot on big head moves, then bake and step character time on twos with every 3rd-4th step held for 3 f (13-15 unique poses/s). 6) Keep camera, lights and any small fast creature on ones. 7) Hold dead-still between expressions (no idle breath), 2-4 s per emotion."
+  },
+  "camera_rules": {
+    "default": "slow linear push-in on ones, ~0.11-0.17 % scale per frame (+7 % to +13 % per shot), with a small drift up (subject slowly rises in frame); zero roll on character shots",
+    "by_shot_type": [
+      {
+        "shot_type": "wide establishing (hook)",
+        "move": "push-in + tilt-up drift",
+        "amount": "+7.5 % scale, drift -45/-70 px (1080 frame), roll < 0.3 deg",
+        "frames": 42,
+        "curve_lut_2f": [
+          0.0,
+          0.05,
+          0.09,
+          0.14,
+          0.19,
+          0.23,
+          0.28,
+          0.33,
+          0.38,
+          0.43,
+          0.48,
+          0.54,
+          0.6,
+          0.66,
+          0.7,
+          0.75,
+          0.79,
+          0.83,
+          0.87,
+          0.91,
+          0.96,
+          1.0
+        ],
+        "anchor": "hero head",
+        "trigger": "from frame 0; ends on music entry cut",
+        "motion_blur": "none",
+        "depth_layers": "desk fg / hero / wall+clock bg (soft)"
+      },
+      {
+        "shot_type": "MCU 3/4 character",
+        "move": "push-in + up/left drift",
+        "amount": "+13.3 % scale, drift -101/-236 px, roll within +/-0.35 deg",
+        "frames": 115,
+        "curve_lut_2f": [
+          0.0,
+          0.02,
+          0.04,
+          0.05,
+          0.07,
+          0.09,
+          0.11,
+          0.13,
+          0.15,
+          0.16,
+          0.18,
+          0.2,
+          0.22,
+          0.23,
+          0.25,
+          0.27,
+          0.28,
+          0.3,
+          0.32,
+          0.34,
+          0.35,
+          0.37,
+          0.39,
+          0.4,
+          0.42,
+          0.44,
+          0.45,
+          0.47,
+          0.49,
+          0.51,
+          0.52,
+          0.54,
+          0.56,
+          0.57,
+          0.59,
+          0.61,
+          0.63,
+          0.64,
+          0.66,
+          0.68,
+          0.7,
+          0.71,
+          0.73,
+          0.75,
+          0.76,
+          0.78,
+          0.79,
+          0.8,
+          0.82,
+          0.83,
+          0.84,
+          0.85,
+          0.86,
+          0.89,
+          0.94,
+          0.95,
+          0.97,
+          0.99
+        ],
+        "anchor": "eyes",
+        "trigger": "hard cut on beat",
+        "motion_blur": "none",
+        "depth_layers": "hero sharp, wall soft"
+      },
+      {
+        "shot_type": "insert hand+tool (handheld)",
+        "move": "push-in + handheld roll drift",
+        "amount": "+9.3 % scale, roll 0 -> -8.2 deg, jitter 6-9 px rms",
+        "frames": 35,
+        "curve_lut_2f": [
+          0.0,
+          -0.04,
+          0.04,
+          0.2,
+          0.31,
+          0.34,
+          0.55,
+          0.62,
+          0.67,
+          0.63,
+          0.66,
+          0.71,
+          0.76,
+          0.81,
+          0.85,
+          0.91,
+          0.97,
+          1.0
+        ],
+        "anchor": "pencil tip",
+        "trigger": "cut on beat / match on action",
+        "motion_blur": "none",
+        "depth_layers": "very shallow DOF: hand sharp, sheet edges and bg blur out (Laplacian var 0-4 at bottom vs 110 at focus)"
+      },
+      {
+        "shot_type": "frontal CU (symmetric)",
+        "move": "push-in",
+        "amount": "+6.4 % scale, roll < 1 deg",
+        "frames": 93,
+        "curve_lut_2f": [
+          0.0,
+          0.02,
+          0.04,
+          0.07,
+          0.09,
+          0.11,
+          0.13,
+          0.15,
+          0.17,
+          0.2,
+          0.22,
+          0.24,
+          0.26,
+          0.28,
+          0.3,
+          0.33,
+          0.35,
+          0.37,
+          0.39,
+          0.41,
+          0.43,
+          0.46,
+          0.48,
+          0.5,
+          0.52,
+          0.54,
+          0.57,
+          0.59,
+          0.61,
+          0.63,
+          0.65,
+          0.67,
+          0.7,
+          0.72,
+          0.74,
+          0.76,
+          0.78,
+          0.8,
+          0.83,
+          0.85,
+          0.87,
+          0.89,
+          0.91,
+          0.93,
+          0.96,
+          0.98,
+          1.0
+        ],
+        "anchor": "face centre",
+        "trigger": "hard cut on beat",
+        "motion_blur": "none",
+        "depth_layers": "face sharp, wall soft; decode tracker read ease-out, masked tracker reads linear - use linear (est)"
+      },
+      {
+        "shot_type": "low-angle dutch CU",
+        "move": "push-in + up drift + slow roll",
+        "amount": "+19.4 % scale, drift -233 px up, roll 0 -> +3.1 deg on top of a ~20 deg static dutch",
+        "frames": 103,
+        "curve_lut_2f": [
+          0.0,
+          0.0,
+          0.03,
+          0.03,
+          0.09,
+          0.1,
+          0.14,
+          0.15,
+          0.17,
+          0.19,
+          0.22,
+          0.23,
+          0.25,
+          0.27,
+          0.29,
+          0.31,
+          0.33,
+          0.35,
+          0.37,
+          0.39,
+          0.41,
+          0.43,
+          0.44,
+          0.46,
+          0.48,
+          0.5,
+          0.52,
+          0.54,
+          0.56,
+          0.58,
+          0.6,
+          0.62,
+          0.64,
+          0.65,
+          0.66,
+          0.68,
+          0.7,
+          0.72,
+          0.74,
+          0.76,
+          0.78,
+          0.8,
+          0.82,
+          0.84,
+          0.86,
+          0.87,
+          0.89,
+          0.91,
+          0.93,
+          0.95,
+          0.97,
+          0.99
+        ],
+        "anchor": "eyes",
+        "trigger": "hard cut on beat",
+        "motion_blur": "none",
+        "depth_layers": "head sharp, dark bg"
+      },
+      {
+        "shot_type": "insert give-up (top-down)",
+        "move": "locked/hand-held hold",
+        "amount": "scale -0.0 % until f421, roll < 2.5 deg, jitter ~2 px",
+        "frames": 38,
+        "curve_lut_2f": "none (static; last 8 f contaminated by hand flop)",
+        "anchor": "pencil dot",
+        "trigger": "cut on onset",
+        "motion_blur": "none",
+        "depth_layers": "shallow DOF, bottom of frame fully blurred"
+      },
+      {
+        "shot_type": "wide interior with entrance",
+        "move": "push-in, perfectly linear, carries through the entrance",
+        "amount": "+13.2 % scale (0.116 %/f, sd 0.021), drift -124/-130 px, roll < 0.1 deg, jitter 0.3 px",
+        "frames": 114,
+        "curve_lut_2f": [
+          0.0,
+          0.02,
+          0.04,
+          0.05,
+          0.07,
+          0.09,
+          0.11,
+          0.13,
+          0.15,
+          0.16,
+          0.18,
+          0.2,
+          0.22,
+          0.24,
+          0.26,
+          0.28,
+          0.29,
+          0.31,
+          0.33,
+          0.35,
+          0.37,
+          0.38,
+          0.4,
+          0.42,
+          0.43,
+          0.45,
+          0.47,
+          0.48,
+          0.5,
+          0.52,
+          0.54,
+          0.56,
+          0.58,
+          0.59,
+          0.61,
+          0.62,
+          0.63,
+          0.64,
+          0.66,
+          0.67,
+          0.68,
+          0.7,
+          0.72,
+          0.74,
+          0.75,
+          0.77,
+          0.78,
+          0.8,
+          0.82,
+          0.84,
+          0.86,
+          0.88,
+          0.89,
+          0.91,
+          0.94,
+          0.96,
+          0.98,
+          1.0
+        ],
+        "anchor": "window frame (right third)",
+        "trigger": "cut on action; push starts at cut, hero enters f+34",
+        "motion_blur": "none",
+        "depth_layers": "wall/hero mid-soft, window frame sharp, exterior town heavily blurred"
+      },
+      {
+        "shot_type": "exterior reverse wide (payoff)",
+        "move": "locked",
+        "amount": "+0.5 % scale total, roll < 0.05 deg, jitter 0.2 px",
+        "frames": 100,
+        "curve_lut_2f": "locked (scale 1.000 -> 1.005 linear)",
+        "anchor": "balcony railing / visitor",
+        "trigger": "hard cut on strongest onset",
+        "motion_blur": "camera none; bird wings slight smear est",
+        "depth_layers": "deep focus: facade, railing, plants, hero behind glass all sharp"
+      }
+    ],
+    "transitions_camera": "hard cuts only; every new shot starts its own push from rest (no speed carried, no whip); push speed per shot 0.07-0.19 %/f; the last (payoff) shot is locked",
+    "shake": "none on character shots (0.2-0.5 px rms jitter = tracker noise); inserts get handheld: 6-9 px rms (1080 frame) plus slow roll drift up to -8 deg over 35 f",
+    "forbidden": [
+      "whip pans",
+      "zoom-outs / pull-backs",
+      "orbit or rotating moves on character shots (roll stays < 1 deg)",
+      "fast moves (> 0.25 %/f)",
+      "camera shake on character shots",
+      "rack focus pulls (none seen)",
+      "camera on twos"
+    ]
+  },
+  "textures_overlays": {
+    "layers": [
+      {
+        "name": "paper/cardboard material textures",
+        "type": "paper",
+        "order": "under",
+        "blend": "normal (in-material, lit in 3D)",
+        "opacity": 1.0,
+        "size_or_scale": "corrugation ridges ~6-10 px (1080), paper fibre fine, crease lines on facets",
+        "animated": "static (moves with objects)",
+        "measured": "visual crops f175/250/520/560; high-pass std of flat walls only 0.3-0.7 -> texture is in the materials, not a screen overlay"
+      },
+      {
+        "name": "DOF blur",
+        "type": "DOF blur",
+        "order": "over",
+        "blend": "normal (lens)",
+        "opacity": 1.0,
+        "size_or_scale": "inserts: background/foreground fully soft (Laplacian var 0-4 vs 110 in focus); character shots: wall soft (5-25 vs 60-100 on face); window exterior heavily blurred; payoff exterior deep focus (190-940 everywhere)",
+        "animated": "static per shot (no rack focus)",
+        "measured": "Laplacian variance in a 3x4 grid on each shot's middle frame"
+      },
+      {
+        "name": "soft cast shadows / raking light",
+        "type": "glow",
+        "order": "under",
+        "blend": "lit in render",
+        "opacity": "shadow wall p1 luma 1-8 / sun patch 140",
+        "size_or_scale": "large soft-edged shadows; one hard sunlight shaft in shot 7",
+        "animated": "light level animated as story beats (warm->cool 6 f, cool->warm 2 steps 7 f)",
+        "measured": "luma percentiles per shot"
+      },
+      {
+        "name": "blush decals",
+        "type": "sticker",
+        "order": "over",
+        "blend": "multiply est",
+        "opacity": "~0.4 est",
+        "size_or_scale": "~12 % of face width each",
+        "animated": "static",
+        "measured": "visual crop f250"
+      },
+      {
+        "name": "vignette",
+        "type": "vignette",
+        "order": "over",
+        "blend": "lighting-driven, not an overlay",
+        "opacity": "corner/centre luma 0.56-1.93 by shot (no constant pattern)",
+        "size_or_scale": "-",
+        "animated": "static",
+        "measured": "corner vs centre mean luma per shot; inconsistent -> comes from set lighting, so do NOT add a screen vignette"
+      },
+      {
+        "name": "grade",
+        "type": "grade",
+        "order": "over",
+        "blend": "normal",
+        "opacity": 1.0,
+        "size_or_scale": "warm: Lab a* +6..+15, b* +2..+22",
+        "animated": "per shot (beat-driven)",
+        "measured": "Lab mean per shot"
+      }
+    ],
+    "grade": {
+      "black_point": "luma p1 1-8 on character shots (deep, not crushed to 0 noise), 13-30 on bright inserts",
+      "white_point": "p99 186-235, max 209-244; no clipping (<0.01 % >= 250) - soft highlight roll-off",
+      "saturation": "HSV S mean 46-159 (cool give-up insert 46, warm frontal/dutch/window 150-159, exterior 93); only blue visitor + red mug fully saturated",
+      "tint": "warm amber/kraft: Lab a* +10, b* +15 typical; cool shot 6 b* +1.8; exterior b* +7",
+      "contrast_curve": "soft filmic, luma std 40-62 (highest in raking-light window shot 62)"
+    },
+    "per_section": "hook warm (b* +17) dips cool over 6 f; setup cooler (b* +9) re-warms in 2 steps; conflict warmest+most saturated (b* +22, S 150-157); give-up insert cool blue-white, low sat (S 46, b* +2), raised blacks; turn: chiaroscuro sunlight shaft (contrast std 62); payoff exterior neutral-warm deep focus (S 93) with blue+red pops",
+    "forbidden": [
+      "film grain / noise overlay (temporal noise in locked shot < 1 luma = codec only)",
+      "scanlines, halftone, light leaks, dust, scratches",
+      "screen vignette overlay",
+      "bloom/glow halos, clipped whites",
+      "borders, tape, doodles, stickers on screen",
+      "glossy/plastic shading",
+      "flat 2D cut-out layers (must be lit 3D)"
+    ]
+  }
+}

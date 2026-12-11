@@ -1,0 +1,7 @@
+# lang en p=0.29
+ 58.58- 59.98 Thank you so much for watching this video.
+   words: Thank@58.58 you@59.98 so@59.98 much@59.98 for@59.98 watching@59.98 this@59.98 video.@59.98
+ 88.58- 89.98 Thank you so much for watching this video.
+   words: Thank@88.58 you@89.98 so@89.98 much@89.98 for@89.98 watching@89.98 this@89.98 video.@89.98
+103.40-104.80 Thank you so much for watching this video.
+   words: Thank@103.40 you@104.80 so@104.80 much@104.80 for@104.80 watching@104.80 this@104.80 video.@104.80

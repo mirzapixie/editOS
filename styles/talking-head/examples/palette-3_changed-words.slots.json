@@ -1,0 +1,3 @@
+{ "palette": "talking-head-edit-3",
+  "slots": { "copy": { "words": ["Why", "spend", "days", "on", "edits"], "brand": "Let editOS", "end_big": "Ship", "end_small1": "it", "end_small2": "today" },
+             "colors": { "accent": "#3a7bd5" } } }
