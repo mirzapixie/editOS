@@ -29,8 +29,9 @@ S1 0-3.5 hook "Editing with Claude? every edit burns tokens" | S2 3.5-5.86 focus
 - Caption (for the post): Comment EDIT formula, see below.
 
 ## Done
-- v1 board built in invideo, frames checked (0.2, 4, 7, 11.7, 13.8 s); export v1 started (1080p, -14 LUFS).
+- v1 board built in invideo, frames checked (0.2, 4, 7, 11.7, 13.8 s); export v1 done: editos-proofboard_v1.mp4 (14 s, 1080x1920, -14.1 LUFS). Copy in project files showcase-proofboard/.
 
 ## Next step
 - Sarath reviews editos-proofboard_v1.mp4.
 - 12:59Z v1 proof board built in invideo, export started
+- 13:00Z v1 exported from invideo (14 s, -14 LUFS)
