@@ -23,9 +23,19 @@ talking head palette 9 (Skill Pivot, reel DNBVlSssJ5n) + skin-first color grade
 ## Done
 - grade, prep (footage.webm, heads.json, voice.wav), plan.json, slots.json, audio.m4a, storyboard.jpg, render v1.
 
+## v2 (Sarath 14:19 IST, 12 Dec)
+- Footage in the recorded (mirrored) orientation, regraded from 4K at 1694x2560 (sharper), zoomed out: FOOT A 1.52 / E 1.58, coverCam keeps the frame covered.
+- 12 s object: cards/hand_phone.png (pawn hand from palette 9, pawn replaced by a phone with an edit timeline).
+- Palette B-roll used once (act 1). After that every B-roll is new, drawn by overlay.js (job folder) in the stage copy engine/stage.html
+  (= kit/styles/talking-head/palettes/talking-head-edit-9-th9job in editing-director, branch edit/reel-dnbvlsssj5n):
+  S1 3 reference cards burst from the chest, S2 Claude chat (cursor drag, rule book, Approved, raw footage), S3 Preview Studio pop,
+  S4 circle + note locked to the tracked fingertip (tools/handtrack.py -> hand.json), S5 tokens vs preview studio (iris in/out).
+- 48.8-55 s talking head + kinetic captions only. SFX: tools/sfx_ovl.py -> audio_v2.m4a.
+
 ## Next step
-- Sarath reviews th9-talking-head_v1.mp4 (grade, words, captions language, cards). Then fixes as v2.
+- Sarath reviews th9-talking-head_v2.mp4.
 
 ## How to continue
 `tools/wip.sh resume th9-talking-head`; engine: `cd editing-director (branch edit/reel-dnbvlsssj5n)/kit/styles/talking-head && node engine/render.mjs talking-head-edit-9 --slots <job>/slots.json --job <job> --workers 4 --out <job>/th9-talking-head_vN.mp4`.
 - 08:42Z render v1 (59.9 s, voice + SFX); cutcheck: 8 flagged frames = reference punch-in reframes + fast hand moves
+- 09:12Z v2: mirrored 4K regrade, zoom out, phone PNG at 12 s, SaaS overlay (ref cards, Claude chat, preview studio, tracked circle+note, tokens), kinetic end, new SFX

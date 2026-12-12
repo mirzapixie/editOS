@@ -9,8 +9,8 @@ import sys, subprocess, json, os, cv2, numpy as np
 clip, cube, out = sys.argv[1:4]
 HERE = os.path.dirname(os.path.abspath(__file__))
 YN = '/home/user/editing-director/kit/styles/talking-head/tools/th9/face_detection_yunet_2023mar.onnx'
-VF = 'crop=2160:3264:0:288,hflip,scale=1080:1632:flags=lanczos,fps=30'
-W, H = 1080, 1632
+VF = 'crop=2160:3264:0:288,scale=1694:2560:flags=lanczos,fps=30'   # v2: original (mirrored) orientation, full width, 2560 tall
+W, H = 1694, 2560
 dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', clip]))
 n = int(dur * 30)
 def frames(vf, fps=None):
@@ -23,7 +23,7 @@ det = cv2.FaceDetectorYN.create(YN, '', (W, H), 0.6, 0.3, 50)
 T_SKIN = 0.50                                   # skin V target (0-1) before the LUT lifts it again
 meas = []
 for im in frames(VF, 2):
-    wall = np.concatenate([im[40:260, 20:220].reshape(-1, 3), im[40:260, -220:-20].reshape(-1, 3)]).astype(float).mean(0)
+    wall = np.concatenate([im[60:400, 30:340].reshape(-1, 3), im[60:400, -340:-30].reshape(-1, 3)]).astype(float).mean(0)
     _, f = det.detect(im); ev = 1.0
     if f is not None and len(f):
         x, y, w, h = f[np.argmax(f[:, 2] * f[:, 3])][:4].astype(int)

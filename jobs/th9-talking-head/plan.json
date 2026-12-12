@@ -1,101 +1,96 @@
 {
- "topic": "editOS editor skill for Claude: one-prompt install, references -> rule book -> raw footage -> preview studio -> render once (Sarath, Malayalam VO)",
+ "topic": "editOS editor skill (v2: SaaS chat B-roll, Sarath's plan 12 Dec)",
  "end": 59.9,
  "captions": [
   [
-   13.7,
-   14.57,
-   "after that,"
-  ],
-  [
-   14.57,
-   15.14,
-   "give me"
-  ],
-  [
-   15.14,
-   15.79,
-   "3 videos"
-  ],
-  [
-   15.79,
-   16.01,
-   "as"
-  ],
-  [
-   16.01,
-   16.8,
-   "reference."
-  ],
-  [
-   30.4,
-   30.95,
-   "send it."
-  ],
-  [
    30.97,
-   31.46,
+   31.45,
    "pauses,"
   ],
   [
-   31.46,
-   32.12,
+   31.45,
+   32.11,
    "bad takes,"
   ],
   [
-   32.12,
-   32.85,
+   32.11,
+   32.82,
    "dead space,"
   ],
   [
-   32.85,
-   33.64,
+   32.82,
+   33.6,
    "all cleared."
   ],
   [
-   33.64,
-   34.49,
+   33.6,
+   34.3,
    "then it opens"
   ],
   [
-   34.49,
-   34.91,
-   "in the"
-  ],
-  [
-   34.91,
-   35.88,
-   "preview studio."
-  ],
-  [
-   35.88,
-   36.43,
+   36.95,
+   37.15,
    "any part"
   ],
   [
-   36.43,
-   37.4,
+   37.15,
+   37.5,
    "you don't like?"
   ],
   [
-   51.0,
-   52.47,
-   "you like it?"
+   37.53,
+   38.34,
+   "just"
   ],
   [
-   52.47,
-   53.37,
+   38.34,
+   39.95,
+   "circle it"
+  ],
+  [
+   40.0,
+   40.55,
+   "and"
+  ],
+  [
+   40.55,
+   42.2,
+   "add a note."
+  ],
+  [
+   48.9,
+   49.33,
+   "now,"
+  ],
+  [
+   49.33,
+   50.69,
+   "after all this,"
+  ],
+  [
+   50.69,
+   52.05,
+   "if you like it,"
+  ],
+  [
+   52.05,
+   52.73,
    "render."
   ],
   [
-   53.37,
-   54.27,
-   "export."
+   52.73,
+   53.5,
+   "finally,"
   ],
   [
-   54.27,
+   53.5,
+   54.1,
+   "export"
+  ],
+  [
+   54.1,
    54.95,
-   "send."
+   "and send."
   ]
  ],
  "beats": [
@@ -138,101 +133,19 @@
    "w": {
     "crystal": "One",
     "clear": "prompt",
-    "card2": "cards/c2.jpg"
+    "card2": "cards/c7.jpg"
    }
   },
   {
    "m": "object",
    "at": 11.32,
    "w": {
-    "object": "cards/hand_ref.png"
+    "object": "cards/hand_phone.png"
    }
   },
   {
    "m": "captions",
    "at": 13.6
-  },
-  {
-   "m": "stack",
-   "at": 17.49,
-   "w": {
-    "stack1": [
-     "pick",
-     "3",
-     "videos",
-     "references",
-     "you love."
-    ]
-   }
-  },
-  {
-   "m": "page",
-   "at": 21.29,
-   "w": {
-    "thats": "Your brand",
-    "why": "gets a rule book",
-    "list": [
-     "colours",
-     "fonts",
-     "pacing"
-    ],
-    "card1": "cards/c3.jpg"
-   }
-  },
-  {
-   "m": "promise",
-   "at": 26.63,
-   "w": {
-    "crystal": "Raw",
-    "clear": "footage",
-    "card2": "cards/c4.jpg"
-   }
-  },
-  {
-   "m": "captions",
-   "at": 30.31
-  },
-  {
-   "m": "focus",
-   "at": 37.53,
-   "w": {
-    "is2": "just",
-    "matters": "circle it"
-   }
-  },
-  {
-   "m": "page",
-   "at": 42.26,
-   "w": {
-    "thats": "No full",
-    "why": "re-render",
-    "list": [
-     "preview",
-     "studio",
-     "live"
-    ],
-    "card1": "cards/c5.jpg"
-   }
-  },
-  {
-   "m": "promise",
-   "at": 45.6,
-   "w": {
-    "crystal": "Zero",
-    "clear": "waste",
-    "card2": "cards/c6.jpg"
-   }
-  },
-  {
-   "m": "object",
-   "at": 48.83,
-   "w": {
-    "object": "cards/hand_pawn.png"
-   }
-  },
-  {
-   "m": "captions",
-   "at": 51.0
   },
   {
    "m": "stack",
