@@ -97,20 +97,32 @@
   const my = (F, i) => { const l = layout(F); return l[i] === undefined ? 1400 : l[i] };
   // virtual camera: KEYS = [[frame, F => [fx, fy, z]]]; glides (16 f, ease in-out) from the last focus to the next one
   function camAt(F, KEYS) { let i = 0; while (i < KEYS.length - 1 && F >= KEYS[i + 1][0]) i++;
-    const cur = KEYS[i][1](F); if (i === 0) return clampCam(cur); const prev = KEYS[i - 1][1](F), t = eio(pr(F, KEYS[i][0], KEYS[i][0] + 18));
-    const z = Math.exp(L(Math.log(prev[2]), Math.log(cur[2]), t)); return clampCam([L(prev[0], cur[0], t), L(prev[1], cur[1], t), z]) }
+    const cur = KEYS[i][1](F); if (i === 0) return FREE ? cur : clampCam(cur); const prev = KEYS[i - 1][1](F), t = eio(pr(F, KEYS[i][0], KEYS[i][0] + 18));
+    const z = Math.exp(L(Math.log(prev[2]), Math.log(cur[2]), t)); return FREE ? [L(prev[0], cur[0], t), L(prev[1], cur[1], t), z] : clampCam([L(prev[0], cur[0], t), L(prev[1], cur[1], t), z]) }
   function clampCam(c) { const z = Math.max(1, c[2]), hw = 540 / z, hh = 960 / z; return [cl(c[0], hw, 1080 - hw), cl(c[1], hh, 1920 - hh), z] }
   function viaCam(x, src, c, alpha) { x.save(); x.globalAlpha = alpha == null ? 1 : alpha; x.translate(540, 960); x.scale(c[2], c[2]); x.translate(-c[0], -c[1]); x.drawImage(src, 0, 0, 1080, 1920); x.restore() }
   function camDraw(x, src, F, KEYS) { // with motion blur when the camera moves fast
     const a = camAt(F, KEYS), b = camAt(F - 1, KEYS); const sp = Math.hypot((a[0] - b[0]) * a[2], (a[1] - b[1]) * a[2]) + Math.abs(Math.log(a[2] / b[2])) * 900;
     if (sp < 10) { viaCam(x, src, a); return }
-    const n = Math.min(4, Math.ceil(sp / 25)); viaCam(x, src, a); for (let k = 1; k < n; k++) { const c = camAt(F - .5 * k / n, KEYS); viaCam(x, src, c, .35 / k) } }
+    const n = Math.min(3, Math.ceil(sp / 30)); viaCam(x, src, a); for (let k = 1; k < n; k++) { const c = camAt(F - .3 * k / n, KEYS); viaCam(x, src, c, .22 / k) } }
   const OCV = document.createElement('canvas'); OCV.width = 2160; OCV.height = 3840; const oc = OCV.getContext('2d');
   function fresh() { oc.setTransform(1, 0, 0, 1, 0, 0); oc.clearRect(0, 0, 2160, 3840); oc.setTransform(2, 0, 0, 2, 0, 0); return oc }
-  const K2 = [[0, F => [540, 960, 1]], [612, F => [540, my(F, 0) + 50, 1.18]], [622, F => [540, 1660, 1.6]],
-    [678, F => [740, my(F, 1) + 165, 1.4]], [692, F => [L(420, 620, pr(F, 692, 720)), my(F, 2) + 40, 1.5]], [720, F => [540, my(F, 2) + L(200, 520, eio(pr(F, 720, 784))), 1.12]],
-    [790, F => [540, 1000, 1.08]], [800, F => [380, 1660, 1.85]], [836, F => [860, my(F, 3) + 55, 1.7]], [848, F => [440, 1650, 1.7]],
-    [889, F => [760, my(F, 4) + 95, 1.55]], [901, F => [L(420, 560, pr(F, 903, 918)), my(F, 5) + 50, 1.5]], [912, F => [540, 960, 1]]];
+  // SaaS rule (Sarath): while text types, the camera centre IS the caret: it glides letter by letter to the end of the line
+  function caret(F, str, x0, y, font, a, cps, z) { const n = cl((F - a) * cps, 0, str.length), k = Math.floor(n); oc.save(); oc.font = font;
+    const w = oc.measureText(str.slice(0, k)).width + (k < str.length ? (n - k) * oc.measureText(str[k]).width : 0); oc.restore(); return [x0 + w, y - 14, z] }
+  const K2 = [[0, F => [540, 960, 1]],
+    [612, F => caret(F, 'Hi Sarath 👋 What are we editing today?', 130, my(F, 0) + 56, F_(600, 40), 614, 1.6, 1.9)],
+    [636, F => [300, 1660, 1.6]],
+    [648, F => caret(F, 'Edit my videos like these 3', 90, 1740, F_(600, 38), 648, 1.3, 1.9)],
+    [678, F => [740, my(F, 1) + 165, 1.4]],
+    [690, F => caret(F, 'Your brand gets a rule book.', 130, my(F, 2) + 44, F_(800, 50), 692, 1.1, 1.8)],
+    [722, F => [540, my(F, 2) + L(200, 520, eio(pr(F, 722, 784))), 1.12]],
+    [790, F => [540, 1000, 1.08]],
+    [800, F => caret(F, 'Approved ✅', 90, 1640, F_(600, 38), 802, .55, 2.0)],
+    [836, F => [860, my(F, 3) + 55, 1.7]], [848, F => [440, 1650, 1.7]], [889, F => [760, my(F, 4) + 95, 1.55]],
+    [901, F => caret(F, 'On it. Cutting pauses…', 130, my(F, 5) + 50, F_(600, 38), 903, 1.4, 1.9)],
+    [914, F => [540, 960, 1]]];
+  let FREE = false;   // inside the chat the camera may leave the panel (an endless chat canvas is filled behind)
   function messages(x, F) {
     const vis = MSG.filter(m => F >= m.t); let tot = 0; vis.forEach(m => tot += m.h + 40);
     // the list grows upward from above the input box; scroll eased
@@ -147,7 +159,8 @@
     if (F >= 540 && F < 562) { const p = eio(pr(F, 540, 556)); const x0 = c[0] - 470, y0 = c[1] - 340; x.save(); x.fillStyle = 'rgba(7,254,218,.12)'; x.strokeStyle = '#07feda'; x.lineWidth = 4; x.setLineDash([16, 10]);
       const w = L(10, 940, p), h = L(10, 640, p); x.fillRect(x0, y0, w, h); x.strokeRect(x0, y0, w, h); x.restore() }
     if (F >= 525 && F < 930) { const [cx, cy, pz] = cursorS2(F); cursor(x, cx, cy, pz) }
-    camDraw(x0, OCV, F, K2) }
+    FREE = cIn >= 1 && cOut <= 0; if (FREE) { x0.fillStyle = BG; x0.fillRect(0, 0, 1080, 1920) }
+    camDraw(x0, OCV, F, K2); FREE = false }
 
   // ---------- S3: Preview Studio pops over him
   function studio(x, F, frames, X, Y, Wd, Hd, dark) {

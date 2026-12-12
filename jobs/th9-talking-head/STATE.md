@@ -40,3 +40,4 @@ talking head palette 9 (Skill Pivot, reel DNBVlSssJ5n) + skin-first color grade
 - 08:42Z render v1 (59.9 s, voice + SFX); cutcheck: 8 flagged frames = reference punch-in reframes + fast hand moves
 - 09:12Z v2: mirrored 4K regrade, zoom out, phone PNG at 12 s, SaaS overlay (ref cards, Claude chat, preview studio, tracked circle+note, tokens), kinetic end, new SFX
 - 09:31Z v3: steady head camera (pan smoothing), fingertip-exact circle + note, chat/tokens camera glides with zoom, punchier SFX
+- 09:46Z v4: v2 SFX back, caret-follow camera on every typed line, VO +7%
