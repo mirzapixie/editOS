@@ -1,0 +1,74 @@
+[
+ {
+  "id": "s2_hands_plaster",
+  "prompt": "Using the attached image as the exact composition (same hand poses, positions, gap and framing): the same two nearly touching hands composition, rendered as a realistic grey plaster relief on a cracked white wall, soft side light, 16:9 landscape, museum-quality, no text, no letters, no logos, no watermark, no signature, no frame",
+  "out_dir": "out",
+  "n": 2,
+  "aspect": "16:9",
+  "ref": "out/s2_hands_fresco_opt1.png"
+ },
+ {
+  "id": "s2_hands_pencil",
+  "prompt": "Using the attached image as the exact composition (same hand poses, positions, gap and framing): the same two nearly touching hands composition as a fine pencil line drawing on white paper, delicate contour lines, minimal shading, 16:9 landscape, museum-quality, no text, no letters, no logos, no watermark, no signature, no frame",
+  "out_dir": "out",
+  "n": 2,
+  "aspect": "16:9",
+  "ref": "out/s2_hands_fresco_opt1.png"
+ },
+ {
+  "id": "s2_hands_engraving",
+  "prompt": "Using the attached image as the exact composition (same hand poses, positions, gap and framing): the same two nearly touching hands composition as a black and white copperplate engraving with cross-hatching, on a dusty pink-grey background, 16:9 landscape, museum-quality, no text, no letters, no logos, no watermark, no signature, no frame",
+  "out_dir": "out",
+  "n": 2,
+  "aspect": "16:9",
+  "ref": "out/s2_hands_fresco_opt1.png"
+ },
+ {
+  "id": "s2_hands_popart",
+  "prompt": "Using the attached image as the exact composition (same hand poses, positions, gap and framing): the same two nearly touching hands composition as flat pop-art illustration, bold outlines, peach skin, solid teal background #5E9C93, 16:9 landscape, museum-quality, no text, no letters, no logos, no watermark, no signature, no frame",
+  "out_dir": "out",
+  "n": 2,
+  "aspect": "16:9",
+  "ref": "out/s2_hands_fresco_opt1.png"
+ },
+ {
+  "id": "s2_hands_swirl",
+  "prompt": "Using the attached image as the exact composition (same hand poses, positions, gap and framing): the same two nearly touching hands composition painted in thick post-impressionist swirling brushstrokes, pale blue hands, an orange and yellow vortex between the fingertips, deep blue swirls around, 16:9 landscape, museum-quality, no text, no letters, no logos, no watermark, no signature, no frame",
+  "out_dir": "out",
+  "n": 2,
+  "aspect": "16:9",
+  "ref": "out/s2_hands_fresco_opt1.png"
+ },
+ {
+  "id": "s2_hands_photo",
+  "prompt": "Using the attached image as the exact composition (same hand poses, positions, gap and framing): the same two nearly touching hands composition as a soft natural photograph of real human hands against a flat warm grey studio background, 16:9 landscape, museum-quality, no text, no letters, no logos, no watermark, no signature, no frame",
+  "out_dir": "out",
+  "n": 2,
+  "aspect": "16:9",
+  "ref": "out/s2_hands_fresco_opt1.png"
+ },
+ {
+  "id": "s2_hands_sky",
+  "prompt": "Using the attached image as the exact composition (same hand poses, positions, gap and framing): the same two nearly touching hands composition, realistic hands over a pink and lilac cloudy sky, with plain white vertical panels on the far left and far right edges, 16:9 landscape, museum-quality, no text, no letters, no logos, no watermark, no signature, no frame",
+  "out_dir": "out",
+  "n": 2,
+  "aspect": "16:9",
+  "ref": "out/s2_hands_fresco_opt1.png"
+ },
+ {
+  "id": "s2_hands_bronze",
+  "prompt": "Using the attached image as the exact composition (same hand poses, positions, gap and framing): the same two nearly touching hands composition, the left hand an oxidised bronze-green statue hand, the right a warm real hand, against white veined marble, 16:9 landscape, museum-quality, no text, no letters, no logos, no watermark, no signature, no frame",
+  "out_dir": "out",
+  "n": 2,
+  "aspect": "16:9",
+  "ref": "out/s2_hands_fresco_opt1.png"
+ },
+ {
+  "id": "s2_hands_fresco_b",
+  "prompt": "Using the attached image as the exact composition (same hand poses, positions, gap and framing): the same two nearly touching hands composition as a slightly blurred, softly lit fresco detail with warm vignette, cream plaster sky, 16:9 landscape, museum-quality, no text, no letters, no logos, no watermark, no signature, no frame",
+  "out_dir": "out",
+  "n": 2,
+  "aspect": "16:9",
+  "ref": "out/s2_hands_fresco_opt1.png"
+ }
+]

@@ -13,31 +13,17 @@ recreate / new palette: art-world (AI painting music video)
 ## Inputs (all inside this folder unless a link is given)
 -
 
-## Decisions so far
--
+## Decisions
+- Sarath picked: same art-world concept, S1-S2 first (2026-12-13 01:16 IST).
+- S1 mark is ours: ink ">_" (reference ident not reused). S2 light ring procedural. S2 stills from Flow (flow/FLOW_PROMPTS.md, jobs_a then jobs_b with hands_fresco as ref).
+- Preview renderer: build/render_s1s2.py (PIL, frame = f(reference frame), camera zoom/dx and dup pattern from director/frames.json). Final complex render per the hybrid rule goes through Effects Craft on the Mac.
 
 ## Done
--
+- renders/s1s2_standin_v1.mp4 (stand-in images for S2).
+
+## Blocker
+- Mac has no ~/.secrets/gemini_key and Flow in the app browser is signed out. Sarath to add the key or sign in.
 
 ## Next step
--
-
-## How to continue
-`tools/wip.sh resume circe-artworld`, read this file, carry on from "Next step". Commands that were used are in "Log".
-
-## Log
-- 19:42Z started
-
-
-## Inputs
-- ref/source_full.mp4 (WhatsApp 9:16 reaction clip), ref/source.mp4 = MG panel crop 476x270 (y424-694), 1083 f, 29.97 (24 fps source)
-- director/BREAKDOWN.md + timings/S01-S10.md (one row per frame), frames.json, elements.json, audio.json
-
-## Decisions
-- Only the bottom MG panel is recreated. 10 sections as in BREAKDOWN.md.
-- Waiting on Sarath: content (same art-world concept vs his topic) and scope (S1-S2 test first recommended).
-- Flow: no browser tools in the cloud session; generation must run on Sarath's Mac (flowgen.py + ~/.secrets/gemini_key) via Remote Control.
-
-## Next step
-Get Sarath's content/scope answer, then write FLOW_PROMPTS.md for S1-S2 and generate on the Mac.
-- 19:43Z breakdown + reference crop added; waiting on content/scope decision
+When Flow works: on the Mac run flow_jobs/circe-artworld: flowgen.py jobs_a.json, pick s2_hands_fresco, flowgen.py jobs_b.json; copy chosen *_opt1.png into assets/flow/, re-run build/render_s1s2.py, side-by-side vs ref f0-119.
+- 19:49Z S1-S2 stand-in build + Flow prompts; blocked on Gemini key / Flow sign-in
