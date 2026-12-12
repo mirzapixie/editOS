@@ -13,17 +13,47 @@ PAPER=(241,240,236); INK=(18,17,16)
 
 import numpy as np
 def unsparkle(im):
-    """remove the Flow/Gemini sparkle: find the brightest local-contrast blob in the bottom-right, fill an astroid
-    around it with the texture from 2.6 radii to the left, feathered"""
-    w,h=im.size; g=np.asarray(im.convert('L')).astype(np.float32)
-    x0,x1,y0,y1=int(w*.78),int(w*.97),int(h*.66),int(h*.95)
-    reg=Image.fromarray(g[y0:y1,x0:x1].astype(np.uint8))
-    d=np.asarray(reg.filter(ImageFilter.GaussianBlur(w*.008))).astype(np.float32)-np.asarray(reg.filter(ImageFilter.GaussianBlur(w*.04))).astype(np.float32)
-    yy,xx=np.unravel_index(np.argmax(d),d.shape); cx,cy=x0+xx,y0+yy; R=w*0.05
-    Y,X=np.mgrid[0:h,0:w]; m=((np.abs(X-cx)**.75+np.abs(Y-cy)**.75)<=R**.75).astype(np.uint8)*255
-    m=Image.fromarray(m).filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(R*.08))
-    src=ImageChops.offset(im,int(R*2.6),0)
-    return Image.composite(src,im,m)
+    """remove the Flow/Gemini sparkle. Measured on the 2560x1440 Flow stills: a 4-point star, astroid |x|^.7+|y|^.7<=R^.7,
+    R=48px, centre 193+48 px in from the right and bottom edges (scales with width).
+    1) detect: search +-0.25%w around the expected spot (inside-minus-ring luma contrast); else keep the expected spot.
+    2) fill: try source offsets in 7 directions at 2..4 radii, score by ring match (RGB SSD + variance mismatch),
+       copy the best with the ring mean-colour shift, feathered."""
+    w,h=im.size; s=w/2560.0; R=48*s; P=.7
+    a=np.asarray(im.convert('RGB')).astype(np.float32); g=a.mean(2)
+    ex,ey=w-(193+48)*s+.5*s, h-(193+48)*s+.5*s
+    r=int(R*1.6); yy,xx=np.mgrid[-r:r+1,-r:r+1]
+    star=(np.abs(xx)**P+np.abs(yy)**P)<=R**P; ring0=((np.abs(xx)**P+np.abs(yy)**P)<=(R*1.35)**P)&~star
+    best=(-1e9,ex,ey); sr=max(2,int(.0025*w))
+    for cy in range(int(ey)-sr,int(ey)+sr+1):
+        for cx in range(int(ex)-sr,int(ex)+sr+1):
+            win=g[cy-r:cy+r+1,cx-r:cx+r+1]
+            if win.shape!=star.shape: continue
+            sc=win[star].mean()-win[ring0].mean()
+            if sc>best[0]: best=(sc,cx,cy)
+    cx,cy=(best[1],best[2]) if best[0]>4 else (int(round(ex)),int(round(ey)))
+    rr=int(R*1.9); Y,X=np.mgrid[-rr:rr+1,-rr:rr+1]; dd=np.abs(X)**P+np.abs(Y)**P
+    m=Image.fromarray(((dd<=R**P)*255).astype(np.uint8)).filter(ImageFilter.MaxFilter(2*int(4*s)+1)) \
+        .filter(ImageFilter.GaussianBlur(3*s))
+    m=np.asarray(m).astype(np.float32)/255.
+    hard=m>0.02; ring=(np.asarray(Image.fromarray((hard*255).astype(np.uint8)).filter(ImageFilter.MaxFilter(2*int(14*s)+1)))>0)&~hard
+    def patch(x,y):
+        if x-rr<0 or y-rr<0 or x+rr+1>w or y+rr+1>h: return None
+        return a[y-rr:y+rr+1,x-rr:x+rr+1]
+    tgt=patch(cx,cy)
+    if tgt is None: return im
+    tr=tgt[ring]; cands=[]
+    for ux,uy in ((-1,0),(0,-1),(-.7,-.7),(-.7,.7),(.7,-.7),(1,0),(0,1)):
+        for k in (2,2.5,3,3.5,4):
+            sx,sy=int(round(cx+ux*k*R)),int(round(cy+uy*k*R)); src=patch(sx,sy)
+            if src is None: continue
+            if abs(sx-cx)<2*R and abs(sy-cy)<2*R: continue
+            sr_=src[ring]; sc=((sr_-tr)**2).mean()+3*((sr_.std(0)-tr.std(0))**2).sum()
+            cands.append((sc,src))
+    if not cands: return im
+    sc,src=min(cands,key=lambda c:c[0])
+    fill=np.clip(src+(tr.mean(0)-src[ring].mean(0)),0,255)
+    out=a.copy(); out[cy-rr:cy+rr+1,cx-rr:cx+rr+1]=tgt*(1-m[...,None])+fill*m[...,None]
+    return Image.fromarray(out.round().astype(np.uint8))
 
 def img(name, tint=(180,160,130)):
     for ext in ('.jpg','.png'):

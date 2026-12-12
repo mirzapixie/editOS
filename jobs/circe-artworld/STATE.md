@@ -27,7 +27,9 @@ recreate / new palette: art-world (AI painting music video)
   They carry the Gemini sparkle; render_s1s2.py removes it on load (unsparkle).
 - Renderer also on mirzapixie/editing-director branch claude/project-thread-m2kp3u: jobs/circe-artworld/build/run_mac.sh renders on the Mac.
 
+## Done (2)
+- S1-S2 v1 rendered on the Mac: editing-director-git/jobs/circe-artworld/renders/s1s2_vs_reference_v1.mp4; sparkle removal measured and fixed.
+
 ## Next step
-On the Mac: bash editing-director-git/jobs/circe-artworld/build/run_mac.sh flow_jobs/circe-artworld/jpg_2560 <python> <ffmpeg>,
-check renders/s1s2_vs_reference_sheet_v1.jpg, send Sarath s1s2_vs_reference_v1.mp4.
-- 20:53Z Flow stills made (kept on Mac); unsparkle + Mac render script
+Sarath reviews S1-S2 side-by-side; on OK, write S3-S4 Flow prompts (still-life, eye slit, barrage, 3D title, piano) and build.
+- 20:59Z S1-S2 v1 rendered on Mac, sparkle fixed; waiting on Sarath review
