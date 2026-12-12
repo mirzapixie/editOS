@@ -11,9 +11,24 @@ A=os.path.join(a.job,'assets/flow')
 os.makedirs(a.out,exist_ok=True)
 PAPER=(241,240,236); INK=(18,17,16)
 
+import numpy as np
+def unsparkle(im):
+    """remove the Flow/Gemini sparkle: find the brightest local-contrast blob in the bottom-right, fill an astroid
+    around it with the texture from 2.6 radii to the left, feathered"""
+    w,h=im.size; g=np.asarray(im.convert('L')).astype(np.float32)
+    x0,x1,y0,y1=int(w*.78),int(w*.97),int(h*.66),int(h*.95)
+    reg=Image.fromarray(g[y0:y1,x0:x1].astype(np.uint8))
+    d=np.asarray(reg.filter(ImageFilter.GaussianBlur(w*.008))).astype(np.float32)-np.asarray(reg.filter(ImageFilter.GaussianBlur(w*.04))).astype(np.float32)
+    yy,xx=np.unravel_index(np.argmax(d),d.shape); cx,cy=x0+xx,y0+yy; R=w*0.05
+    Y,X=np.mgrid[0:h,0:w]; m=((np.abs(X-cx)**.75+np.abs(Y-cy)**.75)<=R**.75).astype(np.uint8)*255
+    m=Image.fromarray(m).filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(R*.08))
+    src=ImageChops.offset(im,int(R*2.6),0)
+    return Image.composite(src,im,m)
+
 def img(name, tint=(180,160,130)):
-    p=os.path.join(A,name+'.png')
-    if os.path.exists(p): return Image.open(p).convert('RGB')
+    for ext in ('.jpg','.png'):
+        p=os.path.join(A,name+ext)
+        if os.path.exists(p): return unsparkle(Image.open(p).convert('RGB'))
     im=Image.new('RGB',(1920,1080),tint); d=ImageDraw.Draw(im)   # stand-in until Flow output arrives
     for i in range(0,1080,6): d.line([(0,i),(1920,i)],fill=tuple(max(0,c-int(30*i/1080)) for c in tint))
     d.text((40,40),'STAND-IN '+name,fill=(0,0,0)); return im

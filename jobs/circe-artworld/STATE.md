@@ -21,9 +21,13 @@ recreate / new palette: art-world (AI painting music video)
 ## Done
 - renders/s1s2_standin_v1.mp4 (stand-in images for S2).
 
-## Blocker
-- Mac has no ~/.secrets/gemini_key and Flow in the app browser is signed out. Sarath to add the key or sign in.
+## Assets
+- 24 Flow S2 stills (Nano Banana, Flow account jamesvoguexx, project "Dec 13 - 01:55"): on the Mac in
+  /Users/mirzathaj/editing/flow_jobs/circe-artworld/out (2720x1530 PNG) and jpg_2560/. Sarath chose NOT to push them to GitHub.
+  They carry the Gemini sparkle; render_s1s2.py removes it on load (unsparkle).
+- Renderer also on mirzapixie/editing-director branch claude/project-thread-m2kp3u: jobs/circe-artworld/build/run_mac.sh renders on the Mac.
 
 ## Next step
-When Flow works: on the Mac run flow_jobs/circe-artworld: flowgen.py jobs_a.json, pick s2_hands_fresco, flowgen.py jobs_b.json; copy chosen *_opt1.png into assets/flow/, re-run build/render_s1s2.py, side-by-side vs ref f0-119.
-- 19:49Z S1-S2 stand-in build + Flow prompts; blocked on Gemini key / Flow sign-in
+On the Mac: bash editing-director-git/jobs/circe-artworld/build/run_mac.sh flow_jobs/circe-artworld/jpg_2560 <python> <ffmpeg>,
+check renders/s1s2_vs_reference_sheet_v1.jpg, send Sarath s1s2_vs_reference_v1.mp4.
+- 20:53Z Flow stills made (kept on Mac); unsparkle + Mac render script
