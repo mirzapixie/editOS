@@ -35,3 +35,15 @@ Recreate: Jobs 'passion' kinetic-caption edit, 1:1 square reference → 1080x192
 - 14:03Z reference decoded, 10-section breakdown
 - 14:23Z render engine build.py written and tested on placeholders
 - 14:25Z handed render to Mac
+
+
+## invideo build (2026-12-12)
+- Project: https://invideo.io/@kansei-763123/jobs-passion-reel-recreate , timeline seq-2.1 (edit), export card seq-3.1.
+- build v4 (invideo/build.ts + inputs.json) + glow patch v5 (blurred radial ellipses) + hard/quit 118px patch v6.
+- Compare fixes: Oftentimes caption added f375, love (not loved), didn't f574, Who f648, hands mblur only f439-443, glows soft.
+- Ref has NO grain (flat card std 0), so no grain overlay. Ref has a music bed; ours has none (no source).
+- Known source limits: D5 close-ups tighter than ref (Pinterest clip is cropped), B-roll subjects differ.
+
+## Next step
+Send Sarath the export link; on feedback patch single segments in invideo (run_script on seq-2.1). Optional: add a music bed.
+- 15:07Z invideo v4-v6 compare fixes, export started
