@@ -27,3 +27,17 @@ recreate / new palette: art-world (AI painting music video)
 
 ## Log
 - 19:42Z started
+
+
+## Inputs
+- ref/source_full.mp4 (WhatsApp 9:16 reaction clip), ref/source.mp4 = MG panel crop 476x270 (y424-694), 1083 f, 29.97 (24 fps source)
+- director/BREAKDOWN.md + timings/S01-S10.md (one row per frame), frames.json, elements.json, audio.json
+
+## Decisions
+- Only the bottom MG panel is recreated. 10 sections as in BREAKDOWN.md.
+- Waiting on Sarath: content (same art-world concept vs his topic) and scope (S1-S2 test first recommended).
+- Flow: no browser tools in the cloud session; generation must run on Sarath's Mac (flowgen.py + ~/.secrets/gemini_key) via Remote Control.
+
+## Next step
+Get Sarath's content/scope answer, then write FLOW_PROMPTS.md for S1-S2 and generate on the Mac.
+- 19:43Z breakdown + reference crop added; waiting on content/scope decision
