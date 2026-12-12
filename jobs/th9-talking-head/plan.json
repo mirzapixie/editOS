@@ -1,0 +1,175 @@
+{
+ "topic": "editOS editor skill (v2: SaaS chat B-roll, Sarath's plan 12 Dec)",
+ "end": 59.9,
+ "captions": [
+  [
+   30.97,
+   31.45,
+   "pauses,"
+  ],
+  [
+   31.45,
+   32.11,
+   "bad takes,"
+  ],
+  [
+   32.11,
+   32.82,
+   "dead space,"
+  ],
+  [
+   32.82,
+   33.6,
+   "all cleared."
+  ],
+  [
+   33.6,
+   34.3,
+   "then it opens"
+  ],
+  [
+   36.95,
+   37.15,
+   "any part"
+  ],
+  [
+   37.15,
+   37.5,
+   "you don't like?"
+  ],
+  [
+   37.53,
+   38.34,
+   "just"
+  ],
+  [
+   38.34,
+   39.95,
+   "circle it"
+  ],
+  [
+   40.0,
+   40.55,
+   "and"
+  ],
+  [
+   40.55,
+   42.2,
+   "add a note."
+  ],
+  [
+   48.9,
+   49.33,
+   "now,"
+  ],
+  [
+   49.33,
+   50.69,
+   "after all this,"
+  ],
+  [
+   50.69,
+   52.05,
+   "if you like it,"
+  ],
+  [
+   52.05,
+   52.73,
+   "render."
+  ],
+  [
+   52.73,
+   53.5,
+   "finally,"
+  ],
+  [
+   53.5,
+   54.1,
+   "export"
+  ],
+  [
+   54.1,
+   54.95,
+   "and send."
+  ]
+ ],
+ "beats": [
+  {
+   "m": "hook",
+   "at": 0,
+   "w": {
+    "your": "Editing",
+    "skill": "with Claude?",
+    "is1": "every",
+    "becoming": "edit burns",
+    "irrelevant": "tokens."
+   }
+  },
+  {
+   "m": "focus",
+   "at": 3.5,
+   "w": {
+    "is2": "one",
+    "matters": "text change"
+   }
+  },
+  {
+   "m": "page",
+   "at": 5.86,
+   "w": {
+    "thats": "That’s why",
+    "why": "I built this",
+    "list": [
+     "editor",
+     "skill",
+     "for Claude"
+    ],
+    "card1": "cards/c1.jpg"
+   }
+  },
+  {
+   "m": "promise",
+   "at": 9.2,
+   "w": {
+    "crystal": "One",
+    "clear": "prompt",
+    "card2": "cards/c7.jpg"
+   }
+  },
+  {
+   "m": "object",
+   "at": 11.32,
+   "w": {
+    "object": "cards/hand_phone.png"
+   }
+  },
+  {
+   "m": "captions",
+   "at": 13.6
+  },
+  {
+   "m": "stack",
+   "at": 55.05,
+   "w": {
+    "stack1": [
+     "want",
+     "this",
+     "skill?",
+     "comment",
+     "below."
+    ]
+   }
+  },
+  {
+   "m": "cta",
+   "at": 57.6,
+   "w": {
+    "stack2": [
+     "50% off this week",
+     "editOS",
+     "skill."
+    ]
+   }
+  }
+ ]
+}

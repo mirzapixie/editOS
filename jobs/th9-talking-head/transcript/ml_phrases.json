@@ -1,0 +1,68 @@
+[
+ {
+  "a": 0.18,
+  "b": 5.14,
+  "transcribe": "You are making a video with code. We don't know how many tokens are wasted just by changing one text.",
+  "translate": "Are you making videos using cloud? We don't know how many tokens are wasted just by changing a text."
+ },
+ {
+  "a": 5.86,
+  "b": 10.85,
+  "transcribe": "That's why I built this editor skill. You can easily install this with a single prompt.",
+  "translate": "That's why I built this editor skill. You can easily install this with a single prompt."
+ },
+ {
+  "a": 11.32,
+  "b": 16.77,
+  "transcribe": "वरी वीडियो विडित्यीयान आविशामाट वाला स्किल्स इतः गन्ने इन्स्टलेयें। अधिका आईदिन्ट निंगका रफरेंसिन आईटे 3 वीडियोस विडियोस विडियोस विडियोस विडियो",
+  "translate": "This will install the skills required to make a video. After that, you will be given 3 videos as a reference."
+ },
+ {
+  "a": 17.49,
+  "b": 20.3,
+  "transcribe": "If you like everything, you can write three references and...",
+  "translate": "If you like everything, you can make three references and..."
+ },
+ {
+  "a": 21.29,
+  "b": 26.57,
+  "transcribe": "This is a review of your brand guidelines. I have also created a rule book for each brand.",
+  "translate": "This is a review of your brand guidelines. Create a rule book for each brand."
+ },
+ {
+  "a": 26.63,
+  "b": 30.31,
+  "transcribe": "If you approve the branch sheet, you will be sent a raw footage.",
+  "translate": "Once you approve the brand sheet, you will be sent a raw footage."
+ },
+ {
+  "a": 30.97,
+  "b": 37.33,
+  "transcribe": "Your pauses, bad texts and dead space will be cleared. After that, the video will be uploaded to the previous video. Any part that you don't like.",
+  "translate": "I will clear all your pauses, bad texts, and dead space. After that, I will open the video directly to the previous video. Any part that you don't like."
+ },
+ {
+  "a": 37.53,
+  "b": 42.16,
+  "transcribe": "Just circle it and add a note.",
+  "translate": "Just circle it and add a note."
+ },
+ {
+  "a": 42.26,
+  "b": 48.39,
+  "transcribe": "When you edit a video, you don't use the token of rendering a whole video. Instead, this is played in the preview studio.",
+  "translate": "When you edit a video, you don't use the token of rendering a whole video. Instead, this is played in the preview studio."
+ },
+ {
+  "a": 48.83,
+  "b": 54.96,
+  "transcribe": "इनि इदे इल्लां कजिँँँ निम्नकी इष्टपट्टाल मात्रम् रेंडर अन्नु वरैगुटा । । । ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥ ॥",
+  "translate": "Now, after all this, if you like it, you can render it. Finally, you can export it and send it."
+ },
+ {
+  "a": 55.05,
+  "b": 59.55,
+  "transcribe": "If you need this skill, please comment in the comment section below. This week alone, it has a 50% chance.",
+  "translate": "If you want this skill, do not comment that you are an editor. This week alone, it has a 50% chance."
+ }
+]

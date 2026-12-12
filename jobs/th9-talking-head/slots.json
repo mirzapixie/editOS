@@ -1,0 +1,191 @@
+{
+ "slots": {
+  "copy": {
+   "timeline": [
+    {
+     "m": "hook",
+     "a": 0,
+     "b": 104,
+     "w": {
+      "your": "Editing",
+      "skill": "with Claude?",
+      "is1": "every",
+      "becoming": "edit burns",
+      "irrelevant": "tokens."
+     }
+    },
+    {
+     "m": "focus",
+     "a": 105,
+     "b": 175,
+     "w": {
+      "is2": "one",
+      "matters": "text change"
+     }
+    },
+    {
+     "m": "page",
+     "a": 176,
+     "b": 275,
+     "w": {
+      "thats": "That’s why",
+      "why": "I built this",
+      "list": [
+       "editor",
+       "skill",
+       "for Claude"
+      ],
+      "card1": "job:cards/c1.jpg"
+     }
+    },
+    {
+     "m": "promise",
+     "a": 276,
+     "b": 339,
+     "w": {
+      "crystal": "One",
+      "clear": "prompt",
+      "card2": "job:cards/c7.jpg"
+     }
+    },
+    {
+     "m": "object",
+     "a": 340,
+     "b": 407,
+     "w": {
+      "object": "job:cards/hand_phone.png"
+     }
+    },
+    {
+     "m": "captions",
+     "a": 408,
+     "b": 1651
+    },
+    {
+     "m": "stack",
+     "a": 1652,
+     "b": 1727,
+     "w": {
+      "stack1": [
+       "want",
+       "this",
+       "skill?",
+       "comment",
+       "below."
+      ]
+     }
+    },
+    {
+     "m": "cta",
+     "a": 1728,
+     "b": 1796,
+     "w": {
+      "stack2": [
+       "50% off this week",
+       "editOS",
+       "skill."
+      ]
+     }
+    }
+   ],
+   "captions": [
+    [
+     929,
+     944,
+     "pauses,"
+    ],
+    [
+     944,
+     963,
+     "bad takes,"
+    ],
+    [
+     963,
+     985,
+     "dead space,"
+    ],
+    [
+     985,
+     1008,
+     "all cleared."
+    ],
+    [
+     1008,
+     1029,
+     "then it opens"
+    ],
+    [
+     1108,
+     1114,
+     "any part"
+    ],
+    [
+     1114,
+     1125,
+     "you don't like?"
+    ],
+    [
+     1126,
+     1150,
+     "just"
+    ],
+    [
+     1150,
+     1198,
+     "circle it"
+    ],
+    [
+     1200,
+     1216,
+     "and"
+    ],
+    [
+     1216,
+     1266,
+     "add a note."
+    ],
+    [
+     1467,
+     1480,
+     "now,"
+    ],
+    [
+     1480,
+     1521,
+     "after all this,"
+    ],
+    [
+     1521,
+     1562,
+     "if you like it,"
+    ],
+    [
+     1562,
+     1582,
+     "render."
+    ],
+    [
+     1582,
+     1605,
+     "finally,"
+    ],
+    [
+     1605,
+     1623,
+     "export"
+    ],
+    [
+     1623,
+     1648,
+     "and send."
+    ]
+   ],
+   "clip_offset": 0
+  },
+  "assets": {
+   "footage": "job:footage.webm",
+   "heads": "job:heads.json"
+  }
+ },
+ "audio": "audio_v2.m4a"
+}

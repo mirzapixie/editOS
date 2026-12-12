@@ -1,0 +1,154 @@
+{
+ "kit": "talking-head-kit",
+ "version": "1.0",
+ "id": "talking-head-edit-9",
+ "name": "Talking head edit palette 9: Skill Pivot",
+ "tagline": "Skill Pivot: letter-by-letter yellow words, a teal 3D arrow, a face box, light-burn transitions into a white typographic page that whip-rotates, then one-word captions.",
+ "use": "16.7 s 'your skill is becoming irrelevant' reel: hook words on the presenter, a turn with a face box, a white typographic page (who you help, a promise), proof with a hand placing a pawn, one-word captions, a stacked payoff. 9:16 (default: the Sarath blue-room avatar).",
+ "source": "Recreated frame for frame from Instagram reel DNBVlSssJ5n (16.7 s, 501 frames). Camera measured on every frame with rotation (jobs/reel-dnbvlsssj5n/tools/dn_track.py).",
+ "status": "v1 product, for review",
+ "stage": "stage.html",
+ "format": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frames": 501,
+  "duration": 16.7,
+  "aspect": "9:16"
+ },
+ "renderArgs": {
+  "final": [],
+  "preview": []
+ },
+ "audio": "audio.m4a",
+ "preview": "preview.mp4",
+ "poster": "poster.jpg",
+ "final": "final_renders/talking-head-edit-palette-9_sarath.mp4",
+ "look": {
+  "world": "Room mode: Sarath's own blue-room clip, his own colour, bigger than the reference presenter (head ~420 px at camera 1.0 in sections 1-5, ~560 in 9-10). Words sit on his chest in front of him like the reference. Sections 6-8 are a white page with video cards.",
+  "fonts": [
+   "Inter 800 / 900, tight (-0.06 to -0.075 em) for every headline and caption",
+   "Outfit 250 for the thin list"
+  ],
+  "colours": {
+   "yellow gradient": "#fde026 > #ffc101 > #f7a12d",
+   "teal (accent)": "#07feda",
+   "caption ink": "#f4f6f8 (slot ink; reference #1b3a45 on a white shirt)",
+   "page": "#ffffff",
+   "page ink": "#000000",
+   "burn": "#ffffe1 / #ffe15a / #ffa000 / #ff5a00"
+  },
+  "motion": "Camera measured on every reference frame with rotation (punch-outs 1.58x and 1.61x, page push 0.69x to 1.05x, 85-degree whip-rotate, whip pan, push-in, jump cuts at f64, f370, f403, f466), sub-frame motion blur on fast moves. Letters type in one by one with a grey ghost, blur and a small drop; the teal arrow darts, hovers and dives with a smear; face box with grey-out; light-burn transitions.",
+  "textures": "Fine grain and a lens vignette on the presenter, none on the white page; card drop shadows; halftone wipe into the first card; additive light-burn strokes.",
+  "sound": "New designed SFX (no voice): tools/sfx_talking_head_9.py, every hit on the frame of its cause."
+ },
+ "slots": {
+  "copy": [
+   "timeline (beats: m, a, b, w)",
+   "captions ([start, end, text] frames)",
+   "base (default words)",
+   "clip_offset",
+   "ink",
+   "ink_blend"
+  ],
+  "colors": [
+   "accent"
+  ],
+  "assets": [
+   "footage (720x1280 clip)",
+   "heads (heads.json)",
+   "card1/card2/object (per beat in w)"
+  ]
+ },
+ "knownGaps": [
+  "The reference presenter is full body, seated on the floor of a white studio. By Sarath's choice he stays in his own room (room mode), big, at his desk; his gestures are his own (open hands, a raised hand), not the reference's thumbs-up and knee moves.",
+  "The room beyond the clip's edges is a clean plate of the same room, stretched and blurred; at the widest pull-out (0.56x) the edges read as a soft dark vignette, not real room.",
+  "The reference has a pixel mosaic on the face. It is off by default so the avatar is visible (face_mosaic: 1 turns it on).",
+  "The end card shows 'editOS works' (Sarath 2026-12-06) instead of the reference creator's name.",
+  "Fonts: Space Grotesk drawn as a bitmap, close to but not the same as the reference pixel grotesk.",
+  "Words do not move the timing; long words get wider. The soundtrack is the reference SFX, so a voice-over would need its own cut.",
+  "Studio mode: the cut-out is waist-up (desk clip), so the body fades out at the bottom instead of the reference's full seated body."
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "name": "Punch-out, 'Your Skill' types",
+   "from": 0,
+   "to": 27
+  },
+  {
+   "id": "s2",
+   "name": "Arrow darts in, 'is becomming', Skill to Irrelevant",
+   "from": 28,
+   "to": 63
+  },
+  {
+   "id": "s3",
+   "name": "Reframe, arrow top right",
+   "from": 64,
+   "to": 87
+  },
+  {
+   "id": "s4",
+   "name": "Arrow dives, face box, grey-out, 'is what matters'",
+   "from": 88,
+   "to": 103
+  },
+  {
+   "id": "s5",
+   "name": "Light-burn to white",
+   "from": 104,
+   "to": 112
+  },
+  {
+   "id": "s6",
+   "name": "White page: That's why I help, card, line, list",
+   "from": 113,
+   "to": 187
+  },
+  {
+   "id": "s7",
+   "name": "Whip-rotate into Crystal Clear",
+   "from": 188,
+   "to": 235
+  },
+  {
+   "id": "s8",
+   "name": "Whip pan, brush stroke, hand places a pawn, streak burn",
+   "from": 236,
+   "to": 293
+  },
+  {
+   "id": "s9",
+   "name": "Presenter, one-word captions",
+   "from": 294,
+   "to": 383
+  },
+  {
+   "id": "s10",
+   "name": "Stacked words, captions, end stack",
+   "from": 384,
+   "to": 500
+  }
+ ],
+ "product": {
+  "how": "skills/skill-pivot/SKILL.md: intake (topic, one continuous talking clip, two card photos, the metaphor object), topic research, beat-sheet script, storyboard for approval, render, cut check.",
+  "modules": {
+   "presenter": [
+    "hook",
+    "focus",
+    "captions",
+    "stack",
+    "cta"
+   ],
+   "page (one act, in order)": [
+    "page",
+    "promise",
+    "object"
+   ]
+  },
+  "no_hard_cuts": "presenter->page light-burn, page->presenter light streak + punch-out, page->page whip-rotate / whip-pan, presenter->presenter glide-punch; checked by tools/th9/cutcheck.py",
+  "tools": "tools/th9: prep.py, heads.py, transcribe.py, timeline.py, sfx.py, storyboard.py, cutcheck.py, model.py",
+  "any_length": "the timeline can run any length: moves play at the reference speed, holds stretch; acts repeat"
+ }
+}
