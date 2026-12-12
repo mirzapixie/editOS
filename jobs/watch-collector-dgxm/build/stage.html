@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// DgxmPL6obFi style on Sarath's watch footage. Frame = pure function of F (30 fps, drawn on twos).
+const C = document.getElementById('c'), X = C.getContext('2d');
+const W = 1920, H = 1080, BAR = 105;                       // letterbox: active y 105-975 (2.2:1, as the reference)
+const RED = '#FA544C', BOX = '#FA6A62', SAL = '#F4807A', WBG = '#FAFAFA', BLK = '#040404', INK = '#151515';
+const FONT = '"Inter Display", "Inter", sans-serif';
+const T = s => Math.round(s * 30);                          // seconds -> frame
+const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const eo = p => 1 - Math.pow(1 - cl(p), 3);
+const eio = p => { p = cl(p); return p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; };
+const lerp = (a, b, p) => a + (b - a) * p;
+
+// ---------- footage ----------
+const cache = new Map();
+function img(f) {
+  f = Math.max(0, Math.min(1058, f));
+  if (!cache.has(f)) { const im = new Image(); im.src = `ff/${String(f + 1).padStart(4, '0')}.jpg`; cache.set(f, im.decode().then(() => im)); }
+  return cache.get(f);
+}
+let FRAME = null;
+// measured camera: quarters = scale ratio per quarter of the shot (cam_track on the reference); returns scale at p
+function prof(q, p) {
+  const k = [1]; for (const r of q) k.push(k[k.length - 1] * r);
+  const x = cl(p) * 4, i = Math.min(3, Math.floor(x)); return lerp(k[i], k[i + 1], x - i);
+}
+function foot(z, cx, cy, filter, dst) {        // source point (cx,cy) to the centre of dst, scaled z
+  const d = dst || [0, 0, W, H];
+  X.save(); X.beginPath(); X.rect(d[0], d[1], d[2], d[3]); X.clip();
+  if (filter) X.filter = filter;
+  const ox = d[0] + d[2] / 2, oy = d[1] + d[3] / 2;
+  z = Math.max(z, d[2] / 1920, d[3] / 1080);            // never show past the plate
+  cx = cl(cx, d[2] / (2 * z), 1920 - d[2] / (2 * z)); cy = cl(cy, d[3] / (2 * z), 1080 - d[3] / (2 * z));
+  X.drawImage(FRAME, ox - cx * z, oy - cy * z, 1920 * z, 1080 * z);
+  if (!dst) grade(filter);
+  X.restore();
+}
+// reference look: darker, red-warm room, vignette (footage sections only)
+function grade(filter) {
+  if (filter && filter.includes('grayscale')) return;
+  const inv = filter && filter.includes('invert');
+  X.filter = 'none'; X.globalCompositeOperation = 'soft-light'; X.fillStyle = inv ? 'rgba(60,200,210,.35)' : 'rgba(150,25,20,.42)'; X.fillRect(0, 0, W, H);
+  X.globalCompositeOperation = 'multiply'; X.fillStyle = inv ? 'rgb(235,250,250)' : 'rgb(205,190,188)'; X.fillRect(0, 0, W, H);
+  X.globalCompositeOperation = 'source-over';
+  if (!inv) { const v = X.createRadialGradient(W * .55, H * .45, 300, W * .55, H * .45, 1150); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.6)'); X.fillStyle = v; X.fillRect(0, 0, W, H); }
+}
+function fill(c) { X.fillStyle = c; X.fillRect(0, 0, W, H); }
+function bars() { X.fillStyle = '#000'; X.fillRect(0, 0, W, BAR); X.fillRect(0, H - BAR, W, BAR); }
+
+// ---------- type ----------
+function font(sz, wt) { X.font = `${wt} ${sz}px ${FONT}`; X.letterSpacing = `${(-0.035 * sz).toFixed(1)}px`; }
+// words: [[text, frame], ...] laid out on one line; each word blurs/fades/rises in over 6 frames
+function line(F, ws, x, y, sz, wt, col, align = 'left', o = {}) {
+  font(sz, wt);
+  const sp = X.measureText(' ').width, wid = ws.map(w => X.measureText(w[0]).width);
+  const tot = wid.reduce((a, b) => a + b, 0) + sp * (ws.length - 1);
+  let px = align === 'center' ? x - tot / 2 : align === 'right' ? x - tot : x;
+  ws.forEach((w, i) => {
+    const p = (F - w[1]) / (o.dur || 6);
+    if (p >= 0) {
+      const e = eo(p);
+      X.save(); X.globalAlpha = (o.alpha ?? 1) * e;
+      if (e < 1) X.filter = `blur(${((1 - e) * (o.blur || 9)).toFixed(1)}px)`;
+      if (o.glow) { X.shadowColor = o.glow; X.shadowBlur = sz * .45; }
+      X.fillStyle = w[2] || col; X.textBaseline = 'alphabetic';
+      X.fillText(w[0], px, y + (1 - e) * sz * .28);
+      if (o.glow) X.fillText(w[0], px, y + (1 - e) * sz * .28);
+      X.restore();
+    }
+    px += wid[i] + sp;
+  });
+  return tot;
+}
+// red box that opens from a sliver, then the word types in letter by letter (box grows with the word)
+function boxed(F, text, f0, x, y, sz, o = {}) {
+  if (F < f0) return;
+  font(sz, 700);
+  const lpf = o.lpf || .5, n = Math.min(text.length, Math.floor((F - f0 - 2) * lpf) + 1);
+  const shown = F - f0 < 2 ? '' : text.slice(0, Math.max(0, n));
+  const pad = sz * .16, full = X.measureText(text).width;
+  let w = o.grow === false ? full * eo((F - f0) / 5) : Math.max(sz * .25, X.measureText(shown).width);
+  const h = sz * 1.0, bx = o.align === 'center' ? x - (w + 2 * pad) / 2 : o.align === 'right' ? x - w - 2 * pad : x;
+  X.fillStyle = o.col || BOX; X.fillRect(bx, y - h * .82, w + 2 * pad, h);
+  X.fillStyle = o.ink || '#fff'; X.fillText(shown, bx + pad, y);
+}
+function scramble(F, text, f0, perStep = 2, steps = 4) {
+  const k = Math.floor((F - f0) / perStep); if (k >= steps) return text;
+  const G = 'X2;YR/CS#%7&?KQ';
+  return [...text].map((ch, i) => ch === ' ' ? ' ' : (k + i) % 3 === 0 && k > 1 ? ch : G[(i * 7 + k * 5 + text.length) % G.length]).join('');
+}
+function quote(F, f0, x, y, sz) {                       // big white quote marks (reference S3)
+  if (F < f0) return; X.save(); X.globalAlpha = eo((F - f0) / 4); font(sz, 800); X.fillStyle = '#fff';
+  X.fillText('“', x, y); X.restore();
+}
+
+// ---------- the 10 sections (frame numbers = footage time; words from Whisper) ----------
+const S = {};
+function inv(F, a, b) { return F >= a && F <= b; }
+
+function draw(F) {
+  // ===== S1 hook 0-69: front close, text left, drift (ref f0-31 quarters) =====
+  if (F < 68) {
+    const p = F / 68, z = 1.32 * prof([1.0089, .9928, .9958, 1.0025], p);
+    fill('#000'); foot(z, 700 + lerp(-40, 40, eo(p)), 480 - lerp(0, 15, p));
+    line(F, [["I", T(0)], ["don't", T(.26)], ["go", T(.40)], ["anywhere", T(.56)]], 180, 470, 40, 400, '#fff');
+    line(F, [["without", T(1.14)], ["a", T(1.54)], ["watch", T(1.76)]], 176, 560, 96, 700, '#fff', 'left', { glow: 'rgba(250,84,76,.0)' });
+    bars(); return;
+  }
+  if (F < 70) {                                          // f68 invert flash, f69 black (ref f32-34)
+    if (F === 68) { fill('#000'); foot(1.32, 740, 465); line(999, [["I", 0], ["don't", 0], ["go", 0], ["anywhere", 0]], 180, 470, 40, 400, '#fff'); line(999, [["without", 0], ["a", 0], ["watch", 0]], 176, 560, 96, 700, '#fff'); X.save(); X.globalCompositeOperation = 'difference'; fill('#fff'); X.restore(); }
+    else fill('#000');
+    bars(); return;
+  }
+  // ===== S2 white card, quoted brush-off style, 70-196 =====
+  if (F < 197) {
+    fill(WBG);
+    const q1 = F < 150, f0 = q1 ? 70 : 150, f1 = q1 ? 146 : 197, z = lerp(1, 1.11, (F - f0) / (f1 - f0));
+    X.save(); X.translate(960, 540); X.scale(z, z); X.translate(-960, -540);
+    if (q1) {
+      line(F, [["“Even", T(2.38)], ["if", T(2.58)], ["I'm", T(2.72)], ["going", T(2.84)], ["abroad", T(3.0)]], 960, 500, 40, 400, SAL, 'center');
+      line(F, [["literally", T(3.34)], ["a", T(3.9)], ["few", T(4.30)], ["days”", T(4.46)]], 960, 610, 104, 700, SAL, 'center');
+    } else {
+      line(F, [["“I'm", T(5.0)], ["bringing", T(5.10)], ["a", T(5.28)]], 960, 500, 40, 400, SAL, 'center');
+      line(F, [["Watch", T(5.46)], ["Roll”", T(5.66)]], 960, 610, 104, 700, SAL, 'center');
+    }
+    X.restore();
+    if (F >= 146 && F < 150) fill(WBG);                  // card clears between quotes
+    bars();
+    if (F >= 193) {                                      // exit: inverted card (ref f188)
+      X.save(); X.globalCompositeOperation = 'difference'; fill('#fff'); X.restore(); bars();
+    }
+    return;
+  }
+  // ===== S3 side angle, quote marks + red box, 197-269; black hold 270-283 =====
+  if (F < 270) {
+    const p = (F - 197) / 73, z = 1.28 * prof([.974, 1.0006, .9331, .9358], p) / .85;
+    fill('#000');
+    foot(z * .85 * 1.0, 1250, 470, F < 199 ? 'invert(1)' : null);
+    if (F < 199) { bars(); return; }                     // 2 inverted frames of the new shot (ref f189-190)
+    quote(F, 199, 150, 420, 150);
+    line(F, [["Watches", T(6.66)], ["are", T(7.1)], ["something", T(7.18)], ["that", T(7.36)]], 250, 430, 40, 400, '#fff');
+    line(F, [["I've", T(7.54)], ["been", T(7.66)]], 250, 500, 56, 600, '#fff');
+    if (F === T(7.72) - 2) { X.save(); X.globalCompositeOperation = 'difference'; fill('#fff'); X.restore(); } // single invert beat (ref f236)
+    boxed(F, 'Infatuated', T(7.72), 250, 600, 104, { lpf: .55 });
+    line(F, [["with", T(8.32)]], 262, 680, 44, 400, '#fff');
+    bars(); return;
+  }
+  if (F < 284) { fill('#000'); bars(); return; }        // black hold (ref f309-337), "from the"
+  // ===== S4 word cards 284-421 =====
+  if (F < 302) {                                         // white: "from the time" (ref f338)
+    fill(WBG); const z = prof([1.0326, 1.0037, 1.0357, 1.1032], (F - 284) / 18);
+    X.save(); X.translate(960, 540); X.scale(z, z); X.translate(-960, -540);
+    line(F, [["from", 286], ["the", T(9.48)], ["time", T(9.72)], ["I", T(9.86)], ["was", 290]], 960, 560, 48, 400, SAL, 'center');
+    X.restore(); bars(); return;
+  }
+  if (F < 316) {                                         // black: EIGHT with echo trail (ref DEAD f398-405)
+    fill(BLK); const k = F - 302;
+    font(230, 800); X.textAlign = 'center';
+    if (k >= 1 && k <= 7) {
+      const off = lerp(30, 110, k / 7), a = lerp(.85, .25, k / 7);
+      for (const s of [-1, 1]) { X.save(); X.globalAlpha = a; X.fillStyle = '#9A2C27'; X.fillText('EIGHT', 960 + s * off, 620); X.restore(); }
+    }
+    X.fillStyle = RED; const z = k <= 7 ? 1 : 1 + .015 * eo((k - 7) / 6);
+    X.save(); X.translate(960, 540); X.scale(z, z); X.fillText('EIGHT', 0, 80); X.restore(); X.textAlign = 'left';
+    bars(); return;
+  }
+  if (F < 384) {                                         // black cards, one word per card (ref ABOUT A / DECADE / NOW)
+    fill(BLK); X.textAlign = 'center'; font(84, 700); X.fillStyle = '#fff';
+    const w = F < T(10.86) ? 'YEARS OLD' : F < T(11.70) ? 'MY FIRST' : 'TIMEX';
+    const z = 1 + .022 * ((F - 316) / 68); X.save(); X.translate(960, 540); X.scale(z, z); X.fillText(w, 0, 30); X.restore();
+    X.textAlign = 'left'; bars(); return;
+  }
+  if (F < 422) {                                         // white: "£15" red, pulling back (ref THIS WEEK f450-470)
+    fill(WBG); const z = 1.37 * prof([.8594, .8875, .9626, .9921], (F - 384) / 22);
+    X.textAlign = 'center'; font(110, 700); X.fillStyle = RED;
+    X.save(); X.translate(960, 540); X.scale(z, z); X.fillText('£15', 0, 38); X.restore();
+    if (F >= 400) { font(40, 400); X.fillStyle = SAL; X.globalAlpha = eo((F - 400) / 6); X.fillText('saved up for a couple weeks', 960, 690); X.globalAlpha = 1; }
+    X.textAlign = 'left'; bars(); return;
+  }
+  // ===== S5 rounded card on white, 422-550 =====
+  if (F < 551) {
+    fill(WBG);
+    const k = F - 422, pop = k < 7 ? .935 * prof([1, 1.0414, 1, 1.0271], k / 7) / .935 : 1.07;
+    const sq = eio((F - T(16.0)) / 44);                  // squeeze to portrait (ref f522-566)
+    let cw = lerp(1240, 520, sq) * (pop / 1.07), ch = lerp(600, 690, sq) * (pop / 1.07);
+    const cx = 960 - cw / 2, cy = 540 - ch / 2 - 10;
+    X.save(); X.beginPath(); X.roundRect(cx, cy, cw, ch, 44); X.clip();
+    fill('#000'); foot(lerp(.66, 1.02, sq), 930, 470, null, [cx, cy, cw, ch]); X.restore();
+    // lower third types word by word (ref f478-505)
+    font(44, 600);
+    const lt = 'Bought it from Argos in London'.split(' '), lf = [433, 437, T(14.4), T(14.54), T(15.7), T(15.86)];
+    let n = lt.filter((w, i) => F >= lf[i]).length;
+    if (n) { const s = lt.slice(0, n).join(' '), full = X.measureText(lt.join(' ')).width, w = X.measureText(s).width;
+      const lx = 960 - full / 2; X.fillStyle = BOX; X.fillRect(lx - 12, cy + ch - 50, w + 24, 54); X.fillStyle = '#fff'; X.fillText(s, lx, cy + ch - 10); }
+    // side labels (ref RESEARCH / EXACT WORDS)
+    boxed(F, 'AGE 8', T(16.3), 200, 470, 84, { lpf: .45 });
+    line(F, [["my", T(16.6)], ["first", T(16.8)], ["watch", T(17.0)]], 232, 540, 40, 600, INK);
+    boxed(F, 'SAVED UP', T(16.94), 1300, 470, 84, { lpf: .45 });
+    line(F, [["for", T(17.32)], ["a", T(17.44)], ["couple", T(17.60)], ["weeks", T(17.84)]], 1332, 540, 40, 600, INK);
+    bars(); return;
+  }
+  // ===== S6 front, red bar title, invert into the TV scene, 551-663 =====
+  if (F < 592) {
+    const z = 1.2 * prof([1.0098, 1.0192, 1.0936, 1.0238], (F - 551) / 41);
+    fill('#000'); foot(z, 700, 470);
+    line(F, [["And", 551], ["my", T(18.44)], ["watch", T(18.54)], ["collecting", T(18.68)]], 190, 520, 42, 400, '#fff');
+    boxed(F, 'JOURNEY', T(18.96), 186, 620, 90, { lpf: .7, grow: false });
+    bars(); if (F >= 590) { X.save(); X.globalCompositeOperation = 'difference'; fill('#fff'); X.restore(); bars(); }
+    return;
+  }
+  if (F < 664) { tv(F); return; }
+  // ===== S7 side angle: scramble "50+ WATCHES", wide punch, invert, B&W, 664-793 =====
+  if (F < 736) {
+    const z = 1.45 * prof([.9208, .9635, .881, 1.0823], (F - 664) / 72);
+    fill('#000'); foot(z, 1250, 450);
+    line(F, [["So", 664], ["at", T(22.34)], ["this", T(22.5)], ["point", T(22.74)], ["I've", T(23.08)], ["probably", T(23.48)], ["owned", T(24.08)]], 150, 380, 40, 400, '#fff');
+    font(150, 800); X.fillStyle = '#fff';
+    if (F >= T(24.08)) X.fillText(scramble(F, '50+', T(24.08)), 140, 560);
+    if (F >= T(24.6)) { X.globalAlpha = eo((F - T(24.6)) / 4); X.fillText(scramble(F, 'WATCHES', T(24.6)), 140, 710); X.globalAlpha = 1; }
+    bars(); return;
+  }
+  if (F < 768) {                                          // "wide": punch-in, ease-out (ref f888-916)
+    const z = 1.0 * prof([1.1498, 1.0189, 1.0047, 1.0042], (F - 736) / 32);
+    fill('#000'); foot(z, 1060, 500);
+    line(F, [["fifty", 738], ["plus", T(25.2)]], 960, 820, 46, 400, '#fff', 'center');
+    const r = eo((F - T(25.56)) / 8); if (F >= T(25.56)) {
+      X.save(); X.beginPath(); X.rect(0, 0, W, H - BAR); X.clip(); font(240, 800); X.textAlign = 'center';
+      const g = X.createLinearGradient(0, 780, 0, 1000); g.addColorStop(0, '#fff'); g.addColorStop(1, RED); X.fillStyle = g;
+      X.fillText('WATCHES', 960, lerp(1150, 1000, r)); X.restore(); X.textAlign = 'left'; }
+    bars(); return;
+  }
+  if (F < 794) {                                          // invert (2 frames) then B&W, slow push (ref f917-973)
+    const z = 1.04 * prof([1.0444, 1.0278, 1.0157, .9791], (F - 770) / 24);
+    fill('#000'); foot(z, 1060, 500, F < 770 ? 'invert(1)' : 'grayscale(1) contrast(1.1)');
+    bars(); return;
+  }
+  // ===== S8 + S9 front close, glow captions, one long push drifting up-left, 794-980 =====
+  if (F < 981) {
+    const p = (F - 794) / 187, z = 1.3 * prof([1.0396, 1.0098, 1.0162, 1.0502], p);
+    const wide = F >= T(30.88);                           // angle change (ref f1072 / f1224)
+    fill('#000');
+    if (!wide) foot(z, 780 - 60 * p, 470 - 50 * p);
+    else foot(z * .86, 1260, 470 - 50 * p);
+    const G = 'rgba(250,84,76,.85)', GC = '#F6E4E2';
+    if (F < T(28.84) - 2) {
+      line(F, [["On", 799], ["the", T(26.82)], ["wrist", T(26.94)], ["at", T(27.10)], ["the", T(27.22)], ["moment", T(27.30)]], 380, 420, 42, 400, '#F2B8B2', 'center', { glow: G });
+      line(F, [["MY", T(27.82)], ["FAVOURITE", T(27.98)]], 380, 520, 92, 700, GC, 'center', { glow: G });
+      line(F, [["PIECE", T(28.24)], ["EVER", T(28.56)]], 380, 615, 92, 700, GC, 'center', { glow: G });
+    } else if (!wide) {
+      line(F, [["THE", T(28.84)], ["PATEK", T(29.32)], ["PHILIPPE", T(29.96)]], 160, 470, 42, 500, '#F2B8B2', 'left', { glow: G });
+      font(104, 700); const s = F < T(30.42) ? '' : F < T(30.42) + 4 ? scramble(F, 'NAUTILUS', T(30.42), 1, 4) : 'NAUTILUS';
+      X.save(); X.shadowColor = G; X.shadowBlur = 46; X.fillStyle = GC; X.fillText(s, 150, 580);
+      const cw = X.measureText(s).width; X.restore();
+      if (F >= T(29.9) && Math.floor(F / 8) % 2 === 0) { X.fillStyle = GC; X.fillRect(150 + cw + 14, 500, 7, 92); } // typing cursor
+    } else {
+      line(F, [["REFERENCE", T(30.88)]], 1360, 450, 42, 500, '#F2B8B2', 'left', { glow: G });
+      font(150, 800); const f0 = T(30.95), s = F < f0 + 6 ? scramble(F, '5711R', f0, 1, 6) : '5711R';
+      X.save(); X.shadowColor = G; X.shadowBlur = 60; X.fillStyle = GC; X.globalAlpha = F < f0 + 6 ? .6 : 1; X.fillText(s, 1350, 590); X.restore();
+      line(F, [["my", T(31.4)], ["favourite", T(31.6)], ["piece", T(31.9)]], 1362, 660, 42, 400, '#F2B8B2', 'left', { glow: G });
+    }
+    bars(); return;
+  }
+  // ===== S10 black end card 981-1058 =====
+  fill(BLK); const z = prof([1.0213, 1.0195, 1.0083, 1.0077], (F - 981) / 78);
+  X.save(); X.translate(960, 540); X.scale(z, z); X.translate(-960, -540);
+  if (F < T(34.1)) {
+    line(F, [["If", T(32.74)], ["I", T(33.02)], ["had", T(33.12)], ["to", T(33.24)], ["have", T(33.36)]], 960, 470, 44, 500, '#fff', 'center');
+    line(F, [["ONE", T(33.46)], ["WATCH", T(33.64)]], 960, 590, 120, 800, RED, 'center');
+  } else {
+    line(F, [["for", T(34.1)], ["the", T(34.1)], ["rest", T(34.16)], ["of", T(34.28)], ["my", T(34.36)], ["life", T(34.36)]], 960, 470, 44, 500, '#fff', 'center');
+    line(F, [["IT", T(34.64)], ["WOULD", T(34.70)], ["BE", T(34.78)], ["THIS", T(34.92)]], 960, 590, 120, 800, RED, 'center');
+  }
+  X.restore(); bars();
+}
+
+// ---------- S6 TV scene (stand-in TV drawn here; a Flow CRT plate replaces it when Flow is reachable) ----------
+function tv(F) {
+  const k = F - 592, p = k / 72;
+  const g = X.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#9C9C9C'); g.addColorStop(.5, '#E8E8E8'); g.addColorStop(1, '#BDBDBD');
+  X.fillStyle = g; X.fillRect(0, 0, W, H);
+  // diagonal light sweep (window light) moving across
+  X.save(); X.translate(lerp(-500, 500, p), 0); X.rotate(-0.55);
+  for (const [o, w, a] of [[-200, 360, .85], [420, 180, .6], [900, 420, .75]]) {
+    const lg = X.createLinearGradient(o, 0, o + w, 0); lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(.5, `rgba(255,255,255,${a})`); lg.addColorStop(1, 'rgba(255,255,255,0)');
+    X.fillStyle = lg; X.fillRect(o, -2000, w, 5000);
+  }
+  X.restore();
+  const z = prof([.8968, .9823, 1.1454, 1.0241], p), rise = F >= T(21.2) ? -40 * eo((F - T(21.2)) / 10) : 0;
+  X.save(); X.translate(960, 560 + rise); X.scale(z, z);
+  // red line through the TV: dark / light red dashes
+  for (let x = -1400, i = 0; x < 1400; x += 230, i++) { X.fillStyle = i % 3 === 1 ? '#7A1C1A' : RED; X.fillRect(x, -7, 230, 14); }
+  // shadow + body
+  X.fillStyle = 'rgba(0,0,0,.18)'; X.beginPath(); X.ellipse(0, 225, 330, 26, 0, 0, Math.PI * 2); X.fill();
+  X.fillStyle = '#C9BBA2'; X.beginPath(); X.roundRect(-280, 175, 560, 46, 10); X.fill();
+  const bg = X.createLinearGradient(0, -200, 0, 190); bg.addColorStop(0, '#4A4643'); bg.addColorStop(1, '#2A2725');
+  X.fillStyle = bg; X.beginPath(); X.roundRect(-320, -210, 640, 400, 34); X.fill();
+  X.strokeStyle = '#6B6560'; X.lineWidth = 4; X.stroke();
+  // screen with the footage
+  X.save(); X.beginPath(); X.roundRect(-290, -180, 440, 340, 40); X.clip();
+  X.fillStyle = '#000'; X.fillRect(-290, -180, 440, 340);
+  X.drawImage(FRAME, 520, 60, 960, 742, -290, -180, 440, 340);
+  const sg = X.createRadialGradient(-70, -10, 60, -70, -10, 300); sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(1, 'rgba(0,0,0,.55)');
+  X.fillStyle = sg; X.fillRect(-290, -180, 440, 340); X.restore();
+  // knobs + grille
+  X.fillStyle = '#8E8B87'; X.fillRect(170, -180, 125, 340);
+  for (const y of [-120, -30]) { X.fillStyle = '#1E1C1B'; X.beginPath(); X.arc(232, y, 36, 0, 7); X.fill(); X.fillStyle = '#5A5552'; X.beginPath(); X.arc(232, y, 22, 0, 7); X.fill(); }
+  X.fillStyle = '#3A3634'; for (let gy = 30; gy < 145; gy += 12) for (let gx = 190; gx < 280; gx += 12) X.fillRect(gx, gy, 5, 5);
+  X.restore();
+  // text above / below the TV (ref "Do you mind if I have / 30 SECONDS")
+  const ty = 190 + rise;
+  line(F, [["it", 594], ["really", 594], ["started", 595], ["when", T(19.72)], ["I", T(20.08)], ["was", T(20.14)]], 960, ty, 48, 500, INK, 'center');
+  if (F >= T(20.24)) { font(124, 800); X.fillStyle = INK; X.textAlign = 'center'; X.fillText('18', 960, ty + 112); X.textAlign = 'left'; }
+  line(F, [["and", T(20.52)], ["I", T(20.74)], ["bought", T(20.82)], ["my", T(20.92)], ["first", T(21.12)], ["Rolex", T(21.36)]], 960, 900 + rise, 50, 500, INK, 'center');
+  if (F <= 593) { X.save(); X.globalCompositeOperation = 'difference'; fill('#fff'); X.restore(); }   // inverted entry frames (ref f729-730)
+}
+
+window.renderFrame = async F => { const g = F - (F % 2); FRAME = await img(g); X.clearRect(0, 0, W, H); X.filter = 'none'; X.globalAlpha = 1; draw(g); return true; };
+window.ready = document.fonts.load('700 40px "Inter Display"').then(() => document.fonts.load('400 40px "Inter Display"')).then(() => document.fonts.load('800 40px "Inter Display"'));
+</script></body></html>
