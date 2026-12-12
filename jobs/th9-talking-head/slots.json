@@ -1,0 +1,287 @@
+{
+ "slots": {
+  "copy": {
+   "timeline": [
+    {
+     "m": "hook",
+     "a": 0,
+     "b": 104,
+     "w": {
+      "your": "Editing",
+      "skill": "with Claude?",
+      "is1": "every",
+      "becoming": "edit burns",
+      "irrelevant": "tokens."
+     }
+    },
+    {
+     "m": "focus",
+     "a": 105,
+     "b": 175,
+     "w": {
+      "is2": "one",
+      "matters": "text change"
+     }
+    },
+    {
+     "m": "page",
+     "a": 176,
+     "b": 275,
+     "w": {
+      "thats": "That’s why",
+      "why": "I built this",
+      "list": [
+       "editor",
+       "skill",
+       "for Claude"
+      ],
+      "card1": "job:cards/c1.jpg"
+     }
+    },
+    {
+     "m": "promise",
+     "a": 276,
+     "b": 339,
+     "w": {
+      "crystal": "One",
+      "clear": "prompt",
+      "card2": "job:cards/c2.jpg"
+     }
+    },
+    {
+     "m": "object",
+     "a": 340,
+     "b": 407,
+     "w": {
+      "object": "job:cards/hand_ref.png"
+     }
+    },
+    {
+     "m": "captions",
+     "a": 408,
+     "b": 524
+    },
+    {
+     "m": "stack",
+     "a": 525,
+     "b": 638,
+     "w": {
+      "stack1": [
+       "pick",
+       "3",
+       "videos",
+       "references",
+       "you love."
+      ]
+     }
+    },
+    {
+     "m": "page",
+     "a": 639,
+     "b": 798,
+     "w": {
+      "thats": "Your brand",
+      "why": "gets a rule book",
+      "list": [
+       "colours",
+       "fonts",
+       "pacing"
+      ],
+      "card1": "job:cards/c3.jpg"
+     }
+    },
+    {
+     "m": "promise",
+     "a": 799,
+     "b": 908,
+     "w": {
+      "crystal": "Raw",
+      "clear": "footage",
+      "card2": "job:cards/c4.jpg"
+     }
+    },
+    {
+     "m": "captions",
+     "a": 909,
+     "b": 1125
+    },
+    {
+     "m": "focus",
+     "a": 1126,
+     "b": 1267,
+     "w": {
+      "is2": "just",
+      "matters": "circle it"
+     }
+    },
+    {
+     "m": "page",
+     "a": 1268,
+     "b": 1367,
+     "w": {
+      "thats": "No full",
+      "why": "re-render",
+      "list": [
+       "preview",
+       "studio",
+       "live"
+      ],
+      "card1": "job:cards/c5.jpg"
+     }
+    },
+    {
+     "m": "promise",
+     "a": 1368,
+     "b": 1464,
+     "w": {
+      "crystal": "Zero",
+      "clear": "waste",
+      "card2": "job:cards/c6.jpg"
+     }
+    },
+    {
+     "m": "object",
+     "a": 1465,
+     "b": 1529,
+     "w": {
+      "object": "job:cards/hand_pawn.png"
+     }
+    },
+    {
+     "m": "captions",
+     "a": 1530,
+     "b": 1651
+    },
+    {
+     "m": "stack",
+     "a": 1652,
+     "b": 1727,
+     "w": {
+      "stack1": [
+       "want",
+       "this",
+       "skill?",
+       "comment",
+       "below."
+      ]
+     }
+    },
+    {
+     "m": "cta",
+     "a": 1728,
+     "b": 1796,
+     "w": {
+      "stack2": [
+       "50% off this week",
+       "editOS",
+       "skill."
+      ]
+     }
+    }
+   ],
+   "captions": [
+    [
+     411,
+     437,
+     "after that,"
+    ],
+    [
+     437,
+     454,
+     "give me"
+    ],
+    [
+     454,
+     474,
+     "3 videos"
+    ],
+    [
+     474,
+     480,
+     "as"
+    ],
+    [
+     480,
+     504,
+     "reference."
+    ],
+    [
+     912,
+     928,
+     "send it."
+    ],
+    [
+     929,
+     944,
+     "pauses,"
+    ],
+    [
+     944,
+     964,
+     "bad takes,"
+    ],
+    [
+     964,
+     986,
+     "dead space,"
+    ],
+    [
+     986,
+     1009,
+     "all cleared."
+    ],
+    [
+     1009,
+     1035,
+     "then it opens"
+    ],
+    [
+     1035,
+     1047,
+     "in the"
+    ],
+    [
+     1047,
+     1076,
+     "preview studio."
+    ],
+    [
+     1076,
+     1093,
+     "any part"
+    ],
+    [
+     1093,
+     1122,
+     "you don't like?"
+    ],
+    [
+     1530,
+     1574,
+     "you like it?"
+    ],
+    [
+     1574,
+     1601,
+     "render."
+    ],
+    [
+     1601,
+     1628,
+     "export."
+    ],
+    [
+     1628,
+     1648,
+     "send."
+    ]
+   ],
+   "clip_offset": 0
+  },
+  "assets": {
+   "footage": "job:footage.webm",
+   "heads": "job:heads.json"
+  }
+ },
+ "audio": "audio.m4a"
+}

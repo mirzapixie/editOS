@@ -1,0 +1,343 @@
+{
+ "chunks": [
+  [
+   0.18,
+   1.34,
+   "You're a trodder, ch"
+  ],
+  [
+   1.94,
+   2.55,
+   "You're a r"
+  ],
+  [
+   2.75,
+   4.85,
+   "I don't know what tokens are wasted on"
+  ],
+  [
+   4.94,
+   5.14,
+   "[INAUDIBLE"
+  ],
+  [
+   5.86,
+   6.74,
+   "Don't run here yet."
+  ],
+  [
+   6.82,
+   7.27,
+   "[MUSIC]"
+  ],
+  [
+   7.34,
+   7.63,
+   "[BLANK"
+  ],
+  [
+   8.07,
+   8.89,
+   "One Chirriya Sing"
+  ],
+  [
+   8.94,
+   9.95,
+   "Prompt your channel and give your"
+  ],
+  [
+   10.16,
+   10.85,
+   "easy and solid"
+  ],
+  [
+   11.32,
+   12.93,
+   "It is necessary to take a video."
+  ],
+  [
+   13.04,
+   13.76,
+   "You see the names."
+  ],
+  [
+   13.86,
+   14.0,
+   "[BLANK"
+  ],
+  [
+   14.38,
+   16.48,
+   "and then you will have 3 videos as references"
+  ],
+  [
+   16.53,
+   16.77,
+   "[inaudible"
+  ],
+  [
+   17.49,
+   18.18,
+   "[INAUDIBLE]"
+  ],
+  [
+   18.24,
+   20.1,
+   "I will give you three references."
+  ],
+  [
+   20.16,
+   20.3,
+   "dead"
+  ],
+  [
+   21.29,
+   23.26,
+   "This is a course of your brand guidelines."
+  ],
+  [
+   23.31,
+   23.93,
+   "I'm gonna"
+  ],
+  [
+   24.0,
+   26.57,
+   "A roadbook and a roadbook"
+  ],
+  [
+   26.63,
+   28.77,
+   "[NON-ENGLISH SPEECH]"
+  ],
+  [
+   29.04,
+   30.31,
+   "You all have been a raw footage of"
+  ],
+  [
+   30.97,
+   31.58,
+   "(audio cuts out"
+  ],
+  [
+   31.63,
+   32.12,
+   "Zobatic"
+  ],
+  [
+   32.17,
+   32.73,
+   "space"
+  ],
+  [
+   32.86,
+   33.5,
+   "The"
+  ],
+  [
+   33.91,
+   36.04,
+   "But the video should be open in the previous studio."
+  ],
+  [
+   36.27,
+   37.33,
+   "I don't like to talk about"
+  ],
+  [
+   37.53,
+   38.56,
+   "Just one circle here."
+  ],
+  [
+   38.82,
+   40.35,
+   "A man who added a note."
+  ],
+  [
+   40.49,
+   42.16,
+   "I have a not ideal with you."
+  ],
+  [
+   42.26,
+   45.22,
+   "You can do a full video render in that way."
+  ],
+  [
+   45.23,
+   46.11,
+   "I don't want to talk"
+  ],
+  [
+   46.38,
+   48.39,
+   "Instead, it is used in the previous study."
+  ],
+  [
+   48.83,
+   50.45,
+   "Now, all this is over."
+  ],
+  [
+   50.55,
+   51.32,
+   "capital"
+  ],
+  [
+   51.56,
+   52.2,
+   "2nd one is the"
+  ],
+  [
+   52.5,
+   53.5,
+   "Finally, it's your turn."
+  ],
+  [
+   53.6,
+   54.15,
+   "Ported"
+  ],
+  [
+   54.2,
+   54.96,
+   "[INAUDIBLE]"
+  ],
+  [
+   55.05,
+   56.08,
+   "I don't want to be a"
+  ],
+  [
+   56.14,
+   56.98,
+   "Do you always think I'm"
+  ],
+  [
+   57.5,
+   58.48,
+   "This week is the only thing that"
+  ],
+  [
+   58.62,
+   59.55,
+   "How many percent of the job"
+  ]
+ ],
+ "pauses_over_0.2s": [
+  [
+   1.34,
+   0.6
+  ],
+  [
+   2.55,
+   0.2
+  ],
+  [
+   5.14,
+   0.72
+  ],
+  [
+   7.63,
+   0.44
+  ],
+  [
+   9.95,
+   0.21
+  ],
+  [
+   10.85,
+   0.47
+  ],
+  [
+   14.0,
+   0.38
+  ],
+  [
+   16.77,
+   0.72
+  ],
+  [
+   20.3,
+   0.99
+  ],
+  [
+   28.77,
+   0.27
+  ],
+  [
+   30.31,
+   0.66
+  ],
+  [
+   33.5,
+   0.41
+  ],
+  [
+   36.04,
+   0.23
+  ],
+  [
+   37.33,
+   0.2
+  ],
+  [
+   38.56,
+   0.26
+  ],
+  [
+   46.11,
+   0.27
+  ],
+  [
+   48.39,
+   0.44
+  ],
+  [
+   51.32,
+   0.24
+  ],
+  [
+   52.2,
+   0.3
+  ],
+  [
+   56.98,
+   0.52
+  ]
+ ],
+ "loudest_chunks": [
+  [
+   38.82,
+   3.6,
+   "A man who added a note."
+  ],
+  [
+   40.49,
+   3.6,
+   "I have a not ideal with you."
+  ],
+  [
+   57.5,
+   3.4,
+   "This week is the only thing that"
+  ],
+  [
+   14.38,
+   3.1,
+   "and then you will have 3 videos as references"
+  ],
+  [
+   33.91,
+   3.0,
+   "But the video should be open in the previous studio."
+  ],
+  [
+   37.53,
+   2.9,
+   "Just one circle here."
+  ]
+ ]
+}

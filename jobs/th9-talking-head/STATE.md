@@ -27,3 +27,4 @@ talking head palette 9 (Skill Pivot, reel DNBVlSssJ5n) + skin-first color grade
 
 ## Log
 - 08:13Z started
+- 08:35Z graded footage (skin LUT + per-frame WB/exposure, mirror fix), transcript, plan (17 beats), cards, SFX, storyboard

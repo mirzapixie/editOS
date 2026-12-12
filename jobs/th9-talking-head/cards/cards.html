@@ -1,0 +1,47 @@
+<!doctype html><html><head><style>
+@font-face{font-family:I;src:url(inter.woff2)}
+*{box-sizing:border-box;margin:0}body{background:#ddd;font-family:I,sans-serif}
+.c{width:784px;height:1368px;position:relative;overflow:hidden;padding:64px 56px;color:#111;display:flex;flex-direction:column;justify-content:center;zoom:1}.c>*{flex:none}
+.dark{background:#0e1116;color:#e8edf2}.light{background:#f6f5f2}
+h3{font-size:30px;font-weight:600;letter-spacing:.02em;opacity:.55;margin-bottom:36px}
+.mono{font-family:ui-monospace,Menlo,monospace}
+.term{background:#151a21;border-radius:22px;padding:40px;font-size:31px;line-height:1.75}
+.ok{color:#07feda}.y{color:#ffc101}.dim{opacity:.5}
+.bub{background:#fff;border-radius:28px;padding:34px 36px;font-size:38px;font-weight:600;line-height:1.3;box-shadow:0 10px 30px #0001;margin-bottom:28px}
+.thumbs{display:flex;gap:18px;margin-top:24px}.thumbs div{flex:1;height:300px;border-radius:18px}
+.sw{display:flex;gap:16px;margin:24px 0 46px}.sw div{flex:1;height:150px;border-radius:16px}
+.row{display:flex;justify-content:space-between;font-size:36px;font-weight:600;padding:24px 0;border-bottom:2px solid #0001}
+.badge{align-self:flex-start;display:inline-block;background:#07feda;color:#06352f;border-radius:999px;padding:14px 30px;font-size:32px;font-weight:800;margin-top:44px}
+.wave{display:flex;align-items:center;gap:5px;height:260px;margin:30px 0}.wave i{display:block;width:9px;border-radius:5px;background:#e8edf2}
+.wave i.cut{background:#ff4a3d;opacity:.85}
+.big{font-size:84px;font-weight:900;letter-spacing:-.05em;line-height:.95}
+.btn{border-radius:26px;padding:36px;font-size:46px;font-weight:800;text-align:center;margin-top:26px}
+</style></head><body>
+<div class="c dark" id="c1"><h3>CLAUDE CODE</h3>
+ <div class="term mono"><span class="dim">&gt;</span> install the editOS editor skill<br><br>
+ <span class="ok">✓</span> editos-pipeline<br><span class="ok">✓</span> breakdown<br><span class="ok">✓</span> styles · palettes<br><span class="ok">✓</span> preview studio<br><br>
+ <span class="y">ready.</span> one prompt.</div>
+ <div class="badge">1 prompt · installed</div></div>
+<div class="c light" id="c2"><h3>STEP 1 · REFERENCES</h3>
+ <div class="bub">Edit my reel like these 3 references 👇</div>
+ <div class="thumbs"><div style="background:linear-gradient(160deg,#fde026,#f7a12d)"></div><div style="background:linear-gradient(160deg,#07feda,#04a894)"></div><div style="background:linear-gradient(160deg,#222,#555)"></div></div>
+ <div class="bub" style="margin-top:40px;background:#111;color:#fff">Got it. Building your rule book…</div></div>
+<div class="c light" id="c3"><h3>BRAND SHEET</h3><div class="big">Your<br>rule book</div>
+ <div class="sw"><div style="background:#fde026"></div><div style="background:#f7a12d"></div><div style="background:#07feda"></div><div style="background:#111"></div></div>
+ <div class="row"><span>Fonts</span><span class="dim">Inter 800</span></div><div class="row"><span>Pacing</span><span class="dim">fast · 0.4 s</span></div>
+ <div class="row"><span>Captions</span><span class="dim">1-2 words</span></div><div class="row"><span>Transitions</span><span class="dim">no hard cuts</span></div>
+ <div class="badge">✓ approved</div></div>
+<div class="c dark" id="c4"><h3>RAW FOOTAGE · ROUGH CUT</h3><div class="wave" id="wv"></div>
+ <div class="row" style="border-color:#fff2"><span>pauses</span><span style="color:#ff4a3d">−14 cut</span></div>
+ <div class="row" style="border-color:#fff2"><span>bad takes</span><span style="color:#ff4a3d">−3 cut</span></div>
+ <div class="row" style="border-color:#fff2"><span>dead space</span><span style="color:#ff4a3d">−9 s</span></div>
+ <div class="badge">clean timeline</div></div>
+<div class="c dark" id="c5"><h3>PREVIEW STUDIO</h3>
+ <div style="position:relative;border-radius:22px;overflow:hidden;height:820px;background:url(sarath_sq.jpg) center/cover">
+  <div style="position:absolute;left:120px;top:40px;width:270px;height:290px;border:7px solid #ff4a3d;border-radius:50%"></div>
+  <div style="position:absolute;right:30px;top:380px;background:#fde026;color:#111;font-size:34px;font-weight:700;padding:22px 26px;border-radius:12px;transform:rotate(-3deg)">make this<br>pop more</div></div>
+ <div class="row" style="border-color:#fff2"><span>▶ live preview</span><span class="ok">0 tokens</span></div></div>
+<div class="c light" id="c6"><h3>DONE?</h3><div class="big">Render<br>once.</div>
+ <div class="btn" style="background:#111;color:#fff;margin-top:70px">▸ Render</div><div class="btn" style="background:#07feda;color:#06352f">⇩ Export</div><div class="btn" style="background:#fff;border:3px solid #111">➚ Send</div></div>
+<script>const w=document.getElementById('wv');for(let i=0;i<60;i++){const e=document.createElement('i');const cut=(i>11&&i<16)||(i>33&&i<37)||(i>48&&i<51);e.className=cut?'cut':'';e.style.height=(cut?14:30+Math.abs(Math.sin(i*1.7)*Math.cos(i*.6))*220)+'px';w.appendChild(e)}</script>
+</body></html>

@@ -1,0 +1,262 @@
+{
+ "topic": "editOS editor skill for Claude: one-prompt install, references -> rule book -> raw footage -> preview studio -> render once (Sarath, Malayalam VO)",
+ "end": 59.9,
+ "captions": [
+  [
+   13.7,
+   14.57,
+   "after that,"
+  ],
+  [
+   14.57,
+   15.14,
+   "give me"
+  ],
+  [
+   15.14,
+   15.79,
+   "3 videos"
+  ],
+  [
+   15.79,
+   16.01,
+   "as"
+  ],
+  [
+   16.01,
+   16.8,
+   "reference."
+  ],
+  [
+   30.4,
+   30.95,
+   "send it."
+  ],
+  [
+   30.97,
+   31.46,
+   "pauses,"
+  ],
+  [
+   31.46,
+   32.12,
+   "bad takes,"
+  ],
+  [
+   32.12,
+   32.85,
+   "dead space,"
+  ],
+  [
+   32.85,
+   33.64,
+   "all cleared."
+  ],
+  [
+   33.64,
+   34.49,
+   "then it opens"
+  ],
+  [
+   34.49,
+   34.91,
+   "in the"
+  ],
+  [
+   34.91,
+   35.88,
+   "preview studio."
+  ],
+  [
+   35.88,
+   36.43,
+   "any part"
+  ],
+  [
+   36.43,
+   37.4,
+   "you don't like?"
+  ],
+  [
+   51.0,
+   52.47,
+   "you like it?"
+  ],
+  [
+   52.47,
+   53.37,
+   "render."
+  ],
+  [
+   53.37,
+   54.27,
+   "export."
+  ],
+  [
+   54.27,
+   54.95,
+   "send."
+  ]
+ ],
+ "beats": [
+  {
+   "m": "hook",
+   "at": 0,
+   "w": {
+    "your": "Editing",
+    "skill": "with Claude?",
+    "is1": "every",
+    "becoming": "edit burns",
+    "irrelevant": "tokens."
+   }
+  },
+  {
+   "m": "focus",
+   "at": 3.5,
+   "w": {
+    "is2": "one",
+    "matters": "text change"
+   }
+  },
+  {
+   "m": "page",
+   "at": 5.86,
+   "w": {
+    "thats": "That’s why",
+    "why": "I built this",
+    "list": [
+     "editor",
+     "skill",
+     "for Claude"
+    ],
+    "card1": "cards/c1.jpg"
+   }
+  },
+  {
+   "m": "promise",
+   "at": 9.2,
+   "w": {
+    "crystal": "One",
+    "clear": "prompt",
+    "card2": "cards/c2.jpg"
+   }
+  },
+  {
+   "m": "object",
+   "at": 11.32,
+   "w": {
+    "object": "cards/hand_ref.png"
+   }
+  },
+  {
+   "m": "captions",
+   "at": 13.6
+  },
+  {
+   "m": "stack",
+   "at": 17.49,
+   "w": {
+    "stack1": [
+     "pick",
+     "3",
+     "videos",
+     "references",
+     "you love."
+    ]
+   }
+  },
+  {
+   "m": "page",
+   "at": 21.29,
+   "w": {
+    "thats": "Your brand",
+    "why": "gets a rule book",
+    "list": [
+     "colours",
+     "fonts",
+     "pacing"
+    ],
+    "card1": "cards/c3.jpg"
+   }
+  },
+  {
+   "m": "promise",
+   "at": 26.63,
+   "w": {
+    "crystal": "Raw",
+    "clear": "footage",
+    "card2": "cards/c4.jpg"
+   }
+  },
+  {
+   "m": "captions",
+   "at": 30.31
+  },
+  {
+   "m": "focus",
+   "at": 37.53,
+   "w": {
+    "is2": "just",
+    "matters": "circle it"
+   }
+  },
+  {
+   "m": "page",
+   "at": 42.26,
+   "w": {
+    "thats": "No full",
+    "why": "re-render",
+    "list": [
+     "preview",
+     "studio",
+     "live"
+    ],
+    "card1": "cards/c5.jpg"
+   }
+  },
+  {
+   "m": "promise",
+   "at": 45.6,
+   "w": {
+    "crystal": "Zero",
+    "clear": "waste",
+    "card2": "cards/c6.jpg"
+   }
+  },
+  {
+   "m": "object",
+   "at": 48.83,
+   "w": {
+    "object": "cards/hand_pawn.png"
+   }
+  },
+  {
+   "m": "captions",
+   "at": 51.0
+  },
+  {
+   "m": "stack",
+   "at": 55.05,
+   "w": {
+    "stack1": [
+     "want",
+     "this",
+     "skill?",
+     "comment",
+     "below."
+    ]
+   }
+  },
+  {
+   "m": "cta",
+   "at": 57.6,
+   "w": {
+    "stack2": [
+     "50% off this week",
+     "editOS",
+     "skill."
+    ]
+   }
+  }
+ ]
+}
