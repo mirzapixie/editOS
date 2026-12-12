@@ -228,7 +228,13 @@ function buildState(){for(let F=0;F<N;F++){const i=TL.findIndex(b=>F>=b.a&&F<=b.
   for(let F=1;F<N;F++){const a=ST[F-1],b=ST[F];if(!((a.s==='A'||a.s==='E')&&(b.s==='A'||b.s==='E')))continue;
     if(a.i===b.i&&segOf(a.r)===segOf(b.r)&&Math.abs(b.r-a.r)<=1.01)continue;
     const F0=Math.max(0,F-5),F1=Math.min(N-1,F+3);if(ST[F0].s!==a.s&&ST[F0].s!==b.s)continue;
-    for(const key of ['cam','camh']){const A=ST[F0][key].slice(),B=ST[F1][key].slice();for(let j=F0+1;j<F1;j++){const t=eio((j-F0)/(F1-F0));ST[j][key]=A.map((v,q)=>lerp(v,B[q],t))}}}}
+    for(const key of ['cam','camh']){const A=ST[F0][key].slice(),B=ST[F1][key].slice();for(let j=F0+1;j<F1;j++){const t=eio((j-F0)/(F1-F0));ST[j][key]=A.map((v,q)=>lerp(v,B[q],t))}}}
+  // th9 job v3: steady, head-focused camera. Smooth the clip camera's pan (sigma 7 f) and zoom (sigma 3 f) inside every presenter run,
+  // so the head stays put and every reframe glides instead of twitching; then keep the frame covered.
+  {const runs=[];let a0=-1;for(let F=0;F<=N;F++){const ok=F<N&&(ST[F].s==='A'||ST[F].s==='E');if(ok&&a0<0)a0=F;if(!ok&&a0>=0){runs.push([a0,F-1]);a0=-1}}
+   const sm=(arr,sig)=>{const R=Math.ceil(sig*3),out=[];for(let i=0;i<arr.length;i++){let w=0,v=0;for(let k=-R;k<=R;k++){const j=Math.max(0,Math.min(arr.length-1,i+k)),q=Math.exp(-k*k/(2*sig*sig));w+=q;v+=q*arr[j]}out.push(v/w)}return out};
+   for(const [r0,r1] of runs){const seg=ST.slice(r0,r1+1);const Z=sm(seg.map(o=>o.camh[0]),3),X=sm(seg.map(o=>o.camh[2]),7),Y=sm(seg.map(o=>o.camh[3]),7),Rt=sm(seg.map(o=>o.camh[1]),5);
+     seg.forEach((o,i)=>{o.camh=[Z[i],Rt[i],X[i],Y[i]];coverCam(o.camh,o.s)})}}}
 // th9 job: the zoomed-out clip must always cover the frame (pan the camera, never show the edge)
 function coverCam(c,k){{const P=FOOT[k],need=(H+10)/(1280*FOOT[k][2]*Math.cos(Math.abs(c[1])*Math.PI/180));if(c[0]<need){const hx=540,hy=760,f=need/c[0];c[2]=hx+(c[2]-hx)*f;c[3]=hy+(c[3]-hy)*f;c[0]=need}}const P=FOOT[k],a=c[1]*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a);const X=[P[0],P[0]+FU*P[2]],Y=[P[1],P[1]+1280*P[2]];
   let xs=[],ys=[];for(const wx of X)for(const wy of Y){xs.push(c[2]+c[0]*(ca*wx-sa*wy));ys.push(c[3]+c[0]*(sa*wx+ca*wy))}xs.sort((p,q)=>p-q);ys.sort((p,q)=>p-q);

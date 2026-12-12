@@ -28,6 +28,17 @@ def scribble(dur):
     for i in range(n): acc += .35 * (x[i] - acc); y[i] = x[i] - acc
     am = .5 + .5 * np.abs(np.sin(2 * np.pi * 7 * np.arange(n) / SR)); return y * am * .12
 def ding(): n = int(.6 * SR); t = np.arange(n) / SR; return (np.sin(2 * np.pi * 1320 * t) + .5 * np.sin(2 * np.pi * 1980 * t)) * env(n, .002, .18) * .3
+def hit(g=1.0):   # punchy text hit: sub drop + bright transient
+    n = int(.35 * SR); t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * (45 + 110 * np.exp(-t / .04)) * t) * env(n, .001, .12) * .9 + rng.normal(0, 1, n) * env(n, .0005, .012) * .35) * g
+def swoosh(dur=.38):   # camera glide: short bright air move
+    w = whoosh(dur); return np.diff(np.concatenate([[0], w])) * 6 + w * .4
+def key(): n = int(.04 * SR); t = np.arange(n) / SR; return rng.normal(0, 1, n) * env(n, .0003, .006) * .45 + np.sin(2 * np.pi * 180 * t) * env(n, .001, .015) * .35
+# camera glides in the chat (K2) and the dark scene (K5): a swoosh on each
+for f in (612, 622, 678, 692, 720, 790, 800, 836, 848, 889, 901, 912, 1288, 1300, 1334, 1352, 1366, 1392, 1412, 1432): add(f - 2, swoosh(), .9)
+# text hits where a line lands
+for f in (614, 692, 718, 748, 754, 760, 766, 838, 891, 903, 1296, 1352, 1366): add(f, hit(), .7)
+[add(f, key(), .9) for f in range(648, 672, 2)]; [add(f, key(), .9) for f in range(802, 830, 3)]; [add(f, key(), .5) for f in range(614, 640, 2)]
 # S1 cards burst
 add(444, whoosh(.35), .5); [add(447 + 3 * k, pop(480 + 90 * k), .8) for k in range(3)]
 # S2

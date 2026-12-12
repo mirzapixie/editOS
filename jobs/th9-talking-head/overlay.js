@@ -92,6 +92,25 @@
         text(x, 'raw_footage.mp4', 666, y + 80, F_(700, 32), INK); text(x, '4K · 1:00 · uploaded', 666, y + 122, F_(500, 26), MUTE); x.globalAlpha = 1 } },
     { t: 902, h: 90, draw(x, y, F, a) { x.globalAlpha = a; text(x, typed('On it. Cutting pauses…', F, 903, 1.4), 130, y + 50, F_(600, 38), INK); x.globalAlpha = 1 } },
   ];
+  function layout(F) { const vis = MSG.filter(m => F >= m.t); let tot = 0; vis.forEach(m => tot += m.h + 40); let y = 1520 - tot; const out = {};
+    vis.forEach(m => { out[MSG.indexOf(m)] = y; y += m.h + 40 }); return out }
+  const my = (F, i) => { const l = layout(F); return l[i] === undefined ? 1400 : l[i] };
+  // virtual camera: KEYS = [[frame, F => [fx, fy, z]]]; glides (16 f, ease in-out) from the last focus to the next one
+  function camAt(F, KEYS) { let i = 0; while (i < KEYS.length - 1 && F >= KEYS[i + 1][0]) i++;
+    const cur = KEYS[i][1](F); if (i === 0) return clampCam(cur); const prev = KEYS[i - 1][1](F), t = eio(pr(F, KEYS[i][0], KEYS[i][0] + 18));
+    const z = Math.exp(L(Math.log(prev[2]), Math.log(cur[2]), t)); return clampCam([L(prev[0], cur[0], t), L(prev[1], cur[1], t), z]) }
+  function clampCam(c) { const z = Math.max(1, c[2]), hw = 540 / z, hh = 960 / z; return [cl(c[0], hw, 1080 - hw), cl(c[1], hh, 1920 - hh), z] }
+  function viaCam(x, src, c, alpha) { x.save(); x.globalAlpha = alpha == null ? 1 : alpha; x.translate(540, 960); x.scale(c[2], c[2]); x.translate(-c[0], -c[1]); x.drawImage(src, 0, 0, 1080, 1920); x.restore() }
+  function camDraw(x, src, F, KEYS) { // with motion blur when the camera moves fast
+    const a = camAt(F, KEYS), b = camAt(F - 1, KEYS); const sp = Math.hypot((a[0] - b[0]) * a[2], (a[1] - b[1]) * a[2]) + Math.abs(Math.log(a[2] / b[2])) * 900;
+    if (sp < 10) { viaCam(x, src, a); return }
+    const n = Math.min(4, Math.ceil(sp / 25)); viaCam(x, src, a); for (let k = 1; k < n; k++) { const c = camAt(F - .5 * k / n, KEYS); viaCam(x, src, c, .35 / k) } }
+  const OCV = document.createElement('canvas'); OCV.width = 2160; OCV.height = 3840; const oc = OCV.getContext('2d');
+  function fresh() { oc.setTransform(1, 0, 0, 1, 0, 0); oc.clearRect(0, 0, 2160, 3840); oc.setTransform(2, 0, 0, 2, 0, 0); return oc }
+  const K2 = [[0, F => [540, 960, 1]], [612, F => [540, my(F, 0) + 50, 1.18]], [622, F => [540, 1660, 1.6]],
+    [678, F => [740, my(F, 1) + 165, 1.4]], [692, F => [L(420, 620, pr(F, 692, 720)), my(F, 2) + 40, 1.5]], [720, F => [540, my(F, 2) + L(200, 520, eio(pr(F, 720, 784))), 1.12]],
+    [790, F => [540, 1000, 1.08]], [800, F => [380, 1660, 1.85]], [836, F => [860, my(F, 3) + 55, 1.7]], [848, F => [440, 1650, 1.7]],
+    [889, F => [760, my(F, 4) + 95, 1.55]], [901, F => [L(420, 560, pr(F, 903, 918)), my(F, 5) + 50, 1.5]], [912, F => [540, 960, 1]]];
   function messages(x, F) {
     const vis = MSG.filter(m => F >= m.t); let tot = 0; vis.forEach(m => tot += m.h + 40);
     // the list grows upward from above the input box; scroll eased
@@ -112,7 +131,8 @@
     let i = 0; while (i < K.length - 2 && F >= K[i + 1][0]) i++; const [a, x0, y0] = K[i], [b, x1, y1] = K[i + 1], t = eio(pr(F, a, b));
     const press = (F >= 576 && F < 640) || (F >= 676 && F < 680) || (F >= 834 && F < 838) || (F >= 850 && F < 854) || (F >= 886 && F < 890);
     return [L(x0, x1, t), L(y0, y1, t), press] }
-  function S2(x, F) {
+  function S2(x0, F) {
+    const x = fresh();
     const cIn = eio(pr(F, 590, 612)), cOut = eio(pr(F, 905, 928));
     // cards on the chest before they are picked up; marquee selection
     const c = chest(Math.min(F, 578)) || [540, 1250];
@@ -126,7 +146,8 @@
       refCard(x, n + 1, L(stX, DROP[0] - 200 + n * 128, toBox), L(stY, 1650, toBox), L(L(1, .7, grab), .38, toBox), L(r, (n - 1) * .08, grab), F, sel, 1 - gone) }
     if (F >= 540 && F < 562) { const p = eio(pr(F, 540, 556)); const x0 = c[0] - 470, y0 = c[1] - 340; x.save(); x.fillStyle = 'rgba(7,254,218,.12)'; x.strokeStyle = '#07feda'; x.lineWidth = 4; x.setLineDash([16, 10]);
       const w = L(10, 940, p), h = L(10, 640, p); x.fillRect(x0, y0, w, h); x.strokeRect(x0, y0, w, h); x.restore() }
-    if (F >= 525 && F < 930) { const [cx, cy, pz] = cursorS2(F); cursor(x, cx, cy, pz) } }
+    if (F >= 525 && F < 930) { const [cx, cy, pz] = cursorS2(F); cursor(x, cx, cy, pz) }
+    camDraw(x0, OCV, F, K2) }
 
   // ---------- S3: Preview Studio pops over him
   function studio(x, F, frames, X, Y, Wd, Hd, dark) {
@@ -153,36 +174,49 @@
   const HC0 = 1158, HC1 = 1197, HN0 = 1213, HN1 = 1252, R = 95;
   function tip(F) { const h = HAND[String(Math.max(1140, Math.min(1271, F)))]; return h ? window.footToScreen(F, h[0], h[1]) : null }
   let CIRC = null;
+  function trail(x, F, a, b, col, w, glow) { const pts = []; for (let f = a; f <= Math.min(F, b); f++) { const h = HAND[String(f)]; if (h) pts.push(h) }
+    if (pts.length < 2) return; // footage-anchored ink: every point mapped with this frame's camera (the ink rides the footage)
+    const P = pts.map(h => window.footToScreen(F, h[0], h[1])).filter(Boolean); if (P.length < 2) return;
+    x.strokeStyle = col; x.lineWidth = w; x.lineCap = 'round'; x.lineJoin = 'round'; x.shadowColor = glow; x.shadowBlur = 18; x.beginPath(); x.moveTo(P[0][0], P[0][1]);
+    for (let k = 1; k < P.length - 1; k++) { const mx = (P[k][0] + P[k + 1][0]) / 2, my_ = (P[k][1] + P[k + 1][1]) / 2; x.quadraticCurveTo(P[k][0], P[k][1], mx, my_) } x.lineTo(P[P.length - 1][0], P[P.length - 1][1]); x.stroke(); x.shadowColor = 'transparent';
+    const e = P[P.length - 1]; if (F <= b) { x.beginPath(); x.arc(e[0], e[1], w * .9, 0, 7); x.fillStyle = '#fff'; x.fill() } }
   function S4(x, F) {
-    if (F < HC0 || F > 1268) return; const fade = 1 - pr(F, 1258, 1268);
-    x.save(); x.globalAlpha = fade; x.lineCap = 'round'; x.lineJoin = 'round';
-    // circle: the pen point runs round a centre that hangs off the fingertip; once closed it stays (anchored in the footage)
-    const pts = []; for (let f = HC0; f <= Math.min(F, HC1); f++) { const t = tip(f); if (!t) continue; const th = -Math.PI / 2 + 2.15 * Math.PI * pr(f, HC0, HC1); const r = R * t[2] / 1.55;
-      pts.push([t[0], t[1], th, r]) }
-    if (pts.length > 1) { // centre of the circle = fingertip minus radius along the angle, averaged so it reads as a clean loop
-      let cx = 0, cy = 0; pts.forEach(p => { cx += p[0] - p[3] * Math.cos(p[2]); cy += p[1] - p[3] * Math.sin(p[2]) }); cx /= pts.length; cy /= pts.length;
-      const tn = tip(F) || [cx, cy, 1.55]; const last = pts[pts.length - 1];
-      // while drawing, the centre follows the hand so the pen stays on the fingertip; after, the loop rides the footage
-      if (F <= HC1) { cx = tn[0] - last[3] * Math.cos(last[2]); cy = tn[1] - last[3] * Math.sin(last[2]) } else { const t0 = tip(HC1); if (t0) { cx += tn[0] - t0[0]; cy += tn[1] - t0[1] } }
-      x.strokeStyle = '#ff3b30'; x.lineWidth = 11; x.shadowColor = 'rgba(255,59,48,.6)'; x.shadowBlur = 16; x.beginPath();
-      pts.forEach((p, k) => { const wob = 1 + .06 * Math.sin(p[2] * 3); const X = cx + p[3] * wob * Math.cos(p[2]), Y = cy + p[3] * 1.12 * wob * Math.sin(p[2]); k ? x.lineTo(X, Y) : x.moveTo(X, Y) }); x.stroke(); x.shadowColor = 'transparent' }
-    // note
-    if (F >= HN0) { const t0 = tip(HN0), tn = tip(Math.min(F, 1271)) || t0; if (t0) {
-        const ax = t0[0] - 330 + (tn[0] - t0[0]) * (F > HN1 ? 1 : 0), ay = t0[1] - 230 + (tn[1] - t0[1]) * (F > HN1 ? 1 : 0);
-        const p = back(pr(F, HN0, HN0 + 8)); x.save(); x.translate(ax + 150, ay + 70); x.rotate(-.06); x.scale(p, p); x.translate(-150, -70);
-        x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 24; x.shadowOffsetY = 10; x.fillStyle = '#fde026'; x.fillRect(0, 0, 300, 140); x.shadowColor = 'transparent';
-        const s = 'make this pop!'; const n = Math.floor(s.length * pr(F, HN0 + 4, HN1)); x.font = 'italic 800 40px Inter'; x.fillStyle = '#1b1b1b'; x.textAlign = 'left'; x.fillText(s.slice(0, n), 22, 84);
-        x.restore() } }
+    if (F < 1161 || F > 1268) return; const fade = 1 - pr(F, 1258, 1268);
+    x.save(); x.globalAlpha = fade;
+    { const pts = []; for (let f = 1161; f <= 1199; f++) { const h = HAND[String(f)]; if (h) pts.push([f, h[0], h[1]]) }
+      const s0 = pts[0]; let km = 0, dm = 0; pts.forEach((p, k) => { const d = Math.hypot(p[1] - s0[1], p[2] - s0[2]); if (d > dm) { dm = d; km = k } });
+      const ax = [(pts[km][1] - s0[1]) / dm, (pts[km][2] - s0[2]) / dm], nx = [-ax[1], ax[0]], W = dm * .42;
+      const P = []; pts.forEach((p, k) => { if (p[0] > F) return; const u = cl(((p[1] - s0[1]) * ax[0] + (p[2] - s0[2]) * ax[1]) / dm, 0, 1), side = k <= km ? 1 : -1;
+        // the pen point: the fingertip itself, plus a sideways bulge (0 at both ends of the loop)
+        const off = side * W * Math.sin(Math.PI * u); P.push(window.footToScreen(F, p[1] + nx[0] * off * 0, p[2] + nx[1] * off * 0).concat([off, u])) });
+      if (P.length > 1) { const sc = P[0][2]; x.strokeStyle = '#ff3b30'; x.lineWidth = 12; x.lineCap = 'round'; x.lineJoin = 'round'; x.shadowColor = 'rgba(255,59,48,.7)'; x.shadowBlur = 18; x.beginPath();
+        const Q = P.map(p => [p[0] + nx[0] * p[3] * sc, p[1] + nx[1] * p[3] * sc]);
+        // the newest point is drawn exactly on the fingertip; the bulge eases in behind the pen (over 6 frames)
+        const nQ = Q.map((q, k) => { const back = Math.min(1, (Q.length - 1 - k) / 6); return [L(P[k][0], q[0], back), L(P[k][1], q[1], back)] });
+        x.moveTo(nQ[0][0], nQ[0][1]); for (let k = 1; k < nQ.length - 1; k++) x.quadraticCurveTo(nQ[k][0], nQ[k][1], (nQ[k][0] + nQ[k + 1][0]) / 2, (nQ[k][1] + nQ[k + 1][1]) / 2); x.lineTo(nQ[nQ.length - 1][0], nQ[nQ.length - 1][1]); x.stroke(); x.shadowColor = 'transparent';
+        if (F <= 1199) { const e = P[P.length - 1]; x.beginPath(); x.arc(e[0], e[1], 11, 0, 7); x.fillStyle = '#fff'; x.fill() } } }
+    if (F >= 1214) { // "add a note": the word NOTE is written by the hand: revealed up to the furthest point the fingertip reached
+      const fs = []; for (let f = 1214; f <= 1252; f++) { const h = HAND[String(f)]; if (h) fs.push(h) }
+      const xs = fs.map(h => h[0]), ys = fs.map(h => h[1]); const x0 = Math.min(...xs), x1 = Math.max(...xs), yc = (Math.min(...ys) + Math.max(...ys)) / 2;
+      let reach = x0; for (let f = 1214; f <= Math.min(F, 1252); f++) { const h = HAND[String(f)]; if (h) reach = Math.max(reach, h[0]) }
+      const A = window.footToScreen(F, x0, yc), B = window.footToScreen(F, x1, yc), Rr = window.footToScreen(F, reach, yc); if (A && B && Rr) {
+        const fsz = 120; x.font = `italic 900 ${fsz}px Inter`; const tw = x.measureText('note').width; const cx = cl((A[0] + B[0]) / 2, tw / 2 + 30, 1050 - tw / 2), cy = A[1];
+        const frac = (Rr[0] - A[0]) / Math.max(1, B[0] - A[0]); x.save(); x.beginPath(); x.rect(cx - tw / 2 - 20, cy - 120, (tw + 40) * frac, 240); x.clip();
+        x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 12; x.strokeStyle = '#1b1b1b'; x.strokeText('note', cx, cy);
+        x.fillStyle = '#fde026'; x.shadowColor = 'rgba(253,224,38,.8)'; x.shadowBlur = 20; x.fillText('note', cx, cy); x.restore() }
+      trail(x, F, 1214, 1252, 'rgba(253,224,38,.55)', 6, 'rgba(0,0,0,0)') }
     x.restore() }
 
   // ---------- S5: dark SaaS: full render burns tokens, preview studio plays for 0
-  function S5(x, F) {
+  function S5(x, F) { let x0;
     if (F < 1268 || F >= 1466) return;
     const inP = eio(pr(F, 1268, 1284)), outP = eio(pr(F, 1440, 1466));
     const t0 = tip(1250) || [700, 700]; const R0 = L(0, 2300, inP), R1 = L(0, 2300, outP);
-    x.save(); x.beginPath(); x.arc(t0[0], t0[1], R0, 0, 7); x.clip();
-    if (R1 > 0) { x.beginPath(); x.rect(0, 0, 1080, 1920); x.arc(540, 700, R1, 0, 7, true); x.clip('evenodd') }
-    x.fillStyle = '#0b0d12'; x.fillRect(0, 0, 1080, 1920);
+    x0 = x; x0.save(); x0.beginPath(); x0.arc(t0[0], t0[1], R0, 0, 7); x0.clip();
+    if (R1 > 0) { x0.beginPath(); x0.rect(0, 0, 1080, 1920); x0.arc(540, 700, R1, 0, 7, true); x0.clip('evenodd') }
+    x0.fillStyle = '#0b0d12'; x0.fillRect(0, 0, 1080, 1920);
+    x = fresh(); x.save();
+    x.fillStyle = '#0b0d12'; x.fillRect(-200, -200, 1480, 2320);
     // grid backdrop
     x.strokeStyle = 'rgba(255,255,255,.05)'; x.lineWidth = 2; for (let k = 0; k < 1080; k += 60) { x.beginPath(); x.moveTo(k, 0); x.lineTo(k, 1920); x.stroke() } for (let k = 0; k < 1920; k += 60) { x.beginPath(); x.moveTo(0, k); x.lineTo(1080, k); x.stroke() }
     // part 1: re-render the whole video
@@ -202,7 +236,9 @@
       const seg = pr(F, 1390, 1400); rr(x, 120 + 30 + 9 * (780 / 20), by - 120 - 6, 2 * (780 / 20) + 4, 66, 12); x.lineWidth = 6 * seg; x.strokeStyle = '#ffc101'; x.stroke();
       rr(x, 300, 1660, 480, 96, 48); x.fillStyle = '#07feda'; x.fill(); text(x, '▶ live · 0 tokens', 540, 1724, F_(900, 44), '#06352f', 'center');
       x.restore() }
-    x.restore() }
+    x.restore(); camDraw(x0, OCV, F, K5); x0.restore() }
+  const K5 = [[0, F => [540, 960, 1]], [1288, F => [540, 760, 1.55]], [1300, F => [L(330, 750, eio(pr(F, 1300, 1334))), 880, 1.7]], [1334, F => [540, 760, 1.35]],
+    [1352, F => [540, 420, 1.6]], [1366, F => [540, L(700, 1000, eio(pr(F, 1366, 1392))), 1.3]], [1392, F => [500, 1500, 1.9]], [1412, F => [540, 1708, 1.7]], [1432, F => [540, 960, 1]]];
 
   window.OVL = function (x, F, o) {
     x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.filter = 'none'; x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
