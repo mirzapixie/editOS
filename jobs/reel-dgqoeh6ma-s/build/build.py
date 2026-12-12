@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Recreate of reel DgQoeH6Ma_S (Jobs 'passion' kinetic captions). 1080x1080, 30 fps.
-Usage: python3 build.py <job_dir> [--out out.mp4] [--from F --to F]
+Usage: python3 build.py JOB_DIR [--out out.mp4] [--from F --to F]
 job_dir holds: assets.json (asset -> {file, crop:[x,y,w,h] or null, inpaint:[[x,y,w,h],...], in:sec}),
                words.json  ([{w,start,end}] of the VO audio file, e.g. from faster-whisper),
                the VO media named by assets.json["VO"]["file"].

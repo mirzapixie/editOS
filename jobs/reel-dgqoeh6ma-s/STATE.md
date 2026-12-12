@@ -21,9 +21,11 @@ Recreate: Jobs 'passion' kinetic-caption edit, 1:1 square reference → 1080x192
 
 ## Done
 - Reference downloaded, decoded, 10-section breakdown
+- Pinterest footage collected on the Mac (D5 clips all have burned-in captions: crop/inpaint)
+- build/build.py engine (Pillow+ffmpeg) written, tested on placeholders here
 
 ## Next step
-- Download Pinterest footage per BREAKDOWN.md footage list into pinterest/, then copy into this job folder.
+- Mac (Sarath chose render on Mac, 14:19Z): footage in /Users/mirzathaj/editing/reel-dgqoeh6ma-s/pinterest (39 files, sources.csv). Mac gh account mirzathaj has no access to this repo, so media is not on this branch. Run build/build.py there with assets.json + words.json (VO = pinterest d5_quote_audio_1), check side-by-side, report renders/recreate_v1.mp4.
 
 ## How to continue
 `tools/wip.sh resume reel-dgqoeh6ma-s`, read this file, carry on from "Next step". Commands that were used are in "Log".
@@ -32,3 +34,4 @@ Recreate: Jobs 'passion' kinetic-caption edit, 1:1 square reference → 1080x192
 - 14:01Z started
 - 14:03Z reference decoded, 10-section breakdown
 - 14:23Z render engine build.py written and tested on placeholders
+- 14:25Z handed render to Mac
