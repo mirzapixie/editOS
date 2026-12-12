@@ -8,22 +8,26 @@ Started: 2026-12-12T14:01Z by mirzapixie
 https://www.instagram.com/reel/DgQoeH6Ma_S — ഈ വീഡിയോ entirely from scratch റീക്രിയേറ്റ് ചെയ്യണം. footage എല്ലാം Pinterest-ൽ നിന്ന്. browser വേണമെങ്കിൽ Brave.
 
 ## Style / palette
-recreate (style TBD after breakdown)
+Recreate: Jobs 'passion' kinetic-caption edit, 1:1 square reference → 1080x1920 9:16 export
 
 ## Inputs (all inside this folder unless a link is given)
--
+- ref/source.mp4 (reference, yt-dlp)
+- director/sheets/ (every 4th frame), director/BREAKDOWN.md (10 sections + footage list)
 
 ## Decisions so far
--
+- 10 sections per BREAKDOWN.md. No cut-outs in this reel; Flow only as fallback for B-roll.
+- Footage from Pinterest via Sarath's Brave (Remote Control on Mac, folder /Users/mirzathaj/editing/reel-dgqoeh6ma-s/pinterest).
+- Captions/cards = simple → HyperFrames/Remotion.
 
 ## Done
--
+- Reference downloaded, decoded, 10-section breakdown
 
 ## Next step
--
+- Download Pinterest footage per BREAKDOWN.md footage list into pinterest/, then copy into this job folder.
 
 ## How to continue
 `tools/wip.sh resume reel-dgqoeh6ma-s`, read this file, carry on from "Next step". Commands that were used are in "Log".
 
 ## Log
 - 14:01Z started
+- 14:03Z reference decoded, 10-section breakdown
