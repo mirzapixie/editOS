@@ -1,0 +1,23 @@
+[
+ {
+  "id": "s2_figure",
+  "prompt": "Renaissance fresco on a vaulted ceiling, a reclining muscular young man on a green hillside, torso and outstretched left arm reaching right, calm face in three-quarter view, warm skin tones, pale cracked plaster sky, soft daylight, close crop from head to knees, painted in the High Renaissance fresco manner, original composition, 16:9 landscape, museum-quality, no text, no letters, no logos, no watermark, no signature, no frame",
+  "out_dir": "out",
+  "n": 2,
+  "aspect": "16:9"
+ },
+ {
+  "id": "s2_hands_fresco",
+  "prompt": "Renaissance fresco detail: two hands almost touching in the centre of the frame, left hand relaxed with drooping index finger, right hand reaching with extended index finger from the right edge, a small gap between the fingertips, pale cream cloudy plaster sky, fine craquelure, original composition, 16:9 landscape, museum-quality, no text, no letters, no logos, no watermark, no signature, no frame",
+  "out_dir": "out",
+  "n": 2,
+  "aspect": "16:9"
+ },
+ {
+  "id": "s2_wide_fresco",
+  "prompt": "wide Renaissance ceiling fresco: on the left a reclining young man on a green hillside reaching right, on the right an elderly bearded figure in a pink robe carried by figures inside a dark red billowing mantle, both arms reaching toward each other with fingertips nearly touching at the centre, pale cream sky, original composition, 16:9 landscape, museum-quality, no text, no letters, no logos, no watermark, no signature, no frame",
+  "out_dir": "out",
+  "n": 2,
+  "aspect": "16:9"
+ }
+]
