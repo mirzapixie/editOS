@@ -31,5 +31,8 @@ recreate / new palette: art-world (AI painting music video)
 - S1-S2 v1 rendered on the Mac: editing-director-git/jobs/circe-artworld/renders/s1s2_vs_reference_v1.mp4; sparkle removal measured and fixed.
 
 ## Next step
-Sarath reviews S1-S2 side-by-side; on OK, write S3-S4 Flow prompts (still-life, eye slit, barrage, 3D title, piano) and build.
-- 20:59Z S1-S2 v1 rendered on Mac, sparkle fixed; waiting on Sarath review
+v4 full render done on the Mac (S1, S2, S7, S9, S10 match; S3, S4, S5, S8 close). S6 floor canvas rebuilt (editing-director
+cc14b1f): per-frame red-canvas corners measured from the reference (director/s6_canvas_quads.json) and a 4-corner perspective
+warp of the floor plane. Next: Mac renders v5, check S6 f434-474 side by side, send Sarath v5. Then final pass through Effects
+Craft (hybrid rule). Flow stills stay on the Mac (Sarath: don't push).
+- 07:14Z S6 floor canvas rebuilt with measured perspective quads; v5 render on the Mac
